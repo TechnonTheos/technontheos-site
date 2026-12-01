@@ -13,7 +13,7 @@
 <link rel="canonical" href="https://technontheos.com/">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Nathan Treadway","url":"https://technontheos.com/","jobTitle":"Network Technician (CCNA)","address":{"@type":"PostalAddress","addressLocality":"Monticello","addressRegion":"MN","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Indiana University South Bend"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Cisco Certified Network Associate (CCNA)","credentialCategory":"certification","url":"https://www.credly.com/earner/earned/badge/9ac752f9-4383-4dd7-b3dd-a38862484bf0"},"sameAs":["https://www.linkedin.com/in/nathan-treadway-618a7ba/","https://github.com/TechnonTheos"]}
+{"@context":"https://schema.org","@type":"Person","name":"Nathan Treadway","url":"https://technontheos.com/","jobTitle":"CCNA-certified network professional","address":{"@type":"PostalAddress","addressLocality":"Monticello","addressRegion":"MN","addressCountry":"US"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Indiana University South Bend"},"hasCredential":{"@type":"EducationalOccupationalCredential","name":"Cisco Certified Network Associate (CCNA)","credentialCategory":"certification","url":"https://www.credly.com/earner/earned/badge/9ac752f9-4383-4dd7-b3dd-a38862484bf0"},"sameAs":["https://www.linkedin.com/in/nathan-treadway-618a7ba/","https://github.com/TechnonTheos"]}
 </script>
 </head>
 <body>
@@ -36,9 +36,9 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero wrap">
-  <p class="eyebrow">CCNA · Network Technician · Monticello, MN</p>
+  <p class="eyebrow">CCNA · Monticello, MN</p>
   <h1>Nathan Treadway</h1>
-  <p class="lead">CCNA-certified network technician moving from 19 years of operations leadership into networking. I build, secure and document a physical Cisco lab. I earned my CCNA in August 2026.</p>
+  <p class="lead">CCNA-certified network professional moving from 19 years of operations leadership into networking. I build, secure and document a physical Cisco lab. I earned my CCNA in August 2026.</p>
   <div class="cta">
     <a class="btn primary" href="assets/Nathan-Treadway-Resume.pdf">Download résumé</a>
     <a class="btn" href="https://github.com/TechnonTheos">GitHub</a>
@@ -106,10 +106,15 @@
       <h3>Built and secured the physical lab</h3>
       <p>Racked a two-zone Cisco lab (OSPF campus and eBGP branch), connected it to my UniFi network, built a Raspberry Pi console server, and ran a security review of the production firewall.</p>
     </li>
+    <li>
+      <span class="when">Nov 2026</span>
+      <h3>Management-plane security, a server cluster, and this site</h3>
+      <p>Launched this site, moved every router and switch to central TACACS+ login, and added a two-node Proxmox cluster with shared storage on its own VLAN.</p>
+    </li>
     <li class="now">
-      <span class="when">Now · Nov 2026</span>
-      <h3>Physical build-out, automation, and this site</h3>
-      <p>Bringing up every console and device in the lab, working through the Ansible phases, and documenting it all here every week.</p>
+      <span class="when">Now · Dec 2026</span>
+      <h3>eBGP edge, firewall tuning, and automation</h3>
+      <p>Bringing up the eBGP link between the lab and my home gateway, tightening firewall rule order, finishing central login on the wireless controller, and working through the Ansible phases.</p>
     </li>
   </ol>
 </section>
@@ -125,7 +130,7 @@
       <span class="when">Nov 2026</span>
       <h3>Home lab network audit: central login &amp; segmented firewall</h3>
       <p><b>Problem:</b> Every device shared one local login, and the documentation had drifted from what the devices actually ran.</p>
-      <p><b>Built:</b> An audit of configs, firewall and logs against live devices, with findings ranked by risk. Delivered so far: an MFA jump host, a TACACS+/RADIUS server in its own management zone, and central login with command accounting on the first router. Rollout to the remaining devices continues.</p>
+      <p><b>Built:</b> An audit of configs, firewall and logs against live devices, with findings ranked by risk. Delivered: an MFA jump host, a TACACS+/RADIUS server in its own management zone, and central login with command accounting on both routers and all three switches, with a tested local fallback. The wireless controller is next.</p>
       <p class="chips"><span>TACACS+</span> <span>RADIUS</span> <span>AAA</span> <span>Zone-based firewall</span> <span>Change management</span></p>
       <a class="more" href="docs/netops-audit.html">Read the write-up →</a>
     </article>
@@ -172,6 +177,9 @@
     <table class="roadmap">
       <tr><th>Since</th><th>Project</th><th>Status</th><th>What it covers</th></tr>
       <tr><td>Oct 2026</td><td>Two-zone enterprise lab</td><td><span class="st done">Partly done</span></td><td>Done: OSPF campus, HSRP gateway redundancy, VLANs and Layer 2 protections (BPDU Guard, DHCP snooping, DAI). In progress: eBGP branch.</td></tr>
+      <tr><td>Nov 2026</td><td>Central device login (TACACS+)</td><td><span class="st done">Partly done</span></td><td>Done: both routers and all three switches, with command accounting and a tested break-glass fallback. In progress: wireless controller.</td></tr>
+      <tr><td>Nov 2026</td><td>eBGP edge to the home gateway</td><td><span class="st wip">In progress</span></td><td>Design and change plan written: MD5 authentication, TTL security and a prefix limit on the session, with pre-checks and rollback. Not yet applied.</td></tr>
+      <tr><td>Nov 2026</td><td>Two-node Proxmox cluster</td><td><span class="st done">Done</span></td><td>Two Dell OptiPlex 7070 Micro nodes with NFS shared storage on a dedicated storage VLAN; first VM migrated onto it</td></tr>
       <tr><td>Oct 2026</td><td>Out-of-band console server</td><td><span class="st done">Done</span></td><td>Raspberry Pi serial console server with central syslog, Grafana and Loki</td></tr>
       <tr><td>Oct 2026</td><td>Lab ↔ production integration</td><td><span class="st wip">In progress</span></td><td>802.1Q trunk to the home network is done; route exchange with the home gateway is in progress</td></tr>
       <tr><td>Oct 2026</td><td>Wireless: Cisco WLC and Wi-Fi 6/7</td><td><span class="st wip">In progress</span></td><td>Cisco 5508 WLC with lightweight APs; two-floor UniFi coverage</td></tr>
@@ -189,9 +197,9 @@
   <h2>The lab</h2>
   <p class="sub">Real hardware that I own, cable, and configure myself.</p>
   <div class="grid3">
-    <div class="card"><h3>Routing &amp; switching</h3><ul><li>Catalyst 3750, L3 core</li><li>2× ISR 2811 routers</li><li>2× Catalyst 3560V2-24PS (PoE, IP Services)</li></ul></div>
-    <div class="card"><h3>Wireless</h3><ul><li>Cisco 5508 WLC</li><li>AIR-AP3802I and 2× AIR-CAP3502I</li><li>UniFi U6 Pro and U7 Pro (home)</li></ul></div>
-    <div class="card"><h3>Edge, servers &amp; tools</h3><ul><li>UniFi UDM Pro and USW-Lite-8-PoE switches</li><li>Proxmox virtualization host</li><li>Raspberry Pi console server</li><li>Cloudflare DNS and Pages (this site)</li></ul></div>
+    <div class="card"><h3>Routing &amp; switching</h3><ul><li>Catalyst 3750V2-48PS, L3 core (PoE)</li><li>2× ISR 2811 routers</li><li>2× Catalyst 3560-48TS access switches (IP Services)</li></ul></div>
+    <div class="card"><h3>Wireless</h3><ul><li>Cisco 5508 WLC</li><li>AIR-AP3802I and 2× AIR-CAP3502I (lightweight)</li><li>UniFi U6 Pro and U7 Pro (home)</li></ul></div>
+    <div class="card"><h3>Edge, servers &amp; tools</h3><ul><li>UniFi UDM Pro and USW-Lite-8-PoE switches</li><li>Proxmox virtualization host, plus a two-node Proxmox cluster (2× OptiPlex 7070 Micro)</li><li>Raspberry Pi console server</li><li>Cloudflare DNS and Pages (this site)</li></ul></div>
   </div>
 </section>
 
@@ -231,21 +239,39 @@
   <div class="updates">
     <!-- NEW WEEK: copy this block, paste it at the top, and edit it -->
     <article class="card update">
+      <span class="when">Week of Nov 30, 2026</span>
+      <h3>Firewall rule-order review</h3>
+      <ul>
+        <li>Reviewed the order of every rule in the home firewall and found three that were placed or scoped wrong.</li>
+        <li>Applied all three fixes and read each one back to confirm only the intended rule changed.</li>
+      </ul>
+      <p class="next"><b>Next:</b> Run the last test from the fix plan, then apply the eBGP edge change.</p>
+    </article>
+    <article class="card update">
+      <span class="when">Weeks of Nov 16–23, 2026</span>
+      <h3>Proxmox cluster and an eBGP change plan</h3>
+      <ul>
+        <li>Built a two-node Proxmox cluster on Dell OptiPlex 7070 Micros, with NFS shared storage on its own storage VLAN, and migrated the first VM onto it.</li>
+        <li>Wrote the change plan for the eBGP link between the lab and my home gateway: MD5 authentication, TTL security, a prefix limit, a narrow firewall allow, and rollback.</li>
+        <li>Turned off automatic gateway updates after one converted my firewall without warning, and extended intrusion prevention to every network.</li>
+      </ul>
+    </article>
+    <article class="card update">
       <span class="when">Week of Nov 9, 2026</span>
       <h3>Launched technontheos.com and a private project hub</h3>
       <ul>
         <li>Deployed this site from GitHub, alongside my self-hosted Home Assistant.</li>
         <li>Built a private project tracker in a Proxmox container, published through a Cloudflare Tunnel and locked with Cloudflare Access (zero trust), with weekly backups.</li>
         <li>Published my home lab network audit: central TACACS+/RADIUS login and a segmented management zone.</li>
+        <li>Moved both routers and all three switches to central TACACS+ login, tested the break-glass fallback, and rotated the shared key.</li>
       </ul>
-      <p class="next"><b>Next:</b> Roll central login out to the remaining switches and the wireless controller.</p>
     </article>
     <article class="card update">
       <span class="when">October 2026</span>
       <h3>Lab design, console server, and firewall review</h3>
       <ul>
         <li>Designed the two-zone lab, validated it in FRRouting, and wrote 14 build documents.</li>
-        <li>Swapped the 2960 access switches for 3560V2 PoE switches and updated every config to match.</li>
+        <li>Checked every build config against the switches actually racked and corrected the ones that didn't match.</li>
         <li>Built the Raspberry Pi console server and fixed udev and serial-console issues.</li>
         <li>Audited the UDM Pro firewall and wrote a hardening plan.</li>
       </ul>
