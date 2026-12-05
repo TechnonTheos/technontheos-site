@@ -1,0 +1,44 @@
+{
+  "id": "patriarchs",
+  "title": "The Patriarchs",
+  "pageTitle": "The Patriarchs — Noah to Joseph",
+  "subtitle": "Follow Abraham, Isaac, Jacob and Joseph through Genesis",
+  "shortName": "Patriarchs",
+  "offlineFile": "The-Patriarchs-Map.html",
+  "description": "Follow Noah, Abraham, Isaac, Jacob and Joseph through Genesis on a terrain map from Ur and Haran to Canaan and Egypt. Works offline.",
+  "storageKey": "pt",
+  "center": [33, 38],
+  "bounds": {"s": 27.6, "n": 41.4, "w": 28.2, "e": 48.8},
+  "home": "canaan",
+  "views": [
+    {"id": "crescent", "label": "Fertile Crescent", "title": "Show the whole region, from Egypt to Ur and Ararat", "box": {"s": 28.8, "n": 40.2, "w": 29.5, "e": 47.5}},
+    {"id": "canaan", "label": "Canaan", "title": "Zoom to the land of Canaan", "box": {"s": 30.6, "n": 33.4, "w": 34.2, "e": 36.3}},
+    {"id": "hebron", "label": "Hebron & Beersheba", "title": "Zoom to Hebron, Beersheba and Gerar", "box": {"s": 31.15, "n": 31.62, "w": 34.55, "e": 35.2}},
+    {"id": "egypt", "label": "Egypt", "title": "Zoom to the Nile Delta, Goshen and Memphis", "box": {"s": 29.7, "n": 31.3, "w": 30.4, "e": 32.6}},
+    {"id": "haran", "label": "Haran", "title": "Zoom to Haran (Paddan-aram)", "box": {"s": 36.3, "n": 37.3, "w": 38.3, "e": 39.8}}
+  ],
+  "relief": [
+    {"box": {"s": 28.8, "n": 40.2, "w": 29.5, "e": 47.5}, "step": 0.03},
+    {"box": {"s": 30.6, "n": 33.4, "w": 34.2, "e": 36.3}, "step": 0.005}
+  ],
+  "city": {"id": "hebron", "lat": 31.54, "lon": 35.105, "dlat": 0.045, "dlon": 0.04},
+  "sources": [
+    {"id": "noah", "name": "Noah", "book": "Genesis", "abbr": "Gen", "chapters": [6, 11], "color": "#3a7d8c", "match": "genesis|gen|ge|gn"},
+    {"id": "abraham", "name": "Abraham", "book": "Genesis", "abbr": "Gen", "chapters": [11, 25], "color": "#1f5fa8", "match": "genesis|gen|ge|gn"},
+    {"id": "isaac", "name": "Isaac", "book": "Genesis", "abbr": "Gen", "chapters": [21, 35], "color": "#2e7d32", "match": "genesis|gen|ge|gn"},
+    {"id": "jacob", "name": "Jacob", "book": "Genesis", "abbr": "Gen", "chapters": [25, 50], "color": "#c0392b", "match": "genesis|gen|ge|gn"},
+    {"id": "joseph", "name": "Joseph", "book": "Genesis", "abbr": "Gen", "chapters": [30, 50], "color": "#c98a00", "match": "genesis|gen|ge|gn"}
+  ],
+  "defaultMode": "abraham",
+  "allName": "All together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "12:6",
+  "verseExampleAll": "Gen 28:19",
+  "searchHint": "Search a place, event or verse — e.g. Bethel, well, Haran, Gen 22",
+  "lakeBoatText": "By boat",
+  "hebrewFirst": true,
+  "chronDefault": "long"
+}

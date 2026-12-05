@@ -8,7 +8,8 @@ bible-src/
   build.ps1        builds every map, the landing page and the offline cache
   catalog.json     the landing page: every planned map, grouped by Old/New Testament
   engine/          shared by all maps: template.html (page) and app.js (map, routes, terrain, Play, search, 3D, mobile)
-  tools/           make-dem.ps1 (elevation data), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py
+  tools/           make-dem.ps1 (elevation data), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py (Jesus map),
+                   check-patriarchs.py (Hebrew/Greek check for a Genesis map; a model for the next maps)
   maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/<slug>/
   out/             single offline files (not committed)
 ```

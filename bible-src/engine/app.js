@@ -7,10 +7,12 @@ const GOS = MAP.sources.map(s=>s.id);
 const SRC_ORDER = GOS.concat('ot');
 const SRC_NAME = {ot:MAP.otherName, all:MAP.allName}; MAP.sources.forEach(s=>SRC_NAME[s.id]=s.name);
 const SRC_ABBR = {ot:''}; MAP.sources.forEach(s=>SRC_ABBR[s.id]=s.abbr);
-const CHAPTERS = {}; MAP.sources.forEach(s=>CHAPTERS[s.id]=s.chapters);
+// chapters: a count (1..n) or a [first, last] range, e.g. Joseph = Genesis 37-50
+const CHAPTERS = {}; MAP.sources.forEach(s=>CHAPTERS[s.id]=Array.isArray(s.chapters)?s.chapters:[1,s.chapters]);
+const BOOK = {}; MAP.sources.forEach(s=>BOOK[s.id]=s.book||s.name);   // book read on that track (people on one map can share a book)
+const PERSON = MAP.sourceKind==='person';
 const DEFAULT_COLORS = {ot:MAP.otherColor}; MAP.sources.forEach(s=>DEFAULT_COLORS[s.id]=s.color);
 const BOOK_RE = MAP.sources.map(s=>s.match).join('|');               // book names typed in search / go to verse
-const srcOfBook = b => { b=b.toLowerCase(); const s=MAP.sources.find(s=>new RegExp('^(?:'+s.match+')$','i').test(b)); return s?s.id:null; };
 const VIEWS = {}; MAP.views.forEach(v=>VIEWS[v.id]=v.box);
 const HOME = VIEWS[MAP.home] || MAP.bounds;
 const NEUTRAL = '#5b4632';
@@ -49,12 +51,8 @@ function yearStr(y){ const yr=Math.floor(y+1e-9); return yr<=0 ? (1-yr)+' BC' : 
 function dateOf(hid){
   const d=DATES[hid]; if(!d) return null;
   let y=d[0], w=d[1];
-  if(state.chron==='33'){
-    const i=HIDX[hid].i;
-    if(i>=HIDX[SHIFT33_RANGE[0]].i && i<=HIDX[SHIFT33_RANGE[1]].i) y+=3;
-    else if(SHIFT33[hid]) y+=SHIFT33[hid];
-    if(d[2]) w=d[2];
-  }
+  // a map can offer other reckonings (Dates section radio buttons); its data.js shifts the dates: DATE_ADJUST(hid, y, w, chron, entry, harmonyIndex) -> [y, w]
+  if(typeof DATE_ADJUST==='function'){ const a=DATE_ADJUST(hid, y, w, state.chron, d, HIDX[hid].i); y=a[0]; w=a[1]; }
   return {y, yr: d[3] ? d[3] : 'c. '+yearStr(y), w};
 }
 function dateText(d){ return d ? d.yr + (d.w ? ' · '+d.w : '') : ''; }
@@ -64,7 +62,7 @@ function periodOf(hid){ const i=HIDX[hid].i; let t=PERIODS[0][1]; for(const [id,
 let COLORS = Object.assign({}, DEFAULT_COLORS);
 const IDX0 = ()=>{ const o={all:0}; GOS.forEach(g=>o[g]=0); return o; };
 const KEY = MAP.storageKey || MAP.id;   // saved settings are kept per map
-const state = {mode:MAP.defaultMode, idx:IDX0(), showOther:true, showPar:true, follow:true, soFar:false, overlay:false, chron:'30', roads:true, showRoads:true};
+const state = {mode:MAP.defaultMode, idx:IDX0(), showOther:true, showPar:true, follow:true, soFar:false, overlay:false, chron:MAP.chronDefault||'30', roads:true, showRoads:true};
 try{
   const s = JSON.parse(localStorage.getItem(KEY+'_state')||'null');
   if(s){ Object.assign(state, s); state.idx = Object.assign({mt:0,mk:0,lk:0,jn:0,all:0}, s.idx||{}); }
@@ -132,7 +130,9 @@ function chip(r, cls){
 function chipsHTML(s){
   // main first, then parallels in canonical order, then other
   const order = r => (r.main?0:r.par?1:2)*10 + SRC_ORDER.indexOf(r.src);
-  return s.refs.slice().sort((a,b)=>order(a)-order(b)).map(r=>chip(r)).join('');
+  // on maps of people sharing one book, the same passage can belong to two people (Abraham and Isaac at Moriah): show it once
+  const seen=new Set();
+  return s.refs.slice().sort((a,b)=>order(a)-order(b)).filter(r=>{ if(!PERSON||r.src==='ot') return true; if(seen.has(r.ref)) return false; seen.add(r.ref); return true; }).map(r=>chip(r)).join('');
 }
 
 /* ---------------- panel: list ---------------- */
@@ -152,7 +152,7 @@ function renderList(){
   extras.forEach(addSpan);
   const spanTxt=o=>o.a.yr===o.b.yr ? o.a.yr : `${o.a.yr} – ${o.b.yr.replace(/^c\. /,'')}`;
   steps.forEach((s,i)=>{
-    if(single() && s.r && s.r.c1!==lastCh){ lastCh=s.r.c1; html+=`<div class="chap" data-ch="${lastCh}">${SRC_NAME[state.mode]} ${lastCh}</div>`; }
+    if(single() && s.r && s.r.c1!==lastCh){ lastCh=s.r.c1; html+=`<div class="chap" data-ch="${lastCh}">${esc(BOOK[state.mode])} ${lastCh}</div>`; }
     if(!single() && s.period!==lastPer){ lastPer=s.period; html+=`<div class="chap per">${esc(s.period)} <span>${spanTxt(span[s.period])}</span></div>`; }
     const p=PLACES[s.place];
     html+=`<div class="step" data-i="${i}">
@@ -162,7 +162,7 @@ function renderList(){
       <div class="desc">${esc(s.title)}</div></div></div>`;
   });
   if(extras.length){
-    html+=`<div class="chap other">Other references not in ${esc(SRC_NAME[state.mode])}</div>`;
+    html+=`<div class="chap other">${PERSON?`Other references (not on ${esc(SRC_NAME[state.mode])}'s route)`:`Other references not in ${esc(SRC_NAME[state.mode])}`}</div>`;
     let lp=null;
     extras.forEach((s,j)=>{
       if(s.period!==lp){ lp=s.period; html+=`<div class="chap per">${esc(s.period)} <span>${spanTxt(span[s.period])}</span></div>`; }
@@ -247,8 +247,10 @@ function renderCurrent(){
 function nameHTML(id){
   const n=NAMES[id]; if(!n) return '';
   const [gk,he,tr,mean,src]=n;
-  let h=`<div class="cc-names"><span class="gk" lang="grc" title="Greek (New Testament)">${esc(gk)}</span>`;
-  if(he) h+=` · <span class="he" lang="he" dir="rtl" title="${src==='OT'?'Hebrew, as spelled in the Hebrew Bible':'Hebrew/Aramaic, later sources'}">${esc(he)}</span> <i>${esc(tr)}</i>`;
+  const G = gk ? `<span class="gk" lang="grc" title="${MAP.hebrewFirst?'Greek (Septuagint / New Testament)':'Greek (New Testament)'}">${esc(gk)}</span>` : '';
+  const Hb = he ? `<span class="he" lang="he" dir="rtl" title="${src==='OT'?'Hebrew, as spelled in the Hebrew Bible':'Hebrew/Aramaic, later sources'}">${esc(he)}</span> <i>${esc(tr)}</i>` : '';
+  // Old Testament maps lead with the Hebrew name; the Jesus map leads with the Greek
+  let h=`<div class="cc-names">${(MAP.hebrewFirst?[Hb,G]:[G,Hb]).filter(Boolean).join(' · ')}`;
   if(mean) h+=` — ${esc(mean)}`;
   if(src==='OT') h+=` <span class="src" title="Hebrew spelling taken from the Leningrad Codex">(OT spelling)</span>`;
   return h+'</div>';
@@ -313,14 +315,13 @@ function defaultTimeline(minY,maxY){
   return {segs:[{a,b,f:1,name:''}], ticks};
 }
 function timelineScale(){
-  const sh = state.chron==='33' ? 3 : 0;
   const ys = steps.map(s=>s.date.y).concat(extras.map(s=>s.date.y));
   const maxY = Math.max(...ys), minY = Math.min(...ys);
   // a map's data.js may lay out its own periods (TIMELINE); otherwise one even scale with round-number years
-  const {segs,ticks} = typeof TIMELINE==='function' ? TIMELINE(minY,maxY,sh) : defaultTimeline(minY,maxY);
+  const {segs,ticks} = typeof TIMELINE==='function' ? TIMELINE(minY,maxY,state.chron) : defaultTimeline(minY,maxY);
   const tot=segs.reduce((t,s)=>t+s.f,0); let acc=0;
   segs.forEach(s=>{ s.x0=acc/tot; acc+=s.f; s.x1=acc/tot; });
-  return {segs, ticks, sh, X(y){ for(const s of segs){ if(y<=s.b) return s.x0+(s.x1-s.x0)*Math.max(0,(y-s.a)/(s.b-s.a)); } return 1; }};
+  return {segs, ticks, X(y){ for(const s of segs){ if(y<=s.b) return s.x0+(s.x1-s.x0)*Math.max(0,(y-s.a)/(s.b-s.a)); } return 1; }};
 }
 function renderTimeline(){
   const box=$('timeline'); const svgT=$('tlsvg');
@@ -336,7 +337,7 @@ function renderTimeline(){
     if(!M && g.name && x1-x0>60) o+=`<text x="${f1((x0+x1)/2)}" y="14" class="tlp">${g.name}</text>`; });
   // ticks
   let lastX=-99;
-  ticks.forEach(([y,t])=>{ const x=X(y); if(x-lastX<(M?40:34)) return; lastX=x;
+  ticks.forEach(([y,t])=>{ const x=X(y); if(x-lastX<Math.max(M?40:34, t.length*(M?5:5.8)+8)) return; lastX=x;   // keep labels from overlapping
     const anchor = x<24?'start':x>w-10?'end':'middle';
     o+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${BY+BH}" y2="${BY+BH+4}" stroke="#8a7454"/><text x="${f1(x)}" y="${LY}" class="tlt" style="text-anchor:${anchor}${M?';font-size:9px':''}">${t}</text>`; });
   // steps
@@ -372,12 +373,12 @@ function renderControls(){
   if(single()){
     sel.style.display='';
     let o='';
-    for(let c=1;c<=CHAPTERS[state.mode];c++) o+=`<option value="${c}">${SRC_NAME[state.mode]} ${c}</option>`;
+    for(let c=CHAPTERS[state.mode][0];c<=CHAPTERS[state.mode][1];c++) o+=`<option value="${c}">${esc(BOOK[state.mode])} ${c}</option>`;
     sel.innerHTML=o;
   } else sel.style.display='none';
-  $('verseBox').placeholder = single() ? 'Go to verse, e.g. 6:45' : 'Go to verse, e.g. Mark 6:45';
+  $('verseBox').placeholder = 'Go to verse, e.g. '+(single() ? MAP.verseExample : MAP.verseExampleAll);
   // legend
-  $('legend').innerHTML = SRC_ORDER.map(s=>`<span class="lg"><span class="sw" style="background:${COLORS[s]}"></span>${s==='ot'?'Other (OT / Acts / Epistles / Rev.)':SRC_NAME[s]}</span>`).join('');
+  $('legend').innerHTML = SRC_ORDER.map(s=>`<span class="lg"><span class="sw" style="background:${COLORS[s]}"></span>${s==='ot'?esc(MAP.otherLegend):esc(SRC_NAME[s])}</span>`).join('');
   document.querySelectorAll('.swOther').forEach(e=>e.style.background=COLORS.ot);
   // color pickers
   document.querySelectorAll('#colors input[type=color]').forEach(inp=>{ inp.value = COLORS[inp.dataset.src]; });
@@ -415,11 +416,14 @@ function gotoVerse(text){
   const t=text.trim(); if(!t) return;
   const m=t.match(new RegExp('^(?:('+BOOK_RE+')\\.?\\s*)?(\\d+)(?:\\s*[:.]\\s*(\\d+))?','i'));
   if(!m){ flashBox(); return; }
-  let src=null;
-  if(m[1]) src = srcOfBook(m[1]);
-  if(!src) src = single()?state.mode:MAP.defaultMode;
-  if(single() && src!==state.mode) setMode(src);
   const p=(+m[2])*1000 + (m[3]?+m[3]:1);
+  // which track: the book typed (several people can share one book, e.g. Genesis), preferring the one whose passages hold the verse
+  const bookOf=id=>BOOK[id].toLowerCase();
+  let cands = m[1] ? MAP.sources.filter(s=>new RegExp('^(?:'+s.match+')$','i').test(m[1])).map(s=>s.id)
+            : single() ? GOS.filter(g=>bookOf(g)===bookOf(state.mode)) : [MAP.defaultMode];
+  const holds=id=>TRACKS[id].some(e=>{ const q=parseRef(e[0]); return q && q.a<=p && p<=q.b; });
+  const src = cands.length<2 ? (cands[0]||state.mode) : (single()&&cands.includes(state.mode)&&holds(state.mode)) ? state.mode : (cands.find(holds) || (cands.includes(state.mode)?state.mode:cands[0]));
+  if(single() && src!==state.mode) setMode(src);
   let best=-1;
   if(single()){
     best = steps.findIndex(s=>s.r && s.r.b>=p);
@@ -446,21 +450,23 @@ function pd(arr, close){ return 'M'+arr.map(([la,lo])=>{ const [x,y]=proj(la,lo)
 function buildGeo(){
   let g='<g id="raster">';
   const [x1,y1]=proj(BOUNDS.n+2,BOUNDS.w-2.5), [x2,y2]=proj(BOUNDS.s-2,BOUNDS.e+2.5);
-  g+=`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="#b4d1e3"/>`;
+  // background: sea-coloured under the relief pictures; land-coloured when a map has none (its GEO.sea polygons go on top)
+  const pics=typeof TERRAIN!=='undefined' && TERRAIN.length;
+  g+=`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="${pics?'#b4d1e3':'#e6dcc0'}"/>`;
   if(typeof TERRAIN!=='undefined' && TERRAIN.length){
     // small pre-shaded picture: shown instantly, and used if the GPU terrain is unavailable
     TERRAIN.forEach(([href,s,n,w,e])=>{ const [ax,ay]=proj(n,w), [bx,by]=proj(s,e);
       g+=`<image href="${href}" x="${ax}" y="${ay}" width="${bx-ax}" height="${by-ay}" preserveAspectRatio="none"/>`; });
   } else {
-    g+=`<path d="${pd(GEO.sea,1)}" fill="#b4d1e3"/>`;
-    GEO.desert.forEach(a=>g+=`<path d="${pd(a,1)}" fill="#e8d6a5"/>`);
+    (Array.isArray(GEO.sea[0][0])?GEO.sea:[GEO.sea]).forEach(a=>g+=`<path d="${pd(a,1)}" fill="#b4d1e3"/>`);   // one polygon or a list
+    (GEO.desert||[]).forEach(a=>g+=`<path d="${pd(a,1)}" fill="#e8d6a5"/>`);
     (GEO.lakes||[GEO.galileeSea,GEO.deadSea]).forEach(a=>{ if(a) g+=`<path d="${pd(a,1)}" fill="#a9cbe0"/>`; });
   }
   g+='</g>';
   g+=`<g class="regions">`;
-  GEO.regions.forEach(([n,c,a])=>g+=`<path d="${pd(a,1)}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-opacity=".6" stroke-width="1.4"/>`);
+  (GEO.regions||[]).forEach(([n,c,a])=>g+=`<path d="${pd(a,1)}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-opacity=".6" stroke-width="1.4"/>`);
   g+=`</g>`;
-  for(const k in GEO.rivers){ const w = k.startsWith('jordan')?2:(k==='nile'||k==='rosetta'||k==='damietta')?1.8:1.2;
+  for(const k in (GEO.rivers||{})){ const w = k.startsWith('jordan')?2:(k==='nile'||k==='rosetta'||k==='damietta')?1.8:1.2;
     g+=`<path d="${pd(GEO.rivers[k],0)}" fill="none" stroke="#4f88b4" stroke-width="${w}" stroke-opacity=".85" stroke-linejoin="round" stroke-linecap="round"/>`; }
   if(GEO.huleh) g+=`<path d="${pd(GEO.huleh,1)}" fill="#a6c9df" stroke="#4f88b4" stroke-width="1"/>`;
   if(GEO.jTemple) g+=`<g class="jw"><path d="${pd(GEO.jTemple,1)}" fill="#e3d1a1" stroke="#8a6d3b" stroke-width="1.5"/><path d="${pd(GEO.jWalls,1)}" fill="#8a6d3b" fill-opacity=".07" stroke="#7a5b2e" stroke-width="2.5" stroke-linejoin="round"/></g>`;
@@ -914,7 +920,7 @@ function frame(now){
 }
 
 /* ---------------- ancient road network & routing ---------------- */
-const BOAT_SET=new Set(BOAT_ARRIVALS), LAKE_SET=new Set(LAKESIDE);
+const BOAT_SET=new Set(typeof BOAT_ARRIVALS!=='undefined'?BOAT_ARRIVALS:[]), LAKE_SET=new Set(typeof LAKESIDE!=='undefined'?LAKESIDE:[]);
 const BOAT_WAKE='#cfe8f7';                      // light-blue edge marks boat crossings
 const NET={ll:new Map(), adj:new Map()};
 function kmDist(a,b){ const R=6371, r=Math.PI/180, dLa=(b[0]-a[0])*r, dLo=(b[1]-a[1])*r;
@@ -971,7 +977,7 @@ function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
   let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue; a=pl; break; }
   if(!a || a===s.place) return null;
-  if(WATER_WALK[s.hid] && LAKE_SET.has(a) && LAKE_SET.has(s.place)){
+  if(typeof WATER_WALK!=='undefined' && WATER_WALK[s.hid] && LAKE_SET.has(a) && LAKE_SET.has(s.place)){
     // he walks on the water (not in the boat): straight across the lake, marked as a walk
     const base=getLeg(a,s.place,true);
     return {a, b:s.place, leg:{...base, boat:true, walk:true, roads:[WATER_WALK[s.hid]]}};
@@ -996,10 +1002,10 @@ function polyScreen(pts){ if(tiltOn()) pts=densify(pts); return pts.map(p=>toS(p
 function drawGeoTilt(){
   const P=(arr,close)=>{ const s=polyScreen(arr); return s.some(([x,y])=>x>-1e4) ? 'M'+s.filter(([x])=>x>-1e4).map(p=>f1(p[0])+','+f1(p[1])).join('L')+(close?'Z':'') : ''; };
   let g='';
-  GEO.regions.forEach(([n,c,a])=>{ const d=P(a,1); if(d) g+=`<path d="${d}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-opacity=".6" stroke-width="1.4"/>`; });
-  for(const k in GEO.rivers){ const d=P(GEO.rivers[k],0); if(d) g+=`<path d="${d}" fill="none" stroke="#4f88b4" stroke-width="${k.startsWith('jordan')?2:1.3}" stroke-opacity=".85" stroke-linejoin="round"/>`; }
-  const hu=P(GEO.huleh,1); if(hu) g+=`<path d="${hu}" fill="#a6c9df" stroke="#4f88b4"/>`;
-  if(view.k>2200){ const t=P(GEO.jTemple,1), w=P(GEO.jWalls,1);
+  (GEO.regions||[]).forEach(([n,c,a])=>{ const d=P(a,1); if(d) g+=`<path d="${d}" fill="${c}" fill-opacity=".16" stroke="${c}" stroke-opacity=".6" stroke-width="1.4"/>`; });
+  for(const k in (GEO.rivers||{})){ const d=P(GEO.rivers[k],0); if(d) g+=`<path d="${d}" fill="none" stroke="#4f88b4" stroke-width="${k.startsWith('jordan')?2:1.3}" stroke-opacity=".85" stroke-linejoin="round"/>`; }
+  const hu=GEO.huleh&&P(GEO.huleh,1); if(hu) g+=`<path d="${hu}" fill="#a6c9df" stroke="#4f88b4"/>`;
+  if(view.k>2200 && GEO.jTemple){ const t=P(GEO.jTemple,1), w=P(GEO.jWalls,1);
     if(t) g+=`<path d="${t}" fill="#e3d1a1" stroke="#8a6d3b" stroke-width="1.5"/>`; if(w) g+=`<path d="${w}" fill="#8a6d3b" fill-opacity=".07" stroke="#7a5b2e" stroke-width="2.5"/>`; }
   return g;
 }

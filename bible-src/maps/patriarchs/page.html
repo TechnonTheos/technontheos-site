@@ -1,0 +1,26 @@
+<!-- Map-specific footer text. Each section starts with a marker line (at-sign + section name in a comment); build.ps1 puts it into engine/template.html. Sections: help, terrain, roads, dates (may be empty), about. -->
+<!--@help-->
+          <li><b>Pick a person</b> to follow their own journeys in the order Genesis tells them, or <b>All together</b> for one combined route in time order, grouped into periods. <b>Noah</b> is a short prologue: from the mountains of Ararat to Babel.</li>
+          <li>Each person has a color. In <b>All together</b>, a marker visited by several people shows all their colors.</li>
+          <li>The <b>timeline</b> across the top shows the approximate year; click it to jump.</li>
+          <li><b>Play</b> (or <kbd>Space</kbd>) walks the journey: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day) and a height profile &mdash; hover or touch it to see that spot on the map. Flocks and families moved more slowly than this.</li>
+          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>28:12</i> or <i>Gen 37:17</i>). A verse jumps to whichever person's passage holds it.</li>
+          <li><b>Strong line</b> = already traveled; <b>faint line</b> = still ahead; thick segment = the move into the current stop. Arrows show direction.</li>
+          <li><b>Dashed circles</b> are general areas (the text names a region, not a town). "(trad.)" marks traditional identifications. A place's note says when its location is uncertain.</li>
+          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dotted</b> = other Scripture (purple).</li>
+          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
+<!--@terrain-->
+        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): about 55&nbsp;m detail within a few km of every stop, finer around Mount Ararat's slopes, and coarser across the rest of the region.</p>
+<!--@roads-->
+        <p>Each move follows the shortest way along routes known to have been used in the Bronze Age (brown lines; thin faint lines = minor tracks): up the Euphrates from Ur to Haran, the Syrian caravan road through Aleppo and Qatna to Damascus, the King's Highway east of the Jordan, the ridge route along the hill country of Canaan (often called the Way of the Patriarchs), the Way of Shur and the Way of the Philistines to Egypt. Genesis seldom names the roads, so these are best guesses; the text is respected where it names a way &mdash; Jacob crossing the Euphrates toward Gilead (31:21), the traders taking Joseph from Gilead past Dothan to Egypt (37:25).</p>
+<!--@dates-->
+      <details>
+        <summary>Dates</summary>
+        <p>Years are approximate. They follow the ages given in the Hebrew text of Genesis, counted back from the Exodus about 1446&nbsp;BC (1&nbsp;Kings 6:1). With 430 years in Egypt (Exodus 12:40), Abraham is born about 2166&nbsp;BC and Jacob goes down to Egypt about 1876&nbsp;BC. The Greek Old Testament and Galatians 3:17 count the 430 years from Abraham, leaving about 215 years in Egypt &mdash; switch here to move the patriarchs 215 years later.</p>
+        <p>Many historians place the patriarchs in the Middle Bronze Age (about 2000&ndash;1600&nbsp;BC) without exact years. The flood date (about 2458&nbsp;BC by the Hebrew genealogies) and the date of Babel are the least certain of all; the Greek Old Testament's longer genealogies would put them centuries earlier.</p>
+        <label><input type="radio" name="chron" value="long"> 430 years in Egypt (Hebrew text)</label> &nbsp; <label><input type="radio" name="chron" value="short"> 215 years in Egypt (Greek text, Galatians 3:17)</label>
+      </details>
+<!--@about-->
+        <p>Every journey of Noah (from the ark), Abraham, Isaac, Jacob and Joseph in Genesis 6&ndash;50 is listed in Genesis order for each person. Stories in which a person stays in one place are kept, so you can read along chapter by chapter. Genesis 38 (Judah and Tamar) and the travels of Abraham's servant, Lot, Hagar and Esau are not separate routes; their places appear as mentions. "Other references" are passages elsewhere in the Bible that recall these events (for example Hebrews 11, Acts 7, Hosea 12, John 4).</p>
+        <p>Checked against the original languages: every Genesis reference was looked up in the Hebrew text (Westminster Leningrad Codex), and where Genesis names the place, the place name was found in the passage. The Hebrew spellings shown on the map come from the same text. New Testament references were checked in the Greek New Testament (SBLGNT). Hebrew verse numbers differ from English Bibles in Genesis 31:55&ndash;32:32 (Hebrew is one verse higher); English numbers are used here.</p>
+        <p>The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles). Ancient coastlines, river courses and many sites are approximate &mdash; in Abraham's day the Persian Gulf reached further inland, and the Euphrates ran closer to Ur. Works fully offline &mdash; no internet needed.</p>

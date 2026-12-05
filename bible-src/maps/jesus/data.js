@@ -298,11 +298,21 @@ const DATES = {
 const SHIFT33 = {stephen:2.5, damascusroad:1, ananias:1, paultemple:1};
 const SHIFT33_RANGE = ["fromnaz","ascension"]; // inclusive range in harmony order shifted +3
 
+/* the "Crucifixion AD 33" reckoning (Dates section): the ministry moves three years later.
+   i = the event's position in H; d = its DATES entry (d[2] = the "when" phrase for AD 33) */
+function DATE_ADJUST(hid, y, w, chron, d, i){
+  if(chron!=='33') return [y, w];
+  const at = id => H.findIndex(h=>h.id===id);
+  if(i>=at(SHIFT33_RANGE[0]) && i<=at(SHIFT33_RANGE[1])) y+=3;
+  else if(SHIFT33[hid]) y+=SHIFT33[hid];
+  return [y, d[2] || w];
+}
+
 /* timeline layout: uneven bands so the short ministry gets most of the width.
    segs: {a,b: year range, f: share of the width, name, ot: Old Testament band}; ticks: [year value, label].
    sh = 3 when the AD 33 reckoning is chosen. */
-function TIMELINE(minY, maxY, sh){
-  const segs=[], ticks=[];
+function TIMELINE(minY, maxY, chron){
+  const sh = chron==='33' ? 3 : 0, segs=[], ticks=[];
   if(minY < -10){ segs.push({a:-2310,b:-5,f:.16,name:'Old Testament',ot:true}); ticks.push([BC(2000)-0.5,'2000 BC'],[BC(1000)-0.5,'1000 BC'],[BC(500)-0.5,'500 BC']); }
   segs.push({a:-5,b:9,f:.11,name:'Birth & childhood'},{a:9,b:26.6+sh,f:.04,name:''},{a:26.6+sh,b:30.45+sh,f:.57,name:'Public ministry'});
   ticks.push([-4,'5 BC'],[1,'AD 1'],[8,'AD 8']);
