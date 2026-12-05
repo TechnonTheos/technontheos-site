@@ -187,13 +187,13 @@
   <div class="card">
     <table class="roadmap">
       <tr><th>Since</th><th>Project</th><th>Status</th><th>What it covers</th></tr>
-      <tr><td>Oct 2026</td><td>Two-zone enterprise lab</td><td><span class="st done">Partly done</span></td><td>Done: OSPF campus, HSRP gateway redundancy, VLANs and Layer 2 protections (BPDU Guard, DHCP snooping, DAI). In progress: eBGP branch.</td></tr>
-      <tr><td>Nov 2026</td><td>Central device login (TACACS+)</td><td><span class="st done">Partly done</span></td><td>Done: both routers and all three switches, with command accounting and a tested break-glass fallback. In progress: wireless controller.</td></tr>
-      <tr><td>Nov 2026</td><td>eBGP edge to the home gateway</td><td><span class="st wip">In progress</span></td><td>Design and change plan written: MD5 authentication, TTL security and a prefix limit on the session, with pre-checks and rollback. Not yet applied.</td></tr>
+      <tr><td>Oct 2026</td><td>Two-zone enterprise lab</td><td><span class="st done">Partly done</span></td><td>Done: OSPF campus, HSRP gateway redundancy, VLANs and Layer 2 protections (BPDU Guard, DHCP snooping, DAI). eBGP edge to the home gateway is up.</td></tr>
+      <tr><td>Nov 2026</td><td>Central device login (TACACS+)</td><td><span class="st done">Done</span></td><td>Both routers, all three switches and the wireless controller, with command accounting and a tested break-glass fallback</td></tr>
+      <tr><td>Nov 2026</td><td>eBGP edge to the home gateway</td><td><span class="st done">Done</span></td><td>Session established with MD5 authentication, TTL security and a prefix limit. Found and fixed a route overlap that pulled management traffic through the wrong router.</td></tr>
       <tr><td>Nov 2026</td><td>Two-node Proxmox cluster</td><td><span class="st done">Done</span></td><td>Two Dell OptiPlex 7070 Micro nodes with NFS shared storage on a dedicated storage VLAN; first VM migrated onto it</td></tr>
       <tr><td>Oct 2026</td><td>Out-of-band console server</td><td><span class="st done">Done</span></td><td>Raspberry Pi serial console server with central syslog, Grafana and Loki</td></tr>
-      <tr><td>Oct 2026</td><td>Lab ↔ production integration</td><td><span class="st wip">In progress</span></td><td>802.1Q trunk to the home network is done; route exchange with the home gateway is in progress</td></tr>
-      <tr><td>Oct 2026</td><td>Wireless: Cisco WLC and Wi-Fi 6/7</td><td><span class="st wip">In progress</span></td><td>Cisco 5508 WLC with lightweight APs; two-floor UniFi coverage</td></tr>
+      <tr><td>Oct 2026</td><td>Lab ↔ production integration</td><td><span class="st done">Done</span></td><td>802.1Q trunk to the home network, with routes exchanged with the home gateway over eBGP and lab traffic filtered at the firewall</td></tr>
+      <tr><td>Oct 2026</td><td>Wireless: Cisco WLC and Wi-Fi 6/7</td><td><span class="st wip">In progress</span></td><td>Cisco 5508 WLC with lightweight APs (central login done; AP and guest WLAN setup in progress); two-floor UniFi coverage</td></tr>
       <tr><td>Sep 2026</td><td>Network automation with Ansible</td><td><span class="st wip">In progress</span></td><td>Studying and building a seven-phase plan, from toolchain to CI · <a href="https://www.linkedin.com/pulse/from-troubleshooting-network-automation-building-my-cisco-treadway-hghdc/">article</a></td></tr>
     </table>
   </div>
