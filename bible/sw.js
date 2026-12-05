@@ -1,5 +1,5 @@
 // Offline cache for the Bible maps. The build stamps a new version so phones fetch the new pages.
-const CACHE='footsteps-202612051732';
+const CACHE='footsteps-202612051750';
 const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{
@@ -14,7 +14,9 @@ self.addEventListener('activate',e=>{ e.waitUntil((async()=>{
 self.addEventListener('message',e=>{ const u=e.data&&e.data.keep; if(u) e.waitUntil(caches.open(CACHE).then(c=>c.add(u)).catch(()=>{})); });
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET' || new URL(e.request.url).origin!==location.origin) return;
-  // network first (so updates arrive), fall back to the saved copy when offline
-  e.respondWith(fetch(e.request).then(r=>{ if(r.ok){ const copy=r.clone(); caches.open(CACHE).then(c=>c.put(e.request,copy)); } return r; })
+  // network first (so updates arrive), fall back to the saved copy when offline.
+  // cache:'no-cache' makes the browser ask the server every time (a quick "not modified" when nothing changed),
+  // so a phone never shows an older page from its own HTTP cache.
+  e.respondWith(fetch(e.request.url,{cache:'no-cache',credentials:'same-origin'}).then(r=>{ if(r.ok){ const copy=r.clone(); caches.open(CACHE).then(c=>c.put(e.request,copy)); } return r; })
     .catch(()=>caches.match(e.request,{ignoreSearch:true}).then(m=>m||caches.match('./'))));
 });

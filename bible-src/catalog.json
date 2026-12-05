@@ -1,7 +1,7 @@
 {
   "title": "Footsteps Through Scripture",
   "subtitle": "Follow the people of the Bible on a terrain map, passage by passage. Works offline.",
-  "featured": {"slug": "jesus", "title": "Jesus", "summary": "Every place in Matthew, Mark, Luke and John, in each gospel's order or all four together, with the Old Testament prophecies before and Acts to Revelation after."},
+  "featured": {"slug": "jesus", "title": "Jesus", "summary": "Every place in Matthew, Mark, Luke and John, in each gospel's order or all four together, with the Old Testament prophecies before them and, after them, Acts through Revelation."},
   "groups": [
     {"testament": "Old Testament", "name": "Beginnings and the Patriarchs", "maps": [
       {"slug": "patriarchs", "title": "The Patriarchs", "people": "Noah (prologue), Abraham, Isaac, Jacob, Joseph", "summary": "Ararat; Ur to Haran to Canaan and Egypt; Jacob's flight to Haran and return; Joseph sold into Egypt."}
