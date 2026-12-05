@@ -49,7 +49,7 @@
   <div class="card">
     <h2>Key findings</h2>
     <ul>
-      <li>Device logins used one shared local account, with no central authentication and no audit trail. This was remediated by moving all five routers and switches to central TACACS+ login.</li>
+      <li>Device logins used one shared local account, with no central authentication and no audit trail. This was remediated by moving all six lab devices (routers, switches and the wireless controller) to central TACACS+ login.</li>
       <li>Documentation said two edge routers had identical access lists. On the devices, one list was truncated and the other was missing.</li>
       <li>An automatic gateway update converted the firewall to a zone-based model. I reviewed all 139 migrated policies and confirmed none was lost or changed.</li>
       <li>New custom firewall zones did not allow reply traffic by default, which would have silently dropped server responses. This was caught and handled before cutover.</li>
@@ -69,14 +69,13 @@
         <li>A hardened jump host requiring an SSH key plus a one-time code.</li>
         <li>A TACACS+ and RADIUS server on a dedicated management VLAN.</li>
         <li>That VLAN moved into its own firewall zone with explicit, logged policies, prepared while empty and cut over in one step.</li>
-        <li>Central login and command accounting on both routers and all three switches, each with a console-only break-glass account. Fallback to the local account was tested with the server stopped.</li>
+        <li>Central login and command accounting on both routers, all three switches and the wireless controller, each with a console-only break-glass account. Fallback to the local account was tested with the server stopped.</li>
         <li>The shared server key was rotated on every device after it was exposed during the rollout.</li>
       </ul>
     </div>
     <div class="card">
       <h2>Planned</h2>
       <ul>
-        <li>Extend central login to the wireless controller.</li>
         <li>Further access-control hardening.</li>
         <li>Alert tuning.</li>
       </ul>

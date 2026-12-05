@@ -114,8 +114,8 @@
     </li>
     <li class="now">
       <span class="when">Now · Dec 2026</span>
-      <h3>eBGP edge, firewall tuning, and automation</h3>
-      <p>Bringing up the eBGP link between the lab and my home gateway, tightening firewall rule order, finishing central login on the wireless controller, and working through the Ansible phases.</p>
+      <h3>Firewall tuning, wireless, and automation</h3>
+      <p>Tightening firewall rule order, finishing the Cisco wireless build (APs and guest WLAN), and working through the Ansible phases.</p>
     </li>
   </ol>
 </section>
@@ -141,7 +141,7 @@
       <span class="when">Nov 2026</span>
       <h3>Home lab network audit: central login &amp; segmented firewall</h3>
       <p><b>Problem:</b> Every device shared one local login, and the documentation had drifted from what the devices actually ran.</p>
-      <p><b>Built:</b> An audit of configs, firewall and logs against live devices, with findings ranked by risk. Delivered: an MFA jump host, a TACACS+/RADIUS server in its own management zone, and central login with command accounting on both routers and all three switches, with a tested local fallback. The wireless controller is next.</p>
+      <p><b>Built:</b> An audit of configs, firewall and logs against live devices, with findings ranked by risk. Delivered: an MFA jump host, a TACACS+/RADIUS server in its own management zone, and central login with command accounting on both routers and all three switches, and the wireless controller, with a tested local fallback.</p>
       <p class="chips"><span>TACACS+</span> <span>RADIUS</span> <span>AAA</span> <span>Zone-based firewall</span> <span>Change management</span></p>
       <a class="more" href="docs/netops-audit.html">Read the write-up →</a>
     </article>
@@ -187,7 +187,7 @@
   <div class="card">
     <table class="roadmap">
       <tr><th>Since</th><th>Project</th><th>Status</th><th>What it covers</th></tr>
-      <tr><td>Oct 2026</td><td>Two-zone enterprise lab</td><td><span class="st done">Partly done</span></td><td>Done: OSPF campus, HSRP gateway redundancy, VLANs and Layer 2 protections (BPDU Guard, DHCP snooping, DAI). eBGP edge to the home gateway is up.</td></tr>
+      <tr><td>Oct 2026</td><td>Two-zone enterprise lab</td><td><span class="st done">Done</span></td><td>Done: OSPF campus, HSRP gateway redundancy, VLANs and Layer 2 protections (BPDU Guard, DHCP snooping, DAI). eBGP edge to the home gateway is up.</td></tr>
       <tr><td>Nov 2026</td><td>Central device login (TACACS+)</td><td><span class="st done">Done</span></td><td>Both routers, all three switches and the wireless controller, with command accounting and a tested break-glass fallback</td></tr>
       <tr><td>Nov 2026</td><td>eBGP edge to the home gateway</td><td><span class="st done">Done</span></td><td>Session established with MD5 authentication, TTL security and a prefix limit. Found and fixed a route overlap that pulled management traffic through the wrong router.</td></tr>
       <tr><td>Nov 2026</td><td>Two-node Proxmox cluster</td><td><span class="st done">Done</span></td><td>Two Dell OptiPlex 7070 Micro nodes with NFS shared storage on a dedicated storage VLAN; first VM migrated onto it</td></tr>
@@ -256,14 +256,15 @@
         <li>Reviewed the order of every rule in the home firewall and found three that were placed or scoped wrong.</li>
         <li>Applied all three fixes and read each one back to confirm only the intended rule changed.</li>
       </ul>
-      <p class="next"><b>Next:</b> Run the last test from the fix plan, then apply the eBGP edge change.</p>
+      <p class="next"><b>Next:</b> Finish the Cisco wireless build: AP setup and the guest WLAN.</p>
     </article>
     <article class="card update">
       <span class="when">Weeks of Nov 16–23, 2026</span>
-      <h3>Proxmox cluster and an eBGP change plan</h3>
+      <h3>Proxmox cluster, eBGP edge, and central login on the WLC</h3>
       <ul>
         <li>Built a two-node Proxmox cluster on Dell OptiPlex 7070 Micros, with NFS shared storage on its own storage VLAN, and migrated the first VM onto it.</li>
-        <li>Wrote the change plan for the eBGP link between the lab and my home gateway: MD5 authentication, TTL security, a prefix limit, a narrow firewall allow, and rollback.</li>
+        <li>Brought up eBGP between the lab and my home gateway with MD5 authentication, TTL security and a prefix limit, then found and fixed a route overlap that sent management traffic through the wrong router.</li>
+        <li>Finished central TACACS+ login on the wireless controller, so all six lab devices now use it.</li>
         <li>Turned off automatic gateway updates after one converted my firewall without warning, and extended intrusion prevention to every network.</li>
       </ul>
     </article>
