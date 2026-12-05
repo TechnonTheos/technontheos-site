@@ -163,6 +163,67 @@ kbd{font:11px system-ui;border:1px solid #b9a77f;border-radius:3px;padding:0 3px
   #panel{width:100%;max-width:none;flex:1;border-left:none;border-top:1px solid var(--line)}
   #caption{display:none}
 }
+/* the visible screen height (phones: excludes the browser's address bar and toolbar) */
+#app{height:100vh;height:100dvh}
+
+/* ===================== MOBILE LAYOUT (toggle on the map) ===================== */
+#mcard,#zmenu,.msheet{display:none}
+body.mobile #app{flex-direction:column}
+body.mobile #mapwrap{flex:1;min-height:0;height:auto}
+body.mobile #panel{width:100%;max-width:none;flex:none;border-left:none;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.15);padding-bottom:env(safe-area-inset-bottom)}
+body.mobile #panel>header,body.mobile #panel>.controls,body.mobile #panel>footer,body.mobile #current,body.mobile #list,body.mobile #caption{display:none}
+body.mobile #mcard{display:block;padding:0 12px 8px}
+body.mobile.mexp #panel{height:70%}
+body.mobile.mexp #current{display:block;max-height:45%}
+body.mobile.mexp #list{display:block}
+#mhandle{display:flex;justify-content:center;padding:7px 0 5px;cursor:pointer;touch-action:none}
+#mhandle span{width:44px;height:5px;border-radius:3px;background:#c9b896}
+#minfo{cursor:pointer}
+.mline1{display:flex;align-items:center;gap:8px}
+.mline1 b{font-size:17px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdate{font:12px system-ui,sans-serif;color:#6b5a45;white-space:nowrap}
+.mdesc{font-size:14px;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mrow{display:flex;gap:6px;align-items:center;margin-top:7px}
+.mrow select,.mrow button{font:15px system-ui,sans-serif;height:40px;border:1px solid #b9a77f;border-radius:8px;background:#fffaf0;color:var(--ink);padding:0 8px}
+#mGospel{flex:1.2;min-width:0}
+#mChapSlot{flex:1;min-width:0;display:flex}
+#mChapSlot select{flex:1;min-width:0}
+#mSearch,#mOpts{width:44px;flex:none;font-size:18px}
+.mnav button{flex:1;height:44px;font-weight:600}
+.mnav button:disabled{opacity:.4}
+#mPlay.on{background:#2b2118;color:#fff;border-color:#2b2118}
+.msheet.open{display:flex;position:fixed;inset:0;z-index:60;flex-direction:column;background:var(--paper)}
+.mshead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:17px}
+.msclose{border:none;background:none;font-size:22px;cursor:pointer;width:44px;height:44px}
+.msbody{flex:1;overflow:auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.msbody .opts{font-size:15px;gap:10px 18px;margin-top:12px}
+.msbody .opts label{min-height:32px}
+.msbody #legend{margin:0 0 6px}
+.msbody footer{max-height:none;background:none;border:none;padding:12px 0 0;font-size:14px}
+.mverse{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.mverse input{flex:1;min-width:140px;font:16px system-ui,sans-serif;padding:8px;border:1px solid #b9a77f;border-radius:6px}
+.mverse button,.mverse select{font:15px system-ui,sans-serif;height:40px;padding:0 12px;border:1px solid #b9a77f;border-radius:6px;background:#fffaf0}
+#sSearchBody #searchBox{font-size:16px;padding:10px}
+#sSearchBody #searchRes{position:static;max-height:none;box-shadow:none;border-radius:6px}
+/* map: small icon buttons */
+body.mobile .mapbtns{top:40px;left:6px;gap:6px}
+body.mobile .mapbtns .row{flex-direction:column;gap:6px}
+body.mobile .mapbtns button{width:40px;height:40px;min-width:0;padding:0;font-size:0;text-align:center;border-radius:9px;background:rgba(255,250,238,.92)}
+body.mobile .mapbtns button::before{content:attr(data-ic);font-size:18px;line-height:40px}
+body.mobile #zmenu{display:block}
+body.mobile .mapbtns .pl{display:none}
+body.mobile .mapbtns.open .pl{display:block;width:auto;padding:0 12px;font-size:14px;text-align:left}
+body.mobile .mapbtns.open .pl::before{content:none}
+body.mobile #zlayout::before{font-size:17px}
+#zlayout.on,#zmenu.on{background:#2b2118!important;color:#fff}
+/* thin timeline */
+body.mobile #timeline{top:4px;left:4px;right:4px;padding:0;border-radius:6px}
+body.mobile #tlhead{display:none}
+body.mobile #tlsvg{height:30px}
+body.mobile #north{top:42px;right:8px;width:24px}
+body.mobile #scale{left:52px;bottom:6px;font-size:11px;padding:2px 5px}
+/* quieter map: lighter region shading */
+body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-opacity:.06;stroke-opacity:.35}
 </style>
 </head>
 <body>
@@ -185,13 +246,15 @@ kbd{font:11px system-ui;border:1px solid #b9a77f;border-radius:3px;padding:0 3px
       <g id="lyrLabel"></g>
     </svg>
     <div class="mapbtns">
-      <div class="row"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">&minus;</button></div>
-      <button id="zcur" title="Center on the current step">&#9678; Current</button>
-      <button id="zfit" title="Show the whole route">&#8596; Whole route</button>
-      <button id="zpal" title="Show the land of Israel">Holy Land</button>
-      <button id="zgal" title="Zoom to the Sea of Galilee">Galilee</button>
-      <button id="zjer" title="Zoom to Jerusalem">Jerusalem</button>
-      <button id="z3d" title="Tilt the map to see the landscape in 3D" style="display:none">⛰ 3D view</button>
+      <div class="row"><button id="zin" title="Zoom in" data-ic="+">+</button><button id="zout" title="Zoom out" data-ic="&minus;">&minus;</button></div>
+      <button id="zcur" title="Center on the current step" data-ic="&#9678;">&#9678; Current</button>
+      <button id="zmenu" title="Places: whole route, Holy Land, Galilee, Jerusalem" data-ic="&#9776;">&#9776; Places</button>
+      <button id="zfit" class="pl" title="Show the whole route" data-ic="&#8596;">&#8596; Whole route</button>
+      <button id="zpal" class="pl" title="Show the land of Israel">Holy Land</button>
+      <button id="zgal" class="pl" title="Zoom to the Sea of Galilee">Galilee</button>
+      <button id="zjer" class="pl" title="Zoom to Jerusalem">Jerusalem</button>
+      <button id="z3d" title="Tilt the map to see the landscape in 3D" data-ic="⛰" style="display:none">⛰ 3D view</button>
+      <button id="zlayout" title="Switch between the phone layout and the desktop layout" data-ic="&#128187;">&#128241; Mobile view</button>
     </div>
     <div id="timeline"><div id="tlhead"><span class="tlttl">Timeline</span><span id="tlnow"></span></div><svg id="tlsvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
     <svg id="north" viewBox="0 0 40 52"><path d="M20 2 L30 32 L20 26 L10 32 Z" fill="#3b2f22"/><path d="M20 2 L20 26 L10 32 Z" fill="#8a7454"/><text x="20" y="48" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#3b2f22">N</text></svg>
@@ -200,6 +263,20 @@ kbd{font:11px system-ui;border:1px solid #b9a77f;border-radius:3px;padding:0 3px
     <div id="tip"></div>
   </div>
   <div id="panel">
+    <!-- mobile: compact passage card (swipe up for the full list) -->
+    <div id="mcard">
+      <div id="mhandle" title="Swipe up (or tap) for the full list"><span></span></div>
+      <div id="minfo"></div>
+      <div class="mrow">
+        <select id="mGospel" title="Gospel"><option value="mt">Matthew</option><option value="mk">Mark</option><option value="lk">Luke</option><option value="jn">John</option><option value="all">All Gospels</option></select>
+        <span id="mChapSlot"></span>
+        <button id="mSearch" title="Search">&#128269;</button>
+        <button id="mOpts" title="Options">&#9881;</button>
+      </div>
+      <div class="mrow mnav">
+        <button id="mPrev">&#9664; Prev</button><button id="mPlay">&#9654; Play</button><button id="mNext">Next &#9654;</button>
+      </div>
+    </div>
     <header>
       <h1>Footsteps of Jesus</h1>
       <div class="sub">Follow where Jesus was, passage by passage</div>
@@ -288,6 +365,9 @@ kbd{font:11px system-ui;border:1px solid #b9a77f;border-radius:3px;padding:0 3px
     </footer>
   </div>
 </div>
+<!-- mobile: full-screen sheets for search and options -->
+<div id="sSearch" class="msheet"><div class="mshead"><b>Search</b><button class="msclose" title="Close">&#10005;</button></div><div class="msbody" id="sSearchBody"></div></div>
+<div id="sOpts" class="msheet"><div class="mshead"><b>Options</b><button class="msclose" title="Close">&#10005;</button></div><div class="msbody" id="sOptsBody"><div id="mVerseRow" class="mverse"></div></div></div>
 <script>
 /* Small pre-shaded overview (SRTM via AWS Open Data Terrain Tiles): shown instantly and used if the GPU terrain is unavailable. [href, south, north, west, east] */
 const TERRAIN = [
@@ -1563,6 +1643,13 @@ function renderCurrent(){
   $('current').innerHTML=html;
   $('stepCount').textContent = `Step ${c+1} of ${steps.length}`;
   $('prev').disabled = c<=0; $('next').disabled = c>=steps.length-1;
+  // mobile compact card: place, date, verse, one line of description
+  {
+    const mainR=s.refs.filter(r=>!r.par && r.src!=='ot');
+    $('minfo').innerHTML=`<div class="mline1"><span class="num" style="${badgeStyle(s)}">${c+1}</span><b>${esc(p[0])}</b><span class="mdate">${esc(s.date?s.date.yr:'')} · ${c+1}/${steps.length}</span></div>`+
+      `<div class="refs">${(mainR.length?mainR:s.refs).slice(0,3).map(r=>chip(r)).join('')}</div><div class="mdesc">${esc(s.title)}</div>`;
+    $('mPrev').disabled=c<=0; $('mNext').disabled=c>=steps.length-1;
+  }
   // map caption
   const main = s.refs.filter(r=>!r.par && r.src!=='ot');
   const capRefs = (main.length?main:s.refs).slice(0,4).map(r=>chip(r)).join('');
@@ -1628,7 +1715,8 @@ function renderSearch(){
     : `<div class="sr none">No matches in ${esc(SRC_NAME[state.mode])}${state.showOther?'':' (Other references are off)'}</div>`;
   box.style.display='block';
 }
-function pickSearch(k){ const r=searchSel[k]; if(!r) return; $('searchRes').style.display='none'; $('searchBox').blur(); r.act(); }
+function pickSearch(k){ const r=searchSel[k]; if(!r) return; $('searchRes').style.display='none'; $('searchBox').blur(); if(typeof closeSheets==='function') closeSheets(); r.act(); }
+function isMobile(){ return state.layout==='mobile'; }
 
 /* ---------------- timeline ---------------- */
 let tlScale=null;
@@ -1649,11 +1737,13 @@ function renderTimeline(){
   const w=box.clientWidth-16; if(w<60 || !steps.length) return;
   tlScale=timelineScale(); const {segs,sh}=tlScale; const X=y=>8+tlScale.X(y)*w;
   const c=cur(); const s=steps[c];
+  // geometry: full timeline on desktop, a thin strip in mobile layout
+  const M=isMobile(), BY=M?3:18, BH=M?7:9, CY=BY+BH/2, LY=M?24:41, VH=M?28:46;
   let o='';
   // period bands
   segs.forEach((g,i)=>{ const x0=8+g.x0*w, x1=8+g.x1*w;
-    o+=`<rect x="${f1(x0)}" y="18" width="${f1(x1-x0)}" height="9" fill="${g.name===''?'#e5dac2':g.name==='Old Testament'?'#e3d6ea':i%2?'#efe3c6':'#e8d9b6'}" rx="2"/>`;
-    if(g.name && x1-x0>60) o+=`<text x="${f1((x0+x1)/2)}" y="14" class="tlp">${g.name}</text>`; });
+    o+=`<rect x="${f1(x0)}" y="${BY}" width="${f1(x1-x0)}" height="${BH}" fill="${g.name===''?'#e5dac2':g.name==='Old Testament'?'#e3d6ea':i%2?'#efe3c6':'#e8d9b6'}" rx="2"/>`;
+    if(!M && g.name && x1-x0>60) o+=`<text x="${f1((x0+x1)/2)}" y="14" class="tlp">${g.name}</text>`; });
   // ticks
   const ticks=[];
   if(segs[0].name==='Old Testament') ticks.push([BC(2000)-0.5,'2000 BC'],[BC(1000)-0.5,'1000 BC'],[BC(500)-0.5,'500 BC']);
@@ -1661,16 +1751,16 @@ function renderTimeline(){
   for(let y=27;y<=30;y++) ticks.push([y+sh,'AD '+(y+sh)]);
   if(segs[segs.length-1].b===97) ticks.push([50,'AD 50'],[95,'AD 95']);
   let lastX=-99;
-  ticks.forEach(([y,t])=>{ const x=X(y); if(x-lastX<34) return; lastX=x;
+  ticks.forEach(([y,t])=>{ const x=X(y); if(x-lastX<(M?40:34)) return; lastX=x;
     const anchor = x<24?'start':x>w-10?'end':'middle';
-    o+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="27" y2="31" stroke="#8a7454"/><text x="${f1(x)}" y="41" class="tlt" style="text-anchor:${anchor}">${t}</text>`; });
+    o+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${BY+BH}" y2="${BY+BH+4}" stroke="#8a7454"/><text x="${f1(x)}" y="${LY}" class="tlt" style="text-anchor:${anchor}${M?';font-size:9px':''}">${t}</text>`; });
   // steps
   const col=i=>single()?COLORS[state.mode]:COLORS[(steps[i].refs.find(r=>r.main)||steps[i].refs[0]).src];
-  steps.forEach((st,i)=>{ if(i===c) return; o+=`<circle cx="${f1(X(st.date.y))}" cy="22.5" r="2.6" fill="${col(i)}" opacity="${i<c?0.95:0.4}"/>`; });
-  extras.forEach(st=>{ o+=`<circle cx="${f1(X(st.date.y))}" cy="22.5" r="2" fill="${COLORS.ot}" opacity=".5"/>`; });
+  steps.forEach((st,i)=>{ if(i===c) return; o+=`<circle cx="${f1(X(st.date.y))}" cy="${CY}" r="${M?2:2.6}" fill="${col(i)}" opacity="${i<c?0.95:0.4}"/>`; });
+  extras.forEach(st=>{ o+=`<circle cx="${f1(X(st.date.y))}" cy="${CY}" r="2" fill="${COLORS.ot}" opacity=".5"/>`; });
   if(s){ const x=X(s.date.y);
-    o+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="15" y2="30" stroke="#1d150e" stroke-width="2"/><circle cx="${f1(x)}" cy="22.5" r="5" fill="${col(c)}" stroke="#1d150e" stroke-width="1.8"/>`; }
-  svgT.setAttribute('viewBox',`0 0 ${w+16} 46`); svgT.innerHTML=o;
+    o+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${BY-3}" y2="${BY+BH+3}" stroke="#1d150e" stroke-width="2"/><circle cx="${f1(x)}" cy="${CY}" r="${M?4.5:5}" fill="${col(c)}" stroke="#1d150e" stroke-width="1.8"/>`; }
+  svgT.setAttribute('viewBox',`0 0 ${w+16} ${VH}`); svgT.innerHTML=o;
   $('tlnow').innerHTML = s ? `<b>${esc(s.date.yr)}</b>${s.date.w?' · '+esc(s.date.w):''}` : '';
 }
 function timelineClick(e){
@@ -1684,6 +1774,7 @@ function timelineClick(e){
 
 /* ---------------- controls ---------------- */
 function renderControls(){
+  if($('mGospel')) $('mGospel').value=state.mode;
   document.querySelectorAll('#modeSeg button').forEach(b=>{
     const m=b.dataset.mode; b.classList.toggle('on', m===state.mode);
     b.style.setProperty('--c', m==='all'?NEUTRAL:COLORS[m]);
@@ -1924,7 +2015,7 @@ let profHover=null;                               // [lat, lon] shown on the map
 
 /* ---------------- play the journey ---------------- */
 const PLAY={on:false, speed:1, move:null, timer:null};
-function updatePlayBtn(){ const b=$('playBtn'); if(b){ b.textContent=PLAY.on?'■ Stop':'▶ Play'; b.classList.toggle('on',PLAY.on); } }
+function updatePlayBtn(){ for(const b of [$('playBtn'),$('mPlay')]){ if(b){ b.textContent=PLAY.on?'■ Stop':'▶ Play'; b.classList.toggle('on',PLAY.on); } } }
 function stopPlay(){ PLAY.on=false; PLAY.move=null; clearTimeout(PLAY.timer); updatePlayBtn(); requestRender(); }
 function startPlay(){ if(cur()>=steps.length-1) setStep(0,{fromPlay:true}); PLAY.on=true; updatePlayBtn(); playNext(); }
 function playNext(){
@@ -2488,7 +2579,8 @@ function draw(){
   lyrRoute.innerHTML=out;
 
   /* ---- markers ---- */
-  let mk=''; const zr=zoomRank(); const boxes=[];
+  // mobile layout is quieter: background places appear one zoom level later
+  let mk=''; const zr=zoomRank()-(isMobile()?1:0); const boxes=[];
   for(const id in PLACES){
     const p=PLACES[id]; if(p[3]==='off' || placeInfo.has(id)) continue;
     if(p[4]>zr) continue;
@@ -2579,7 +2671,7 @@ function draw(){
 function drawRegionLabels(){
   let out='';
   const base=Math.max(10, Math.min(24, view.k*0.045));
-  const op = view.k>7000?0 : view.k>2500?0.35 : 0.75;
+  const op = (view.k>7000?0 : view.k>2500?0.35 : 0.75) * (isMobile()?0.55:1);
   if(op>0) for(const [t,la,lo,sz] of REGION_LABELS){
     const [x,y]=toS(la,lo); if(!onScreen(x,y,250)) continue;
     out+=`<text class="rlab" x="${f1(x)}" y="${f1(y)}" font-size="${f1(base*sz)}" opacity="${op}" text-anchor="middle">${t}</text>`;
@@ -2718,6 +2810,71 @@ $('z3d').addEventListener('click',()=>{ state.tilt=!state.tilt; save(); update3d
 update3dBtn();
 $('optTilt').value=state.tiltDeg||55;
 $('optTilt').addEventListener('input',e=>{ state.tiltDeg=+e.target.value; save(); requestRender(); });
+
+/* ---------------- mobile / desktop layout ----------------
+   Mobile: compact passage card under the map (swipe up for the list), search and options in
+   full-screen sheets, small icon buttons on the map, thin timeline, quieter map defaults. */
+// controls that move into the mobile sheets/card; a placeholder remembers where each one lives on desktop
+const MOVES=[];
+function mover(el, target){ if(!el) return; const ph=document.createComment('desktop place'); el.before(ph); MOVES.push({el,ph,target}); }
+mover(document.querySelector('.searchwrap'), $('sSearchBody'));
+mover($('legend'), $('sOptsBody'));
+mover(document.querySelector('#panel .opts'), $('sOptsBody'));
+mover($('verseBox'), $('mVerseRow')); mover($('goBtn'), $('mVerseRow')); mover($('playSpeed'), $('mVerseRow'));
+mover(document.querySelector('#panel > footer'), $('sOptsBody'));
+mover($('chapSel'), $('mChapSlot'));
+const MOBILE_DEFAULTS={showRoads:false, legOnly:true}, DESKTOP_DEFAULTS={showRoads:true, legOnly:false};
+function closeSheets(){ document.querySelectorAll('.msheet.open').forEach(s=>s.classList.remove('open')); }
+function openSheet(id){ closeSheets(); $(id).classList.add('open'); if(id==='sSearch') setTimeout(()=>$('searchBox').focus(),50); }
+function setExpanded(on){ document.body.classList.toggle('mexp',!!on); setTimeout(()=>{ resize(); renderTimeline(); markCurrentInList(true); },30); }
+function applyLayout(){
+  const m=isMobile();
+  document.body.classList.toggle('mobile',m);
+  if(!m){ document.body.classList.remove('mexp'); closeSheets(); document.querySelector('.mapbtns').classList.remove('open'); $('zmenu').classList.remove('on'); }
+  for(const mv of MOVES){ if(m) mv.target.appendChild(mv.el); else mv.ph.after(mv.el); }
+  const b=$('zlayout'); b.classList.toggle('on',m);
+  b.textContent = m ? '🖥 Desktop view' : '📱 Mobile view';
+  b.dataset.ic = m ? '🖥' : '📱';
+  b.title = m ? 'Switch to the desktop layout' : 'Switch to the phone layout';
+  $('mGospel').value=state.mode;
+  setTimeout(()=>{ resize(); renderTimeline(); requestRender(); },30);
+}
+function setLayout(L){
+  if(L===state.layout) return;
+  // each layout keeps its own map-detail settings (mobile starts quieter)
+  const cur={showRoads:state.showRoads, legOnly:!!state.legOnly};
+  if(L==='mobile'){ state.deskPrefs=cur; Object.assign(state, state.mobPrefs||MOBILE_DEFAULTS); }
+  else { state.mobPrefs=cur; Object.assign(state, state.deskPrefs||DESKTOP_DEFAULTS); }
+  state.layout=L; save(); renderControls(); applyLayout(); requestRender();
+}
+$('zlayout').addEventListener('click',()=>setLayout(isMobile()?'desktop':'mobile'));
+$('zmenu').addEventListener('click',()=>{ const mb=document.querySelector('.mapbtns'); mb.classList.toggle('open'); $('zmenu').classList.toggle('on',mb.classList.contains('open')); });
+document.querySelectorAll('.mapbtns .pl').forEach(b=>b.addEventListener('click',()=>{ if(isMobile()){ document.querySelector('.mapbtns').classList.remove('open'); $('zmenu').classList.remove('on'); } }));
+$('mGospel').addEventListener('change',e=>setMode(e.target.value));
+$('mPrev').addEventListener('click',()=>setStep(cur()-1));
+$('mNext').addEventListener('click',()=>setStep(cur()+1));
+$('mPlay').addEventListener('click',()=>PLAY.on?stopPlay():startPlay());
+$('mSearch').addEventListener('click',()=>openSheet('sSearch'));
+$('mOpts').addEventListener('click',()=>openSheet('sOpts'));
+document.querySelectorAll('.msclose').forEach(b=>b.addEventListener('click',closeSheets));
+// tap the handle or the passage to open/close the list; or swipe it up/down
+$('minfo').addEventListener('click',()=>setExpanded(!document.body.classList.contains('mexp')));
+{
+  let y0=null;
+  const h=$('mhandle');
+  h.addEventListener('pointerdown',e=>{ y0=e.clientY; try{ h.setPointerCapture(e.pointerId); }catch(_){} });
+  h.addEventListener('pointerup',e=>{
+    if(y0===null) return; const dy=e.clientY-y0; y0=null;
+    if(dy<-25) setExpanded(true); else if(dy>25) setExpanded(false); else setExpanded(!document.body.classList.contains('mexp'));
+  });
+}
+// first visit: phones start in the mobile layout
+if(!state.layout){
+  const phone=window.matchMedia && (matchMedia('(max-width: 860px)').matches || matchMedia('(pointer: coarse)').matches);
+  state.layout='desktop';
+  if(phone) setLayout('mobile');
+}
+applyLayout();
 document.addEventListener('keydown',e=>{
   if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
   if(e.key===' '){ PLAY.on?stopPlay():startPlay(); e.preventDefault(); }

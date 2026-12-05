@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footsteps of Jesus — Gospel Map</title>
+<!--__PWA_HEAD__-->
+<script>
+/* show any error on screen (helps when testing on a phone, where there is no console) */
+window.__errs=[];
+function __showErr(m){ var b=document.getElementById('errbox'); if(!b){ window.__errs.push(m); return; }
+  b.style.display='block'; var t=document.getElementById('errtext'); t.textContent+=(t.textContent?'\n':'')+m; }
+window.addEventListener('error',function(e){ __showErr('Error: '+(e.message||e)+(e.lineno?' (line '+e.lineno+')':'')); });
+window.addEventListener('unhandledrejection',function(e){ __showErr('Error: '+((e.reason&&e.reason.message)||e.reason)); });
+/* the last line of this file sets __complete. If it is missing, the file arrived cut short
+   (text messages / MMS often shorten large attachments). */
+window.addEventListener('load',function(){ if(!window.__complete){
+  __showErr('This copy of the map file is INCOMPLETE — it ends early, so the map cannot start. Text messages (MMS) often cut large files short. Ask the sender to share it another way: email, AirDrop, Google Drive / iCloud link, or the web link.'); } });
+</script>
+<style>
+:root{--ink:#2b2118;--muted:#7a6a55;--paper:#f8f2e4;--line:#dccfb3;--hl:#fff1c4}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Georgia,"Palatino Linotype","Book Antiqua",serif;color:var(--ink);background:#e9dfc7}
+#app{display:flex;height:100vh;width:100vw;overflow:hidden}
+#mapwrap{position:relative;flex:1;min-width:0;background:#b4d1e3;overflow:hidden}
+#glmap{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
+#map{position:relative;width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+#map.dragging{cursor:grabbing}
+#map .mk{cursor:pointer}
+#geo *{vector-effect:non-scaling-stroke}
+#geo .jw{display:none}
+#geo.showJ .jw{display:inline}
+.lbl{font-family:Georgia,serif;paint-order:stroke;stroke:#fbf6e6;stroke-width:4px;stroke-linejoin:round;fill:#2b2118;pointer-events:none}
+.lbl.r1{font-weight:bold}
+.lbl.cur{font-weight:bold;fill:#000}
+.lbl.men{font-style:italic;fill:#4d3d2b}
+.lbl.ctx{fill:#2f261c}
+.lbl.mtn{font-style:italic;fill:#5a4128}
+.lbl.unused{fill:#6f6352}
+.rlab{font-family:Georgia,serif;fill:#7a6346;letter-spacing:.28em;font-weight:bold;pointer-events:none}
+.flab{font-family:Georgia,serif;font-style:italic;fill:#2f6489;letter-spacing:.06em;pointer-events:none;paint-order:stroke;stroke:rgba(255,255,255,.35);stroke-width:2px}
+.flab.plain{fill:#80694a;stroke:rgba(255,250,235,.5)}
+.pulse{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center;pointer-events:none}
+@keyframes pulse{0%{transform:scale(.55);opacity:1}100%{transform:scale(1.7);opacity:0}}
+
+#timeline{position:absolute;top:8px;left:10px;right:10px;background:rgba(255,250,238,.93);border:1px solid #b9a77f;border-radius:8px;padding:3px 0 0;z-index:6;box-shadow:0 1px 6px rgba(0,0,0,.15)}
+#tlhead{display:flex;justify-content:space-between;gap:8px;padding:0 10px;font:12px system-ui,sans-serif;color:#4a3b2a;white-space:nowrap;overflow:hidden}
+#tlhead .tlttl{font-weight:600;letter-spacing:.04em;color:#7a6346;text-transform:uppercase;font-size:10.5px;padding-top:1px}
+#tlnow{overflow:hidden;text-overflow:ellipsis}
+#tlsvg{display:block;width:100%;height:46px;cursor:pointer}
+#tlsvg .tlp{font:10px system-ui,sans-serif;fill:#7a6346;text-anchor:middle}
+#tlsvg .tlt{font:10px system-ui,sans-serif;fill:#4a3b2a;text-anchor:middle}
+.mapbtns{position:absolute;top:86px;left:10px;display:flex;flex-direction:column;gap:4px;z-index:5}
+.mapbtns button{min-width:34px;height:32px;border:1px solid #9c8a68;background:rgba(255,250,238,.95);border-radius:6px;font:14px Georgia,serif;cursor:pointer;padding:0 8px;text-align:left;color:var(--ink)}
+.mapbtns button:hover{background:#fff}
+.mapbtns .row{display:flex;gap:4px}
+.mapbtns .row button{flex:1;text-align:center;font-size:18px;font-weight:bold}
+#scale{position:absolute;left:12px;bottom:12px;font:12px system-ui,sans-serif;color:#3b2f22;background:rgba(255,250,238,.85);padding:4px 7px;border-radius:5px;z-index:5}
+#scale .bar{height:6px;border:2px solid #3b2f22;border-top:none;margin-bottom:2px}
+#north{position:absolute;right:14px;top:88px;width:34px;z-index:5;opacity:.85;pointer-events:none}
+#caption{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);max-width:min(640px,70%);background:rgba(255,250,238,.95);border:1px solid #b9a77f;border-radius:8px;padding:7px 12px;font-size:14px;box-shadow:0 2px 10px rgba(0,0,0,.18);z-index:5;text-align:center}
+#caption .capline{display:flex;flex-wrap:wrap;gap:4px;align-items:center;justify-content:center}
+#caption .capdesc{margin-top:3px;font-size:13px;color:#4a3b2a}
+#tip{position:absolute;pointer-events:none;background:#fffaf0;border:1px solid #b9a77f;border-radius:7px;padding:7px 9px;font-size:12px;max-width:320px;box-shadow:0 3px 12px rgba(0,0,0,.25);display:none;z-index:10}
+#tip .tt{font-weight:bold;font-size:14px;margin-bottom:2px}
+#tip .tn{color:#6b5a45;font-style:italic;margin-bottom:4px}
+#tip .tl{margin:3px 0;line-height:1.3}
+#tip .tnum{display:inline-block;min-width:20px;padding:0 4px;border-radius:9px;background:#5b4632;color:#fff;font:10px system-ui;text-align:center;margin-right:3px}
+#tip .hint{margin-top:5px;color:#8a7a62;font-size:11px}
+
+#panel{width:420px;max-width:46vw;display:flex;flex-direction:column;background:var(--paper);border-left:1px solid var(--line);min-height:0}
+header{padding:10px 14px 6px;border-bottom:1px solid var(--line);background:linear-gradient(#f3e8cf,#f8f2e4)}
+header h1{margin:0;font-size:20px;letter-spacing:.02em}
+header .sub{font-size:12px;color:var(--muted)}
+#legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font:12px system-ui,sans-serif}
+.lg{display:inline-flex;align-items:center;gap:4px}
+.sw{display:inline-block;width:14px;height:10px;border-radius:3px;vertical-align:middle}
+.controls{padding:8px 12px;border-bottom:1px solid var(--line)}
+#modeSeg{display:flex;flex-wrap:wrap;gap:4px}
+#modeSeg button{flex:1 1 auto;border:1px solid var(--line);background:#fffaf0;padding:6px 6px;border-radius:6px;font:13px Georgia,serif;cursor:pointer;border-bottom:3px solid var(--c,#999);color:var(--ink)}
+#modeSeg button.on{background:var(--c);color:#fff;font-weight:bold}
+.opts{display:flex;flex-wrap:wrap;gap:3px 14px;margin-top:7px;font:12.5px system-ui,sans-serif;color:#3d3125}
+.opts label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
+.nav{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.nav button{border:1px solid #9c8a68;background:#fffaf0;border-radius:6px;padding:5px 12px;font-size:14px;cursor:pointer}
+.nav button:disabled{opacity:.4;cursor:default}
+#stepCount{font:13px system-ui,sans-serif;min-width:92px;text-align:center}
+.nav select,.nav input{font:13px system-ui,sans-serif;padding:4px 6px;border:1px solid #b9a77f;border-radius:5px;background:#fff}
+.nav input{width:150px}
+.nav input.bad{border-color:#c0392b;background:#fdecea}
+#current{padding:9px 13px 10px;border-bottom:2px solid var(--line);background:#fffaf0;max-height:38%;overflow:auto}
+.cc-top{display:flex;align-items:center;gap:8px}
+.cc-place{font-size:17px;font-weight:bold}
+.cc-title{font-size:14px;margin-top:4px;line-height:1.35}
+.cc-other{margin-top:5px;font-size:12.5px;line-height:1.35}
+.cc-ms{margin-top:5px;font-size:12px;color:#9b3a1f}
+.cc-route{margin-top:5px;font:12.5px system-ui,sans-serif;color:#4a3b2a;background:#f4ead2;border-left:3px solid #7d5a2e;padding:4px 7px;border-radius:3px;line-height:1.4}
+.cc-route span{color:#6b4f2a}
+.prof-head{margin-top:5px;font:12px system-ui,sans-serif;color:#3b2f22}
+.prof-head span{color:#6b5a45}
+svg.prof{display:block;width:100%;height:86px;margin-top:3px;background:#fbf6e8;border:1px solid #e0d2b2;border-radius:4px;touch-action:none;cursor:crosshair}
+svg.prof .pt{font:10px system-ui,sans-serif;fill:#5a4a37}
+.searchwrap{position:relative;margin-top:6px}
+#searchBox{width:100%;font:13px system-ui,sans-serif;padding:6px 9px;border:1px solid #b9a77f;border-radius:6px;background:#fff}
+#searchRes{display:none;position:absolute;left:0;right:0;top:100%;z-index:30;max-height:340px;overflow:auto;background:#fffaf0;border:1px solid #b9a77f;border-radius:0 0 7px 7px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+#searchRes .sr{padding:6px 9px;border-bottom:1px solid #eee2c8;cursor:pointer;font:12.5px system-ui,sans-serif;line-height:1.3}
+#searchRes .sr:hover{background:#fff1c4}
+#searchRes .sr b{display:block;font:bold 13px Georgia,serif}
+#searchRes .sr span{color:#6b5a45}
+#searchRes .none{color:#7a6a55;cursor:default}
+.cc-names{margin-top:4px;font-size:13px;line-height:1.5;color:#3b2f22}
+.cc-names .gk{font-family:"Times New Roman","Gentium Plus","Palatino Linotype",serif;font-size:15px}
+.cc-names .he{font-family:"SBL Hebrew","Times New Roman","Arial Hebrew",serif;font-size:16px}
+.cc-names .src{font:11px system-ui,sans-serif;color:#8a7a62}
+#tip .cc-names{font-size:12px}
+/* small banner shown at once; the app removes it as soon as it starts. If it stays, the file is only being previewed
+   (text-message attachments, some file previews), and it says how to open the map. It never covers the map. */
+#bootmsg{position:fixed;left:8px;right:8px;top:8px;z-index:100;background:#fffaf0;border:2px solid #7d5a2e;border-radius:10px;padding:10px 14px;font:15px/1.45 Georgia,serif;color:#2b2118;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+#bootmsg p{margin:6px 0}
+#errbox{display:none;position:fixed;left:8px;right:8px;top:8px;z-index:200;background:#fdecea;border:2px solid #c0392b;border-radius:8px;padding:8px 32px 8px 10px;font:12px system-ui,sans-serif;color:#5a1d14;max-height:40vh;overflow:auto}
+#errbox pre{white-space:pre-wrap;margin:4px 0 0;font:11px monospace}
+#errclose{position:absolute;right:6px;top:4px;border:none;background:none;font-size:20px;cursor:pointer;color:#5a1d14}
+#terrainStatus{font:12px system-ui,sans-serif;color:#4a3b2a;margin:4px 0}
+#z3d.on{background:#2b2118;color:#fff}
+#playBtn.on{background:#2b2118;color:#fff;border-color:#2b2118}
+.roadlab{font:italic 10.5px Georgia,serif;fill:#5e4321;paint-order:stroke;stroke:#fbf6e6;stroke-width:3px;stroke-linejoin:round;pointer-events:none;letter-spacing:.03em}
+.cc-note,.cc-pnote{margin-top:4px;font-size:12px;color:#6b5a45;font-style:italic;line-height:1.35}
+.cc-pnote::before{content:"\2316  "}
+#list{flex:1;overflow:auto;min-height:0;position:relative}
+.chap{position:sticky;top:0;background:#ece0c3;font:bold 11px system-ui,sans-serif;letter-spacing:.09em;text-transform:uppercase;padding:4px 12px;color:#6b5a45;border-bottom:1px solid var(--line);z-index:1}
+.chap.other{background:#eadcf0;color:#5b2d78}
+.chap.per{background:#3f3224;color:#f8f0dc;font-size:11.5px}
+.chap.per span{float:right;font-weight:500;letter-spacing:.03em;text-transform:none;opacity:.85}
+.yr{float:right;font:500 11px system-ui,sans-serif;color:#6b5a45;margin-left:8px;padding-top:2px}
+.cc-date{font:13px system-ui,sans-serif;color:#4a3b2a;margin-top:3px}
+#caption .capyr{font:12px system-ui,sans-serif;color:#6b5a45}
+.step{display:flex;gap:9px;padding:7px 12px;border-bottom:1px solid #ebe0c8;cursor:pointer}
+.step:hover{background:#fbf5e6}
+.step.past .num{opacity:.7}
+.step.cur{background:var(--hl);box-shadow:inset 4px 0 0 #2b2118}
+.step.flash{background:#efe0f7}
+.num{flex:none;min-width:28px;height:22px;padding:0 5px;border-radius:11px;color:#fff;font:bold 11px system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;text-shadow:0 0 2px rgba(0,0,0,.5)}
+.body{min-width:0}
+.place{font-weight:bold;font-size:14px}
+.msflag{color:#9b3a1f;cursor:help}
+.refs{margin-top:2px}
+.ref{display:inline-block;font:600 11.5px system-ui,sans-serif;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 4px;margin:2px 3px 0 0;background:#fff;white-space:nowrap}
+.ref.main{background:var(--c);color:#fff}
+.ref.par{font-weight:500;border-style:dashed}
+.ref.ot{border-style:dotted}
+.desc{font-size:13px;line-height:1.35;margin-top:2px;color:#3a2e22}
+footer{border-top:1px solid var(--line);padding:6px 12px;font:12px system-ui,sans-serif;color:#5a4a37;background:#f3e9d2;max-height:40%;overflow:auto}
+footer details{margin:2px 0}
+footer summary{cursor:pointer;font-weight:600}
+footer p,footer li{line-height:1.4;margin:4px 0}
+#colors{display:flex;flex-wrap:wrap;gap:6px 12px;margin:6px 0}
+#colors label{display:inline-flex;align-items:center;gap:4px}
+#colors input{width:32px;height:22px;padding:0;border:1px solid #9c8a68;background:none}
+kbd{font:11px system-ui;border:1px solid #b9a77f;border-radius:3px;padding:0 3px;background:#fff}
+@media (max-width:860px){
+  #app{flex-direction:column}
+  #mapwrap{flex:none;height:52vh}
+  #panel{width:100%;max-width:none;flex:1;border-left:none;border-top:1px solid var(--line)}
+  #caption{display:none}
+}
+/* the visible screen height (phones: excludes the browser's address bar and toolbar) */
+#app{height:100vh;height:100dvh}
+
+/* ===================== MOBILE LAYOUT (toggle on the map) ===================== */
+#mcard,#zmenu,.msheet{display:none}
+body.mobile #app{flex-direction:column}
+body.mobile #mapwrap{flex:1;min-height:0;height:auto}
+body.mobile #panel{width:100%;max-width:none;flex:none;border-left:none;border-top:1px solid var(--line);box-shadow:0 -4px 14px rgba(0,0,0,.15);padding-bottom:env(safe-area-inset-bottom)}
+body.mobile #panel>header,body.mobile #panel>.controls,body.mobile #panel>footer,body.mobile #current,body.mobile #list,body.mobile #caption{display:none}
+body.mobile #mcard{display:block;padding:0 12px 8px}
+body.mobile.mexp #panel{height:70%}
+body.mobile.mexp #current{display:block;max-height:45%}
+body.mobile.mexp #list{display:block}
+#mhandle{display:flex;justify-content:center;padding:7px 0 5px;cursor:pointer;touch-action:none}
+#mhandle span{width:44px;height:5px;border-radius:3px;background:#c9b896}
+#minfo{cursor:pointer}
+.mline1{display:flex;align-items:center;gap:8px}
+.mline1 b{font-size:17px;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mdate{font:12px system-ui,sans-serif;color:#6b5a45;white-space:nowrap}
+.mdesc{font-size:14px;line-height:1.35;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mrow{display:flex;gap:6px;align-items:center;margin-top:7px}
+.mrow select,.mrow button{font:15px system-ui,sans-serif;height:40px;border:1px solid #b9a77f;border-radius:8px;background:#fffaf0;color:var(--ink);padding:0 8px}
+#mGospel{flex:1.2;min-width:0}
+#mChapSlot{flex:1;min-width:0;display:flex}
+#mChapSlot select{flex:1;min-width:0}
+#mSearch,#mOpts{width:44px;flex:none;font-size:18px}
+.mnav button{flex:1;height:44px;font-weight:600}
+.mnav button:disabled{opacity:.4}
+#mPlay.on{background:#2b2118;color:#fff;border-color:#2b2118}
+.msheet.open{display:flex;position:fixed;inset:0;z-index:60;flex-direction:column;background:var(--paper)}
+.mshead{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);font-size:17px}
+.msclose{border:none;background:none;font-size:22px;cursor:pointer;width:44px;height:44px}
+.msbody{flex:1;overflow:auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.msbody .opts{font-size:15px;gap:10px 18px;margin-top:12px}
+.msbody .opts label{min-height:32px}
+.msbody #legend{margin:0 0 6px}
+.msbody footer{max-height:none;background:none;border:none;padding:12px 0 0;font-size:14px}
+.mverse{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.mverse input{flex:1;min-width:140px;font:16px system-ui,sans-serif;padding:8px;border:1px solid #b9a77f;border-radius:6px}
+.mverse button,.mverse select{font:15px system-ui,sans-serif;height:40px;padding:0 12px;border:1px solid #b9a77f;border-radius:6px;background:#fffaf0}
+#sSearchBody #searchBox{font-size:16px;padding:10px}
+#sSearchBody #searchRes{position:static;max-height:none;box-shadow:none;border-radius:6px}
+/* map: small icon buttons */
+body.mobile .mapbtns{top:40px;left:6px;gap:6px}
+body.mobile .mapbtns .row{flex-direction:column;gap:6px}
+body.mobile .mapbtns button{width:40px;height:40px;min-width:0;padding:0;font-size:0;text-align:center;border-radius:9px;background:rgba(255,250,238,.92)}
+body.mobile .mapbtns button::before{content:attr(data-ic);font-size:18px;line-height:40px}
+body.mobile #zmenu{display:block}
+body.mobile .mapbtns .pl{display:none}
+body.mobile .mapbtns.open .pl{display:block;width:auto;padding:0 12px;font-size:14px;text-align:left}
+body.mobile .mapbtns.open .pl::before{content:none}
+body.mobile #zlayout::before{font-size:17px}
+#zlayout.on,#zmenu.on{background:#2b2118!important;color:#fff}
+/* thin timeline */
+body.mobile #timeline{top:4px;left:4px;right:4px;padding:0;border-radius:6px}
+body.mobile #tlhead{display:none}
+body.mobile #tlsvg{height:30px}
+body.mobile #north{top:42px;right:8px;width:24px}
+body.mobile #scale{left:52px;bottom:6px;font-size:11px;padding:2px 5px}
+/* quieter map: lighter region shading */
+body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-opacity:.06;stroke-opacity:.35}
+</style>
+</head>
+<body>
+<div id="bootmsg">
+  <b>Footsteps of Jesus — loading the map…</b>
+  <p>If this note stays and no map appears, either this app is only <b>previewing</b> the file, or the file was <b>cut short</b> when it was sent by text message (MMS). Get it by email, AirDrop or a cloud link, then open it in a browser:</p>
+  <p><b>Android:</b> Files app → touch and hold the file → <b>Open with → Chrome</b>. <b>iPhone:</b> save it to Files, then open it from an app that runs web pages.</p>
+</div>
+<noscript><div style="padding:16px;font:16px Georgia,serif">This map needs JavaScript. Open the file in Chrome, Safari, Edge or Firefox.</div></noscript>
+<div id="errbox"><button id="errclose" onclick="this.parentNode.style.display='none'">×</button><b>Something went wrong — please send a screenshot of this:</b><pre id="errtext"></pre></div>
+<div id="app">
+  <div id="mapwrap">
+    <canvas id="glmap"></canvas>
+    <svg id="map" xmlns="http://www.w3.org/2000/svg">
+      <g id="geo"></g>
+      <g id="geoT"></g>
+      <g id="lyrRegion"></g>
+      <g id="lyrRoute"></g>
+      <g id="lyrMark"></g>
+      <g id="lyrLabel"></g>
+    </svg>
+    <div class="mapbtns">
+      <div class="row"><button id="zin" title="Zoom in" data-ic="+">+</button><button id="zout" title="Zoom out" data-ic="&minus;">&minus;</button></div>
+      <button id="zcur" title="Center on the current step" data-ic="&#9678;">&#9678; Current</button>
+      <button id="zmenu" title="Places: whole route, Holy Land, Galilee, Jerusalem" data-ic="&#9776;">&#9776; Places</button>
+      <button id="zfit" class="pl" title="Show the whole route" data-ic="&#8596;">&#8596; Whole route</button>
+      <button id="zpal" class="pl" title="Show the land of Israel">Holy Land</button>
+      <button id="zgal" class="pl" title="Zoom to the Sea of Galilee">Galilee</button>
+      <button id="zjer" class="pl" title="Zoom to Jerusalem">Jerusalem</button>
+      <button id="z3d" title="Tilt the map to see the landscape in 3D" data-ic="⛰" style="display:none">⛰ 3D view</button>
+      <button id="zlayout" title="Switch between the phone layout and the desktop layout" data-ic="&#128187;">&#128241; Mobile view</button>
+    </div>
+    <div id="timeline"><div id="tlhead"><span class="tlttl">Timeline</span><span id="tlnow"></span></div><svg id="tlsvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+    <svg id="north" viewBox="0 0 40 52"><path d="M20 2 L30 32 L20 26 L10 32 Z" fill="#3b2f22"/><path d="M20 2 L20 26 L10 32 Z" fill="#8a7454"/><text x="20" y="48" text-anchor="middle" font-family="Georgia" font-size="14" font-weight="bold" fill="#3b2f22">N</text></svg>
+    <div id="scale"></div>
+    <div id="caption"></div>
+    <div id="tip"></div>
+  </div>
+  <div id="panel">
+    <!-- mobile: compact passage card (swipe up for the full list) -->
+    <div id="mcard">
+      <div id="mhandle" title="Swipe up (or tap) for the full list"><span></span></div>
+      <div id="minfo"></div>
+      <div class="mrow">
+        <select id="mGospel" title="Gospel"><option value="mt">Matthew</option><option value="mk">Mark</option><option value="lk">Luke</option><option value="jn">John</option><option value="all">All Gospels</option></select>
+        <span id="mChapSlot"></span>
+        <button id="mSearch" title="Search">&#128269;</button>
+        <button id="mOpts" title="Options">&#9881;</button>
+      </div>
+      <div class="mrow mnav">
+        <button id="mPrev">&#9664; Prev</button><button id="mPlay">&#9654; Play</button><button id="mNext">Next &#9654;</button>
+      </div>
+    </div>
+    <header>
+      <h1>Footsteps of Jesus</h1>
+      <div class="sub">Follow where Jesus was, passage by passage</div>
+      <div id="legend"></div>
+      <div class="searchwrap"><input id="searchBox" type="search" autocomplete="off" placeholder="Search a place, event or verse — e.g. Lazarus, storm, Bethany, John 11"><div id="searchRes"></div></div>
+    </header>
+    <div class="controls">
+      <div id="modeSeg">
+        <button data-mode="mt">Matthew</button><button data-mode="mk">Mark</button><button data-mode="lk">Luke</button><button data-mode="jn">John</button><button data-mode="all">All Gospels</button>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="optOther"><span class="sw swOther"></span>Other references</label>
+        <label id="parWrap"><input type="checkbox" id="optPar">Show parallel passages</label>
+        <label><input type="checkbox" id="optFollow">Map follows along</label>
+        <label title="Show only the move from the previous stop; every other line fades to 20%"><input type="checkbox" id="optLeg">Current leg only</label>
+        <label><input type="checkbox" id="optSoFar">Route so far only</label>
+        <label title="Draw each move along the ancient roads (best guess) instead of a straight line"><input type="checkbox" id="optRoads">Follow ancient roads</label>
+        <label><input type="checkbox" id="optShowRoads">Show road network</label>
+        <label id="ovWrap"><input type="checkbox" id="optOverlay">Draw each gospel's own route</label>
+      </div>
+      <div class="nav">
+        <button id="prev" title="Previous (Left arrow)">&#9664; Prev</button>
+        <span id="stepCount"></span>
+        <button id="next" title="Next (Right arrow)">Next &#9654;</button>
+        <button id="playBtn" title="Walk the journey step by step (Space)">&#9654; Play</button>
+        <select id="playSpeed" title="Playback speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+        <select id="chapSel" title="Jump to chapter"></select>
+        <input id="verseBox" type="text" autocomplete="off"><button id="goBtn" title="Go to verse">Go</button>
+      </div>
+    </div>
+    <div id="current"></div>
+    <div id="list"></div>
+    <footer>
+      <details>
+        <summary>How to read this map</summary>
+        <ul>
+          <li><b>Pick a gospel</b> to follow its own narrative order, or <b>All Gospels</b> for one combined route in chronological order, grouped into periods.</li>
+          <li>The <b>timeline</b> across the top shows the approximate year; click it to jump.</li>
+          <li><b>Play</b> (or <kbd>Space</kbd>) walks the journey: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day; boats about 5&nbsp;km/h) and a height profile &mdash; hover or touch it to see that spot on the map.</li>
+          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>6:45</i> or <i>John 11:1</i>).</li>
+          <li><b>Strong line</b> = already traveled; <b>faint line</b> = still ahead; thick segment = the move into the current stop. Arrows show direction. Lines with a <b>light-blue edge</b> are boat crossings.</li>
+          <li><b>Dashed circles</b> are general areas (the text names a region, not a town). "(trad.)" marks traditional identifications.</li>
+          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dashed</b> = parallel in another gospel; <b>dotted</b> = other Scripture.</li>
+          <li>Lines follow the most likely ancient road between stops (see &ldquo;Ancient roads&rdquo;); light-blue-edged lines on the lake are boat crossings. The current card shows the probable route and distance.</li>
+          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
+          <li><span style="color:#9b3a1f">&dagger;</span> marks passages missing from the earliest manuscripts (Mark 16:9-20; John 7:53&ndash;8:11).</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Terrain</summary>
+        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): about 30&nbsp;m detail around the Sea of Galilee, 10&nbsp;m at Kursi, 13&nbsp;m in Jerusalem, 45&nbsp;m within a few km of every other stop, and coarser elsewhere.</p>
+        <div id="terrainStatus"></div>
+        <label><input type="checkbox" id="optLite"> Simple terrain (faster, for older or slower phones)</label><br>
+        <label>Relief strength <input type="range" id="optRelief" min="0.5" max="2.5" step="0.1"></label><br>
+        <label>3D tilt angle <input type="range" id="optTilt" min="25" max="70" step="1"></label> <span style="color:#8a7a62">(use the ⛰ 3D button on the map; heights are exaggerated so hills read clearly)</span><br>
+        <label><input type="checkbox" id="optTexture"> Fine ground texture when zoomed past the data (synthetic, for readability)</label>
+      </details>
+      <details>
+        <summary>Ancient roads</summary>
+        <p>Each move follows the shortest way along the roads known to have been used in the period (brown lines; thin faint lines = minor paths). Moves the text says were by boat cross the Sea of Galilee as lines with a light-blue edge. The text is respected where it names a way — e.g. through Samaria (John 4:4), beyond the Jordan (Mark 10:1), through Sidon and the Decapolis (Mark 7:31). These are best guesses: most Roman roads were paved after AD 70 but followed older routes.</p>
+        <p>Sources: Josephus, <i>Antiquities</i> 20.118 and <i>Life</i> 269 (Galileans went through Samaria to the festivals, about 3 days); Biblical Archaeology Society, &ldquo;3 Pilgrimage Paths from Galilee to Jerusalem&rdquo;; BibleWalks survey of Roman roads and milestones; Nazareth Village, &ldquo;First Century Travel&rdquo;.</p>
+        <ul id="roadList"></ul>
+      </details>
+      <details>
+        <summary>Dates</summary>
+        <p>Years are approximate. The default reckoning places the birth about 5 BC (before Herod died in 4 BC), the ministry about AD 27&ndash;30 and the crucifixion in AD 30. Many scholars prefer AD 33 for the crucifixion &mdash; switch here to shift the ministry dates.</p>
+        <label><input type="radio" name="chron" value="30"> Crucifixion AD 30</label> &nbsp; <label><input type="radio" name="chron" value="33"> Crucifixion AD 33</label>
+      </details>
+      <details>
+        <summary>Colors</summary>
+        <div id="colors">
+          <label><input type="color" data-src="mt">Matthew</label>
+          <label><input type="color" data-src="mk">Mark</label>
+          <label><input type="color" data-src="lk">Luke</label>
+          <label><input type="color" data-src="jn">John</label>
+          <label><input type="color" data-src="ot">Other</label>
+          <button id="resetColors">Reset</button>
+        </div>
+      </details>
+      <details>
+        <summary>About the data</summary>
+        <p>Every location-bearing passage of Matthew, Mark, Luke and John is listed in that gospel's order. "Other references" are Old Testament prophecies the gospels tie to those places, and New Testament passages outside the gospels where Jesus is placed somewhere (Acts, 1 Corinthians, Hebrews, 2 Peter, Revelation).</p>
+        <p>Machine-checked against the original languages: every verse of the Greek New Testament (SBLGNT, 7,927 verses) was scanned for place names and settings and compared with the map, and every Old Testament reference was verified in the Hebrew/Aramaic text (Westminster Leningrad Codex). Where Hebrew verse numbers differ from English Bibles, both are shown, e.g. "Micah 5:2 (Heb. 5:1)". With "Other references" on, All Gospels also includes the Old Testament passages the New Testament ties to Christ (before the Gospels) and his appearances in Acts&ndash;Revelation (after).</p>
+        <p>The combined order follows a conventional harmony of the gospels; scholars differ on the order of some events. The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles); ancient borders, roads and many sites are approximate. Works fully offline &mdash; no internet needed.</p>
+      </details>
+    </footer>
+  </div>
+</div>
+<!-- mobile: full-screen sheets for search and options -->
+<div id="sSearch" class="msheet"><div class="mshead"><b>Search</b><button class="msclose" title="Close">&#10005;</button></div><div class="msbody" id="sSearchBody"></div></div>
+<div id="sOpts" class="msheet"><div class="mshead"><b>Options</b><button class="msclose" title="Close">&#10005;</button></div><div class="msbody" id="sOptsBody"><div id="mVerseRow" class="mverse"></div></div></div>
+<script>
+/*__TERRAIN__*/
+/*__DEM__*/
+</script>
+<script>
+/*__DATA__*/
+</script>
+<script>
+/*__APP__*/
+</script>
+<!--__PWA_SW__-->
+<script>window.__complete=true;</script>
+</body>
+</html>
