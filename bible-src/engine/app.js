@@ -1,23 +1,30 @@
 (function(){
 'use strict';
 /* ---------------- constants ---------------- */
-const GOS = ['mt','mk','lk','jn'];
-const SRC_ORDER = ['mt','mk','lk','jn','ot'];
-const SRC_NAME = {mt:'Matthew',mk:'Mark',lk:'Luke',jn:'John',ot:'Other references',all:'All Gospels'};
-const SRC_ABBR = {mt:'Matt',mk:'Mark',lk:'Luke',jn:'John',ot:''};
-const CHAPTERS = {mt:28,mk:16,lk:24,jn:21};
-const DEFAULT_COLORS = {mt:'#1f5fa8',mk:'#c0392b',lk:'#2e7d32',jn:'#c98a00',ot:'#7b3fa0'};
+/* Everything that differs between maps (Jesus, Moses, Paul ...) comes from MAP (the map's map.json)
+   and the map's data.js. TRACKS holds each source's own list of passages (for Jesus: the four gospels). */
+const GOS = MAP.sources.map(s=>s.id);
+const SRC_ORDER = GOS.concat('ot');
+const SRC_NAME = {ot:MAP.otherName, all:MAP.allName}; MAP.sources.forEach(s=>SRC_NAME[s.id]=s.name);
+const SRC_ABBR = {ot:''}; MAP.sources.forEach(s=>SRC_ABBR[s.id]=s.abbr);
+const CHAPTERS = {}; MAP.sources.forEach(s=>CHAPTERS[s.id]=s.chapters);
+const DEFAULT_COLORS = {ot:MAP.otherColor}; MAP.sources.forEach(s=>DEFAULT_COLORS[s.id]=s.color);
+const BOOK_RE = MAP.sources.map(s=>s.match).join('|');               // book names typed in search / go to verse
+const srcOfBook = b => { b=b.toLowerCase(); const s=MAP.sources.find(s=>new RegExp('^(?:'+s.match+')$','i').test(b)); return s?s.id:null; };
+const VIEWS = {}; MAP.views.forEach(v=>VIEWS[v.id]=v.box);
+const HOME = VIEWS[MAP.home] || MAP.bounds;
 const NEUTRAL = '#5b4632';
-const BOUNDS = {s:28.6,n:35.0,w:28.5,e:37.6};
-const PALESTINE = {s:31.05,n:33.62,w:34.45,e:36.25};
+const BOUNDS = MAP.bounds;
 const K_MIN = 60, K_MAX = 160000;
-const COSL = Math.cos(32*Math.PI/180);
+const LAT0 = MAP.center[0], LON0 = MAP.center[1];
+const COSL = Math.cos(LAT0*Math.PI/180);
+const GLAT0 = LAT0.toFixed(4), GLON0 = LON0.toFixed(4);   // map center written into the shaders
 
 /* ---------------- helpers ---------------- */
 const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f1 = n => n.toFixed(1);
-function proj(lat,lon){ return [(lon-35)*COSL, 32-lat]; }
+function proj(lat,lon){ return [(lon-LON0)*COSL, LAT0-lat]; }
 function parseRef(r){
   const m = String(r).match(/^(\d+):(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?$/);
   if(!m) return null;
@@ -27,7 +34,7 @@ function parseRef(r){
 const HIDX = {}; H.forEach((h,i)=>{ h.i=i; HIDX[h.id]=h; });
 /* data sanity check (console only) */
 (function validate(){
-  for(const s of GOS) GOSPELS[s].forEach(e=>{
+  for(const s of GOS) TRACKS[s].forEach(e=>{
     const h=HIDX[e[1]]; if(!h){ console.warn('Unknown harmony id',s,e); return; }
     const p=(e[2]&&e[2].p)||h.p; if(!PLACES[p]) console.warn('Unknown place',s,e);
     if(!parseRef(e[0])) console.warn('Bad ref',s,e);
@@ -55,14 +62,16 @@ function periodOf(hid){ const i=HIDX[hid].i; let t=PERIODS[0][1]; for(const [id,
 
 /* ---------------- state ---------------- */
 let COLORS = Object.assign({}, DEFAULT_COLORS);
-const state = {mode:'mk', idx:{mt:0,mk:0,lk:0,jn:0,all:0}, showOther:true, showPar:true, follow:true, soFar:false, overlay:false, chron:'30', roads:true, showRoads:true};
+const IDX0 = ()=>{ const o={all:0}; GOS.forEach(g=>o[g]=0); return o; };
+const KEY = MAP.storageKey || MAP.id;   // saved settings are kept per map
+const state = {mode:MAP.defaultMode, idx:IDX0(), showOther:true, showPar:true, follow:true, soFar:false, overlay:false, chron:'30', roads:true, showRoads:true};
 try{
-  const s = JSON.parse(localStorage.getItem('jf_state')||'null');
+  const s = JSON.parse(localStorage.getItem(KEY+'_state')||'null');
   if(s){ Object.assign(state, s); state.idx = Object.assign({mt:0,mk:0,lk:0,jn:0,all:0}, s.idx||{}); }
-  const c = JSON.parse(localStorage.getItem('jf_colors')||'null');
+  const c = JSON.parse(localStorage.getItem(KEY+'_colors')||'null');
   if(c) Object.assign(COLORS, c);
 }catch(e){}
-function save(){ try{ localStorage.setItem('jf_state', JSON.stringify(state)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY+'_state', JSON.stringify(state)); }catch(e){} }
 
 let steps = [], extras = [], placeInfo = new Map();
 const single = () => state.mode !== 'all';
@@ -74,12 +83,12 @@ function buildSteps(){
   steps = []; extras = [];
   const mode = state.mode;
   if(mode !== 'all'){
-    const list = GOSPELS[mode];
+    const list = TRACKS[mode];
     const used = new Set(list.map(e=>e[1]));
     list.forEach(e=>{
       const ref=e[0], hid=e[1], o=e[2]||{}, h=HIDX[hid];
       const refs=[{src:mode, ref, main:true}];
-      if(state.showPar) for(const s of GOS){ if(s===mode) continue; GOSPELS[s].forEach(x=>{ if(x[1]===hid) refs.push({src:s, ref:x[0], par:true}); }); }
+      if(state.showPar) for(const s of GOS){ if(s===mode) continue; TRACKS[s].forEach(x=>{ if(x[1]===hid) refs.push({src:s, ref:x[0], par:true}); }); }
       if(state.showOther) OTHER.forEach(x=>{ if(x[1]===hid) refs.push({src:'ot', ref:x[0], d:x[2]}); });
       steps.push({place:o.p||h.p, title:o.d||h.t, note:h.n, ms:o.ms, refs, hid, mentions:h.m||[], r:parseRef(ref), date:dateOf(hid)});
     });
@@ -94,7 +103,7 @@ function buildSteps(){
   } else {
     H.forEach(h=>{
       const refs=[]; let ms=null;
-      for(const s of GOS) GOSPELS[s].forEach(x=>{ if(x[1]===h.id){ refs.push({src:s, ref:x[0], main:true}); if(x[2]&&x[2].ms) ms=x[2].ms; } });
+      for(const s of GOS) TRACKS[s].forEach(x=>{ if(x[1]===h.id){ refs.push({src:s, ref:x[0], main:true}); if(x[2]&&x[2].ms) ms=x[2].ms; } });
       if(state.showOther) OTHER.forEach(x=>{ if(x[1]===h.id) refs.push({src:'ot', ref:x[0], d:x[2]}); });
       if(!refs.length) return;
       steps.push({place:h.p, title:h.t, note:h.n, ms, refs, hid:h.id, mentions:h.m||[], date:dateOf(h.id), period:periodOf(h.id), hi:h.i});
@@ -197,7 +206,7 @@ function renderCurrent(){
   if(mv){
     const from=PLACES[mv.a][0], km=Math.round(mv.leg.km), mi=Math.round(mv.leg.km*0.621);
     const how = mv.leg.walk ? mv.leg.roads[0]
-      : mv.leg.boat ? 'By boat across the Sea of Galilee'
+      : mv.leg.boat ? MAP.lakeBoatText
       : mv.leg.roads.length ? mv.leg.roads.join(' → ')
       : !state.roads ? 'straight line'
       : mv.leg.km < 3 ? 'a short walk' : 'direct (no recorded road)';
@@ -251,7 +260,7 @@ function searchItems(q){
   const Q=fold(q.trim()); if(Q.length<2) return [];
   const out=[];
   // a verse reference first
-  if(/^(?:(matthew|matt|mt|mark|mk|mar|luke|lk|luk|john|jn|joh)\.?\s*)?\d+(?:\s*[:.]\s*\d+)?$/i.test(q.trim()))
+  if(new RegExp('^(?:('+BOOK_RE+')\\.?\\s*)?\\d+(?:\\s*[:.]\\s*\\d+)?$','i').test(q.trim()))
     out.push({kind:'verse', label:`Go to ${q.trim()}`, sub:'verse', act:()=>gotoVerse(q)});
   const nm=id=>{ const p=PLACES[id], n=NAMES[id]; return fold(p[0]+' '+(n?n.join(' '):'')); };
   steps.forEach((s,i)=>{
@@ -266,12 +275,12 @@ function searchItems(q){
   const have=new Set(steps.map(s=>s.hid).concat(extras.map(s=>s.hid)));
   H.forEach(h=>{
     if(have.has(h.id)) return;
-    const refs=[]; for(const g of GOS) GOSPELS[g].forEach(x=>{ if(x[1]===h.id) refs.push(SRC_ABBR[g]+' '+x[0]); });
+    const refs=[]; for(const g of GOS) TRACKS[g].forEach(x=>{ if(x[1]===h.id) refs.push(SRC_ABBR[g]+' '+x[0]); });
     OTHER.forEach(x=>{ if(x[1]===h.id) refs.push(x[0]); });
     if(!refs.length) return;
     if(!(fold(h.t+' '+refs.join(' '))+' '+nm(h.p)).includes(Q)) return;
-    out.push({kind:'other', score:3, label:`↪ ${PLACES[h.p][0]}`, sub:`${refs.slice(0,3).join('; ')} — ${h.t} (opens All Gospels)`,
-      act:()=>{ if(!state.showOther && !refs.some(r=>/^(Matt|Mark|Luke|John) /.test(r))){ state.showOther=true; }
+    out.push({kind:'other', score:3, label:`↪ ${PLACES[h.p][0]}`, sub:`${refs.slice(0,3).join('; ')} — ${h.t} (opens ${MAP.allName})`,
+      act:()=>{ if(!state.showOther && !refs.some(r=>GOS.some(g=>r.startsWith(SRC_ABBR[g]+' ')))){ state.showOther=true; }
         setMode('all'); const j=steps.findIndex(s=>s.hid===h.id); if(j>=0) setStep(j); }});
   });
   for(const id in PLACES){ const p=PLACES[id]; if(p[3]==='off') continue; if(!nm(id).includes(Q)) continue;
@@ -295,36 +304,37 @@ function isMobile(){ return state.layout==='mobile'; }
 
 /* ---------------- timeline ---------------- */
 let tlScale=null;
+function defaultTimeline(minY,maxY){
+  const a=minY-0.5, b=maxY+0.5, span=b-a;
+  const stepY=[1,2,5,10,20,25,50,100,200,250,500,1000].find(s=>span/s<=8)||1000;
+  // calendar years: AD n sits at n, n BC at 1-n (there is no year 0)
+  const cal=y=>y>=1?y:y-1, ticks=[];
+  for(let c=Math.ceil(cal(a)/stepY)*stepY; c<=cal(b); c+=stepY){ if(c===0) continue; ticks.push([c>0?c:c+1, c>0?'AD '+c:(-c)+' BC']); }
+  return {segs:[{a,b,f:1,name:''}], ticks};
+}
 function timelineScale(){
   const sh = state.chron==='33' ? 3 : 0;
   const ys = steps.map(s=>s.date.y).concat(extras.map(s=>s.date.y));
   const maxY = Math.max(...ys), minY = Math.min(...ys);
-  const segs=[];
-  if(minY < -10) segs.push({a:-2310,b:-5,f:.16,name:'Old Testament'});
-  segs.push({a:-5,b:9,f:.11,name:'Birth & childhood'},{a:9,b:26.6+sh,f:.04,name:''},{a:26.6+sh,b:30.45+sh,f:.57,name:'Public ministry'});
-  if(maxY>30.5+sh) segs.push({a:30.45+sh,b:97,f:.12,name:'Acts – Revelation'});
+  // a map's data.js may lay out its own periods (TIMELINE); otherwise one even scale with round-number years
+  const {segs,ticks} = typeof TIMELINE==='function' ? TIMELINE(minY,maxY,sh) : defaultTimeline(minY,maxY);
   const tot=segs.reduce((t,s)=>t+s.f,0); let acc=0;
   segs.forEach(s=>{ s.x0=acc/tot; acc+=s.f; s.x1=acc/tot; });
-  return {segs, sh, X(y){ for(const s of segs){ if(y<=s.b) return s.x0+(s.x1-s.x0)*Math.max(0,(y-s.a)/(s.b-s.a)); } return 1; }};
+  return {segs, ticks, sh, X(y){ for(const s of segs){ if(y<=s.b) return s.x0+(s.x1-s.x0)*Math.max(0,(y-s.a)/(s.b-s.a)); } return 1; }};
 }
 function renderTimeline(){
   const box=$('timeline'); const svgT=$('tlsvg');
   const w=box.clientWidth-16; if(w<60 || !steps.length) return;
-  tlScale=timelineScale(); const {segs,sh}=tlScale; const X=y=>8+tlScale.X(y)*w;
+  tlScale=timelineScale(); const {segs,ticks}=tlScale; const X=y=>8+tlScale.X(y)*w;
   const c=cur(); const s=steps[c];
   // geometry: full timeline on desktop, a thin strip in mobile layout
   const M=isMobile(), BY=M?3:18, BH=M?7:9, CY=BY+BH/2, LY=M?24:41, VH=M?28:46;
   let o='';
   // period bands
   segs.forEach((g,i)=>{ const x0=8+g.x0*w, x1=8+g.x1*w;
-    o+=`<rect x="${f1(x0)}" y="${BY}" width="${f1(x1-x0)}" height="${BH}" fill="${g.name===''?'#e5dac2':g.name==='Old Testament'?'#e3d6ea':i%2?'#efe3c6':'#e8d9b6'}" rx="2"/>`;
+    o+=`<rect x="${f1(x0)}" y="${BY}" width="${f1(x1-x0)}" height="${BH}" fill="${g.name===''?'#e5dac2':g.ot?'#e3d6ea':i%2?'#efe3c6':'#e8d9b6'}" rx="2"/>`;
     if(!M && g.name && x1-x0>60) o+=`<text x="${f1((x0+x1)/2)}" y="14" class="tlp">${g.name}</text>`; });
   // ticks
-  const ticks=[];
-  if(segs[0].name==='Old Testament') ticks.push([BC(2000)-0.5,'2000 BC'],[BC(1000)-0.5,'1000 BC'],[BC(500)-0.5,'500 BC']);
-  ticks.push([-4,'5 BC'],[1,'AD 1'],[8,'AD 8']);
-  for(let y=27;y<=30;y++) ticks.push([y+sh,'AD '+(y+sh)]);
-  if(segs[segs.length-1].b===97) ticks.push([50,'AD 50'],[95,'AD 95']);
   let lastX=-99;
   ticks.forEach(([y,t])=>{ const x=X(y); if(x-lastX<(M?40:34)) return; lastX=x;
     const anchor = x<24?'start':x>w-10?'end':'middle';
@@ -403,11 +413,11 @@ function setMode(m){
 /* verse lookup */
 function gotoVerse(text){
   const t=text.trim(); if(!t) return;
-  const m=t.match(/^(?:(matthew|matt|mt|mark|mk|mar|luke|lk|luk|john|jn|joh)\.?\s*)?(\d+)(?:\s*[:.]\s*(\d+))?/i);
+  const m=t.match(new RegExp('^(?:('+BOOK_RE+')\\.?\\s*)?(\\d+)(?:\\s*[:.]\\s*(\\d+))?','i'));
   if(!m){ flashBox(); return; }
   let src=null;
-  if(m[1]){ const b=m[1].toLowerCase(); src = b.startsWith('mat')||b==='mt'?'mt': b.startsWith('mar')||b==='mk'?'mk': b.startsWith('lu')||b==='lk'?'lk':'jn'; }
-  if(!src) src = single()?state.mode:'mk';
+  if(m[1]) src = srcOfBook(m[1]);
+  if(!src) src = single()?state.mode:MAP.defaultMode;
   if(single() && src!==state.mode) setMode(src);
   const p=(+m[2])*1000 + (m[3]?+m[3]:1);
   let best=-1;
@@ -435,7 +445,7 @@ const view={cx:0, cy:0, k:300};
 function pd(arr, close){ return 'M'+arr.map(([la,lo])=>{ const [x,y]=proj(la,lo); return x.toFixed(5)+','+y.toFixed(5); }).join('L')+(close?'Z':''); }
 function buildGeo(){
   let g='<g id="raster">';
-  const [x1,y1]=proj(37,26), [x2,y2]=proj(27,40);
+  const [x1,y1]=proj(BOUNDS.n+2,BOUNDS.w-2.5), [x2,y2]=proj(BOUNDS.s-2,BOUNDS.e+2.5);
   g+=`<rect x="${x1}" y="${y1}" width="${x2-x1}" height="${y2-y1}" fill="#b4d1e3"/>`;
   if(typeof TERRAIN!=='undefined' && TERRAIN.length){
     // small pre-shaded picture: shown instantly, and used if the GPU terrain is unavailable
@@ -444,7 +454,7 @@ function buildGeo(){
   } else {
     g+=`<path d="${pd(GEO.sea,1)}" fill="#b4d1e3"/>`;
     GEO.desert.forEach(a=>g+=`<path d="${pd(a,1)}" fill="#e8d6a5"/>`);
-    g+=`<path d="${pd(GEO.galileeSea,1)}" fill="#a9cbe0"/><path d="${pd(GEO.deadSea,1)}" fill="#a9cbe0"/>`;
+    (GEO.lakes||[GEO.galileeSea,GEO.deadSea]).forEach(a=>{ if(a) g+=`<path d="${pd(a,1)}" fill="#a9cbe0"/>`; });
   }
   g+='</g>';
   g+=`<g class="regions">`;
@@ -452,9 +462,8 @@ function buildGeo(){
   g+=`</g>`;
   for(const k in GEO.rivers){ const w = k.startsWith('jordan')?2:(k==='nile'||k==='rosetta'||k==='damietta')?1.8:1.2;
     g+=`<path d="${pd(GEO.rivers[k],0)}" fill="none" stroke="#4f88b4" stroke-width="${w}" stroke-opacity=".85" stroke-linejoin="round" stroke-linecap="round"/>`; }
-  g+=`<path d="${pd(GEO.huleh,1)}" fill="#a6c9df" stroke="#4f88b4" stroke-width="1"/>`;
-  g+=`<g class="jw"><path d="${pd(GEO.jTemple,1)}" fill="#e3d1a1" stroke="#8a6d3b" stroke-width="1.5"/>`;
-  g+=`<path d="${pd(GEO.jWalls,1)}" fill="#8a6d3b" fill-opacity=".07" stroke="#7a5b2e" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+  if(GEO.huleh) g+=`<path d="${pd(GEO.huleh,1)}" fill="#a6c9df" stroke="#4f88b4" stroke-width="1"/>`;
+  if(GEO.jTemple) g+=`<g class="jw"><path d="${pd(GEO.jTemple,1)}" fill="#e3d1a1" stroke="#8a6d3b" stroke-width="1.5"/><path d="${pd(GEO.jWalls,1)}" fill="#8a6d3b" fill-opacity=".07" stroke="#7a5b2e" stroke-width="2.5" stroke-linejoin="round"/></g>`;
   geo.innerHTML=g;
 }
 function clampK(k){ return Math.max(K_MIN, Math.min(K_MAX, k)); }
@@ -706,7 +715,7 @@ out vec4 oc;
 void main(){
   vec2 fc=vec2(gl_FragCoord.x, uRes.y*uDPR-gl_FragCoord.y)/uDPR;
   vec2 wv=(fc-uRes*.5)/uView.z+uView.xy;
-  oc=shade(vec2(32.-wv.y, wv.x/uCos+35.), 1./(uView.z*uDPR));
+  oc=shade(vec2(${GLAT0}-wv.y, wv.x/uCos+${GLON0}), 1./(uView.z*uDPR));
 }`;
 // 3D: a grid draped over the terrain, seen by a perspective camera tilted toward the north
 const VS_MESH=`#version 300 es
@@ -715,7 +724,7 @@ ${GLSL_DECL}${GLSL_H}
 in vec2 g; out vec2 vll; out float vfar;
 void main(){
   vec2 w=mix(uBox.xy,uBox.zw,g);
-  vec2 ll=vec2(32.-w.y, w.x/uCos+35.);
+  vec2 ll=vec2(${GLAT0}-w.y, w.x/uCos+${GLON0});
   float st, wf, h=H(ll,st,wf);
   if(h<0.&&!inRift(ll)) h=0.;
   float dz=h*uZex/111320., dx=w.x-uView.x, dy=w.y-uView.y, c=cos(uTilt), s=sin(uTilt);
@@ -823,8 +832,7 @@ function useFallback(reason){
   TGL.cpuDone=true;
   setTimeout(()=>{
     try{
-      const pics=[cpuRelief({s:30.9,n:33.6,w:34.2,e:36.4},0.004), cpuRelief({s:32.66,n:32.96,w:35.46,e:35.73},0.0007),
-                  cpuRelief({s:31.74,n:31.82,w:35.17,e:35.30},0.00025)];
+      const pics=(MAP.relief||[{box:HOME,step:0.004}]).map(r=>cpuRelief(r.box,r.step));
       let g=''; pics.forEach(p=>{ const [ax,ay]=proj(p.n,p.w), [bx,by]=proj(p.s,p.e);
         g+=`<image href="${p.href}" x="${ax}" y="${ay}" width="${bx-ax}" height="${by-ay}" preserveAspectRatio="none"/>`; });
       $('raster').insertAdjacentHTML('beforeend',g); requestRender();
@@ -945,7 +953,7 @@ function polyKm(pts){ let t=0; for(let i=1;i<pts.length;i++) t+=kmDist(pts[i-1],
 /* path for one leg: along the roads (best guess), by boat, or straight */
 function getLeg(a,b,boat){
   const pa=PLACES[a], pb=PLACES[b], A=[pa[1],pa[2]], B=[pb[1],pb[2]];
-  if(boat) return {pts:[A,B], roads:['By boat across the Sea of Galilee'], boat:true, km:kmDist(A,B)};
+  if(boat) return {pts:[A,B], roads:[MAP.lakeBoatText], boat:true, km:kmDist(A,B)};
   if(!state.roads) return {pts:[A,B], roads:[], straight:true, km:kmDist(A,B)};
   const key=a+'>'+b; if(legCache.has(key)) return legCache.get(key);
   const d=kmDist(A,B); let res=null;
@@ -958,7 +966,7 @@ function getLeg(a,b,boat){
   if(!res) res={pts:[A,B], roads:[], straight:true, km:d};
   legCache.set(key,res); return res;
 }
-/* the move made at step i (null if Jesus stays in the same place) */
+/* the move made at step i (null if the traveler stays in the same place) */
 function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
   let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue; a=pl; break; }
@@ -1034,7 +1042,8 @@ function drawRoadLayer(){
 }
 
 /* follow current step */
-function nearJerusalem(p){ return Math.abs(p[1]-31.776)<0.03 && Math.abs(p[2]-35.24)<0.035; }
+// the map's crowded city (Jerusalem): sites inside it get a closer zoom and merge into one label when zoomed out
+function nearJerusalem(p){ const c=MAP.city; return !!c && Math.abs(p[1]-c.lat)<c.dlat && Math.abs(p[2]-c.lon)<c.dlon; }
 /* view that frames a list of [lat, lon] points (with a sensible minimum size) */
 function viewForPoints(ll){
   if(!ll || !ll.length) return null;
@@ -1080,10 +1089,10 @@ function arrowSVG(x,y,ang,color,op){
   return `<path d="M${p(s,0)}L${p(-s,-s*0.75)}L${p(-s*0.4,0)}L${p(-s,s*0.75)}Z" fill="${color}" opacity="${op}" stroke="#fffaf0" stroke-width=".8"/>`;
 }
 /* at low zoom, sites inside Jerusalem are too close together to label separately */
-function collapsed(id){ const p=PLACES[id]; return view.k<2500 && id!=='jerusalem' && (p[3]==='site'||p[3]==='mtn') && nearJerusalem(p); }
+function collapsed(id){ const p=PLACES[id]; return view.k<2500 && MAP.city && id!==MAP.city.id && (p[3]==='site'||p[3]==='mtn') && nearJerusalem(p); }
 /* the leg from the previous (different) stop into the current one */
 function currentLegSVG(color){
-  // the last move into the current place (stays visible while Jesus remains somewhere)
+  // the last move into the current place (stays visible while the traveler remains somewhere)
   const L=lastLegInto(cur()); if(!L) return '';
   const arr=polyScreen(L.leg.pts), d=pathD(arr);
   return `<path d="${d}" stroke="${L.leg.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${L.leg.boat?9:7.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
@@ -1105,7 +1114,7 @@ function draw(){
   if(!single() && state.overlay){
     GOS.forEach((src,gi)=>{
       const seq=[];
-      GOSPELS[src].forEach(e=>{ const pid=(e[2]&&e[2].p)||HIDX[e[1]].p; if(PLACES[pid][3]==='off') return; if(!seq.length || seq[seq.length-1].p!==pid) seq.push({p:pid,h:e[1]}); });
+      TRACKS[src].forEach(e=>{ const pid=(e[2]&&e[2].p)||HIDX[e[1]].p; if(PLACES[pid][3]==='off') return; if(!seq.length || seq[seq.length-1].p!==pid) seq.push({p:pid,h:e[1]}); });
       const off=(gi-1.5)*3.2; let d=''; const seen=new Set();
       for(let i=1;i<seq.length;i++){
         const a=seq[i-1].p, b=seq[i].p, boat=isBoatLeg(a,b,seq[i].h), key=a+'>'+b+(boat?'~':'');
@@ -1381,9 +1390,7 @@ $('list').addEventListener('click',e=>{
 $('zin').addEventListener('click',()=>zoomAt(W/2,Hh/2,1.7));
 $('zout').addEventListener('click',()=>zoomAt(W/2,Hh/2,1/1.7));
 $('zfit').addEventListener('click',fitRoute);
-$('zpal').addEventListener('click',()=>animateTo(fitView(PALESTINE,30)));
-$('zgal').addEventListener('click',()=>animateTo(fitView({s:32.62,n:33.0,w:35.25,e:35.78},30)));
-$('zjer').addEventListener('click',()=>animateTo(fitView({s:31.766,n:31.788,w:35.224,e:35.265},30)));
+document.querySelectorAll('.mapbtns .pl[data-view]').forEach(b=>b.addEventListener('click',()=>animateTo(fitView(VIEWS[b.dataset.view],30))));
 $('zcur').addEventListener('click',()=>followView(false));
 const update3dBtn=()=>{ $('z3d').classList.toggle('on',!!state.tilt); $('z3d').textContent=state.tilt?'⛰ 3D on':'⛰ 3D view'; };
 $('z3d').addEventListener('click',()=>{ state.tilt=!state.tilt; save(); update3dBtn(); requestRender(); });
@@ -1464,10 +1471,10 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='-'){ zoomAt(W/2,Hh/2,1/1.5); }
 });
 document.querySelectorAll('#colors input[type=color]').forEach(inp=>inp.addEventListener('input',()=>{
-  COLORS[inp.dataset.src]=inp.value; try{ localStorage.setItem('jf_colors',JSON.stringify(COLORS)); }catch(_){}
+  COLORS[inp.dataset.src]=inp.value; try{ localStorage.setItem(KEY+'_colors',JSON.stringify(COLORS)); }catch(_){}
   renderControls(); renderList(); renderCurrent(); markCurrentInList(false); requestRender();
 }));
-$('resetColors').addEventListener('click',()=>{ COLORS=Object.assign({},DEFAULT_COLORS); try{ localStorage.removeItem('jf_colors'); }catch(_){}
+$('resetColors').addEventListener('click',()=>{ COLORS=Object.assign({},DEFAULT_COLORS); try{ localStorage.removeItem(KEY+'_colors'); }catch(_){}
   renderControls(); renderList(); renderCurrent(); markCurrentInList(false); requestRender(); });
 $('tlsvg').addEventListener('click',timelineClick);
 // hovering / touching the height profile shows that spot on the map
@@ -1501,7 +1508,7 @@ $('optLite').addEventListener('change',e=>{ state.lite=e.target.checked; save();
 buildGeo();
 resize();
 initTerrainGL();
-Object.assign(view, fitView(PALESTINE,30));
+Object.assign(view, fitView(HOME,30));
 rebuild(false);
 if(state.follow) followView(true);
 markCurrentInList(true);

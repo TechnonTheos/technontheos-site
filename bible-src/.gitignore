@@ -1,2 +1,2 @@
 # build output (bible-src\build.ps1 rebuilds it)
-Footsteps-of-Jesus-Map.html
+out/

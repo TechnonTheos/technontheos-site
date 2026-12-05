@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Footsteps of Jesus — Gospel Map</title>
+<title>{{PAGE_TITLE}}</title>
 <!--__PWA_HEAD__-->
 <script>
 /* show any error on screen (helps when testing on a phone, where there is no console) */
@@ -71,6 +71,8 @@ html,body{margin:0;height:100%;font-family:Georgia,"Palatino Linotype","Book Ant
 #panel{width:420px;max-width:46vw;display:flex;flex-direction:column;background:var(--paper);border-left:1px solid var(--line);min-height:0}
 header{padding:10px 14px 6px;border-bottom:1px solid var(--line);background:linear-gradient(#f3e8cf,#f8f2e4)}
 header h1{margin:0;font-size:20px;letter-spacing:.02em}
+header h1 .home{display:inline-block;text-decoration:none;color:inherit;border:1px solid #c8b68f;border-radius:6px;padding:0 6px;margin-right:4px;font-size:17px;line-height:1.3;vertical-align:1px}
+header h1 .home:hover{background:#efe3c6}
 header .sub{font-size:12px;color:var(--muted)}
 #legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font:12px system-ui,sans-serif}
 .lg{display:inline-flex;align-items:center;gap:4px}
@@ -228,7 +230,7 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
 </head>
 <body>
 <div id="bootmsg">
-  <b>Footsteps of Jesus — loading the map…</b>
+  <b>{{TITLE}} — loading the map…</b>
   <p>If this note stays and no map appears, either this app is only <b>previewing</b> the file, or the file was <b>cut short</b> when it was sent by text message (MMS). Get it by email, AirDrop or a cloud link, then open it in a browser:</p>
   <p><b>Android:</b> Files app → touch and hold the file → <b>Open with → Chrome</b>. <b>iPhone:</b> save it to Files, then open it from an app that runs web pages.</p>
 </div>
@@ -248,11 +250,9 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
     <div class="mapbtns">
       <div class="row"><button id="zin" title="Zoom in" data-ic="+">+</button><button id="zout" title="Zoom out" data-ic="&minus;">&minus;</button></div>
       <button id="zcur" title="Center on the current step" data-ic="&#9678;">&#9678; Current</button>
-      <button id="zmenu" title="Places: whole route, Holy Land, Galilee, Jerusalem" data-ic="&#9776;">&#9776; Places</button>
+      <button id="zmenu" title="{{PLACES_TITLE}}" data-ic="&#9776;">&#9776; Places</button>
       <button id="zfit" class="pl" title="Show the whole route" data-ic="&#8596;">&#8596; Whole route</button>
-      <button id="zpal" class="pl" title="Show the land of Israel">Holy Land</button>
-      <button id="zgal" class="pl" title="Zoom to the Sea of Galilee">Galilee</button>
-      <button id="zjer" class="pl" title="Zoom to Jerusalem">Jerusalem</button>
+      {{VIEW_BUTTONS}}
       <button id="z3d" title="Tilt the map to see the landscape in 3D" data-ic="⛰" style="display:none">⛰ 3D view</button>
       <button id="zlayout" title="Switch between the phone layout and the desktop layout" data-ic="&#128187;">&#128241; Mobile view</button>
     </div>
@@ -268,7 +268,7 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
       <div id="mhandle" title="Swipe up (or tap) for the full list"><span></span></div>
       <div id="minfo"></div>
       <div class="mrow">
-        <select id="mGospel" title="Gospel"><option value="mt">Matthew</option><option value="mk">Mark</option><option value="lk">Luke</option><option value="jn">John</option><option value="all">All Gospels</option></select>
+        <select id="mGospel" title="{{SOURCE_KIND_CAP}}">{{MODE_OPTIONS}}</select>
         <span id="mChapSlot"></span>
         <button id="mSearch" title="Search">&#128269;</button>
         <button id="mOpts" title="Options">&#9881;</button>
@@ -278,14 +278,14 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
       </div>
     </div>
     <header>
-      <h1>Footsteps of Jesus</h1>
-      <div class="sub">Follow where Jesus was, passage by passage</div>
+      <h1>{{HOME_LINK}}{{TITLE}}</h1>
+      <div class="sub">{{SUBTITLE}}</div>
       <div id="legend"></div>
-      <div class="searchwrap"><input id="searchBox" type="search" autocomplete="off" placeholder="Search a place, event or verse — e.g. Lazarus, storm, Bethany, John 11"><div id="searchRes"></div></div>
+      <div class="searchwrap"><input id="searchBox" type="search" autocomplete="off" placeholder="{{SEARCH_HINT}}"><div id="searchRes"></div></div>
     </header>
     <div class="controls">
       <div id="modeSeg">
-        <button data-mode="mt">Matthew</button><button data-mode="mk">Mark</button><button data-mode="lk">Luke</button><button data-mode="jn">John</button><button data-mode="all">All Gospels</button>
+        {{MODE_BUTTONS}}
       </div>
       <div class="opts">
         <label><input type="checkbox" id="optOther"><span class="sw swOther"></span>Other references</label>
@@ -295,7 +295,7 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
         <label><input type="checkbox" id="optSoFar">Route so far only</label>
         <label title="Draw each move along the ancient roads (best guess) instead of a straight line"><input type="checkbox" id="optRoads">Follow ancient roads</label>
         <label><input type="checkbox" id="optShowRoads">Show road network</label>
-        <label id="ovWrap"><input type="checkbox" id="optOverlay">Draw each gospel's own route</label>
+        <label id="ovWrap"><input type="checkbox" id="optOverlay">Draw each {{SOURCE_KIND}}'s own route</label>
       </div>
       <div class="nav">
         <button id="prev" title="Previous (Left arrow)">&#9664; Prev</button>
@@ -313,22 +313,11 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
       <details>
         <summary>How to read this map</summary>
         <ul>
-          <li><b>Pick a gospel</b> to follow its own narrative order, or <b>All Gospels</b> for one combined route in chronological order, grouped into periods.</li>
-          <li>The <b>timeline</b> across the top shows the approximate year; click it to jump.</li>
-          <li><b>Play</b> (or <kbd>Space</kbd>) walks the journey: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day; boats about 5&nbsp;km/h) and a height profile &mdash; hover or touch it to see that spot on the map.</li>
-          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>6:45</i> or <i>John 11:1</i>).</li>
-          <li><b>Strong line</b> = already traveled; <b>faint line</b> = still ahead; thick segment = the move into the current stop. Arrows show direction. Lines with a <b>light-blue edge</b> are boat crossings.</li>
-          <li><b>Dashed circles</b> are general areas (the text names a region, not a town). "(trad.)" marks traditional identifications.</li>
-          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dashed</b> = parallel in another gospel; <b>dotted</b> = other Scripture.</li>
-          <li>Lines follow the most likely ancient road between stops (see &ldquo;Ancient roads&rdquo;); light-blue-edged lines on the lake are boat crossings. The current card shows the probable route and distance.</li>
-          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
-          <li><span style="color:#9b3a1f">&dagger;</span> marks passages missing from the earliest manuscripts (Mark 16:9-20; John 7:53&ndash;8:11).</li>
-        </ul>
+{{HELP}}        </ul>
       </details>
       <details>
         <summary>Terrain</summary>
-        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): about 30&nbsp;m detail around the Sea of Galilee, 10&nbsp;m at Kursi, 13&nbsp;m in Jerusalem, 45&nbsp;m within a few km of every other stop, and coarser elsewhere.</p>
-        <div id="terrainStatus"></div>
+{{TERRAIN_NOTE}}        <div id="terrainStatus"></div>
         <label><input type="checkbox" id="optLite"> Simple terrain (faster, for older or slower phones)</label><br>
         <label>Relief strength <input type="range" id="optRelief" min="0.5" max="2.5" step="0.1"></label><br>
         <label>3D tilt angle <input type="range" id="optTilt" min="25" max="70" step="1"></label> <span style="color:#8a7a62">(use the ⛰ 3D button on the map; heights are exaggerated so hills read clearly)</span><br>
@@ -336,32 +325,19 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
       </details>
       <details>
         <summary>Ancient roads</summary>
-        <p>Each move follows the shortest way along the roads known to have been used in the period (brown lines; thin faint lines = minor paths). Moves the text says were by boat cross the Sea of Galilee as lines with a light-blue edge. The text is respected where it names a way — e.g. through Samaria (John 4:4), beyond the Jordan (Mark 10:1), through Sidon and the Decapolis (Mark 7:31). These are best guesses: most Roman roads were paved after AD 70 but followed older routes.</p>
-        <p>Sources: Josephus, <i>Antiquities</i> 20.118 and <i>Life</i> 269 (Galileans went through Samaria to the festivals, about 3 days); Biblical Archaeology Society, &ldquo;3 Pilgrimage Paths from Galilee to Jerusalem&rdquo;; BibleWalks survey of Roman roads and milestones; Nazareth Village, &ldquo;First Century Travel&rdquo;.</p>
-        <ul id="roadList"></ul>
+{{ROADS_NOTE}}        <ul id="roadList"></ul>
       </details>
-      <details>
-        <summary>Dates</summary>
-        <p>Years are approximate. The default reckoning places the birth about 5 BC (before Herod died in 4 BC), the ministry about AD 27&ndash;30 and the crucifixion in AD 30. Many scholars prefer AD 33 for the crucifixion &mdash; switch here to shift the ministry dates.</p>
-        <label><input type="radio" name="chron" value="30"> Crucifixion AD 30</label> &nbsp; <label><input type="radio" name="chron" value="33"> Crucifixion AD 33</label>
-      </details>
-      <details>
+{{DATES}}      <details>
         <summary>Colors</summary>
         <div id="colors">
-          <label><input type="color" data-src="mt">Matthew</label>
-          <label><input type="color" data-src="mk">Mark</label>
-          <label><input type="color" data-src="lk">Luke</label>
-          <label><input type="color" data-src="jn">John</label>
+{{COLOR_INPUTS}}
           <label><input type="color" data-src="ot">Other</label>
           <button id="resetColors">Reset</button>
         </div>
       </details>
       <details>
         <summary>About the data</summary>
-        <p>Every location-bearing passage of Matthew, Mark, Luke and John is listed in that gospel's order. "Other references" are Old Testament prophecies the gospels tie to those places, and New Testament passages outside the gospels where Jesus is placed somewhere (Acts, 1 Corinthians, Hebrews, 2 Peter, Revelation).</p>
-        <p>Machine-checked against the original languages: every verse of the Greek New Testament (SBLGNT, 7,927 verses) was scanned for place names and settings and compared with the map, and every Old Testament reference was verified in the Hebrew/Aramaic text (Westminster Leningrad Codex). Where Hebrew verse numbers differ from English Bibles, both are shown, e.g. "Micah 5:2 (Heb. 5:1)". With "Other references" on, All Gospels also includes the Old Testament passages the New Testament ties to Christ (before the Gospels) and his appearances in Acts&ndash;Revelation (after).</p>
-        <p>The combined order follows a conventional harmony of the gospels; scholars differ on the order of some events. The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles); ancient borders, roads and many sites are approximate. Works fully offline &mdash; no internet needed.</p>
-      </details>
+{{ABOUT}}      </details>
     </footer>
   </div>
 </div>

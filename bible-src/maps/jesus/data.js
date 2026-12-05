@@ -298,6 +298,19 @@ const DATES = {
 const SHIFT33 = {stephen:2.5, damascusroad:1, ananias:1, paultemple:1};
 const SHIFT33_RANGE = ["fromnaz","ascension"]; // inclusive range in harmony order shifted +3
 
+/* timeline layout: uneven bands so the short ministry gets most of the width.
+   segs: {a,b: year range, f: share of the width, name, ot: Old Testament band}; ticks: [year value, label].
+   sh = 3 when the AD 33 reckoning is chosen. */
+function TIMELINE(minY, maxY, sh){
+  const segs=[], ticks=[];
+  if(minY < -10){ segs.push({a:-2310,b:-5,f:.16,name:'Old Testament',ot:true}); ticks.push([BC(2000)-0.5,'2000 BC'],[BC(1000)-0.5,'1000 BC'],[BC(500)-0.5,'500 BC']); }
+  segs.push({a:-5,b:9,f:.11,name:'Birth & childhood'},{a:9,b:26.6+sh,f:.04,name:''},{a:26.6+sh,b:30.45+sh,f:.57,name:'Public ministry'});
+  ticks.push([-4,'5 BC'],[1,'AD 1'],[8,'AD 8']);
+  for(let y=27;y<=30;y++) ticks.push([y+sh,'AD '+(y+sh)]);
+  if(maxY>30.5+sh){ segs.push({a:30.45+sh,b:97,f:.12,name:'Acts – Revelation'}); ticks.push([50,'AD 50'],[95,'AD 95']); }
+  return {segs, ticks};
+}
+
 /* periods used as headers in the All Gospels list: [first harmony id, title] */
 const PERIODS = [
  ["ot_eden","Before the Gospels (Genesis – Malachi)"],
@@ -566,7 +579,7 @@ const H = [
    [reference, harmony id, {p: place override, d: description override, ms: manuscript note}]
    ============================================================ */
 const LONG_END = "Mark 16:9-20 (the 'longer ending') is not in the earliest manuscripts.";
-const GOSPELS = {
+const TRACKS = {   // each gospel's own passages, in its own order
  mk:[
   ["1:9","fromnaz"],
   ["1:9-11","baptism"],

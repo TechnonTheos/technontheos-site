@@ -1,0 +1,41 @@
+{
+  "id": "jesus",
+  "title": "Footsteps of Jesus",
+  "pageTitle": "Footsteps of Jesus — Gospel Map",
+  "subtitle": "Follow where Jesus was, passage by passage",
+  "shortName": "Jesus",
+  "offlineFile": "Footsteps-of-Jesus-Map.html",
+  "description": "Follow where Jesus was, passage by passage, on a terrain map of the Holy Land. Works offline.",
+  "storageKey": "jf",
+  "who": "Jesus",
+  "center": [32, 35],
+  "bounds": {"s": 28.6, "n": 35.0, "w": 28.5, "e": 37.6},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "Holy Land", "title": "Show the land of Israel", "box": {"s": 31.05, "n": 33.62, "w": 34.45, "e": 36.25}},
+    {"id": "galilee", "label": "Galilee", "title": "Zoom to the Sea of Galilee", "box": {"s": 32.62, "n": 33.0, "w": 35.25, "e": 35.78}},
+    {"id": "jerusalem", "label": "Jerusalem", "title": "Zoom to Jerusalem", "box": {"s": 31.766, "n": 31.788, "w": 35.224, "e": 35.265}}
+  ],
+  "relief": [
+    {"box": {"s": 30.9, "n": 33.6, "w": 34.2, "e": 36.4}, "step": 0.004},
+    {"box": {"s": 32.66, "n": 32.96, "w": 35.46, "e": 35.73}, "step": 0.0007},
+    {"box": {"s": 31.74, "n": 31.82, "w": 35.17, "e": 35.30}, "step": 0.00025}
+  ],
+  "city":{"id": "jerusalem", "lat": 31.776, "lon": 35.24, "dlat": 0.03, "dlon": 0.035},
+  "sources": [
+    {"id": "mt", "name": "Matthew", "abbr": "Matt", "chapters": 28, "color": "#1f5fa8", "match": "matthew|matt|mt"},
+    {"id": "mk", "name": "Mark", "abbr": "Mark", "chapters": 16, "color": "#c0392b", "match": "mark|mk|mar"},
+    {"id": "lk", "name": "Luke", "abbr": "Luke", "chapters": 24, "color": "#2e7d32", "match": "luke|lk|luk"},
+    {"id": "jn", "name": "John", "abbr": "John", "chapters": 21, "color": "#c98a00", "match": "john|jn|joh"}
+  ],
+  "defaultMode": "mk",
+  "allName": "All Gospels",
+  "sourceKind": "gospel",
+  "otherName": "Other references",
+  "otherLegend": "Other (OT / Acts / Epistles / Rev.)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "6:45",
+  "verseExampleAll": "Mark 6:45",
+  "searchHint": "Search a place, event or verse — e.g. Lazarus, storm, Bethany, John 11",
+  "lakeBoatText": "By boat across the Sea of Galilee"
+}

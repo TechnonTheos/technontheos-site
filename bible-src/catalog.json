@@ -1,0 +1,40 @@
+{
+  "title": "Footsteps Through Scripture",
+  "subtitle": "Follow the people of the Bible on a terrain map, passage by passage. Works offline.",
+  "featured": {"slug": "jesus", "title": "Jesus", "summary": "Every place in Matthew, Mark, Luke and John, in each gospel's order or all four together, with the Old Testament prophecies before and Acts to Revelation after."},
+  "groups": [
+    {"testament": "Old Testament", "name": "Beginnings and the Patriarchs", "maps": [
+      {"slug": "patriarchs", "title": "The Patriarchs", "people": "Noah (prologue), Abraham, Isaac, Jacob, Joseph", "summary": "Ararat; Ur to Haran to Canaan and Egypt; Jacob's flight to Haran and return; Joseph sold into Egypt."}
+    ]},
+    {"testament": "Old Testament", "name": "Exodus and Conquest", "maps": [
+      {"slug": "moses", "title": "Moses", "people": "with Aaron and Miriam", "summary": "Egypt, Midian, the Red Sea, Sinai, the wilderness camps of Numbers 33, Mount Nebo. The main route theories as options."},
+      {"slug": "joshua", "title": "Joshua", "people": "with Caleb", "summary": "Crossing the Jordan, Jericho, Ai, Gibeon, the southern and northern campaigns, Shiloh."}
+    ]},
+    {"testament": "Old Testament", "name": "The Judges", "maps": [
+      {"slug": "judges", "title": "The Judges", "people": "Deborah and Barak, Gideon, Samson, Ruth and Naomi, Samuel", "summary": "Mount Tabor, the spring of Harod, Timnah and Gaza, Bethlehem and Moab, Samuel's yearly circuit."}
+    ]},
+    {"testament": "Old Testament", "name": "The Kingdom", "maps": [
+      {"slug": "saul", "title": "Saul", "summary": "Gibeah, Jabesh-gilead, Gilgal, Michmash, Endor, Mount Gilboa."},
+      {"slug": "david", "title": "David", "summary": "Bethlehem, the valley of Elah, the years fleeing Saul, Hebron, Jerusalem, Absalom's revolt."},
+      {"slug": "solomon", "title": "Solomon", "summary": "Mostly Jerusalem: the temple and palace, Gibeon, the trade cities."},
+      {"slug": "elijah-elisha", "title": "Elijah and Elisha", "summary": "The brook Cherith, Zarephath, Mount Carmel, Horeb, the Jordan, Shunem, Samaria, Damascus."},
+      {"slug": "jonah", "title": "Jonah", "summary": "Joppa, toward Tarshish, Nineveh."}
+    ]},
+    {"testament": "Old Testament", "name": "Exile and Return", "maps": [
+      {"slug": "jeremiah", "title": "Jeremiah", "summary": "Anathoth, Jerusalem, Mizpah, Tahpanhes in Egypt."},
+      {"slug": "exile", "title": "Exile and Return", "people": "Daniel, Ezekiel, Esther and Mordecai, Ezra, Nehemiah", "summary": "Jerusalem to Babylon, the Chebar canal, Susa and the Ulai, the return to rebuild Jerusalem."}
+    ]},
+    {"testament": "New Testament", "name": "Around Jesus", "maps": [
+      {"slug": "mary-joseph", "title": "Mary and Joseph", "summary": "Nazareth, Bethlehem, Egypt, Nazareth, Jerusalem."},
+      {"slug": "john-the-baptist", "title": "John the Baptist", "summary": "The Judean hill country, the wilderness, Bethany beyond the Jordan, Aenon, Machaerus."}
+    ]},
+    {"testament": "New Testament", "name": "The Church", "maps": [
+      {"slug": "peter", "title": "Peter", "summary": "Galilee, Jerusalem, Samaria, Lydda, Joppa, Caesarea, Antioch."},
+      {"slug": "paul", "title": "Paul", "people": "with Silas and Timothy", "summary": "Tarsus, Damascus, Arabia, three journeys, arrest, shipwreck, Rome."},
+      {"slug": "barnabas", "title": "Barnabas", "summary": "Cyprus, Antioch, the first journey, back to Cyprus."},
+      {"slug": "philip", "title": "Philip the evangelist", "summary": "Samaria, the Gaza road, Azotus, Caesarea."},
+      {"slug": "priscilla-aquila", "title": "Priscilla and Aquila", "summary": "Rome, Corinth, Ephesus, Rome."},
+      {"slug": "john", "title": "John the apostle", "summary": "Patmos and the seven churches of Revelation."}
+    ]}
+  ]
+}
