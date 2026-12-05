@@ -2637,16 +2637,20 @@ function draw(){
   const add=(id,pri,fs,cls,r,force)=>{ const p=PLACES[id]; if(p[3]==='off') return; const [x,y]=toS(p[1],p[2]); if(!onScreen(x,y,40)) return; cands.push({text:p[0],x,y,pri,fs,cls,r,force}); };
   if(curPlace) add(curPlace,0,15.5,'cur',13,true);
   if(s && s.mentions) s.mentions.forEach(m=>{ if(m!==curPlace) add(m,1,13,'men',7,false); });
+  // mobile: only name the previous/next stop, major route towns at this zoom, and other-reference places when zoomed in close
+  const MOB=isMobile(), ci=cur(), nearIds=new Set([steps[ci-1],steps[ci+1]].filter(Boolean).map(x=>x.place));
   for(const id of ids){ if(id===curPlace || collapsed(id)) continue; const o=placeInfo.get(id), p=PLACES[id]; if(state.soFar&&!o.visited) continue;
-    add(id, 2+p[4]*0.3+(o.visited?0:0.5), p[4]===1?14:13, p[4]===1?'r1':'', 8, false); }
+    if(MOB && !nearIds.has(id)){ if([...o.srcs].every(x=>x==='ot') ? zoomRank()<3 : p[4]>zr+1) continue; }
+    add(id, (MOB&&nearIds.has(id)?1.5:2)+p[4]*0.3+(o.visited?0:0.5), p[4]===1?14:13, p[4]===1?'r1':'', 8, false); }
   for(const id in PLACES){ const p=PLACES[id]; if(placeInfo.has(id)||p[3]==='off'||p[4]>zr) continue; if(s&&s.mentions&&s.mentions.includes(id)) continue;
     const isCtx=p[3]==='ctx'||p[3]==='mtnctx';
     add(id, (isCtx?3.6:4)+p[4]*0.4, p[4]===1?13:12, isCtx?(p[3]==='ctx'?'ctx':'ctx mtn'):'unused', 6, false); }
   cands.sort((a,b)=>a.pri-b.pri);
   const placed=boxes.filter(()=>false); // start empty; marker boxes checked separately
   const hit=(b,arr)=>arr.some(q=>b.x<q.x+q.w && b.x+b.w>q.x && b.y<q.y+q.h && b.y+b.h>q.y);
-  let lb='';
+  let lb='', nLbl=0; const maxLbl=MOB?Math.max(6,Math.round(W*Hh/22000)):1e9, pad=MOB?6:0;
   for(const cd of cands){
+    if(nLbl>=maxLbl && !cd.force) continue;
     const fs=cd.fs, w=cd.text.length*fs*(cd.cls==='cur'?0.56:0.52)+4, h=fs+3, o=cd.r+3;
     const opts=[
       {x:cd.x+o, y:cd.y-h/2, tx:cd.x+o, ty:cd.y+fs*0.35, a:'start'},
@@ -2658,11 +2662,12 @@ function draw(){
     for(const op of opts){
       const b={x:op.x,y:op.y,w,h};
       if(b.x<2||b.y<2||b.x+b.w>W-2||b.y+b.h>Hh-2) continue;
-      if(hit(b,placed)) continue;
+      if(hit(pad?{x:b.x-pad,y:b.y-pad,w:w+pad*2,h:h+pad*2}:b,placed)) continue;
       if(!cd.force && hit(b,boxes.filter(q=>!(Math.abs(q.x+q.w/2-cd.x)<1 && Math.abs(q.y+q.h/2-cd.y)<1)))) continue;
       chosen=op; placed.push(b); break;
     }
     if(!chosen && cd.force){ chosen=opts[0]; placed.push({x:opts[0].x,y:opts[0].y,w,h}); }
+    if(chosen) nLbl++;
     if(chosen) lb+=`<text class="lbl ${cd.cls}" x="${f1(chosen.tx)}" y="${f1(chosen.ty)}" font-size="${fs}" text-anchor="${chosen.a}">${esc(cd.text)}</text>`;
   }
   lyrLabel.innerHTML=lb;
