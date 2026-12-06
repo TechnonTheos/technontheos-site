@@ -900,10 +900,19 @@ const SRC_NAME = {ot:MAP.otherName, all:MAP.allName}; MAP.sources.forEach(s=>SRC
 const SRC_ABBR = {ot:''}; MAP.sources.forEach(s=>SRC_ABBR[s.id]=s.abbr);
 // chapters: a count (1..n) or a [first, last] range, e.g. Joseph = Genesis 37-50
 const CHAPTERS = {}; MAP.sources.forEach(s=>CHAPTERS[s.id]=Array.isArray(s.chapters)?s.chapters:[1,s.chapters]);
-const BOOK = {}; MAP.sources.forEach(s=>BOOK[s.id]=s.book||s.name);   // book read on that track (people on one map can share a book)
+/* books: each track's own book, plus other books its passages cite with a prefix ("Num 13:30"), listed in MAP.books
+   in Bible order. People on one map can share a book (Genesis); one person's track can run across books (Joshua). */
+const BOOKS = []; const addBook=(abbr,name,match)=>{ if(!BOOKS.some(b=>b.abbr===abbr)) BOOKS.push({abbr,name,match}); };
+(MAP.books||[]).forEach(b=>addBook(b.abbr,b.name,b.match));
+MAP.sources.forEach(s=>addBook(s.abbr,s.book||s.name,s.match));
+const BOOK_IDX = {}; BOOKS.forEach((b,i)=>BOOK_IDX[b.abbr]=i);
+const SRC_BOOK = {}; MAP.sources.forEach(s=>SRC_BOOK[s.id]=s.abbr);
+const bookAbbr = t => { t=String(t).trim(); const b=BOOKS.find(b=>new RegExp('^(?:'+b.match+')$','i').test(t)); return b?b.abbr:null; };
+const bookName = a => (BOOKS.find(b=>b.abbr===a)||{name:a}).name;
+const hasBook = ref => /^[1-3]?\s?[A-Za-z]/.test(ref);
 const PERSON = MAP.sourceKind==='person';
 const DEFAULT_COLORS = {ot:MAP.otherColor}; MAP.sources.forEach(s=>DEFAULT_COLORS[s.id]=s.color);
-const BOOK_RE = MAP.sources.map(s=>s.match).join('|');               // book names typed in search / go to verse
+const BOOK_RE = BOOKS.map(b=>b.match).join('|');                    // book names typed in search / go to verse
 const VIEWS = {}; MAP.views.forEach(v=>VIEWS[v.id]=v.box);
 const HOME = VIEWS[MAP.home] || MAP.bounds;
 const NEUTRAL = '#5b4632';
@@ -918,11 +927,15 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const f1 = n => n.toFixed(1);
 function proj(lat,lon){ return [(lon-LON0)*COSL, LAT0-lat]; }
-function parseRef(r){
-  const m = String(r).match(/^(\d+):(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?$/);
+/* "6:45", "6:45-52", "6:53-7:23", or with a book: "Num 13:30" (defBk = the track's own book).
+   a/b put the book's position in front, so passages from different books sort in Bible order. */
+function parseRef(r, defBk){
+  const m = String(r).match(/^(?:([1-3]?\s?[A-Za-z]+)\.?\s+)?(\d+):(\d+)[a-z]?(?:-(?:(\d+):)?(\d+)[a-z]?)?$/);
   if(!m) return null;
-  const c1=+m[1], v1=+m[2], c2=m[3]?+m[3]:c1, v2=m[4]?+m[4]:v1;
-  return {c1,v1,c2,v2,a:c1*1000+v1,b:c2*1000+v2};
+  const bk = m[1] ? bookAbbr(m[1]) : defBk; if(m[1] && !bk) return null;
+  const bi = (BOOK_IDX[bk]||0)*1e6;
+  const c1=+m[2], v1=+m[3], c2=m[4]?+m[4]:c1, v2=m[5]?+m[5]:v1;
+  return {bk,c1,v1,c2,v2,a:bi+c1*1000+v1,b:bi+c2*1000+v2};
 }
 const HIDX = {}; H.forEach((h,i)=>{ h.i=i; HIDX[h.id]=h; });
 /* places whose location is unknown (kind 'unk', e.g. most of the wilderness camps of Numbers 33) are listed but not drawn */
@@ -934,7 +947,7 @@ const hp = h => (h.alt && state.theory && h.alt[state.theory]) || h.p;
   for(const s of GOS) TRACKS[s].forEach(e=>{
     const h=HIDX[e[1]]; if(!h){ console.warn('Unknown harmony id',s,e); return; }
     const p=(e[2]&&e[2].p)||h.p; if(!PLACES[p]) console.warn('Unknown place',s,e);
-    if(!parseRef(e[0])) console.warn('Bad ref',s,e);
+    if(!parseRef(e[0],SRC_BOOK[s])) console.warn('Bad ref',s,e);
   });
   H.forEach(h=>{ if(!PLACES[h.p]) console.warn('Unknown place in harmony',h); (h.m||[]).forEach(m=>{ if(!PLACES[m]) console.warn('Unknown mention',h.id,m); }); });
   OTHER.forEach(o=>{ if(!HIDX[o[1]]) console.warn('Unknown harmony id in OTHER',o); });
@@ -983,7 +996,7 @@ function buildSteps(){
       const refs=[{src:mode, ref, main:true}];
       if(state.showPar) for(const s of GOS){ if(s===mode) continue; TRACKS[s].forEach(x=>{ if(x[1]===hid) refs.push({src:s, ref:x[0], par:true}); }); }
       if(state.showOther) OTHER.forEach(x=>{ if(x[1]===hid) refs.push({src:'ot', ref:x[0], d:x[2]}); });
-      steps.push({place:o.p||hp(h), title:o.d||h.t, note:h.n, ms:o.ms, refs, hid, mentions:h.m||[], r:parseRef(ref), date:dateOf(hid)});
+      steps.push({place:o.p||hp(h), title:o.d||h.t, note:h.n, ms:o.ms, refs, hid, mentions:h.m||[], r:parseRef(ref,SRC_BOOK[mode]), date:dateOf(hid)});
     });
     if(state.showOther){
       H.forEach(h=>{
@@ -1016,7 +1029,7 @@ function updateVisited(){
 }
 
 /* ---------------- reference formatting ---------------- */
-function refLabel(r){ return r.src==='ot' ? r.ref : SRC_ABBR[r.src]+' '+r.ref; }
+function refLabel(r){ return r.src==='ot' || hasBook(r.ref) ? r.ref : SRC_ABBR[r.src]+' '+r.ref; }
 function chip(r, cls){
   const c = COLORS[r.src];
   const k = (r.main?' main':'') + (r.par?' par':'') + (r.src==='ot'?' ot':'') + (cls?' '+cls:'');
@@ -1047,7 +1060,7 @@ function renderList(){
   extras.forEach(addSpan);
   const spanTxt=o=>o.a.yr===o.b.yr ? o.a.yr : `${o.a.yr} – ${o.b.yr.replace(/^c\. /,'')}`;
   steps.forEach((s,i)=>{
-    if(single() && s.r && s.r.c1!==lastCh){ lastCh=s.r.c1; html+=`<div class="chap" data-ch="${lastCh}">${esc(BOOK[state.mode])} ${lastCh}</div>`; }
+    if(single() && s.r && s.r.bk+'|'+s.r.c1!==lastCh){ lastCh=s.r.bk+'|'+s.r.c1; html+=`<div class="chap" data-ch="${lastCh}">${esc(bookName(s.r.bk))} ${s.r.c1}</div>`; }
     if(!single() && s.period!==lastPer){ lastPer=s.period; html+=`<div class="chap per">${esc(s.period)} <span>${spanTxt(span[s.period])}</span></div>`; }
     const p=PLACES[s.place];
     html+=`<div class="step" data-i="${i}">
@@ -1134,7 +1147,7 @@ function renderCurrent(){
   const capRefs = (main.length?main:s.refs).slice(0,4).map(r=>chip(r)).join('');
   $('caption').innerHTML = `<div class="capline"><b>${esc(p[0])}</b> <span class="capyr">${esc(s.date?s.date.yr:'')}</span> ${capRefs}</div><div class="capdesc">${esc(s.title)}</div>`;
   // chapter select
-  if(single() && s.r) $('chapSel').value = String(s.r.c1);
+  if(single() && s.r) $('chapSel').value = s.r.bk+'|'+s.r.c1;
   renderTimeline();
 }
 
@@ -1268,7 +1281,9 @@ function renderControls(){
   if(single()){
     sel.style.display='';
     let o='';
-    for(let c=CHAPTERS[state.mode][0];c<=CHAPTERS[state.mode][1];c++) o+=`<option value="${c}">${esc(BOOK[state.mode])} ${c}</option>`;
+    // every chapter of the track's book; a track that runs across books lists the chapters it actually visits
+    if(!TRACKS[state.mode].some(e=>hasBook(e[0]))){ const bk=SRC_BOOK[state.mode]; for(let c=CHAPTERS[state.mode][0];c<=CHAPTERS[state.mode][1];c++) o+=`<option value="${bk}|${c}">${esc(bookName(bk))} ${c}</option>`; }
+    else { const seen=new Set(); steps.forEach(s=>{ if(!s.r) return; const k=s.r.bk+'|'+s.r.c1; if(seen.has(k)) return; seen.add(k); o+=`<option value="${k}">${esc(bookName(s.r.bk))} ${s.r.c1}</option>`; }); }
     sel.innerHTML=o;
   } else sel.style.display='none';
   $('verseBox').placeholder = 'Go to verse, e.g. '+(single() ? MAP.verseExample : MAP.verseExampleAll);
@@ -1311,12 +1326,15 @@ function gotoVerse(text){
   const t=text.trim(); if(!t) return;
   const m=t.match(new RegExp('^(?:('+BOOK_RE+')\\.?\\s*)?(\\d+)(?:\\s*[:.]\\s*(\\d+))?','i'));
   if(!m){ flashBox(); return; }
-  const p=(+m[2])*1000 + (m[3]?+m[3]:1);
-  // which track: the book typed (several people can share one book, e.g. Genesis), preferring the one whose passages hold the verse
-  const bookOf=id=>BOOK[id].toLowerCase();
-  let cands = m[1] ? MAP.sources.filter(s=>new RegExp('^(?:'+s.match+')$','i').test(m[1])).map(s=>s.id)
-            : single() ? GOS.filter(g=>bookOf(g)===bookOf(state.mode)) : [MAP.defaultMode];
-  const holds=id=>TRACKS[id].some(e=>{ const q=parseRef(e[0]); return q && q.a<=p && p<=q.b; });
+  // the book: as typed, or the route's own book (a Joshua route's plain numbers are in Joshua, even when it also cites Numbers)
+  const bk = m[1] ? bookAbbr(m[1]) : SRC_BOOK[single() ? state.mode : MAP.defaultMode];
+  if(!bk){ flashBox(); return; }
+  const p=(BOOK_IDX[bk]||0)*1e6 + (+m[2])*1000 + (m[3]?+m[3]:1);
+  // which track: one that reads that book (several can), preferring the one whose passages hold the verse
+  const refsOf=id=>TRACKS[id].map(e=>parseRef(e[0],SRC_BOOK[id])).filter(Boolean);
+  let cands = GOS.filter(id=>refsOf(id).some(q=>q.bk===bk));
+  if(!cands.length){ flashBox(); return; }
+  const holds=id=>refsOf(id).some(q=>q.a<=p && p<=q.b);
   const src = cands.length<2 ? (cands[0]||state.mode) : (single()&&cands.includes(state.mode)&&holds(state.mode)) ? state.mode : (cands.find(holds) || (cands.includes(state.mode)?state.mode:cands[0]));
   if(single() && src!==state.mode) setMode(src);
   let best=-1;
@@ -1326,7 +1344,7 @@ function gotoVerse(text){
   } else {
     let containing=-1, nextI=-1, nextA=Infinity;
     steps.forEach((s,i)=>s.refs.forEach(r=>{
-      if(r.src!==src) return; const q=parseRef(r.ref); if(!q) return;
+      if(r.src!==src) return; const q=parseRef(r.ref,SRC_BOOK[r.src]); if(!q) return;
       if(q.a<=p && p<=q.b){ if(containing<0) containing=i; }
       else if(q.a>p && q.a<nextA){ nextA=q.a; nextI=i; }
     }));
@@ -2280,7 +2298,7 @@ $('optTexture').addEventListener('change',e=>{ state.texture=e.target.checked; s
 $('optRoads').addEventListener('change',e=>{ state.roads=e.target.checked; save(); renderCurrent(); requestRender(); });
 $('optShowRoads').addEventListener('change',e=>{ state.showRoads=e.target.checked; save(); requestRender(); });
 $('roadList').innerHTML = ROADS.filter(r=>r.note).map(r=>`<li><b>${esc(r.name)}</b>${r.kind==='track'?' (path)':''} — ${esc(r.note)}</li>`).join('');
-$('chapSel').addEventListener('change',e=>{ const ch=+e.target.value; const i=steps.findIndex(s=>s.r && s.r.b>=ch*1000); if(i>=0) setStep(i); });
+$('chapSel').addEventListener('change',e=>{ const [bk,ch]=e.target.value.split('|'); const p=(BOOK_IDX[bk]||0)*1e6+(+ch)*1000; const i=steps.findIndex(s=>s.r && s.r.b>=p); if(i>=0) setStep(i); });
 $('verseBox').addEventListener('keydown',e=>{ if(e.key==='Enter'){ gotoVerse(e.target.value); e.target.blur(); } });
 $('goBtn').addEventListener('click',()=>gotoVerse($('verseBox').value));
 $('list').addEventListener('click',e=>{

@@ -75,6 +75,7 @@ tracks = {m.group(1): re.findall(r'\["([^"]+)","(\w+)"', m.group(2)) for m in re
 other = re.findall(r'\n \["([^"]+)","(\w+)","', js[js.index('const OTHER'):js.index('const BC')])
 BOOK = {s['id']: OT[s.get('book', s['name'])] for s in MAP['sources']}
 OSIS2NAME = {v: k for k, v in OT.items()}
+BOOKABBR = {b['abbr']: OT[b['name']] for b in MAP.get('books', [])}   # map.json abbreviations -> OSIS
 PLACE, KOT, KNT = CFG.get('place', {}), CFG.get('key_ot', {}), CFG.get('key_nt', {})
 
 lines = ['# %s — original-language check' % MAP['title'], '',
@@ -83,10 +84,12 @@ lines = ['# %s — original-language check' % MAP['title'], '',
 problems = 0
 lines += ['## Passages on the routes', '', '| Route | Passage | Event | Place | Hebrew check |', '|---|---|---|---|---|']
 for src, items in tracks.items():
-    bk = BOOK[src]
-    for ref, hid in items:
+    for ref0, hid in items:
+        bk, ref = BOOK[src], ref0
+        mb = re.match(r'^([1-3]?\s?[A-Za-z]+)\s+(\d.*)$', ref0)          # a passage from another book: "Num 13:21"
+        if mb: bk, ref = BOOKABBR.get(mb.group(1), mb.group(1)), mb.group(2)
         r = parse(ref); vids = heb_range(bk, *r) if r else []
-        label = '%s %s' % (OSIS2NAME[bk], ref)
+        label = '%s %s' % (OSIS2NAME.get(bk, bk), ref)
         if not vids or any(v not in heb for v in vids):
             lines.append('| %s | %s | %s | %s | **MISSING verses** |' % (src, label, hid, H.get(hid))); problems += 1; continue
         place = H[hid]; want = PLACE.get(place)

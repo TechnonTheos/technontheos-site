@@ -1,0 +1,9 @@
+{
+ "place": {"rephidim":[7508],"sinai":[5514,2722],"kibroth":[6914],"kadesh":[6946,6947,6290],"rehob":[7340,935],"eshcol":[812],
+  "shittim":[7851,6160,4124,63],"jordanford":[3383],"gilgal":[1537],"jericho":[3405],"achor":[5911],"ai":[5857],"ebal":[5858],
+  "gibeon":[1391],"makkedah":[4719],"libnah":[3841],"lachish":[3923],"eglon":[5700],"hebron":[2275,7153],"debir":[1688,7158],
+  "merom":[4792],"hazor":[2674],"shiloh":[7887],"timnathserah":[8556],"shechem":[7927]},
+ "key_ot": {"rebellion":[3612,3091],"charge":[3091],"crossjordan":[3383,7851,1537],"jerichofalls":[3405],"achan":[5911],"gibeonites":[1393,1391],
+  "gibeon":[8121,1391],"longwar":[3423,1644],"calebhebron":[3612,2275],"shiloh":[7887],"shechem":[3130,7927],"death":[3091,3442]},
+ "key_nt": {"rahab":["ρααβ","ραχαβ"],"jerichofalls":["ιεριχω"],"longwar":["ιησους","χανααν"],"farewell":["ιησους"]}
+}

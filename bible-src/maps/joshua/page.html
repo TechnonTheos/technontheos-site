@@ -1,0 +1,25 @@
+<!-- Map-specific footer text. Each section starts with a marker line (at-sign + section name in a comment); build.ps1 puts it into engine/template.html. Sections: help, terrain, roads, dates (may be empty), about. -->
+<!--@help-->
+          <li><b>Pick a person</b>: <b>Joshua</b> from his first battle under Moses to his death at Timnath-serah, or <b>Caleb</b>, the other faithful spy, from Kadesh to Hebron. <b>All together</b> gives one route in time order, grouped into periods.</li>
+          <li>The routes run across several books: passages from Exodus, Numbers and Deuteronomy carry the book's name (e.g. <i>Num 13:21</i>); plain numbers are in Joshua.</li>
+          <li>The <b>timeline</b> across the top shows the approximate year; click it to jump.</li>
+          <li><b>Play</b> (or <kbd>Space</kbd>) walks the journey: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day) and a height profile &mdash; Joshua's all-night march from Gilgal up to Gibeon (10:9) climbs about 1,000&nbsp;m.</li>
+          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>6:20</i>, <i>Josh 10:12</i> or <i>Num 14:6</i>).</li>
+          <li><b>Strong line</b> = already traveled; <b>faint line</b> = still ahead; thick segment = the move into the current stop. Tribe names show the territories of Joshua 13&ndash;19.</li>
+          <li><b>Dashed circles</b> are general areas. "(trad.)" marks traditional identifications; each place's note says how sure it is.</li>
+          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dotted</b> = other Scripture (purple).</li>
+          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
+<!--@terrain-->
+        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): about 55&nbsp;m detail within a few km of every stop, medium detail across Canaan, and coarser across Sinai and Lebanon.</p>
+<!--@roads-->
+        <p>Each move follows the shortest way along routes known from the Bronze and Iron Ages (brown lines; thin faint lines = tracks): the ridge route along the hill country, the ascents from Jericho and Gilgal, the descent of Beth-horon, the Shephelah road, the Jordan Valley and the road north to Hazor. The text is respected where it names a way &mdash; the night march from Gilgal (10:9), the chase down the descent of Beth-horon to Azekah and Makkedah (10:10&ndash;11).</p>
+<!--@dates-->
+      <details>
+        <summary>Dates</summary>
+        <p>Years are approximate. The default follows 1&nbsp;Kings 6:1 (the Exodus about 1446&nbsp;BC), so Israel crosses the Jordan about 1406&nbsp;BC. Caleb was 40 when Moses sent him from Kadesh and 85 when the land was divided (Joshua 14:7, 10), so the main conquest took about seven years. Many historians date the Exodus about 1260&nbsp;BC and the settlement late in the 13th century &mdash; switch here to move everything 186 years later.</p>
+        <label><input type="radio" name="chron" value="early"> Jordan crossed about 1406 BC</label> &nbsp; <label><input type="radio" name="chron" value="late"> about 1220 BC</label>
+      </details>
+<!--@about-->
+        <p>Every journey of Joshua and Caleb is listed in order: Joshua's years as Moses' assistant (Exodus 17&ndash;33, Numbers 11&ndash;27, Deuteronomy 31&ndash;34), the twelve spies, and the whole book of Joshua. Caleb's route follows the spies (Numbers 13&ndash;14) and his inheritance at Hebron (Joshua 14&ndash;15). "Other references" are passages elsewhere in the Bible that recall these events (Hebrews 11, James 2, Judges 1&ndash;2, Psalms, Acts 7 and 13).</p>
+        <p>Checked against the original languages: every reference was looked up in the Hebrew text (Westminster Leningrad Codex) or the Greek New Testament (SBLGNT), and where the text names the place, the place name was found in the passage. English verse numbers are used here.</p>
+        <p>Many sites of Joshua's campaigns are still debated (Ai, Gilgal, Makkedah, Libnah, Eglon, the waters of Merom); each note says so. The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles). Works fully offline &mdash; no internet needed.</p>

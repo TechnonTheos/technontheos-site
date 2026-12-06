@@ -1,0 +1,47 @@
+{
+  "id": "joshua",
+  "title": "Joshua",
+  "pageTitle": "Joshua — Into the Promised Land",
+  "subtitle": "Follow Joshua and Caleb from the wilderness across the Jordan into Canaan",
+  "shortName": "Joshua",
+  "offlineFile": "Joshua-Map.html",
+  "description": "Follow Joshua and Caleb: the spies, the Jordan crossing, Jericho, Ai, Gibeon, the southern and northern campaigns, Shiloh and Shechem, on a terrain map. Works offline.",
+  "storageKey": "js",
+  "center": [31.5, 35],
+  "bounds": {"s": 27.9, "n": 34.8, "w": 32.4, "e": 37.2},
+  "home": "canaan",
+  "views": [
+    {"id": "canaan", "label": "Canaan", "title": "Show the land of Canaan", "box": {"s": 30.9, "n": 33.3, "w": 34.4, "e": 36.1}},
+    {"id": "wilderness", "label": "Sinai to Kadesh", "title": "Show the wilderness years: Sinai, Kadesh and the plains of Moab", "box": {"s": 28.3, "n": 32.0, "w": 33.3, "e": 36.0}},
+    {"id": "jericho", "label": "Jericho & Ai", "title": "Zoom to the Jordan crossing, Gilgal, Jericho and Ai", "box": {"s": 31.72, "n": 32.0, "w": 35.2, "e": 35.7}},
+    {"id": "south", "label": "Southern campaign", "title": "Zoom to Gibeon, the Shephelah, Lachish and Hebron", "box": {"s": 31.35, "n": 31.95, "w": 34.75, "e": 35.35}},
+    {"id": "north", "label": "Hazor & Merom", "title": "Zoom to the northern campaign", "box": {"s": 32.8, "n": 33.6, "w": 35.1, "e": 35.8}}
+  ],
+  "relief": [
+    {"box": {"s": 30.9, "n": 33.3, "w": 34.4, "e": 36.1}, "step": 0.005}
+  ],
+  "books": [
+    {"abbr": "Exod", "name": "Exodus", "match": "exodus|exod|ex"},
+    {"abbr": "Num", "name": "Numbers", "match": "numbers|num|nu|nm"},
+    {"abbr": "Deut", "name": "Deuteronomy", "match": "deuteronomy|deut|dt"},
+    {"abbr": "Josh", "name": "Joshua", "match": "joshua|josh|jos"},
+    {"abbr": "Judg", "name": "Judges", "match": "judges|judg|jdg"}
+  ],
+  "sources": [
+    {"id": "joshua", "name": "Joshua", "book": "Joshua", "abbr": "Josh", "chapters": 24, "color": "#1f5fa8", "match": "joshua|josh|jos"},
+    {"id": "caleb", "name": "Caleb", "book": "Joshua", "abbr": "Josh", "chapters": 24, "color": "#2e7d32", "match": "joshua|josh|jos"}
+  ],
+  "defaultMode": "joshua",
+  "allName": "All together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "6:20",
+  "verseExampleAll": "Josh 10:12",
+  "searchHint": "Search a place, event or verse — e.g. Jericho, Gibeon, sun, Josh 24",
+  "lakeBoatText": "Across the water",
+  "hebrewFirst": true,
+  "chronDefault": "early",
+  "city": {"id": "hebron", "lat": 31.53, "lon": 35.10, "dlat": 0.02, "dlon": 0.02}
+}
