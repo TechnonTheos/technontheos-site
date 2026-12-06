@@ -18,13 +18,17 @@ $app      = Read-Text "$src\engine\app.js"
 $ver      = Get-Date -Format 'yyyyMMddHHmm'
 New-Item -ItemType Directory -Force $Site, "$src\out" | Out-Null
 
-$built = @()
+$built = @(); $keys = @{}
 foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
   $id = $dir.Name; $d = $dir.FullName
   if(-not (Test-Path "$d\map.json") -or -not (Test-Path "$d\data.js")){ Write-Host "skip $id (needs map.json and data.js)"; continue }
   $mapJson = Read-Text "$d\map.json"
   $m = $mapJson | ConvertFrom-Json
   if($m.id -ne $id){ throw "maps\$id\map.json: id must be '$id'" }
+  # saved settings live under the storage key, so two maps sharing one would load each other's modes
+  $skey = if($m.storageKey){ $m.storageKey } else { $id }
+  if($keys.ContainsKey($skey)){ throw "maps\$id\map.json: storageKey '$skey' is already used by $($keys[$skey])" }
+  $keys[$skey] = $id
 
   # footer text sections from page.html
   $sec = @{ help=''; terrain=''; roads=''; dates=''; about='' }

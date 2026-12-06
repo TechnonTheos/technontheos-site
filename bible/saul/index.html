@@ -793,6 +793,8 @@ const modeColor = () => single() ? COLORS[state.mode] : NEUTRAL;
 /* ---------------- build step lists ---------------- */
 function buildSteps(){
   steps = []; extras = [];
+  // a saved or requested mode this map does not have (e.g. from another map's settings) falls back to the default
+  if(state.mode !== 'all' && !(Object.prototype.hasOwnProperty.call(TRACKS, state.mode) && GOS.includes(state.mode))) state.mode = MAP.defaultMode;
   const mode = state.mode;
   if(mode !== 'all'){
     const list = TRACKS[mode];

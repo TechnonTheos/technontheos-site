@@ -403,7 +403,7 @@ const MAP = {
   "shortName": "Peter",
   "offlineFile": "Peter-Map.html",
   "description": "Follow Simon Peter through the Gospels, Acts, Galatians and 1 Peter: called by the Sea of Galilee, walking on the water, the confession at Caesarea Philippi, the transfiguration, the denial and the empty tomb, restored by the lake; Pentecost and the temple, Samaria, Lydda, Joppa and Cornelius at Caesarea, prison and the angel, the council, Antioch and “Babylon”, on a terrain map. Works offline.",
-  "storageKey": "pt",
+  "storageKey": "pe",
   "center": [32.6, 35.4],
   "bounds": {"s": 31.0, "n": 36.7, "w": 33.8, "e": 36.8},
   "home": "land",
@@ -757,6 +757,8 @@ const modeColor = () => single() ? COLORS[state.mode] : NEUTRAL;
 /* ---------------- build step lists ---------------- */
 function buildSteps(){
   steps = []; extras = [];
+  // a saved or requested mode this map does not have (e.g. from another map's settings) falls back to the default
+  if(state.mode !== 'all' && !(Object.prototype.hasOwnProperty.call(TRACKS, state.mode) && GOS.includes(state.mode))) state.mode = MAP.defaultMode;
   const mode = state.mode;
   if(mode !== 'all'){
     const list = TRACKS[mode];
