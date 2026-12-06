@@ -1,0 +1,15 @@
+{
+ "place": {"rameses":[7486],"goshen":[1657],"succoth":[5523],"etham":[864],"pihahiroth":[6367],"crossing":[5488,3220],"marah":[4785],
+  "elim":[362],"redseacamp":[5488],"sin":[5512],"dophkah":[1850],"alush":[442],"rephidim":[7508],"sinai":[5514,2722],"midian":[4080],
+  "taberah":[8404],"kibroth":[6914],"hazeroth":[2698],"kadesh":[6946,6947,6790],"wanderings":[7575],"benejaakan":[1142,2735],
+  "jotbathah":[3193],"abronah":[5684],"eziongeber":[6100,359],"mounthor":[2023],"zalmonah":[6758],"punon":[6325],"oboth":[88],
+  "iyeabarim":[5863],"zered":[2218],"arnon":[769],"dibon":[1769],"almon":[5963],"heshbon":[2809],"edrei":[154],
+  "plainsmoab":[6160,4124,7851,1047],"nebo":[5015,6449]},
+ "key_ot": {"exodus":[4714,4872],"plagues":[4714,2526],"crossing":[5488,3220,4872],"manna":[4478],"massah":[4809,4808,4532,4531],"calf":[2722],
+  "tabernacle":[5514],"meribah":[4809,4808],"serpent":[5180,5175],"og":[5511,5747],"death":[4872]},
+ "key_nt": {"birth":["μωυσης"],"flees":["μαδιαμ","μωυσης"],"bush":["βατος"],"passover":["πασχα","οστεον"],"crossing":["θαλασσα"],
+  "song":["μωυσης"],"manna":["μαννα"],"massah":["πετρα"],"sinaiarrive":["σινα","μωυσης"],"commandments":["σινα","μωυσης","φονευω"],
+  "covenant":["διαθηκη"],"plans":["τυπος"],"calf":["μοσχοποιεω","ειδωλολατρης"],"glory":["μωυσης"],"kibroth":["ερημος"],
+  "spies":["ερημος"],"wilderness":["κορε"],"serpent":["οφις"],"balaam":["βαλααμ"],"peor":["βαλααμ","πορνευω"],"laws":["αρτος","ισραηλ"],
+  "death":["μωυσης"]}
+}

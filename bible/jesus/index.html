@@ -1527,6 +1527,10 @@ function parseRef(r){
   return {c1,v1,c2,v2,a:c1*1000+v1,b:c2*1000+v2};
 }
 const HIDX = {}; H.forEach((h,i)=>{ h.i=i; HIDX[h.id]=h; });
+/* places whose location is unknown (kind 'unk', e.g. most of the wilderness camps of Numbers 33) are listed but not drawn */
+const UNK=new Set(); for(const id in PLACES) if(PLACES[id][3]==='unk'){ PLACES[id][3]='off'; UNK.add(id); }
+/* an event's place under the chosen route theory */
+const hp = h => (h.alt && state.theory && h.alt[state.theory]) || h.p;
 /* data sanity check (console only) */
 (function validate(){
   for(const s of GOS) TRACKS[s].forEach(e=>{
@@ -1555,7 +1559,7 @@ function periodOf(hid){ const i=HIDX[hid].i; let t=PERIODS[0][1]; for(const [id,
 let COLORS = Object.assign({}, DEFAULT_COLORS);
 const IDX0 = ()=>{ const o={all:0}; GOS.forEach(g=>o[g]=0); return o; };
 const KEY = MAP.storageKey || MAP.id;   // saved settings are kept per map
-const state = {mode:MAP.defaultMode, idx:IDX0(), showOther:true, showPar:true, follow:true, soFar:false, overlay:false, chron:MAP.chronDefault||'30', roads:true, showRoads:true};
+const state = {mode:MAP.defaultMode, idx:IDX0(), showOther:true, showPar:true, follow:true, soFar:false, overlay:false, chron:MAP.chronDefault||'30', theory:MAP.theoryDefault||'', roads:true, showRoads:true};
 try{
   const s = JSON.parse(localStorage.getItem(KEY+'_state')||'null');
   if(s){ Object.assign(state, s); state.idx = Object.assign({mt:0,mk:0,lk:0,jn:0,all:0}, s.idx||{}); }
@@ -1581,13 +1585,13 @@ function buildSteps(){
       const refs=[{src:mode, ref, main:true}];
       if(state.showPar) for(const s of GOS){ if(s===mode) continue; TRACKS[s].forEach(x=>{ if(x[1]===hid) refs.push({src:s, ref:x[0], par:true}); }); }
       if(state.showOther) OTHER.forEach(x=>{ if(x[1]===hid) refs.push({src:'ot', ref:x[0], d:x[2]}); });
-      steps.push({place:o.p||h.p, title:o.d||h.t, note:h.n, ms:o.ms, refs, hid, mentions:h.m||[], r:parseRef(ref), date:dateOf(hid)});
+      steps.push({place:o.p||hp(h), title:o.d||h.t, note:h.n, ms:o.ms, refs, hid, mentions:h.m||[], r:parseRef(ref), date:dateOf(hid)});
     });
     if(state.showOther){
       H.forEach(h=>{
         if(used.has(h.id)) return;
         const os = OTHER.filter(x=>x[1]===h.id); if(!os.length) return;
-        extras.push({place:h.p, title:h.t, note:h.n, refs:os.map(x=>({src:'ot',ref:x[0],d:x[2]})), hid:h.id, mentions:[], extra:true, date:dateOf(h.id), period:periodOf(h.id)});
+        extras.push({place:hp(h), title:h.t, note:h.n, refs:os.map(x=>({src:'ot',ref:x[0],d:x[2]})), hid:h.id, mentions:[], extra:true, date:dateOf(h.id), period:periodOf(h.id)});
       });
       extras.sort((a,b)=>a.date.y-b.date.y);
     }
@@ -1597,7 +1601,7 @@ function buildSteps(){
       for(const s of GOS) TRACKS[s].forEach(x=>{ if(x[1]===h.id){ refs.push({src:s, ref:x[0], main:true}); if(x[2]&&x[2].ms) ms=x[2].ms; } });
       if(state.showOther) OTHER.forEach(x=>{ if(x[1]===h.id) refs.push({src:'ot', ref:x[0], d:x[2]}); });
       if(!refs.length) return;
-      steps.push({place:h.p, title:h.t, note:h.n, ms, refs, hid:h.id, mentions:h.m||[], date:dateOf(h.id), period:periodOf(h.id), hi:h.i});
+      steps.push({place:hp(h), title:h.t, note:h.n, ms, refs, hid:h.id, mentions:h.m||[], date:dateOf(h.id), period:periodOf(h.id), hi:h.i});
     });
     // strictly chronological: by approximate date, then harmony order
     steps.sort((a,b)=>(a.date.y-b.date.y)||(a.hi-b.hi));
@@ -1708,7 +1712,7 @@ function renderCurrent(){
     if(prof && prof.T>=1){
       const dir = prof.end-prof.start>60 ? 'up' : prof.start-prof.end>60 ? 'down' : 'level';
       html+=`<div class="prof-head">Elevation: ${fmtM(prof.start)} → ${fmtM(prof.end)} <span>(${dir==='level'?'about level':'going '+dir}) · climb ${fmtM(prof.up)} · descent ${fmtM(prof.down)} · highest ${fmtM(prof.max)}</span></div>`+profileSVG(prof);
-    } else if(mv.leg.walk) html+=`<div class="prof-head">The disciples were rowing against the wind; Jesus came to them walking on the sea and got into the boat (Mark 6:48-51). The lake surface is about 210 m below sea level.</div>`;
+    } else if(mv.leg.walk) html+=`<div class="prof-head">${typeof WALK_NOTE!=='undefined' ? esc(WALK_NOTE) : 'The disciples were rowing against the wind; Jesus came to them walking on the sea and got into the boat (Mark 6:48-51). The lake surface is about 210 m below sea level.'}</div>`;
     else if(mv.leg.boat) html+=`<div class="prof-head">On the water — the lake surface is about 210 m below sea level.</div>`;
     html+=`</div>`;
   }
@@ -1716,7 +1720,7 @@ function renderCurrent(){
   if(s.note) html+=`<div class="cc-note">${esc(s.note)}</div>`;
   if(NAMES[s.place]) html+=nameHTML(s.place);
   if(p[5]) html+=`<div class="cc-pnote">${esc(p[5])}</div>`;
-  if(p[3]==='off') html+=`<div class="cc-note">This place is outside the map area.</div>`;
+  if(p[3]==='off') html+=`<div class="cc-note">${UNK.has(s.place)?'Location unknown, so it is not placed on the map.':'This place is outside the map area.'}</div>`;
   $('current').innerHTML=html;
   $('stepCount').textContent = `Step ${c+1} of ${steps.length}`;
   $('prev').disabled = c<=0; $('next').disabled = c>=steps.length-1;
@@ -2613,7 +2617,7 @@ function draw(){
   if(!single() && state.overlay){
     GOS.forEach((src,gi)=>{
       const seq=[];
-      TRACKS[src].forEach(e=>{ const pid=(e[2]&&e[2].p)||HIDX[e[1]].p; if(PLACES[pid][3]==='off') return; if(!seq.length || seq[seq.length-1].p!==pid) seq.push({p:pid,h:e[1]}); });
+      TRACKS[src].forEach(e=>{ const pid=(e[2]&&e[2].p)||hp(HIDX[e[1]]); if(PLACES[pid][3]==='off') return; if(!seq.length || seq[seq.length-1].p!==pid) seq.push({p:pid,h:e[1]}); });
       const off=(gi-1.5)*3.2; let d=''; const seen=new Set();
       for(let i=1;i<seq.length;i++){
         const a=seq[i-1].p, b=seq[i].p, boat=isBoatLeg(a,b,seq[i].h), key=a+'>'+b+(boat?'~':'');
@@ -2996,6 +3000,9 @@ $('searchRes').addEventListener('pointerdown',e=>{ const el=e.target.closest('.s
 document.addEventListener('pointerdown',e=>{ if(!e.target.closest('.searchwrap')) $('searchRes').style.display='none'; });
 $('playBtn').addEventListener('click',()=>PLAY.on?stopPlay():startPlay());
 $('playSpeed').addEventListener('change',e=>{ PLAY.speed=+e.target.value; });
+// a map can offer other route theories (MAP.theories; events give other places in alt:{theory: place})
+document.querySelectorAll('input[name=theory]').forEach(r=>{ r.checked = r.value===state.theory;
+  r.addEventListener('change',()=>{ if(r.checked){ state.theory=r.value; legCache.clear(); rebuild(true); if(state.follow) followView(false); } }); });
 document.querySelectorAll('input[name=chron]').forEach(r=>{ r.checked = r.value===state.chron;
   r.addEventListener('change',()=>{ if(r.checked){ state.chron=r.value; rebuild(true); } }); });
 window.addEventListener('resize',()=>{ resize(); renderTimeline(); });

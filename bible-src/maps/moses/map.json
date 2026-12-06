@@ -1,0 +1,42 @@
+{
+  "id": "moses",
+  "title": "Moses",
+  "pageTitle": "Moses — From Egypt to Mount Nebo",
+  "subtitle": "Follow Moses, Aaron and Miriam from Egypt through the wilderness to Mount Nebo",
+  "shortName": "Moses",
+  "offlineFile": "Moses-Map.html",
+  "description": "Follow Moses, Aaron and Miriam through Exodus, Numbers and Deuteronomy: the plagues, the sea, Sinai, Kadesh and the plains of Moab, on a terrain map. Works offline.",
+  "storageKey": "mo",
+  "center": [30, 34],
+  "bounds": {"s": 26.8, "n": 33.4, "w": 29.6, "e": 37.4},
+  "home": "region",
+  "views": [
+    {"id": "region", "label": "Egypt to Canaan", "title": "Show Egypt, Sinai, Midian and Canaan", "box": {"s": 27.9, "n": 32.2, "w": 30.6, "e": 36.4}},
+    {"id": "delta", "label": "Egypt & Goshen", "title": "Zoom to the eastern Nile Delta and the sea crossing", "box": {"s": 29.8, "n": 31.2, "w": 31.2, "e": 32.8}},
+    {"id": "sinai", "label": "Sinai", "title": "Zoom to the south of the Sinai peninsula", "box": {"s": 28.2, "n": 29.6, "w": 32.6, "e": 34.6}},
+    {"id": "aqaba", "label": "Gulf of Aqaba & Midian", "title": "Zoom to the Gulf of Aqaba, Midian and Jebel al-Lawz", "box": {"s": 28.2, "n": 29.7, "w": 34.3, "e": 35.6}},
+    {"id": "moab", "label": "Moab & Nebo", "title": "Zoom to the plains of Moab and Mount Nebo", "box": {"s": 31.35, "n": 32.0, "w": 35.4, "e": 36.0}}
+  ],
+  "relief": [
+    {"box": {"s": 27.9, "n": 32.2, "w": 30.6, "e": 36.4}, "step": 0.02}
+  ],
+  "sources": [
+    {"id": "ex", "name": "Exodus", "abbr": "Exod", "chapters": 40, "color": "#1f5fa8", "match": "exodus|exod|ex"},
+    {"id": "nu", "name": "Numbers", "abbr": "Num", "chapters": 36, "color": "#2e7d32", "match": "numbers|num|nu|nm"},
+    {"id": "it", "name": "Numbers 33 itinerary", "book": "Numbers", "abbr": "Num", "chapters": [33, 33], "color": "#c98a00", "match": "numbers|num|nu|nm"},
+    {"id": "dt", "name": "Deuteronomy", "abbr": "Deut", "chapters": 34, "color": "#c0392b", "match": "deuteronomy|deut|dt"}
+  ],
+  "defaultMode": "ex",
+  "allName": "All together",
+  "sourceKind": "book",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "14:21",
+  "verseExampleAll": "Num 20:11",
+  "searchHint": "Search a place, event or verse — e.g. Sinai, manna, Kadesh, Num 21",
+  "lakeBoatText": "Through the sea",
+  "hebrewFirst": true,
+  "chronDefault": "early",
+  "theoryDefault": "trad"
+}

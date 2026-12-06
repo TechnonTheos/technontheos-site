@@ -1,0 +1,15 @@
+{
+ "place": {"ararat":[780],"babel":[894,8152],"ur":[218],"haran":[2771],"shechem":[7927],"bethelai":[1008,5857],"negev":[5045],
+  "egyptcourt":[4714,6547],"mamre":[4471],"dan":[1835],"hobah":[2327],"salem":[8004,7740],"lookout":[5467],"gerar":[1642],
+  "beersheba":[884],"moriah":[4179],"machpelah":[4375],"hebron":[2275,7153],"beerlahairoi":[883],"gerarwells":[6230,7856,1642],
+  "rehoboth":[7344],"bethel":[1008,3870],"galeed":[1567,4709,1568],"mahanaim":[4266],"penuel":[6439],"succoth":[5523],
+  "rachelstomb":[672,1035],"migdaleder":[4029],"dothan":[1886],"goshen":[1657],"atad":[329,67]},
+ "key_ot": {"covenantbow":[5146],"nations":[5248],"ur":[218,8646,85],"call":[85],"salem":[4442,8004],"moriah":[4179],"twins":[3290],
+  "marriages":[3290],"peniel":[1008,4397],"rachel":[7354],"sold":[3130],"prison":[3525,1270,5315],"pharaoh":[4428],"beforepharaoh":[4714,3290],"bones":[3130]},
+ "key_nt": {"flood":["νωε"],"ur":["αβρααμ"],"toharan":["χαρραν"],"call":["αβρααμ"],"moreh":["αβρααμ","σπερμα"],"salem":["μελχισεδεκ"],
+  "covenant":["αβρααμ"],"hagar":["αγαρ"],"circumcision":["αβρααμ"],"visitors":["φιλοξενια"],"sodom":["σοδομα","λωτ"],
+  "isaacborn":["ισαακ","σαρρα"],"hagar2":["παιδισκη"],"moriah":["ισαακ","αβρααμ"],"sarah":["πιστις"],"twins":["ιακωβ","ησαυ"],
+  "birthright":["ησαυ"],"blessing":["ισαακ"],"bethel1":["αγγελος"],"shechem":["ιακωβ","συχαρ"],"rachel":["ραχηλ"],"sold":["ιωσηφ"],
+  "pharaoh":["φαραω"],"sendsons":["ιακωβ","αιγυπτος"],"brothers2":["ιωσηφ"],"goshenmeet":["ιακωβ"],"ephraim":["ιακωβ"],
+  "blessings":["ιουδα","ιουδας"],"jacobburied":["συχεμ"],"josephdies":["ιωσηφ"]}
+}

@@ -1,0 +1,28 @@
+<!-- Map-specific footer text. Each section starts with a marker line (at-sign + section name in a comment); build.ps1 puts it into engine/template.html. Sections: help, terrain, roads, dates (may be empty), about. -->
+<!--@help-->
+          <li><b>Pick a book</b> to follow it in its own order: <b>Exodus</b> (Egypt to Sinai), <b>Numbers</b> (Sinai to the plains of Moab), the <b>Numbers 33</b> list of camps, or <b>Deuteronomy</b>, where Moses retells the journey before he dies. <b>All together</b> gives one route in time order, grouped into periods.</li>
+          <li><b>Route view</b> (under Ancient roads): the traditional southern Sinai route, or the Arabian view with Mount Sinai at Jebel al-Lawz in Midian.</li>
+          <li>Many camps of Numbers 33 have never been located. They are listed in order but not placed on the map; the route continues from the last known place.</li>
+          <li>The <b>timeline</b> across the top shows the approximate year; click it to jump.</li>
+          <li><b>Play</b> (or <kbd>Space</kbd>) walks the journey: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day) and a height profile. A whole people with flocks moved far more slowly.</li>
+          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>14:21</i> or <i>Num 20:11</i>).</li>
+          <li><b>Strong line</b> = already traveled; <b>faint line</b> = still ahead; thick segment = the move into the current stop. The sea crossing is drawn straight across the water with a light-blue edge.</li>
+          <li><b>Dashed circles</b> are general areas. "(trad.)" marks traditional identifications; each place's note says how sure it is.</li>
+          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dashed</b> = the same event in another book; <b>dotted</b> = other Scripture (purple).</li>
+          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
+<!--@terrain-->
+        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): about 55&nbsp;m detail within a few km of every located stop, medium detail across Sinai, the Delta and the Transjordan, and coarser elsewhere.</p>
+<!--@roads-->
+        <p>Each move follows the shortest way along routes known from later antiquity (brown lines; thin faint lines = tracks): the Wadi Tumilat out of Goshen, the coast of western Sinai, the Wadi Feiran, the tracks of central Sinai, the Arabah and the King's Highway. The text is respected where it names a way &mdash; not the way of the Philistines (Exodus 13:17), around Edom by the way of the Red Sea (Numbers 21:4), the way of the wilderness of Moab (Deuteronomy 2:8).</p>
+        <p><b>Route view.</b> Where the sea was crossed and which mountain is Sinai are not known. The traditional route (since the 4th century) crosses at the head of the Gulf of Suez and goes down western Sinai to Jebel Musa. The Arabian view crosses the Gulf of Aqaba at Nuweiba and places Sinai at Jebel al-Lawz in Midian, citing Exodus 2:15 and 3:1 (Midian near the mountain of God) and Galatians 4:25 (&ldquo;Mount Sinai in Arabia&rdquo;); most archaeologists do not accept it. Other proposals (a northern crossing at the Bitter Lakes or Lake Sirbonis; Sinai at Jebel Serbal, Jebel Sin Bishar or Har Karkom) are not drawn.</p>
+        <label><input type="radio" name="theory" value="trad"> Traditional (Gulf of Suez, Jebel Musa)</label><br><label><input type="radio" name="theory" value="arab"> Arabian (Gulf of Aqaba, Jebel al-Lawz)</label>
+<!--@dates-->
+      <details>
+        <summary>Dates</summary>
+        <p>Years are approximate. The default follows 1&nbsp;Kings 6:1: Solomon began the temple in the 480th year after the Exodus, which puts the Exodus about 1446&nbsp;BC, Moses' birth 80 years earlier (Exodus 7:7) and his death 40 years later at 120 (Deuteronomy 34:7). Many historians prefer the 13th century, under Ramesses II, since Exodus 1:11 names the store city Raamses &mdash; switch here to move everything to about 1260&nbsp;BC.</p>
+        <label><input type="radio" name="chron" value="early"> Exodus about 1446 BC (1 Kings 6:1)</label> &nbsp; <label><input type="radio" name="chron" value="late"> Exodus about 1260 BC (Ramesses II)</label>
+      </details>
+<!--@about-->
+        <p>Every journey and stopping place of Moses, Aaron and Miriam in Exodus, Numbers and Deuteronomy is listed in each book's order. The camps of Numbers 33 have their own list, because it is a complete itinerary written down by Moses (Numbers 33:2). Leviticus, given entirely at Sinai, appears as an other reference. "Other references" are passages elsewhere in the Bible that recall these events (Acts 7, Hebrews 11, the Psalms, 1 Corinthians 10, John 3 and 6).</p>
+        <p>Checked against the original languages: every reference was looked up in the Hebrew text (Westminster Leningrad Codex) or the Greek New Testament (SBLGNT), and where the text names the place, the place name was found in the passage. Hebrew verse numbers differ from English Bibles in a few places (for example Numbers 16:36&ndash;17:13 and Deuteronomy 12:32&ndash;13:18); English numbers are used here.</p>
+        <p>The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles). Ancient coastlines and lakes were different from today's &mdash; the Suez Canal did not exist, and the Bitter Lakes and Lake Timsah may have joined the Gulf of Suez. Works fully offline &mdash; no internet needed.</p>

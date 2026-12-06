@@ -9,7 +9,7 @@ bible-src/
   catalog.json     the landing page: every planned map, grouped by Old/New Testament
   engine/          shared by all maps: template.html (page) and app.js (map, routes, terrain, Play, search, 3D, mobile)
   tools/           make-dem.ps1 (elevation data), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py (Jesus map),
-                   check-patriarchs.py (Hebrew/Greek check for a Genesis map; a model for the next maps)
+                   check-map.py (Hebrew/Greek check for every other map, set up by the map's check.json)
   maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/<slug>/
   out/             single offline files (not committed)
 ```
@@ -23,6 +23,7 @@ bible-src/
 | `page.html` | Footer text, in sections marked `<!--@help-->`, `<!--@terrain-->`, `<!--@roads-->`, `<!--@dates-->`, `<!--@about-->` |
 | `terrain-dem.js` | Elevation data for the GPU terrain (`tools/make-dem.ps1` from a patch plan such as `maps/jesus/terrain-plan.py`) |
 | `terrain.js` | Optional small relief pictures shown while the terrain loads |
+| `check.json` | For tools/check-map.py: the Strong's numbers of each place name and the key word of each other reference |
 | `Verification-Report.md` | Results of the Greek/Hebrew checks |
 
 `maps/jesus/` is the complete example. In combined maps (Patriarchs, Judges, Exile and Return) the sources are
