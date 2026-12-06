@@ -1,0 +1,39 @@
+{
+  "id": "philip",
+  "title": "Philip the evangelist",
+  "pageTitle": "Philip the Evangelist — Samaria, the Gaza Road and Caesarea",
+  "subtitle": "Follow Philip, one of the Seven, to Samaria, the road to Gaza, Azotus and Caesarea, with the Ethiopian official he baptized",
+  "shortName": "Philip",
+  "offlineFile": "Philip-the-Evangelist-Map.html",
+  "description": "Follow Philip the evangelist through Acts 6, 8 and 21, with the Ethiopian official: chosen one of the Seven in Jerusalem, scattered by persecution, preaching in Samaria, the chariot on the desert road to Gaza and the baptism, carried away to Azotus, preaching along the coast to Caesarea, and Paul's visit to his house twenty years later, on a terrain map. Works offline.",
+  "storageKey": "ph",
+  "center": [31.95, 35.0],
+  "bounds": {"s": 31.0, "n": 33.0, "w": 34.0, "e": 35.9},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "Judea & Samaria", "title": "Show Jerusalem, Samaria, the Gaza road and the coast to Caesarea", "box": {"s": 31.4, "n": 32.6, "w": 34.3, "e": 35.5}},
+    {"id": "gaza", "label": "The Gaza road", "title": "Zoom to the road from Jerusalem down toward Gaza, and Azotus", "box": {"s": 31.45, "n": 31.85, "w": 34.4, "e": 35.3}},
+    {"id": "coast", "label": "Azotus to Caesarea", "title": "Zoom to the coast from Azotus to Caesarea", "box": {"s": 31.7, "n": 32.55, "w": 34.5, "e": 35.05}}
+  ],
+  "relief": [
+    {"box": {"s": 31.4, "n": 32.6, "w": 34.3, "e": 35.5}, "step": 0.004}
+  ],
+  "city": {"id": "jerusalem", "lat": 31.776, "lon": 35.233, "dlat": 0.012, "dlon": 0.014},
+  "books": [
+    {"abbr": "Acts", "name": "Acts", "match": "acts|ac"}
+  ],
+  "sources": [
+    {"id": "philip", "name": "Philip", "book": "Acts", "abbr": "Acts", "chapters": [6, 21], "color": "#1f5fa8", "match": "acts|ac"},
+    {"id": "ethiopian", "name": "The Ethiopian official", "book": "Acts", "abbr": "Acts", "chapters": [8, 8], "color": "#c98a00", "match": "acts|ac"}
+  ],
+  "defaultMode": "philip",
+  "allName": "Both together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "8:36",
+  "verseExampleAll": "Acts 8:39",
+  "searchHint": "Search a place, event or verse — e.g. Samaria, Gaza, Azotus, Acts 8",
+  "lakeBoatText": "By boat"
+}

@@ -1,0 +1,5 @@
+{
+ "place": {"jerusalem":["ιερουσαλημ","ιεροσολυμα"],"samaria":["σαμαρεια"],"gazaroad":["γαζα","υδωρ","οδος"],"azotus":["αζωτος"],"caesarea":["καισαρεια"],"ethiopia":["αιθιοψ"]},
+ "key_ot": {"chariot":[2874,7716],"baptism":[5631],"home":[3568],"paulvisit":[5012]},
+ "key_nt": {"scattered":["σαμαρεια"],"paulvisit":["ευαγγελιστης"]}
+}
