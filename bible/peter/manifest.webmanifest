@@ -1,0 +1,24 @@
+{
+    "name":  "Peter — The Rock: From the Lake to Rome",
+    "short_name":  "Peter",
+    "description":  "Follow Simon Peter through the Gospels, Acts, Galatians and 1 Peter: called by the Sea of Galilee, walking on the water, the confession at Caesarea Philippi, the transfiguration, the denial and the empty tomb, restored by the lake; Pentecost and the temple, Samaria, Lydda, Joppa and Cornelius at Caesarea, prison and the angel, the council, Antioch and “Babylon”, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}
