@@ -73,6 +73,19 @@ foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
     background_color='#f8f2e4'; theme_color='#3f3224'
     icons=@(@{src='../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
   Write-Text "$Site\$id\manifest.webmanifest" ($manifest | ConvertTo-Json -Depth 4)
+  # extra pages of a map (maps\<id>\pages\<slug>\index.html -> bible\<id>\<slug>\), e.g. the walk-through of Solomon's temple.
+  # Each .js file beside the page fills its placeholder /*__NAME__*/ (horizon.js -> /*__HORIZON__*/).
+  if(Test-Path "$d\pages"){
+    foreach($pg in Get-ChildItem "$d\pages" -Directory){
+      $ph = Read-Text "$($pg.FullName)\index.html"
+      foreach($js in Get-ChildItem $pg.FullName -Filter *.js){ $ph = $ph.Replace("/*__$($js.BaseName.ToUpper())__*/", (Read-Text $js.FullName)) }
+      $phead = '<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="icon" href="../../icon-192.png"><meta name="theme-color" content="#1d150e">'
+      $psw = "<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../../sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ if(r.active) r.active.postMessage({keep: location.href.split('#')[0].split('?')[0]}); }).catch(function(e){ console.warn('offline cache not available', e); }); }</script>"
+      New-Item -ItemType Directory -Force "$Site\$id\$($pg.Name)" | Out-Null
+      Write-Text "$Site\$id\$($pg.Name)\index.html" $ph.Replace('<!--__PWA_HEAD__-->',$phead).Replace('<!--__PWA_SW__-->',$psw)
+      Write-Host "  page $id/$($pg.Name)/"
+    }
+  }
   $built += $id
   Write-Host "Built $id -> out\$($m.offlineFile) and bible\$id\"
 }

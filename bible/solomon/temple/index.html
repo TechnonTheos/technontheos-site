@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Solomon's Temple — Walk Through</title>
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="icon" href="../../icon-192.png"><meta name="theme-color" content="#1d150e">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#000;color:#f3e7c9;font:15px/1.45 Georgia,'Times New Roman',serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+button,a.btn{font:600 13px system-ui,sans-serif;color:#f3e7c9;background:#1d150ecc;border:1px solid #b8924f88;border-radius:8px;padding:7px 11px;cursor:pointer;text-decoration:none;backdrop-filter:blur(4px)}
+button:hover,a.btn:hover{background:#3a2a17ee}
+#top{position:fixed;top:max(8px,env(safe-area-inset-top));left:8px;right:8px;display:flex;gap:6px;align-items:center;z-index:5;pointer-events:none}
+#top>*{pointer-events:auto}
+#top .ttl{flex:1;text-align:center;font:600 15px Georgia,serif;letter-spacing:.04em;text-shadow:0 1px 4px #000;pointer-events:none}
+@media (max-width:560px){ #top .ttl{visibility:hidden} }
+#where{position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));font:600 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e9d39a;text-shadow:0 1px 3px #000;z-index:4}
+#cap{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(620px,calc(100% - 20px));background:#140e08d9;border:1px solid #b8924f66;border-radius:12px;padding:10px 14px;z-index:4;opacity:0;transition:opacity .35s;pointer-events:none}
+#cap.on{opacity:1}
+#cap b{color:#f6d77f;font-size:16px}
+#cap .he{font-size:17px;color:#e8cf8c;margin-left:6px}
+#cap .ref{color:#c9b07a;font:12px system-ui,sans-serif;margin-top:3px}
+.sheet{position:fixed;top:56px;right:8px;width:min(380px,calc(100% - 16px));max-height:calc(100% - 70px);overflow:auto;background:#140e08f2;border:1px solid #b8924f66;border-radius:12px;padding:12px 14px;z-index:6;display:none;-webkit-user-select:text;user-select:text}
+.sheet.on{display:block}
+.sheet h3{margin:0 0 6px;font-size:16px;color:#f6d77f}
+.sheet button{display:block;width:100%;text-align:left;margin:4px 0}
+.sheet p,.sheet li{font-size:13.5px;color:#eadcb9}
+.sheet ul{padding-left:18px;margin:6px 0}
+.sheet .k{color:#c9b07a;font:12px system-ui,sans-serif}
+#time{width:100%}
+#start{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:8;background:radial-gradient(#1d150ecc,#000e)}
+#start .box{max-width:520px;margin:16px;text-align:center}
+#start h1{margin:0 0 6px;font-size:30px;color:#f6d77f;letter-spacing:.04em}
+#start p{color:#eadcb9;margin:6px 0}
+#start .go{font-size:16px;padding:11px 22px;margin-top:12px;background:#6b4a1f;border-color:#f6d77f}
+#start .k{font:13px system-ui,sans-serif;color:#c9b07a}
+#joy{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid #f6d77f55;background:#00000022;display:none;z-index:3;pointer-events:none}
+#joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#f6d77f55}
+#msg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:9;background:#000}
+#cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff8;z-index:3;display:none}
+body.locked #cross{display:block}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="top">
+  <a class="btn" href="../" title="Back to the Solomon map">&#8592; Map</a>
+  <div class="ttl">Solomon's Temple</div>
+  <button id="bPlaces" title="Go to a place">&#9776; Places</button>
+  <button id="bTime" title="Time of day">&#9728; Time</button>
+  <button id="bInfo" title="About this reconstruction">&#9432;</button>
+</div>
+<div id="where"></div>
+<div id="cross"></div>
+<div id="cap"></div>
+<div id="joy"><i></i></div>
+<div id="sPlaces" class="sheet"><h3>Go to</h3><div id="placeList"></div></div>
+<div id="sTime" class="sheet"><h3>Time of day</h3>
+  <input id="time" type="range" min="4.5" max="22" step="0.05" value="7.5">
+  <p id="timeTxt" class="k"></p>
+  <button data-t="6.2">Sunrise over the Mount of Olives</button><button data-t="9">Morning light through the doors</button><button data-t="12.5">Noon</button><button data-t="17.6">Evening</button><button data-t="21.5">Night — lamplight only</button>
+  <p class="k">The temple faces east: the rising sun shines through the porch and down the Holy Place toward the inner sanctuary. The date is the Feast of Booths in the seventh month, when the temple was dedicated (1 Kings 8:2).</p>
+</div>
+<div id="sInfo" class="sheet"><h3>How accurate is this?</h3>
+  <p>Every measurement given in Scripture is used exactly, in cubits of “the old standard” (2 Chronicles 3:3), taken as 52.5 cm. Scripture does not describe everything; those parts are reconstructions and are marked below.</p>
+  <p class="k">FROM THE TEXT</p>
+  <ul>
+    <li>The house 60 cubits long, 20 wide, 30 high; the porch 20 wide and 10 deep (1 Kings 6:2–3).</li>
+    <li>The Holy Place 40 cubits long (6:17); the Most Holy Place a cube of 20 cubits, overlaid with pure gold (6:20).</li>
+    <li>Walls lined with cedar carved with gourds, open flowers, cherubim and palm trees, the whole house overlaid with gold, the floor too; no stone was seen (6:15–18, 22, 29–30).</li>
+    <li>Windows with recessed frames (6:4); three stories of side rooms, 5, 6 and 7 cubits wide, each 5 cubits high, entered from the south (6:5–10).</li>
+    <li>Doors of the Holy Place: cypress, two folding leaves each, on olivewood posts (6:33–35). Doors of the inner sanctuary: olivewood with a five-sided frame (6:31–32). Chains of gold in front of it (6:21). The veil of blue, purple, crimson and fine linen with cherubim (2 Chronicles 3:14).</li>
+    <li>Two cherubim of olivewood overlaid with gold, 10 cubits high, wings 5 cubits each, touching the walls and each other, facing the house (1 Kings 6:23–28; 2 Chronicles 3:10–13). The ark beneath, its poles seen from the Holy Place (1 Kings 8:6–8).</li>
+    <li>Ten golden lampstands and ten tables, five on each side; the golden altar and the golden table for the bread of the Presence (1 Kings 7:48–49; 2 Chronicles 4:7–8).</li>
+    <li>Jachin and Boaz: bronze, 18 cubits high and 12 around, hollow, four fingers thick, with capitals of 5 cubits, network, chains, lily-work and 200 pomegranates in two rows (1 Kings 7:15–22; Jeremiah 52:21–23).</li>
+    <li>The Sea: 10 cubits across, 5 high, 30 around, a handbreadth thick, a brim like a lily, two rows of gourds, on twelve oxen facing out (1 Kings 7:23–26), at the south-east (7:39).</li>
+    <li>Ten bronze stands 4 × 4 × 3 cubits on wheels, with lions, oxen and cherubim, each with a basin (7:27–39); the bronze altar 20 × 20 × 10 cubits (2 Chronicles 4:1); the inner court wall of three courses of cut stone and one of cedar beams (1 Kings 6:36).</li>
+  </ul>
+  <p class="k">RECONSTRUCTED</p>
+  <ul>
+    <li>Wall thickness (6 cubits), the platform and steps, door sizes and the window design (after Ezekiel 40–41 and ancient temples of the same plan).</li>
+    <li>The porch height: 2 Chronicles 3:4 has 120 cubits in the Hebrew, probably a copying error; it is shown at the house's 30.</li>
+    <li>The appearance of the cherubim, the lampstands (shown like the tabernacle lampstand, Exodus 25), the tables, the ark (Exodus 25), the carving patterns and the layout of the court.</li>
+    <li>The pillars are shown standing free in front of the porch, Jachin on the south (right) and Boaz on the north (7:21).</li>
+    <li>The site: the Temple Mount, with the real skyline from elevation data. No remains of Solomon's temple have been excavated.</li>
+  </ul>
+  <p class="k">Walk: W A S D or arrow keys, mouse to look (click first), Shift to run, 1–9 for places, T for time. Phone: left thumb to walk, right thumb to look.</p>
+</div>
+<div id="start"><div class="box">
+  <h1>Solomon's Temple</h1>
+  <p>Walk through the house Solomon built for the LORD on Mount Moriah, measured from 1 Kings 6–7 and 2 Chronicles 3–4.</p>
+  <p class="k" id="howTo"></p>
+  <button class="go" id="go">Enter the court</button>
+  <p class="k" id="ld">Building the temple…</p>
+</div></div>
+<div id="msg"></div>
+<script>
+/* Skyline from 31.77804, 35.2354 (ground 747 m): for each compass degree from north, clockwise:
+   elevation angle of the highest terrain (degrees), its distance (m) and its height (m). From SRTM via AWS Terrarium tiles. */
+const HORIZON = {ground:747, ang:[1.528,1.519,1.554,1.548,1.58,1.668,1.581,1.568,1.505,1.491,1.437,1.385,1.371,1.499,1.548,1.749,1.815,1.757,1.772,1.787,1.956,2.214,2.297,2.383,2.389,2.348,2.375,2.383,2.385,2.483,2.517,2.487,2.428,2.471,2.462,2.355,2.121,2.033,2.014,1.921,2.009,2.136,2.242,2.333,2.427,2.528,2.566,2.619,2.632,2.441,2.359,2.346,2.399,2.48,2.522,2.661,2.804,2.905,3.026,3.198,3.262,3.31,3.28,3.219,3.091,3.027,2.931,2.912,2.913,2.878,2.821,2.888,2.968,3.045,3.119,3.171,3.193,3.161,3.36,3.543,3.663,3.699,3.751,3.759,3.762,3.732,3.635,3.456,3.311,3.192,3.13,3.056,2.995,2.896,2.766,2.679,2.631,2.64,2.718,2.788,2.798,2.895,2.956,2.939,2.894,2.835,2.775,2.801,2.842,2.763,2.599,2.401,2.179,1.874,1.627,1.298,1.003,0.712,0.383,0.103,-0.172,-0.399,-0.595,-0.776,-0.987,-1.113,-1.196,-1.385,-1.492,-1.34,-1.259,-1.239,-1.357,-1.322,-1.353,-1.235,-1.317,-1.363,-1.335,-1.372,-1.217,-1.164,-1.143,-1.078,-1.224,-1.132,-1.021,-0.846,-0.69,-0.591,-0.51,-0.457,-0.412,-0.413,-0.413,-0.484,-0.689,-0.693,-0.778,-0.664,-0.629,-0.448,-0.248,-0.123,-0.099,-0.055,0.113,0.293,0.332,0.398,0.567,0.673,0.778,0.822,0.825,0.8,0.867,0.891,0.908,0.878,0.851,0.819,0.782,0.76,0.665,0.692,0.629,0.644,0.682,0.726,0.76,0.846,0.877,0.839,0.833,0.814,0.762,0.792,0.873,0.938,1.013,0.982,0.951,0.842,0.766,0.864,0.855,0.855,0.884,0.958,0.952,0.881,0.739,0.606,0.752,0.877,1.145,1.374,1.603,1.756,1.851,1.921,1.96,1.999,2.086,2.173,2.21,2.214,2.192,2.202,2.192,2.281,2.43,2.562,2.647,2.735,2.798,2.776,2.762,2.755,2.786,2.799,2.798,2.795,2.798,2.805,2.751,2.694,2.642,2.624,2.637,2.653,2.633,2.579,2.526,2.39,2.344,2.39,2.409,2.452,2.529,2.604,2.663,2.708,2.73,2.764,2.76,2.851,2.887,2.89,2.879,2.879,2.917,2.931,2.929,2.924,2.92,2.971,2.977,2.936,2.854,2.767,2.782,2.792,2.749,2.721,2.581,2.487,2.375,2.331,2.348,2.321,2.294,2.324,2.346,2.35,2.315,2.284,2.268,2.214,2.158,2.117,2.167,2.184,2.065,1.953,1.891,1.847,1.76,1.726,1.671,1.615,1.6,1.646,1.678,1.618,1.539,1.695,1.834,2.007,2.181,2.323,2.448,2.554,2.629,2.759,2.883,2.896,2.88,2.876,2.896,2.927,2.951,2.922,2.867,2.815,2.784,2.742,2.653,2.561,2.455,2.339,2.224,2.107,1.989,1.871,1.747,1.618,1.378,1.285,1.307,1.347,1.382,1.397,1.442,1.435,1.405,1.428,1.426,1.484], dist:[2640,2640,2732,2732,2732,2640,2551,3135,2464,2464,2464,2464,2148,2148,2075,2005,2005,2005,2075,1871,1688,1747,1747,1747,1747,1747,1747,1871,1871,1871,1871,1871,1808,1808,1808,1808,1808,1747,1747,1747,1631,1631,1631,1631,1631,1631,1576,1576,1576,1576,1631,1631,941,941,941,941,941,941,973,973,1008,1008,1008,1008,1008,941,973,973,973,973,973,1043,1043,1043,1043,1008,1008,973,909,909,909,878,878,878,878,878,878,878,792,792,792,820,820,820,820,848,848,848,848,848,848,820,820,820,820,820,820,792,792,792,792,820,820,820,765,765,765,765,765,765,765,739,765,765,690,690,690,690,2640,2640,2640,2551,2551,2464,2381,2381,2381,2464,9108,9427,4273,4273,3854,3854,7937,7937,941,941,941,909,909,909,909,909,909,909,909,9108,9108,8800,9108,3029,3029,3029,3029,3029,2927,2927,2927,2927,2927,2927,2828,2828,2828,2828,2640,2640,2640,2640,2640,2551,2640,2640,2640,2732,2732,2732,2732,2732,2732,2927,2927,2828,2927,2927,2927,3029,3476,3476,3598,3476,3476,4578,4578,1576,1631,1631,1631,1631,1576,1631,1631,12848,848,848,457,457,441,441,441,457,441,372,372,372,372,372,359,359,792,765,644,644,644,644,644,667,667,667,667,644,644,644,644,622,622,622,601,601,601,601,601,601,601,622,644,667,667,690,690,690,690,690,714,714,714,739,739,739,739,765,792,792,792,792,739,739,739,739,739,739,909,909,909,1117,941,941,1239,1239,1327,1327,1373,1421,1421,1471,1471,1421,1421,1373,1421,1471,1471,1471,1471,1471,1327,1373,1421,1373,1373,1327,1239,1239,1239,1197,542,524,524,524,524,524,524,524,506,506,506,489,506,506,489,489,473,473,473,457,457,457,457,441,441,441,426,426,426,426,473,473,473,909,941,909,848,848,848,848,2732,941,941,2640], elev:[821,821,825,825,826,828,821,837,816,815,813,810,802,807,807,812,814,812,815,809,808,818,821,823,824,822,823,829,829,832,833,832,827,829,828,825,818,813,812,809,808,812,815,817,820,823,821,823,823,818,818,817,790,791,792,794,797,798,802,805,808,809,808,807,805,800,800,800,800,799,799,803,805,806,807,806,807,804,804,807,809,807,808,808,808,808,806,804,796,795,794,794,793,792,790,790,790,790,791,792,792,792,793,793,792,791,790,789,790,789,786,785,782,777,772,768,764,760,756,752,748,745,743,740,739,737,736,734,682,689,693,696,690,694,695,700,696,692,544,531,661,665,675,679,585,598,734,737,739,741,742,743,744,744,744,743,740,646,632,654,656,727,738,745,746,748,757,766,768,771,780,785,789,792,792,791,791,792,793,791,790,787,787,786,782,784,781,782,784,786,787,794,796,792,794,793,790,793,804,808,815,811,809,819,813,774,775,775,776,778,777,776,772,898,762,764,760,761,763,764,765,766,766,763,764,765,765,765,764,764,781,781,778,779,780,781,782,783,783,783,783,782,782,782,782,781,780,780,778,778,778,778,778,778,777,776,777,778,779,780,781,782,783,783,785,785,785,787,788,788,788,789,791,791,791,791,788,789,789,788,787,786,795,795,794,804,793,791,802,801,805,804,806,808,809,811,810,807,807,804,804,805,806,807,804,801,794,795,794,792,791,788,785,786,787,784,765,766,767,769,770,772,773,774,774,775,776,775,776,776,775,776,775,775,774,773,773,772,772,770,769,769,767,766,765,764,765,764,762,771,772,772,771,771,772,772,818,774,774,819]};
+
+</script>
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const PHONE = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth,innerHeight) < 600;
+$('howTo').textContent = PHONE ? 'Left thumb: walk. Right thumb: look around. Tap ☰ Places to jump.' : 'Click to look around with the mouse; walk with W A S D or the arrow keys, Shift to run. Esc frees the mouse.';
+
+/* ============================================================
+   1. THE BUILDING — measurements in cubits (1 cubit = 0.525 m, “the old standard”, 2 Chronicles 3:3)
+   World axes: +x = east, +z = south, +y = up. The house faces east.
+   Court floor y = 0; the house stands on a platform, floor y = 3 (reconstruction).
+   ============================================================ */
+const CUBIT = 0.525, FL = 3;                       // floor level of the house
+const P = [], N = [], U = [], M = [], I = [];       // positions, normals, uv (in cubits), material, indices
+const COL = [];                                    // colliders: [x0,z0,x1,z1,y0,y1]
+const FLAMES = [], LAMPS = [], SPOTS = [];
+const MAT = {stone:0, paving:1, goldRelief:2, goldFloor:3, bronze:4, lattice:5, cedar:6, veil:7, platform:10, bread:13, coals:14, water:15,
+             ceiling:16, plaster:17, gold:18, feathers:19, chamber:20, ground:21, doorRelief:22};
+function vtx(x,y,z,nx,ny,nz,u,v,m){ P.push(x,y,z); N.push(nx,ny,nz); U.push(u,v); M.push(m); return P.length/3-1; }
+function quad(a,b,c,d){ I.push(a,b,c,a,c,d); }
+function col(x0,z0,x1,z1,y0,y1){ COL.push([Math.min(x0,x1),Math.min(z0,z1),Math.max(x0,x1),Math.max(z0,z1),y0,y1]); }
+/* box with world-aligned texture coordinates (so stone courses and carvings run on across boxes);
+   mat: number or {px,nx,py,ny,pz,nz,all}; o.skip: faces to leave out; o.solid=false: walk through */
+function box(x0,y0,z0,x1,y1,z1,mat,o){
+  o=o||{}; const sk=o.skip||'', F=f=>typeof mat==='number'?mat:(mat[f]!==undefined?mat[f]:mat.all);
+  const face=(f,pts,n,uv)=>{ if(sk.includes(f)) return; const m=F(f); const ids=pts.map((p,k)=>vtx(p[0],p[1],p[2],n[0],n[1],n[2],uv(p)[0],uv(p)[1],m)); quad(ids[0],ids[1],ids[2],ids[3]); };
+  face('px',[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[1,0,0],p=>[p[2],p[1]]);
+  face('nx',[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],[-1,0,0],p=>[p[2],p[1]]);
+  face('py',[[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]],[0,1,0],p=>[p[0],p[2]]);
+  face('ny',[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],[0,-1,0],p=>[p[0],p[2]]);
+  face('pz',[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],[0,0,1],p=>[p[0],p[1]]);
+  face('nz',[[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]],[0,0,-1],p=>[p[0],p[1]]);
+  if(o.solid!==false) col(x0,z0,x1,z1,y0,y1);
+}
+/* surface of revolution around (cx,cy,cz); prof = [[r,y],...]; normals follow the profile direction */
+function lathe(cx,cy,cz,prof,seg,mat,o){
+  o=o||{}; const n=prof.length, base=P.length/3, a0=o.a0||0, a1=o.a1===undefined?Math.PI*2:o.a1;
+  const len=[0]; for(let i=1;i<n;i++) len.push(len[i-1]+Math.hypot(prof[i][0]-prof[i-1][0],prof[i][1]-prof[i-1][1]));
+  const R=o.uvR||Math.max(...prof.map(q=>q[0]));
+  for(let j=0;j<=seg;j++){ const a=a0+(a1-a0)*j/seg, ca=Math.cos(a), sa=Math.sin(a);
+    for(let i=0;i<n;i++){ const pa=prof[Math.max(0,i-1)], pb=prof[Math.min(n-1,i+1)]; let tr=pb[0]-pa[0], ty=pb[1]-pa[1]; const l=Math.hypot(tr,ty)||1; let nr=ty/l, ny=-tr/l; if(o.flip){nr=-nr;ny=-ny;}
+      vtx(cx+prof[i][0]*ca, cy+prof[i][1], cz+prof[i][0]*sa, nr*ca, ny, nr*sa, a*R, len[i], mat); } }
+  for(let j=0;j<seg;j++) for(let i=0;i<n-1;i++){ const a=base+j*n+i, b=base+(j+1)*n+i; quad(a,b,b+1,a+1); }
+}
+function ellip(cx,cy,cz,rx,ry,rz,mat,seg,ring){
+  seg=seg||10; ring=ring||7; const base=P.length/3;
+  for(let j=0;j<=ring;j++){ const v=j/ring, ph=v*Math.PI, sp=Math.sin(ph), cp=Math.cos(ph);
+    for(let i=0;i<=seg;i++){ const t=i/seg*Math.PI*2, ct=Math.cos(t), st=Math.sin(t);
+      const nx=sp*ct/rx, ny=cp/ry, nz=sp*st/rz, l=Math.hypot(nx,ny,nz)||1;
+      vtx(cx+rx*sp*ct, cy+ry*cp, cz+rz*sp*st, nx/l, ny/l, nz/l, t*Math.max(rx,rz), v*Math.PI*ry, mat); } }
+  for(let j=0;j<ring;j++) for(let i=0;i<seg;i++){ const a=base+j*(seg+1)+i, b=a+seg+1; quad(a,b,b+1,a+1); }
+}
+/* tube along a polyline */
+function tube(pts,r,mat,seg){
+  seg=seg||6; const base=P.length/3; let along=0;
+  for(let k=0;k<pts.length;k++){ const p=pts[k], q=pts[Math.min(k+1,pts.length-1)], o=pts[Math.max(k-1,0)];
+    let t=[q[0]-o[0],q[1]-o[1],q[2]-o[2]]; const tl=Math.hypot(...t)||1; t=t.map(x=>x/tl);
+    let a=Math.abs(t[1])<0.9?[0,1,0]:[1,0,0]; let n1=[t[1]*a[2]-t[2]*a[1],t[2]*a[0]-t[0]*a[2],t[0]*a[1]-t[1]*a[0]]; const nl=Math.hypot(...n1); n1=n1.map(x=>x/nl);
+    const n2=[t[1]*n1[2]-t[2]*n1[1],t[2]*n1[0]-t[0]*n1[2],t[0]*n1[1]-t[1]*n1[0]];
+    if(k) along+=Math.hypot(p[0]-pts[k-1][0],p[1]-pts[k-1][1],p[2]-pts[k-1][2]);
+    for(let i=0;i<=seg;i++){ const an=i/seg*Math.PI*2, c=Math.cos(an), s=Math.sin(an); const nx=n1[0]*c+n2[0]*s, ny=n1[1]*c+n2[1]*s, nz=n1[2]*c+n2[2]*s;
+      vtx(p[0]+nx*r,p[1]+ny*r,p[2]+nz*r,nx,ny,nz,an*r,along,mat); } }
+  for(let k=0;k<pts.length-1;k++) for(let i=0;i<seg;i++){ const a=base+k*(seg+1)+i, b=a+seg+1; quad(a,b,b+1,a+1); }
+}
+/* run fn and move what it built: scale, turn about the vertical axis, then translate */
+function xf(fn,t,ry,s){
+  const v0=P.length/3; fn(); const c=Math.cos(ry||0), sn=Math.sin(ry||0); s=s||1;
+  for(let v=v0; v<P.length/3; v++){ const x=P[3*v]*s, z=P[3*v+2]*s; P[3*v]=x*c-z*sn+t[0]; P[3*v+1]=P[3*v+1]*s+t[1]; P[3*v+2]=x*sn+z*c+t[2];
+    const nx=N[3*v], nz=N[3*v+2]; N[3*v]=nx*c-nz*sn; N[3*v+2]=nx*sn+nz*c; }
+}
+function spot(name,he,text,ref,x,y,z,r){ SPOTS.push({name,he,text,ref,p:[x,y,z],r:r||8}); }
+
+function build(){
+  const S=MAT.stone, GR=MAT.goldRelief;
+  /* --- the ground: court pavement inside the wall, bedrock and soil beyond --- */
+  box(-40,-0.6,-55,150,0,55,{all:S,py:MAT.paving},{solid:false});
+  box(-2600,-0.7,-2600,2600,-0.6,2600,MAT.ground,{solid:false,skip:'nyxz'});
+  /* --- the inner court wall: three courses of cut stone and one of cedar beams (1 Kings 6:36) --- */
+  const wall=(x0,z0,x1,z1)=>{ box(x0,0,z0,x1,3.9,z1,S); box(x0,3.9,z0,x1,5,z1,MAT.cedar); };
+  wall(-40,-55,150,-53); wall(-40,53,150,55); wall(-40,-53,-38,53); wall(148,-53,150,-9); wall(148,9,150,53);
+  box(147,0,-11,151,7,-9,S); box(147,0,9,151,7,11,S); box(147,7,-11,151,8,11,MAT.cedar);   // east gate (reconstruction)
+  spot('The inner court','חָצֵר','Built with three courses of cut stone and one course of cedar beams.','1 Kings 6:36',140,2,0,14);
+
+  /* --- the platform and the steps to the porch (reconstruction) --- */
+  box(-18,0,-28,82,FL,28,{all:MAT.platform},{});
+  for(let k=0;k<4;k++){ const x=82+k; box(x,0,-12,x+1,FL-k*0.75,12,MAT.platform,{solid:false}); }
+
+  /* --- the house: walls 6 cubits thick (reconstruction); inside 60 × 20 × 30 (1 Kings 6:2) --- */
+  const IN={pz:GR,nz:GR,px:GR,nx:GR}; // inner faces get carved gold; outer faces stone
+  // north and south walls of the house, with clerestory windows (6:4) in the Holy Place
+  for(const side of [-1,1]){
+    const zi=side*10, zo=side*16, z0=Math.min(zi,zo), z1=Math.max(zi,zo), inner=side<0?'pz':'nz', outer=side<0?'nz':'pz';
+    const m={all:S,py:MAT.plaster}; m[inner]=GR;
+    box(-6,FL,z0,64,FL+20,z1,m);                                  // up to the windows
+    const wins=[25,31,37,43,49,55];
+    let x=-6; for(const wx of wins){ box(x,FL+20,z0,wx-0.9,FL+28,z1,m); // piers between windows
+      // recessed (splayed) window frame: deep reveal in stone, narrow opening
+      box(wx-0.9,FL+20,z0,wx+0.9,FL+21,z1,m); box(wx-0.9,FL+27,z0,wx+0.9,FL+28,z1,m); x=wx+0.9; }
+    box(x,FL+20,z0,64,FL+28,z1,m);
+    box(-6,FL+28,z0,64,FL+31,z1,m);
+    box(-6,FL+31,z0,64,FL+32.2,z1,{all:S,py:MAT.plaster});          // cornice
+  }
+  box(-6,FL,-10,0,FL+31,10,{all:S,px:GR,py:MAT.plaster});           // west wall
+  // front wall of the house with the great doorway (10 × 18, reconstruction)
+  box(60,FL,-10,64,FL+31,-5,{all:S,nx:GR,px:GR,pz:GR}); box(60,FL,5,64,FL+31,10,{all:S,nx:GR,px:GR,nz:GR}); box(60,FL+18,-5,64,FL+31,5,{all:S,nx:GR,px:GR,ny:GR});
+  // floor overlaid with gold (6:30) and the ceiling of cedar overlaid with gold (6:9, 15)
+  box(0,FL-0.2,-10,64,FL,10,{all:S,py:MAT.goldFloor},{solid:false});
+  box(-6,FL+30,-10,64,FL+31,10,{all:S,ny:MAT.ceiling},{solid:false});
+  // roof of the house
+  box(-6,FL+31,-10,64,FL+32,10,MAT.plaster,{solid:false,skip:'ny'});
+
+  /* --- the partition: 20 cubits of cedar from floor to rafters (6:16); the Most Holy Place, a 20-cubit cube (6:20) --- */
+  box(20,FL,-10,20.6,FL+31,-4.5,{all:GR}); box(20,FL,4.5,20.6,FL+31,10,{all:GR});
+  box(20,FL+13.2,-4.5,20.6,FL+31,4.5,{all:GR});
+  box(0,FL+20,-10,20,FL+20.6,10,{all:GR,ny:MAT.ceiling},{solid:false});   // ceiling of the inner sanctuary; upper chamber above (2 Chronicles 3:9)
+  // five-sided door frame of olivewood overlaid with gold (6:31): posts and a pointed lintel
+  box(20.6,FL,-4.5,21.2,FL+10.5,-3.8,MAT.gold); box(20.6,FL,3.8,21.2,FL+10.5,4.5,MAT.gold);
+  tube([[20.9,FL+10.5,-4.15],[20.9,FL+12.9,0],[20.9,FL+10.5,4.15]],0.35,MAT.gold,6);
+  // the two doors, open (olivewood, carved, overlaid with gold, 6:31–32)
+  box(16.3,FL,-4.5,20,FL+10.2,-4.25,{all:MAT.gold,pz:MAT.doorRelief,nz:MAT.doorRelief},{solid:false});
+  box(16.3,FL,4.25,20,FL+10.2,4.5,{all:MAT.gold,pz:MAT.doorRelief,nz:MAT.doorRelief},{solid:false});
+  // chains of gold drawn across in front of the inner sanctuary (6:21)
+  for(let k=0;k<5;k++){ const za=-10+k*4, zb=za+4, pts=[]; for(let i=0;i<=12;i++){ const t=i/12; pts.push([21.4, FL+16.5-Math.sin(t*Math.PI)*1.3, za+(zb-za)*t]); } tube(pts,0.09,MAT.gold,5); }
+  for(let k=0;k<6;k++) ellip(21.4,FL+16.6,-10+k*4,0.22,0.22,0.22,MAT.gold,8,6);
+  // the veil (2 Chronicles 3:14), drawn aside at the middle so the way in is open (reconstruction)
+  veil(21.9,-4.2,-0.5); veil(21.9,0.5,4.2);
+  spot('The doors of the inner sanctuary','דְּבִיר','Doors of olivewood with a five-sided frame, carved with cherubim, palm trees and open flowers, overlaid with gold; chains of gold in front of it; the veil of blue, purple and crimson yarns and fine linen with cherubim worked on it.','1 Kings 6:21, 31–32; 2 Chronicles 3:14',23,FL+5,0,7);
+
+  /* --- the Most Holy Place: the two cherubim (6:23–28) and the ark (8:6–8) --- */
+  cherub(10,-5); cherub(10,5);
+  ark(9.5,0);
+  spot('The Most Holy Place','קֹדֶשׁ הַקֳּדָשִׁים','A perfect cube, 20 × 20 × 20 cubits, overlaid with pure gold — 600 talents. Only the high priest entered, once a year, with blood.','1 Kings 6:20; 2 Chronicles 3:8; Leviticus 16; Hebrews 9:7',13,FL+5,0,9);
+  spot('The cherubim','כְּרוּבִים','Two cherubim of olivewood overlaid with gold, each 10 cubits high. Each wing was 5 cubits: the outer wings touched the walls, the inner wings touched each other over the ark. They stood on their feet facing the house.','1 Kings 6:23–28; 2 Chronicles 3:10–13',6,FL+8,0,9);
+  spot('The ark of the covenant','אֲרוֹן הַבְּרִית','Gold-covered, 2½ × 1½ × 1½ cubits, with the mercy seat and its cherubim. Nothing was in it but the two tablets of stone Moses put there at Horeb. Its poles were so long their ends were seen from the Holy Place.','1 Kings 8:6–9; Exodus 25:10–22',10,FL+2,0,5);
+
+  /* --- the Holy Place: lampstands, tables, golden altar (1 Kings 7:48–49; 2 Chronicles 4:7–8) --- */
+  for(let k=0;k<5;k++){ const x=24.5+k*7.4;                       // five on the north and five on the south of each
+    lampstand(x,-7.6); lampstand(x+3.7,7.6);
+    table(x+3.7,-8.0,k===2); table(x,8.0,false);
+  }
+  incenseAltar(23.6,0);
+  spot('The Holy Place','הֵיכָל','40 cubits long, 20 wide and 30 high. The walls are cedar carved with gourds and open flowers, cherubim and palm trees, all overlaid with gold; “no stone was seen.” The floor is overlaid with gold.','1 Kings 6:15–18, 29–30',44,FL+5,0,14);
+  spot('The golden lampstands','מְנֹרוֹת','Ten lampstands of pure gold, five on the south and five on the north, before the inner sanctuary, with their flowers, lamps and tongs of gold. Their form is not described; shown like the tabernacle lampstand.','1 Kings 7:49; 2 Chronicles 4:7; Exodus 25:31–40',40,FL+3,-7.6,5);
+  spot('The tables','שֻׁלְחָנוֹת','Ten tables, five on the south and five on the north, and the golden table for the bread of the Presence — twelve loaves in two rows.','2 Chronicles 4:8, 19; 1 Kings 7:48; Leviticus 24:5–9',40,FL+2,-8,4.5);
+  spot('The golden altar','מִזְבַּח הַזָּהָב','The altar of incense, cedar overlaid with gold, before the inner sanctuary.','1 Kings 6:20–22; 7:48',24,FL+2,0,4);
+  spot('The windows','חַלּוֹנֵי שְׁקֻפִים','Windows with recessed frames, high in the walls of the house.','1 Kings 6:4',40,FL+24,9,22);
+
+  /* --- the doors of the Holy Place: cypress, two leaves each folding (6:33–35), standing open --- */
+  for(const side of [-1,1]){ const z=side*5; box(55.6,FL,side<0?z+0.0:z-0.25,60,FL+17.8,side<0?z+0.25:z,{all:MAT.gold,pz:MAT.doorRelief,nz:MAT.doorRelief},{solid:false}); }
+  spot('The doors of the Holy Place','דַּלְתוֹת','Two doors of cypress, each of two folding leaves, on doorposts of olivewood, carved with cherubim, palm trees and open flowers and overlaid with gold.','1 Kings 6:33–35',62,FL+6,0,6);
+
+  /* --- the porch: 20 wide, 10 deep (6:3), overlaid with gold inside (2 Chronicles 3:4) --- */
+  box(64,FL,-14,76,FL+31,-10,{all:S,pz:GR,py:MAT.plaster}); box(64,FL,10,76,FL+31,14,{all:S,nz:GR,py:MAT.plaster});
+  box(74,FL,-14,76,FL+31,-7,{all:S,pz:GR,nx:GR,py:MAT.plaster}); box(74,FL,7,76,FL+31,14,{all:S,nz:GR,nx:GR,py:MAT.plaster});
+  box(74,FL+22,-7,76,FL+31,7,{all:S,ny:GR,nx:GR,py:MAT.plaster});
+  box(64,FL-0.2,-10,74,FL,10,{all:S,py:MAT.goldFloor},{solid:false});
+  box(64,FL+30,-10,74,FL+31,10,{all:S,ny:MAT.ceiling},{solid:false}); box(64,FL+31,-14,76,FL+32.2,14,MAT.plaster,{solid:false,skip:'ny'});
+  spot('The porch','אוּלָם','The vestibule in front of the house, 20 cubits wide and 10 deep, overlaid inside with pure gold. 2 Chronicles gives its height as 120 cubits (probably a copying error); shown at 30.','1 Kings 6:3; 2 Chronicles 3:4',70,FL+5,0,7);
+
+  /* --- the side rooms: three stories around the house (6:5–10), entered from the south --- */
+  box(-18,FL,-26,64,FL+17.5,-16,{all:MAT.chamber,py:MAT.plaster}); box(-18,FL,16,64,FL+17.5,26,{all:MAT.chamber,py:MAT.plaster});
+  box(-18,FL,-16,-6,FL+17.5,16,{all:MAT.chamber,py:MAT.plaster});
+  box(40,FL,26,43,FL+5.5,26.3,MAT.cedar,{solid:false});   // the door of the lowest story, on the south side (6:8)
+  spot('The side rooms','יָצִיעַ','Three stories of rooms around the house, 5, 6 and 7 cubits wide, each 5 cubits high, resting on offsets in the wall; the door was on the south side, with winding stairs up.','1 Kings 6:5–10',41,FL+3,30,10);
+  spot('The stones of the house','אֲבָנִים','The house was built of stone prepared at the quarry, so that no hammer, axe or iron tool was heard in the house while it was being built.','1 Kings 6:7',30,FL+5,-30,9);
+
+  /* --- Jachin and Boaz (7:15–22; Jeremiah 52:21–23) --- */
+  pillar(79,7.6); pillar(79,-7.6);
+  spot('Jachin','יָכִין','“He establishes” — the pillar on the south. Bronze, 18 cubits high and 12 around, hollow, four fingers thick; its capital 5 cubits, with a network of checker-work, wreaths of chain-work, lily-work, and 200 pomegranates in two rows.','1 Kings 7:15–22; Jeremiah 52:21–23',81,FL+3,7.6,6);
+  spot('Boaz','בֹּעַז','“In him is strength” — the pillar on the north. Bronze, 18 cubits high and 12 around, with a capital of 5 cubits like its twin.','1 Kings 7:15–22; 2 Chronicles 3:15–17',81,FL+3,-7.6,6);
+
+  /* --- the Sea on twelve oxen, at the south-east (7:23–26, 39) --- */
+  sea(92,30);
+  spot('The Sea','הַיָּם','Cast bronze, 10 cubits from brim to brim, 5 high, 30 around, a handbreadth thick, its brim like the flower of a lily, with two rows of gourds under it; it stood on twelve oxen, three facing each direction. The priests washed in it.','1 Kings 7:23–26, 39; 2 Chronicles 4:2–6',92,4,30,12);
+
+  /* --- the ten stands with basins, five on each side (7:27–39) --- */
+  for(let k=0;k<5;k++){ stand(10+k*11,33); stand(10+k*11,-33); }
+  spot('The bronze stands','מְכֹנוֹת','Ten stands of bronze, each 4 cubits long, 4 wide and 3 high, on four bronze wheels, with panels of lions, oxen and cherubim; each carried a basin of forty baths. Five on the south side, five on the north.','1 Kings 7:27–39',32,3,33,9);
+
+  /* --- the bronze altar, 20 × 20 × 10 (2 Chronicles 4:1), steps on the east (reconstruction, after Ezekiel 43:17) --- */
+  altar(112,0);
+  spot('The bronze altar','מִזְבַּח הַנְּחֹשֶׁת','20 cubits long, 20 wide and 10 high, before the house. At the dedication fire came down from heaven and consumed the burnt offering.','2 Chronicles 4:1; 7:1–3; 1 Kings 8:64',112,6,0,16);
+}
+
+/* the veil, hanging in folds (animated gently in the shader) */
+function veil(x,z0,z1){
+  const nz=16, ny=14, base=P.length/3;
+  for(let j=0;j<=ny;j++) for(let i=0;i<=nz;i++){ const z=z0+(z1-z0)*i/nz, y=FL+11.5-11.4*j/ny; vtx(x,y,z,-1,0,0,z,y,MAT.veil); }
+  for(let j=0;j<ny;j++) for(let i=0;i<nz;i++){ const a=base+j*(nz+1)+i, b=a+nz+1; quad(a,b,b+1,a+1); }
+  tube([[x,FL+11.6,z0-0.2],[x,FL+11.6,z1+0.2]],0.09,MAT.gold,6);
+}
+/* a cherub 10 cubits high facing east, outer wing to the wall and inner wing to the middle (reconstructed form) */
+function cherub(cx,cz){
+  const y0=FL, G=MAT.gold;
+  // robe and body
+  lathe(cx,y0,cz,[[0,0],[1.35,0],[1.3,0.4],[1.15,2.5],[0.95,5.0],[0.85,6.4],[0.95,7.2],[0.7,7.7],[0.32,8.0],[0.3,8.25]],18,G);
+  ellip(cx,y0+8.95,cz,0.62,0.78,0.6,G,14,10);                       // head
+  ellip(cx+0.12,y0+9.6,cz,0.66,0.32,0.64,G,12,6);                     // hair band
+  // arms folded before the body
+  tube([[cx+0.2,y0+7.2,cz-0.8],[cx+0.75,y0+6.3,cz-0.5],[cx+0.95,y0+6.0,cz]],0.24,G,8);
+  tube([[cx+0.2,y0+7.2,cz+0.8],[cx+0.75,y0+6.3,cz+0.5],[cx+0.95,y0+6.0,cz]],0.24,G,8);
+  // wings: each 5 cubits, spread level from the shoulders (1 Kings 6:24, 27)
+  // standing at z = ±5, each wing reaches 4.45 cubits from the shoulder: to the wall, or to the other cherub's wing at the middle
+  for(const dir of [-1,1]) wing(cx-0.35,y0+7.35,cz+dir*0.55,dir,4.45);
+  col(cx-1.35,cz-1.35,cx+1.35,cz+1.35,y0,y0+10);
+}
+function wing(x,y,z,dir,span){
+  // a thin feathered blade: upper edge rising then level, lower edge falling to the long primaries
+  const n=18, th=0.12, L=Math.abs(span), base=P.length/3;
+  const top=s=>0.8+0.9*Math.sin(Math.min(1,s/0.45)*Math.PI/2)-0.35*Math.max(0,s-0.75)/0.25;
+  const bot=s=>-1.0-1.6*Math.pow(s,0.8)+1.2*Math.max(0,s-0.8)/0.2*Math.max(0,s-0.8)/0.2;
+  for(const face of [1,-1]){
+    const b0=P.length/3;
+    for(let i=0;i<=n;i++){ const s=i/n, zz=z+dir*L*s, yt=y+top(s), yb=y+bot(s);
+      vtx(x+face*th,yt,zz,face,0,0,L*s,top(s)+3,MAT.feathers); vtx(x+face*th,yb,zz,face,0,0,L*s,bot(s)+3,MAT.feathers); }
+    for(let i=0;i<n;i++){ const a=b0+i*2; quad(a,a+2,a+3,a+1); }
+  }
+  // leading edge (a rounded rim)
+  const rim=[]; for(let i=0;i<=n;i++){ const s=i/n; rim.push([x,y+top(s),z+dir*L*s]); } tube(rim,0.16,MAT.gold,6);
+}
+function ark(cx,cz){
+  const y=FL, G=MAT.gold;
+  for(const [dx,dz] of [[-1.1,-0.6],[1.1,-0.6],[-1.1,0.6],[1.1,0.6]]) box(cx+dx-0.12,y,cz+dz-0.12,cx+dx+0.12,y+0.35,cz+dz+0.12,G,{solid:false});
+  box(cx-1.31,y+0.35,cz-0.79,cx+1.31,y+1.85,cz+0.79,G);                     // 2½ × 1½ × 1½ (Exodus 25:10)
+  box(cx-1.38,y+1.85,cz-0.85,cx+1.38,y+2.0,cz+0.85,G,{solid:false});        // the mercy seat
+  for(const dz of [-0.7,0.7]) tube([[cx-6,y+0.75,cz+dz],[cx+7.2,y+0.75,cz+dz]],0.09,G,6);   // the poles, seen from the Holy Place (1 Kings 8:8)
+  for(const sx of [-1,1]){ // the two cherubim of the mercy seat, facing each other (Exodus 25:18–20)
+    ellip(cx+sx*1.0,y+2.45,cz,0.22,0.45,0.25,G,10,7); ellip(cx+sx*0.95,y+2.95,cz,0.16,0.18,0.16,G,8,6);
+    for(const wz of [-1,1]) tube([[cx+sx*1.0,y+2.7,cz+wz*0.18],[cx+sx*0.6,y+3.25,cz+wz*0.55],[cx+sx*0.05,y+3.05,cz+wz*0.35]],0.07,G,5);
+  }
+}
+function lampstand(x,z){
+  const y=FL, G=MAT.gold;
+  lathe(x,y,z,[[0,0],[0.42,0],[0.4,0.1],[0.2,0.25],[0.09,0.4],[0.09,2.6],[0.0,2.62]],14,G);
+  for(const h of [0.9,1.5,2.0,2.45]) ellip(x,y+h,z,0.15,0.11,0.15,G,10,6);   // the knops and flowers (Exodus 25:33–35)
+  const tops=[[x,y+2.75,z]];
+  for(const r of [0.32,0.64,0.96]) for(const s of [-1,1]){ const arm=[]; for(let i=0;i<=12;i++){ const a=Math.PI/2*i/12; arm.push([x+s*r*Math.sin(a), y+2.62-r*Math.cos(a), z]); } arm.push([x+s*r,y+2.75,z]); tube(arm,0.05,G,5); tops.push([x+s*r,y+2.75,z]); }
+  for(const t of tops){ lathe(t[0],t[1],t[2],[[0,0],[0.12,0.05],[0.14,0.11],[0.0,0.12]],10,G); FLAMES.push([t[0],t[1]+0.22,t[2]]); }
+  LAMPS.push([x,y+3.1,z]);
+}
+function table(x,z,bread){
+  const y=FL, G=MAT.gold;
+  box(x-1.0,y+1.38,z-0.5,x+1.0,y+1.5,z+0.5,G); box(x-0.96,y+1.2,z-0.46,x+0.96,y+1.38,z+0.46,G,{solid:false});   // 2 × 1 × 1½ (Exodus 25:23–25)
+  for(const [dx,dz] of [[-0.88,-0.38],[0.88,-0.38],[-0.88,0.38],[0.88,0.38]]) box(x+dx-0.06,y,z+dz-0.06,x+dx+0.06,y+1.38,z+dz+0.06,G,{solid:false});
+  if(bread) for(const dx of [-0.45,0.45]) for(let k=0;k<6;k++) ellip(x+dx,y+1.6+k*0.17,z,0.38,0.09,0.3,MAT.bread,10,5);   // twelve loaves in two rows
+}
+function incenseAltar(x,z){
+  const y=FL, G=MAT.gold;
+  box(x-0.5,y,z-0.5,x+0.5,y+2.0,z+0.5,G);                                   // 1 × 1 × 2 (Exodus 30:1–3)
+  for(const [dx,dz] of [[-0.42,-0.42],[0.42,-0.42],[-0.42,0.42],[0.42,0.42]]) lathe(x+dx,y+2.0,z+dz,[[0.08,0],[0.06,0.2],[0.0,0.25]],6,G);
+  box(x-0.35,y+2.0,z-0.35,x+0.35,y+2.05,z+0.35,MAT.coals,{solid:false});
+  FLAMES.push([x,y+2.12,z,0.16]); LAMPS.push([x,y+2.4,z,0.5]);
+}
+function pillar(x,z){
+  const y=FL, B=MAT.bronze, R=12/(2*Math.PI);                                // 12 cubits around → radius 1.91
+  lathe(x,y,z,[[R+0.35,0],[R+0.35,0.5],[R,0.7],[R,18]],28,B);              // 18 cubits high
+  // the capital, 5 cubits: a rounded bowl with network and chains, crowned with lily-work (7:16–20)
+  lathe(x,y+18,z,[[R,0],[R+0.25,0.25],[R+0.55,1.0],[R+0.6,1.8],[R+0.45,2.6],[R+0.15,3.0]],28,MAT.lattice);
+  lathe(x,y+21,z,[[R+0.15,0],[R+0.55,0.6],[R+1.05,1.4],[R+1.25,1.85],[R+0.8,2.0],[0,2.0]],28,B);
+  for(const [h,rr] of [[18.55,R+0.45],[20.4,R+0.62]]){ const n=100;                 // two rows of a hundred pomegranates (7:20; Jeremiah 52:23)
+    for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; ellip(x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr,0.13,0.15,0.13,B,6,4); } }
+  for(let k=0;k<7;k++){ const pts=[]; const hh=19.0+k*0.25; for(let i=0;i<=40;i++){ const a=i/40*Math.PI*2; pts.push([x+Math.cos(a)*(R+0.62),y+hh+0.08*Math.sin(a*12),z+Math.sin(a)*(R+0.62)]); } tube(pts,0.045,B,4); }   // seven wreaths of chain-work (7:17)
+  col(x-R,z-R,x+R,z+R,0,30);
+}
+function sea(x,z){
+  const B=MAT.bronze;
+  // twelve oxen: three facing north, three west, three south, three east, their hindquarters inward under the Sea (7:25)
+  for(let d=0;d<4;d++){ const a=d*Math.PI/2, ca=Math.cos(a), sa=Math.sin(a);
+    for(const k of [-1.85,0,1.85]) ox(x+ca*3.7-sa*k, z+sa*3.7+ca*k, a); }
+  // the bowl: 10 cubits across, 5 high, a handbreadth thick, its brim like the flower of a lily (7:23–26)
+  const y=3.55, th=1/6;
+  lathe(x,y,z,[[0.0,-0.05],[3.0,0.0],[3.95,0.75],[4.6,2.3],[4.85,3.9],[5.0,4.7],[5.35,5.0]],48,B);
+  lathe(x,y,z,[[5.35,5.0],[5.0-th,4.78],[4.85-th,3.9],[4.6-th,2.3],[3.95-th,0.9],[3.0,0.2],[0,0.2]],48,B);
+  lathe(x,y+4.35,z,[[4.7-th,0],[0,0]],48,MAT.water);                                     // water within
+  for(const [h,rr] of [[3.85,4.92],[3.45,4.82]]){ const n=300; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; ellip(x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr,0.1,0.13,0.1,B,5,3); } }   // ten gourds to a cubit
+  col(x-6.3,z-6.3,x+6.3,z+6.3,0,9);
+}
+function ox(x,z,a){
+  xf(()=>{ const B=MAT.bronze;
+    ellip(0,1.95,0,1.3,0.72,0.62,B,14,9);            // barrel
+    ellip(0.6,2.2,0,0.7,0.62,0.6,B,12,8);            // shoulders
+    ellip(-0.85,2.0,0,0.6,0.62,0.58,B,12,8);         // hindquarters
+    ellip(1.2,2.15,0,0.5,0.46,0.4,B,10,7);           // neck
+    ellip(1.2,1.65,0,0.32,0.4,0.16,B,8,6);           // dewlap
+    ellip(1.62,1.98,0,0.42,0.3,0.27,B,10,7);         // head
+    ellip(1.98,1.78,0,0.2,0.18,0.2,B,8,6);           // muzzle
+    for(const s of [-1,1]){
+      ellip(1.42,2.27,s*0.33,0.1,0.06,0.2,B,6,4);    // ears
+      tube([[1.5,2.28,s*0.15],[1.52,2.45,s*0.42],[1.66,2.55,s*0.55],[1.8,2.5,s*0.5]],0.065,B,5);   // horns
+      for(const lx of [0.75,-0.95]) lathe(lx,0,s*0.34,[[0.2,0],[0.17,0.14],[0.13,0.55],[0.17,0.72],[0.14,0.95],[0.24,1.5]],8,B);   // legs with knees
+    }
+    tube([[-1.4,2.25,0],[-1.5,1.8,0],[-1.48,1.1,0]],0.06,B,5);   // tail
+  },[x,0,z],a,1.25);
+}function stand(x,z){
+  const B=MAT.bronze, y=1.5;
+  box(x-2,y,z-2,x+2,y+3,z+2,{all:B,pz:MAT.lattice,nz:MAT.lattice,px:MAT.lattice,nx:MAT.lattice});   // 4 × 4 × 3 with panels (7:27–29)
+  // (the wheels are added by wheels(), standing upright)
+  lathe(x,y+3,z,[[0.6,0],[1.3,0.3],[1.9,0.9],[2.0,1.2]],20,B);                  // the basin of forty baths (7:38)
+  lathe(x,y+3,z,[[2.0,1.2],[1.85,1.1],[1.2,0.35],[0,0.3]],20,B);
+}
+function altar(x,z){
+  const B=MAT.bronze;
+  box(x-10,0,z-10,x+10,2,z+10,B); box(x-9,2,z-9,x+9,6,z+9,B); box(x-8,6,z-8,x+8,10,z+8,{all:B,py:MAT.coals});
+  for(const [dx,dz] of [[-7.5,-7.5],[7.5,-7.5],[-7.5,7.5],[7.5,7.5]]) box(x+dx-0.5,10,z+dz-0.5,x+dx+0.5,11,z+dz+0.5,B);   // the horns
+  for(let k=0;k<12;k++){ const xs=x+10+k*0.75; box(xs,0,z-3,xs+0.75,10-k*0.83,z+3,MAT.platform); }   // steps facing east (Ezekiel 43:17)
+  for(let i=0;i<10;i++) FLAMES.push([x-6+Math.random()*12,10.4,z-6+Math.random()*12,0.9]);
+  LAMPS.push([x,14,z,4]);
+}
+
+/* the wheels of the stands: build after, standing upright beside each stand */
+function wheels(){
+  for(let k=0;k<5;k++) for(const zs of [33,-33]){ const x=10+k*11;
+    for(const [dx,dz] of [[-1.5,-2.15],[1.5,-2.15],[-1.5,2.15],[1.5,2.15]]){
+      const b=P.length/3; lathe(0,0,0,[[0,-0.08],[0.75,-0.08],[0.75,0.08],[0,0.08]],16,MAT.bronze);
+      for(let v=b; v<P.length/3; v++){ const px=P[3*v], py=P[3*v+1], pz=P[3*v+2]; P[3*v]=px+x+dx; P[3*v+1]=pz+0.75; P[3*v+2]=py+zs+dz; const nx=N[3*v], ny=N[3*v+1], nz=N[3*v+2]; N[3*v+1]=nz; N[3*v+2]=ny; } } }
+}
+
+/* ============================================================
+   2. WALKING — floor height, collisions, places
+   ============================================================ */
+// the platform floor, and four steps of 0.75 cubit down from it to the court
+function floorAt(x,z){
+  if(x>=82 && x<86 && Math.abs(z)<=12) return FL - Math.floor(x-82)*0.75;
+  if(x>=-18 && x<82 && Math.abs(z)<=28) return FL;
+  return 0;
+}
+const stepY=floorAt;
+const EYE=3.2, RAD=0.6;
+function collide(px,pz,fy){
+  for(let it=0;it<2;it++) for(const c of COL){
+    if(c[5] <= fy+0.8 || c[4] >= fy+EYE) continue;                  // below the knees (a step) or overhead
+    const x0=c[0]-RAD, z0=c[1]-RAD, x1=c[2]+RAD, z1=c[3]+RAD;
+    if(px>x0 && px<x1 && pz>z0 && pz<z1){ const dx=Math.min(px-x0,x1-px), dz=Math.min(pz-z0,z1-pz);
+      if(dx<dz) px = (px-x0<x1-px)?x0:x1; else pz = (pz-z0<z1-pz)?z0:z1; } }
+  return [px,pz];
+}
+const PLACES = [
+  ['The court', 136, -32, 2.78, 0.06],
+  ['Before the porch', 100, 0, Math.PI, 0.12],
+  ['Jachin and Boaz', 88, 0, Math.PI, 0.42],
+  ['The porch', 72, 0, Math.PI, 0.05],
+  ['The Holy Place', 58, 0, Math.PI, 0.02],
+  ['The golden altar and the veil', 27, 0, Math.PI, 0.05],
+  ['The Most Holy Place', 18.5, 0, Math.PI, 0.12],
+  ['The Sea', 104, 22, Math.PI*0.82, 0.05],
+  ['The bronze altar', 128, -16, Math.PI*0.86, 0.08]
+];
+
+/* ============================================================
+   3. RENDERER (WebGL2): HDR, sun shadows, light shafts, reflection probes, bloom
+   ============================================================ */
+const cv=$('c'); const gl=cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'high-performance'});
+if(!gl){ const m=$('msg'); m.style.display='flex'; m.innerHTML='This walk-through needs WebGL 2, which this browser does not offer. Try a current Chrome, Safari, Edge or Firefox.'; $('start').style.display='none'; return; }
+const FLOAT = !!gl.getExtension('EXT_color_buffer_float');
+gl.getExtension('OES_texture_float_linear');
+const HDRF = FLOAT ? gl.RGBA16F : gl.RGBA8;
+const Q = PHONE ? {scale:Math.min(1.5,devicePixelRatio)*0.62, shadow:1024, probe:64, vol:6} : {scale:Math.min(2,devicePixelRatio)*0.85, shadow:2048, probe:128, vol:12};
+
+function sh(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)+'\n'+src.split('\n').map((l,i)=>(i+1)+': '+l).join('\n').slice(0,4000)); return s; }
+function prog(vs,fs){ const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs)); gl.bindAttribLocation(p,0,'aP'); gl.bindAttribLocation(p,1,'aN'); gl.bindAttribLocation(p,2,'aU'); gl.bindAttribLocation(p,3,'aM'); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u={}; const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS); for(let i=0;i<n;i++){ const a=gl.getActiveUniform(p,i); u[a.name.replace('[0]','')]=gl.getUniformLocation(p,a.name); } return {p,u}; }
+
+const COMMON = `
+precision highp float; precision highp int; precision highp sampler2DShadow;
+float h12(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
+float vn(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f); return mix(mix(h12(i),h12(i+vec2(1.,0.)),u.x),mix(h12(i+vec2(0.,1.)),h12(i+vec2(1.,1.)),u.x),u.y); }
+float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.03+vec2(17.1,31.7); a*=.5; } return s; }
+`;
+/* --- carved relief: one tile of the wall carving (10 × 11 cubits), drawn once into a texture ---
+   a band of gourds, then panels of a cherub and a palm tree between frames, then a band of open flowers (1 Kings 6:18, 29) */
+const RELIEF_FS = `#version 300 es
+${COMMON}
+in vec2 vUV; out vec4 o;
+float sdSeg(vec2 p, vec2 a, vec2 b, float r){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h)-r; }
+float sdEl(vec2 p, vec2 c, vec2 r){ vec2 q=(p-c)/r; return (length(q)-1.)*min(r.x,r.y); }
+float dome(float d, float w){ return smoothstep(0.03,-0.06,d)*(0.55+0.45*clamp(-d/w,0.,1.)); }
+float rosette(vec2 p, vec2 c, float R){ vec2 q=p-c; float r=length(q), a=atan(q.y,q.x); float pet=R*(0.62+0.38*abs(cos(a*4.))); float h=dome(r-pet,R*0.6)*0.9; h=max(h, dome(r-R*0.28,R*0.25)); return h; }
+float cherub(vec2 p){ // a standing figure with two pairs of broad wings, one pair raised, one lowered (Ezekiel 1:11)
+  float h=0.;
+  h=max(h, dome(sdEl(p,vec2(2.5,8.5),vec2(0.38,0.47)),0.3));                                    // head
+  h=max(h, dome(sdEl(p,vec2(2.5,8.95),vec2(0.42,0.16)),0.1)*0.8);                               // hair band
+  float robe=sdSeg(p,vec2(2.5,7.75),vec2(2.5,2.1),0.34+0.3*smoothstep(7.5,2.1,p.y));
+  h=max(h, dome(robe,0.45)*(0.9+0.1*sin(p.x*28.)));                                             // robe with folds
+  for(int s=0;s<2;s++){ float sx=s==0?-1.:1.; vec2 sh=vec2(2.5+sx*0.35,7.45);
+    // raised wing: a broad blade of overlapping feathers
+    float wu=1e3; for(int k=0;k<6;k++){ float t=float(k)/5.; float an=radians(78.-52.*t); vec2 e=sh+vec2(sx*cos(an),sin(an))*(2.15-0.25*t); wu=min(wu,sdSeg(p,sh,e,0.33-0.05*t)); }
+    float cov=sdEl(p,sh+vec2(sx*0.75,0.6),vec2(0.75,0.5));
+    h=max(h, dome(min(wu,cov),0.35)*(0.82+0.18*smoothstep(-0.05,0.05,sin(atan(p.y-sh.y,sx*(p.x-sh.x))*22.))));
+    // lowered wing, folded down the side of the body
+    float wd=1e3; for(int k=0;k<5;k++){ float t=float(k)/4.; float an=radians(-62.-18.*t); vec2 e=sh+vec2(sx*cos(an),sin(an))*(2.9+0.6*t); wd=min(wd,sdSeg(p,sh+vec2(sx*0.2,-0.4),e,0.27-0.04*t)); }
+    h=max(h, dome(wd,0.3)*0.75*(0.85+0.15*smoothstep(-0.05,0.05,sin(atan(p.y-sh.y,sx*(p.x-sh.x))*26.)))); }
+  return h; }float palm(vec2 p){
+  float h=0.; vec2 top=vec2(7.5,7.6);
+  float tr=sdSeg(p,vec2(7.5,1.6),top,0.24-0.06*(p.y-1.6)/6.); h=max(h, dome(tr,0.22)*(0.85+0.15*sin(p.y*18.)));
+  for(int k=0;k<7;k++){ float a=0.25+2.65*float(k)/6.; vec2 d=vec2(cos(a),sin(a)); vec2 m=top+d*vec2(1.1,0.95)+vec2(0.,0.15); vec2 e=top+d*vec2(2.1,1.0)-vec2(0.,0.55*abs(d.x));
+    float f=min(sdSeg(p,top,m,0.11),sdSeg(p,m,e,0.08)); h=max(h, dome(f,0.1)*(0.8+0.2*sin((p.x+p.y)*30.))); }
+  h=max(h, dome(sdEl(p,vec2(7.15,7.1),vec2(0.18,0.25)),0.15)); h=max(h, dome(sdEl(p,vec2(7.85,7.1),vec2(0.18,0.25)),0.15));
+  return h; }
+float relief(vec2 q){
+  float h=0.;
+  if(q.y<1.2){ vec2 c=vec2(floor(q.x/0.625)*0.625+0.3125,0.6); h=dome(sdEl(q,c,vec2(0.24,0.38)),0.2); }          // gourds
+  else if(q.y<1.5 || q.y>9.5 && q.y<9.8) h=0.55;                                                              // fillets
+  else if(q.y<9.5){ vec2 p=vec2(mod(q.x,10.),q.y);
+    float fr=min(min(abs(p.x-0.12),abs(p.x-5.0)),abs(p.x-9.88)); h=fr<0.12?0.6:0.;                            // frames
+    h=max(h, p.x<5.?cherub(p):palm(p));
+    h=max(h, rosette(p,vec2(5.0,8.8),0.42)); h=max(h, rosette(p,vec2(5.0,2.3),0.42)); }
+  else { float x=mod(q.x,1.25); h=rosette(vec2(x,q.y),vec2(0.625,10.4),0.5); }                                // open flowers
+  return h; }
+void main(){ vec2 q=vUV*vec2(10.,11.); float h=relief(q); o=vec4(h,h,h,1.); }`;
+const FULL_VS = `#version 300 es
+layout(location=0) in vec3 aP; out vec2 vUV; void main(){ vUV=aP.xy*0.5+0.5; gl_Position=vec4(aP.xy,0.,1.); }`;
+
+const MAIN_VS = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aU; layout(location=3) in float aM;
+uniform mat4 uVP; uniform float uT;
+out vec3 vP; out vec3 vN; out vec2 vU; flat out int vM;
+void main(){ vec3 p=aP; int m=int(aM+0.5);
+  if(m==7){ float s=smoothstep(0.,1.,(${(FL+11.5).toFixed(1)}-p.y)/2.); p.x+=sin(p.z*2.6+uT*0.7)*0.18*s + sin(p.z*7.1-uT*1.3)*0.03*s; }
+  vP=p; vN=aN; vU=aU; vM=m; gl_Position=uVP*vec4(p,1.); }`;
+
+const SHADOW_FS = `#version 300 es
+precision mediump float; void main(){}`;
+
+const MAIN_FS = `#version 300 es
+${COMMON}
+in vec3 vP; in vec3 vN; in vec2 vU; flat in int vM; out vec4 oC;
+uniform vec3 uCam; uniform float uT;
+uniform vec3 uSunDir, uSunCol, uSkyZ, uSkyH, uAmbIn;
+uniform sampler2DShadow uShadow; uniform mat4 uSVP; uniform float uSunOn;
+uniform sampler2D uRelief;
+uniform samplerCube uEnvIn, uEnvOut; uniform int uUseEnv; uniform float uEnvLod;
+uniform vec3 uLP[14]; uniform vec4 uLC[14]; uniform int uNL;
+uniform float uVol; uniform int uVolN; uniform float uExpo; uniform int uLDR;
+const vec3 GOLD=vec3(1.0,0.76,0.33), BRONZE=vec3(0.66,0.42,0.23);
+bool inside(vec3 p){ return p.x>-0.2 && p.x<74.2 && abs(p.z)<10.2 && p.y>${(FL-0.5).toFixed(2)} && p.y<${(FL+31).toFixed(2)}; }
+vec3 bump(vec3 N, vec3 p, float h, float k){ vec3 dpx=dFdx(p), dpy=dFdy(p); float dhx=dFdx(h)*k, dhy=dFdy(h)*k; vec3 r1=cross(dpy,N), r2=cross(N,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*N-g); }
+float shadowAt(vec3 p){ vec4 s=uSVP*vec4(p,1.); vec3 q=s.xyz/s.w*0.5+0.5; if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.; return texture(uShadow,vec3(q.xy,q.z-0.0015)); }
+float shadowPCF(vec3 p, vec3 n){ vec3 pp=p+n*0.06; vec4 s=uSVP*vec4(pp,1.); vec3 q=s.xyz/s.w*0.5+0.5; if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.;
+  float r=0., e=1./float(${Q.shadow}); for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) r+=texture(uShadow,vec3(q.xy+vec2(float(i),float(j))*e,q.z-0.0008)); return r/9.; }
+vec3 envLook(vec3 R, vec3 p, float lod){
+  if(uUseEnv==0) return inside(p)? uAmbIn*1.2 : mix(uSkyH,uSkyZ,clamp(R.y*0.5+0.5,0.,1.))*0.9;
+  if(inside(p)){ // box-projected interior probe (the house and porch)
+    vec3 bmin=vec3(0.,${FL}.,-10.), bmax=vec3(74.,${FL+30}.,10.), c=vec3(42.,${FL+6}.,0.);
+    vec3 f1=(bmax-p)/R, f2=(bmin-p)/R; vec3 fm=max(f1,f2); float d=min(min(fm.x,fm.y),fm.z); vec3 q=p+R*d-c;
+    return textureLod(uEnvIn,q,lod).rgb; }
+  return textureLod(uEnvOut,R,lod).rgb; }
+vec2 envBRDF(float r, float nv){ vec4 c0=vec4(-1.,-0.0275,-0.572,0.022), c1=vec4(1.,0.0425,1.04,-0.04); vec4 rr=r*c0+c1; float a=min(rr.x*rr.x,exp2(-9.28*nv))*rr.x+rr.y; return vec2(-1.04,1.04)*a+rr.zw; }
+vec3 brdf(vec3 N, vec3 V, vec3 L, vec3 alb, float rough, float metal){
+  vec3 H=normalize(V+L); float NL=max(dot(N,L),0.), NV=max(dot(N,V),1e-3), NH=max(dot(N,H),0.), VH=max(dot(V,H),0.);
+  float a=max(rough*rough,0.002), a2=a*a, d=NH*NH*(a2-1.)+1., D=a2/(3.14159*d*d), k=(rough+1.)*(rough+1.)/8.;
+  float Gs=NL/(NL*(1.-k)+k)*NV/(NV*(1.-k)+k); vec3 F0=mix(vec3(0.04),alb,metal); vec3 F=F0+(1.-F0)*pow(1.-VH,5.);
+  return ((1.-F)*(1.-metal)*alb/3.14159 + D*Gs*F/(4.*NL*NV+1e-4))*NL; }
+float ashlar(vec2 uv, out float id){ // courses of dressed stone with drafted margins
+  float H=1.6, row=floor(uv.y/H); float L=2.6+1.4*h12(vec2(row,3.)); float x=uv.x/L+h12(vec2(row,9.)); float col=floor(x);
+  id=h12(vec2(col,row)); vec2 f=vec2(fract(x)*L, fract(uv.y/H)*H); float d=min(min(f.x,L-f.x),min(f.y,H-f.y));
+  return smoothstep(0.02,0.05,d)*0.35 + smoothstep(0.08,0.16,d)*0.65*(0.82+0.18*fbm(uv*3.1)); }
+void main(){
+  int m=vM; vec3 p=vP, N=normalize(vN), V=normalize(uCam-p);
+  if((m==7||m==19) && dot(N,V)<0.) N=-N;
+  vec3 alb=vec3(0.7); float rough=0.8, metal=0., ao=1.; vec3 emis=vec3(0.); float h=0.;
+  if(m==0||m==20||m==10){ float id; h=ashlar(vU*(m==10?vec2(1.4,1.8):vec2(1.)),id);
+    alb=mix(vec3(0.74,0.66,0.52),vec3(0.82,0.75,0.61),id)*(0.82+0.18*fbm(vU*1.7)); rough=0.85;
+    if(m==20){ float wx=fract(vU.x/4.), wy=fract((vU.y-${FL}.)/5.83); if(wx>0.45&&wx<0.55&&wy>0.35&&wy<0.75&&vU.y>${FL+1}.){ alb*=0.12; h=-0.5; } }
+    N=bump(N,p,h,0.25); ao=0.75+0.25*h; }
+  else if(m==1){ vec2 g=vU/vec2(4.,3.); vec2 f=fract(g+vec2(0.5*mod(floor(g.y),2.),0.)); float d=min(min(f.x,1.-f.x)*4.,min(f.y,1.-f.y)*3.);
+    h=smoothstep(0.02,0.07,d)*(0.85+0.15*fbm(vU*2.)); alb=vec3(0.66,0.59,0.47)*(0.75+0.25*h)*(0.82+0.18*h12(floor(g)))*(0.85+0.15*fbm(vU*0.35)); rough=0.92; N=bump(N,p,h,0.3); }
+  else if(m==21){ float f=fbm(vU*0.08)*0.6+fbm(vU*0.7)*0.4; alb=mix(vec3(0.52,0.45,0.34),vec3(0.66,0.62,0.52),f); rough=1.; }
+  else if(m==2||m==22){ // carved cedar overlaid with gold
+    vec2 q=vU-vec2(0.,${FL}.); if(m==22) q=vec2(vU.x*1.0, vU.y-${FL}.); q=vec2(mod(q.x,10.),mod(q.y,11.));
+    h=texture(uRelief,q/vec2(10.,11.)).r; alb=GOLD*(0.55+0.45*h); rough=0.24+0.2*(1.-h)+0.06*vn(vU*8.); metal=1.; N=bump(N,p,h,0.55); ao=0.55+0.45*h; }
+  else if(m==3){ float pl=fract(vU.y), seam=smoothstep(0.,0.04,pl)*smoothstep(1.,0.96,pl); float e=fract(vU.x/(5.+3.*h12(vec2(floor(vU.y),1.)))); seam*=smoothstep(0.,0.01,e);
+    h=seam; alb=GOLD*(0.75+0.25*seam); rough=0.32+0.08*vn(vU*5.); metal=1.; N=bump(N,p,h,0.08); }
+  else if(m==16){ vec2 c=fract(vU/vec2(3.,3.)); float b=max(smoothstep(0.82,0.86,c.x)*smoothstep(1.,0.97,c.x), smoothstep(0.82,0.86,c.y)*smoothstep(1.,0.97,c.y)); h=1.-b; alb=GOLD*(0.6+0.4*h); rough=0.35; metal=1.; N=bump(N,p,h,0.3); ao=0.6+0.4*h; }
+  else if(m==18){ alb=GOLD; rough=0.2+0.08*vn(vU*6.); metal=1.; }
+  else if(m==19){ // feathers: rounded coverts near the shoulder, long primaries toward the lower edge
+    float row=floor(vU.y/0.42); vec2 c=vec2(vU.x/0.36+0.5*mod(row,2.), fract(vU.y/0.42)); float d=length(vec2(fract(c.x)-0.5, (1.-c.y)*0.95));
+    float cov=smoothstep(0.56,0.42,d)*(0.7+0.3*c.y);
+    float pf=fract(vU.x/0.42); float pri=smoothstep(0.,0.12,pf)*smoothstep(1.,0.8,pf)*(0.75+0.25*smoothstep(0.47,0.5,abs(pf-0.5)+0.47));
+    float k=smoothstep(2.4,1.6,vU.y); h=mix(cov,pri,k); alb=GOLD*(0.6+0.4*h); rough=0.22+0.1*(1.-h); metal=1.; N=bump(N,p,h,0.3); ao=0.7+0.3*h; }
+  else if(m==4||m==5){ float pt=fbm(vU*0.9+vec2(4.,9.)); float pat=smoothstep(0.62,0.85,pt); alb=mix(BRONZE,vec3(0.3,0.27,0.18),pat*0.5)*(0.9+0.1*vn(vU*6.)); rough=0.3+0.18*pt; metal=1.-0.3*pat;
+    if(m==5){ vec2 g=vU*vec2(2.2,2.2); float a=abs(fract(g.x+g.y)-0.5), b=abs(fract(g.x-g.y)-0.5); h=1.-smoothstep(0.06,0.12,min(a,b)); alb*=0.65+0.35*h; N=bump(N,p,h,0.18); } }
+  else if(m==6){ float g=fbm(vec2(vU.x*0.4,vU.y*6.)+vec2(0.,vU.x)); alb=mix(vec3(0.38,0.19,0.1),vec3(0.55,0.3,0.15),g); rough=0.6; h=g; N=bump(N,p,h,0.05); }
+  else if(m==7){ float ax=abs(vU.x); float r=texture(uRelief,vec2(2.5+(ax-2.35)*1.25, 1.0+(vU.y-${FL}.)*0.74)/vec2(10.,11.)).r; float band=floor(vU.y*1.5);
+    vec3 c=mod(band,3.)<1.?vec3(0.06,0.1,0.38):(mod(band,3.)<2.?vec3(0.28,0.06,0.3):vec3(0.5,0.04,0.07));
+    float weave=0.9+0.1*vn(vU*vec2(40.,6.)); alb=mix(c,vec3(0.85,0.68,0.32),smoothstep(0.25,0.6,r))*weave; rough=0.85; }
+  else if(m==13){ alb=vec3(0.72,0.53,0.3)*(0.85+0.15*fbm(vU*6.)); rough=0.85; }
+  else if(m==14){ float f=fbm(vU*1.5+vec2(uT*0.15,0.)); alb=vec3(0.05); emis=vec3(2.4,0.7,0.15)*pow(f,3.)*(p.y<8.?1.2:5.); rough=1.; }
+  else if(m==15){ alb=vec3(0.02,0.04,0.05); rough=0.06; vec2 w=vec2(vn(vU*3.+uT*0.4),vn(vU*3.7-uT*0.3)); N=normalize(N+vec3(w.x-0.5,0.,w.y-0.5)*0.12); }
+  else if(m==17){ alb=vec3(0.85,0.81,0.72)*(0.85+0.15*fbm(vU*0.9)); rough=0.95; }
+  // ---- light ----
+  vec3 col=emis; float NV=max(dot(N,V),1e-3);
+  if(uSunOn>0.){ float s=shadowPCF(p,normalize(vN)); col+=brdf(N,V,uSunDir,alb,rough,metal)*uSunCol*s; if(m==7) col+=alb*uSunCol*max(-dot(N,uSunDir),0.)*0.35*s; }
+  for(int i=0;i<14;i++){ if(i>=uNL) break; vec3 d=uLP[i]-p; float l2=dot(d,d); vec3 L=d*inversesqrt(l2); float r=uLC[i].w; float fall=1./(l2+r*r)*smoothstep(900.,200.,l2);
+    float flick=0.88+0.12*vn(vec2(uT*7.+float(i)*13.,float(i))); col+=brdf(N,V,L,alb,max(rough,0.15),metal)*uLC[i].rgb*fall*flick; }
+  vec3 F0=mix(vec3(0.04),alb,metal); vec2 ab=envBRDF(rough,NV);
+  vec3 R=reflect(-V,N); vec3 spec=envLook(R,p,rough*uEnvLod)*(F0*ab.x+ab.y);
+  vec3 dif=envLook(N,p,uEnvLod)*alb*(1.-metal);
+  col+=(spec+dif*(inside(p)?0.9:0.6))*ao;
+  // ---- light shafts in the dusty air of the house; a light haze outside ----
+  if(uVol>0. && uSunOn>0.){ vec3 rd=p-uCam; float len=length(rd); rd/=len; float L=min(len,70.); float dl=L/float(uVolN); float j=h12(gl_FragCoord.xy+fract(uT)*31.); float acc=0.;
+    for(int i=0;i<16;i++){ if(i>=uVolN) break; vec3 q=uCam+rd*(float(i)+j)*dl; acc+=shadowAt(q)*(inside(q)?1.:0.12); }
+    float mu=dot(rd,uSunDir), g=0.45, ph=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5)*0.08; col+=uSunCol*acc*dl*uVol*ph; }
+  // aerial perspective
+  float dist=length(uCam-p); col=mix(col, uSkyH*1.1, 1.-exp(-dist/4200.));
+  if(uLDR==1){ col*=uExpo; col=col*(2.51*col+0.03)/(col*(2.43*col+0.59)+0.14); col=pow(clamp(col,0.,1.),vec3(1./2.2)); }
+  oC=vec4(col,1.); }`;
+
+const SKY_FS = `#version 300 es
+${COMMON}
+in vec2 vUV; out vec4 oC;
+uniform mat4 uInvVP; uniform vec3 uSunDir, uSunCol, uSkyZ, uSkyH; uniform float uNight, uExpo; uniform int uLDR; uniform sampler2D uHor;
+void main(){
+  vec4 w=uInvVP*vec4(vUV*2.-1.,1.,1.); vec3 d=normalize(w.xyz/w.w);
+  float el=asin(clamp(d.y,-1.,1.))*57.2958; float az=mod(atan(d.x,-d.z)*57.2958+360.,360.);
+  float a0=floor(az), t=az-a0; vec2 hA=texture(uHor,vec2((a0+0.5)/360.,0.5)).rg, hB=texture(uHor,vec2((mod(a0+1.,360.)+0.5)/360.,0.5)).rg; vec2 hz=mix(hA,hB,t);
+  vec3 c=mix(uSkyH,uSkyZ,pow(clamp(d.y,0.,1.),0.42));
+  float mu=dot(d,uSunDir); c+=uSunCol*(0.05*pow(max(mu,0.),6.)+0.35*pow(max(mu,0.),180.));
+  if(mu>0.99993) c+=uSunCol*60.;
+  if(uNight>0.){ vec2 g=floor(vec2(az*4.,el*4.)); float s=h12(g); if(s>0.996 && d.y>0.) c+=vec3(1.)*uNight*(s-0.996)*400.*(0.6+0.4*sin(az*30.)); }
+  if(el<hz.x){ // the real hills around Jerusalem, hazy with distance
+    float dist=max(hz.y,300.); float lit=0.55+0.45*max(dot(normalize(vec3(d.x,0.6,d.z)),uSunDir),0.);
+    vec3 land=mix(vec3(0.42,0.4,0.31),vec3(0.62,0.58,0.47),fbm(vec2(az*0.3,el*2.)))*(uSunCol*0.35+uSkyZ*0.8)*lit;
+    c=mix(land,uSkyH,1.-exp(-dist/9000.)); }
+  if(uLDR==1){ c*=uExpo; c=c*(2.51*c+0.03)/(c*(2.43*c+0.59)+0.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); }
+  oC=vec4(c,1.); }`;
+
+const FLAME_VS = `#version 300 es
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aU;
+uniform mat4 uVP; uniform vec3 uRight, uUp; uniform float uT; out vec2 vC; out float vS; out float vZ;
+void main(){ float sz=aN.x; float f=0.85+0.15*sin(uT*11.+aN.y*7.)+0.08*sin(uT*23.+aN.y*3.);
+  vec3 p=aP + (uRight*aU.x*0.6 + uUp*(aU.y*1.4+0.5))*sz*f; vC=aU; vS=aN.y; vZ=sz; gl_Position=uVP*vec4(p,1.); }`;
+const FLAME_FS = `#version 300 es
+precision highp float; in vec2 vC; in float vS; in float vZ; out vec4 oC; uniform float uT, uExpo; uniform int uLDR;
+void main(){ vec2 q=vC; float w=0.55-0.35*(q.y*0.5+0.5); float d=length(vec2(q.x/max(w,0.05),(q.y+0.35)*0.75)); float core=exp(-d*d*4.); float glow=exp(-d*d*1.2)*0.25;
+  float big=smoothstep(0.3,0.8,vZ); vec3 c=vec3(1.,0.5,0.15)*glow*mix(6.,3.,big) + mix(vec3(1.,0.85,0.55)*14.,vec3(1.,0.45,0.1)*4.,big)*core; if(uLDR==1){ c*=uExpo; c=c/(1.+c); } oC=vec4(c,1.); }`;
+
+const POST_FS = `#version 300 es
+precision highp float; in vec2 vUV; out vec4 oC; uniform sampler2D uC, uB; uniform float uExpo, uBloom; uniform vec2 uRes;
+vec3 aces(vec3 x){ return clamp(x*(2.51*x+0.03)/(x*(2.43*x+0.59)+0.14),0.,1.); }
+void main(){ vec3 c=texture(uC,vUV).rgb + texture(uB,vUV).rgb*uBloom; c=aces(c*uExpo);
+  vec2 v=vUV-0.5; c*=1.-dot(v,v)*0.55; c=pow(c,vec3(1./2.2)); float n=fract(sin(dot(vUV*uRes,vec2(12.9898,78.233)))*43758.5453); c+= (n-0.5)/255.; oC=vec4(c,1.); }`;
+const BRIGHT_FS = `#version 300 es
+precision highp float; in vec2 vUV; out vec4 oC; uniform sampler2D uC; uniform float uExpo;
+void main(){ vec3 c=texture(uC,vUV).rgb*uExpo; float l=max(max(c.r,c.g),c.b); oC=vec4(c*smoothstep(0.9,2.2,l)/max(uExpo,1e-3),1.); }`;
+const BLUR_FS = `#version 300 es
+precision highp float; in vec2 vUV; out vec4 oC; uniform sampler2D uC; uniform vec2 uDir;
+void main(){ vec3 s=texture(uC,vUV).rgb*0.227; s+=texture(uC,vUV+uDir*1.385).rgb*0.316; s+=texture(uC,vUV-uDir*1.385).rgb*0.316; s+=texture(uC,vUV+uDir*3.23).rgb*0.07; s+=texture(uC,vUV-uDir*3.23).rgb*0.07; oC=vec4(s,1.); }`;
+
+let PR={};
+function compile(){
+  PR.main=prog(MAIN_VS,MAIN_FS); PR.shadow=prog(MAIN_VS,SHADOW_FS); PR.sky=prog(FULL_VS,SKY_FS); PR.flame=prog(FLAME_VS,FLAME_FS);
+  PR.relief=prog(FULL_VS,RELIEF_FS);
+  if(FLOAT){ PR.post=prog(FULL_VS,POST_FS); PR.bright=prog(FULL_VS,BRIGHT_FS); PR.blur=prog(FULL_VS,BLUR_FS); }
+}
+
+/* ---- matrices ---- */
+const mat={
+  mul(a,b){ const o=new Float32Array(16); for(let i=0;i<4;i++) for(let j=0;j<4;j++){ let s=0; for(let k=0;k<4;k++) s+=a[k*4+j]*b[i*4+k]; o[i*4+j]=s; } return o; },
+  persp(fy,asp,n,f){ const t=1/Math.tan(fy/2), o=new Float32Array(16); o[0]=t/asp; o[5]=t; o[10]=(f+n)/(n-f); o[11]=-1; o[14]=2*f*n/(n-f); return o; },
+  ortho(l,r,b,t,n,f){ const o=new Float32Array(16); o[0]=2/(r-l); o[5]=2/(t-b); o[10]=-2/(f-n); o[12]=-(r+l)/(r-l); o[13]=-(t+b)/(t-b); o[14]=-(f+n)/(f-n); o[15]=1; return o; },
+  look(e,c,u){ let z=[e[0]-c[0],e[1]-c[1],e[2]-c[2]]; let zl=Math.hypot(...z); z=z.map(v=>v/zl); let x=[u[1]*z[2]-u[2]*z[1],u[2]*z[0]-u[0]*z[2],u[0]*z[1]-u[1]*z[0]]; let xl=Math.hypot(...x); x=x.map(v=>v/xl); const y=[z[1]*x[2]-z[2]*x[1],z[2]*x[0]-z[0]*x[2],z[0]*x[1]-z[1]*x[0]];
+    return new Float32Array([x[0],y[0],z[0],0,x[1],y[1],z[1],0,x[2],y[2],z[2],0,-(x[0]*e[0]+x[1]*e[1]+x[2]*e[2]),-(y[0]*e[0]+y[1]*e[1]+y[2]*e[2]),-(z[0]*e[0]+z[1]*e[1]+z[2]*e[2]),1]); },
+  inv(m){ const a=m, o=new Float32Array(16); const b00=a[0]*a[5]-a[1]*a[4],b01=a[0]*a[6]-a[2]*a[4],b02=a[0]*a[7]-a[3]*a[4],b03=a[1]*a[6]-a[2]*a[5],b04=a[1]*a[7]-a[3]*a[5],b05=a[2]*a[7]-a[3]*a[6],b06=a[8]*a[13]-a[9]*a[12],b07=a[8]*a[14]-a[10]*a[12],b08=a[8]*a[15]-a[11]*a[12],b09=a[9]*a[14]-a[10]*a[13],b10=a[9]*a[15]-a[11]*a[13],b11=a[10]*a[15]-a[11]*a[14];
+    let det=b00*b11-b01*b10+b02*b09+b03*b08-b04*b07+b05*b06; det=1/det;
+    o[0]=(a[5]*b11-a[6]*b10+a[7]*b09)*det; o[1]=(a[2]*b10-a[1]*b11-a[3]*b09)*det; o[2]=(a[13]*b05-a[14]*b04+a[15]*b03)*det; o[3]=(a[10]*b04-a[9]*b05-a[11]*b03)*det;
+    o[4]=(a[6]*b08-a[4]*b11-a[7]*b07)*det; o[5]=(a[0]*b11-a[2]*b08+a[3]*b07)*det; o[6]=(a[14]*b02-a[12]*b05-a[15]*b01)*det; o[7]=(a[8]*b05-a[10]*b02+a[11]*b01)*det;
+    o[8]=(a[4]*b10-a[5]*b08+a[7]*b06)*det; o[9]=(a[1]*b08-a[0]*b10-a[3]*b06)*det; o[10]=(a[12]*b04-a[13]*b02+a[15]*b00)*det; o[11]=(a[9]*b02-a[8]*b04-a[11]*b00)*det;
+    o[12]=(a[5]*b07-a[4]*b09-a[6]*b06)*det; o[13]=(a[0]*b09-a[1]*b07+a[2]*b06)*det; o[14]=(a[13]*b01-a[12]*b03-a[14]*b00)*det; o[15]=(a[8]*b03-a[9]*b01+a[10]*b00)*det; return o; }
+};
+
+/* ---- buffers ---- */
+let VAO, NIDX, FVAO, NF, QUAD;
+function upload(){
+  VAO=gl.createVertexArray(); gl.bindVertexArray(VAO);
+  const put=(loc,arr,n)=>{ const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0); };
+  put(0,P,3); put(1,N,3); put(2,U,2); put(3,M,1);
+  const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW); NIDX=I.length;
+  // flames: one quad each
+  const fp=[], fn=[], fu=[], fi=[]; FLAMES.forEach((f,k)=>{ const s=f[3]||0.13; const b=fp.length/3; for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ fp.push(f[0],f[1],f[2]); fn.push(s,k*0.37,0); fu.push(u,v); } fi.push(b,b+1,b+2,b,b+2,b+3); });
+  FVAO=gl.createVertexArray(); gl.bindVertexArray(FVAO);
+  const put2=(loc,arr,n)=>{ const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0); };
+  put2(0,fp,3); put2(1,fn,3); put2(2,fu,2); const fib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,fib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(fi),gl.STATIC_DRAW); NF=fi.length;
+  QUAD=gl.createVertexArray(); gl.bindVertexArray(QUAD); put2(0,[-1,-1,0, 3,-1,0, -1,3,0],3);
+  gl.bindVertexArray(null);
+}
+
+/* ---- render targets ---- */
+function tex2d(w,h,fmt,filter,wrap){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texStorage2D(gl.TEXTURE_2D,1,fmt,w,h); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,filter||gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,filter||gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,wrap||gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,wrap||gl.CLAMP_TO_EDGE); return t; }
+function fbo(color,depth){ const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); if(color) gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,color,0); if(depth) gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth); return f; }
+let RT={}, W=0, H=0;
+function targets(){
+  const w=Math.max(2,Math.round(innerWidth*Q.scale)), h=Math.max(2,Math.round(innerHeight*Q.scale)); if(w===W && h===H) return; W=w; H=h; cv.width=w; cv.height=h;
+  if(!FLOAT) return;
+  RT.color=tex2d(w,h,HDRF); RT.depth=gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER,RT.depth); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);
+  RT.main=fbo(RT.color,RT.depth);
+  const bw=Math.max(1,w>>2), bh=Math.max(1,h>>2); RT.bw=bw; RT.bh=bh; RT.b1=tex2d(bw,bh,HDRF); RT.b2=tex2d(bw,bh,HDRF); RT.f1=fbo(RT.b1); RT.f2=fbo(RT.b2);
+}
+let SHADOW={};
+function shadowTarget(){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,Q.shadow,Q.shadow);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0); SHADOW={t,f}; }
+let RELIEF, HORT;
+function makeRelief(){ const w=640, h=704; RELIEF=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,RELIEF); const lv=Math.floor(Math.log2(Math.max(w,h)))+1; gl.texStorage2D(gl.TEXTURE_2D,lv,gl.RGBA8,w,h);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
+  const f=fbo(RELIEF); gl.viewport(0,0,w,h); gl.useProgram(PR.relief.p); gl.bindVertexArray(QUAD); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.TRIANGLES,0,3); gl.bindTexture(gl.TEXTURE_2D,RELIEF); gl.generateMipmap(gl.TEXTURE_2D); gl.deleteFramebuffer(f); }
+function makeHorizon(){ const d=new Float32Array(360*4); for(let i=0;i<360;i++){ d[i*4]=HORIZON.ang[i]; d[i*4+1]=HORIZON.dist[i]; d[i*4+3]=1; }
+  HORT=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,HORT);
+  if(gl.getExtension('OES_texture_float_linear')){ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,360,1,0,gl.RGBA,gl.FLOAT,d); }
+  else { gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA32F,360,1,0,gl.RGBA,gl.FLOAT,d); }
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); }
+let ENV={}, ENVLOD=0;
+function cubeTex(n){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_CUBE_MAP,t); const lv=Math.floor(Math.log2(n))+1; gl.texStorage2D(gl.TEXTURE_CUBE_MAP,lv,FLOAT?HDRF:gl.RGBA8,n,n);
+  gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_CUBE_MAP,gl.TEXTURE_MAG_FILTER,gl.LINEAR); ENVLOD=lv-1; return t; }
+
+/* ---- the sun on the day of the dedication, the Feast of Booths in the seventh month (1 Kings 8:2), at Jerusalem ---- */
+const LAT=31.778*Math.PI/180, DECL=-3*Math.PI/180;
+let hour=7.5, SUN={};
+function sunAt(h){
+  const H=(h-12)*15*Math.PI/180; const se=Math.sin(LAT)*Math.sin(DECL)+Math.cos(LAT)*Math.cos(DECL)*Math.cos(H); const e=Math.asin(se);
+  const az=Math.atan2(-Math.cos(DECL)*Math.sin(H), Math.sin(DECL)*Math.cos(LAT)-Math.cos(DECL)*Math.cos(H)*Math.sin(LAT));   // from north, clockwise
+  const ed=e*180/Math.PI; const dir=[Math.cos(e)*Math.sin(az), Math.sin(e), -Math.cos(e)*Math.cos(az)];
+  const day=Math.max(0,Math.min(1,(ed+3)/9)), warm=Math.max(0,Math.min(1,ed/25));
+  const col=[1.0,0.42+0.54*warm,0.18+0.72*warm].map(c=>c*3.6*day);
+  const zen=[0.06+0.22*day,0.1+0.36*day,0.2+0.62*day].map((c,i)=>c*(0.3+0.7*day)+[0.004,0.006,0.016][i]);
+  const tint=Math.max(0,1-Math.abs(ed-2)/9)*day;
+  const hor=[0.55*day+0.85*tint*0.6+0.012,0.62*day+0.35*tint*0.5+0.014,0.72*day+0.1*tint+0.03];
+  const amb=[0.05*day+0.006,0.04*day+0.005,0.03*day+0.006];
+  // night: the moon gives a faint silver light from the east
+  const night=1-day; let ldir=dir, lcol=col, on=day>0.001;
+  if(!on){ ldir=[0.45,0.75,0.3]; const l=Math.hypot(...ldir); ldir=ldir.map(v=>v/l); lcol=[0.05,0.06,0.09]; on=true; }
+  return {dir:ldir,col:lcol,zen,hor,amb,night,day,ed};
+}
+function updateSun(){ SUN=sunAt(hour); const hh=Math.floor(hour), mm=Math.round((hour-hh)*60); $('timeTxt').textContent=(hour>20.2||hour<5.3?'Night':((hh%12||12)+':'+String(mm).padStart(2,'0')+(hh<12?' a.m.':' p.m.')))+' — sun '+Math.round(SUN.ed)+'° above the horizon';
+  dirtyShadow=true; dirtyEnv=true; }
+let dirtyShadow=true, dirtyEnv=true;
+
+/* ---- drawing ---- */
+const LIGHTS=()=>{ const lp=new Float32Array(14*3), lc=new Float32Array(14*4); const n=Math.min(14,LAMPS.length);
+  for(let i=0;i<n;i++){ const L=LAMPS[i]; lp.set([L[0],L[1],L[2]],i*3); const big=L[3]||0.3; const k=L[3]>1?22:(L[3]?3:9); lc.set([k*1.0,k*0.55,k*0.22,big],i*4); } return {lp,lc,n}; };
+let LIT;
+function drawScene(VP,cam,opt){
+  const u=PR.main.u; gl.useProgram(PR.main.p);
+  gl.uniformMatrix4fv(u.uVP,false,VP); gl.uniform3fv(u.uCam,cam); gl.uniform1f(u.uT,time);
+  gl.uniform3fv(u.uSunDir,SUN.dir); gl.uniform3fv(u.uSunCol,SUN.col); gl.uniform3fv(u.uSkyZ,SUN.zen); gl.uniform3fv(u.uSkyH,SUN.hor); gl.uniform3fv(u.uAmbIn,SUN.amb);
+  gl.uniform1f(u.uSunOn,1); gl.uniformMatrix4fv(u.uSVP,false,SVP);
+  gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,SHADOW.t); gl.uniform1i(u.uShadow,0);
+  gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,RELIEF); gl.uniform1i(u.uRelief,1);
+  // while a probe is being drawn its cube map must not be bound for reading (a feedback loop)
+  gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_CUBE_MAP,opt.env?ENV.in:null); gl.uniform1i(u.uEnvIn,2);
+  gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_CUBE_MAP,opt.env?ENV.out:null); gl.uniform1i(u.uEnvOut,3);
+  gl.uniform1i(u.uUseEnv,opt.env?1:0); gl.uniform1f(u.uEnvLod,ENVLOD);
+  gl.uniform3fv(u.uLP,LIT.lp); gl.uniform4fv(u.uLC,LIT.lc); gl.uniform1i(u.uNL,LIT.n);
+  gl.uniform1f(u.uVol,opt.vol?0.025:0); gl.uniform1i(u.uVolN,Q.vol); gl.uniform1f(u.uExpo,expo); gl.uniform1i(u.uLDR,FLOAT?0:1);
+  gl.bindVertexArray(VAO); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_INT,0);
+}
+function drawSky(VP){ const u=PR.sky.u; gl.useProgram(PR.sky.p); gl.uniformMatrix4fv(u.uInvVP,false,mat.inv(VP)); gl.uniform3fv(u.uSunDir,sunAt(hour).dir); gl.uniform3fv(u.uSunCol,SUN.day>0?SUN.col:[0,0,0]); gl.uniform3fv(u.uSkyZ,SUN.zen); gl.uniform3fv(u.uSkyH,SUN.hor); gl.uniform1f(u.uNight,SUN.night); gl.uniform1f(u.uExpo,expo); gl.uniform1i(u.uLDR,FLOAT?0:1);
+  gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,HORT); gl.uniform1i(u.uHor,4); gl.bindVertexArray(QUAD); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.TRIANGLES,0,3); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); }
+function drawFlames(VP,view){ const u=PR.flame.u; gl.useProgram(PR.flame.p); gl.uniformMatrix4fv(u.uVP,false,VP); gl.uniform3fv(u.uRight,[view[0],view[4],view[8]]); gl.uniform3fv(u.uUp,[view[1],view[5],view[9]]); gl.uniform1f(u.uT,time); gl.uniform1f(u.uExpo,expo); gl.uniform1i(u.uLDR,FLOAT?0:1);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE); gl.depthMask(false); gl.bindVertexArray(FVAO); gl.drawElements(gl.TRIANGLES,NF,gl.UNSIGNED_SHORT,0); gl.depthMask(true); gl.disable(gl.BLEND); }
+let SVP;
+function renderShadow(){
+  const d=SUN.dir, c=[55,10,0], e=[c[0]+d[0]*180,c[1]+d[1]*180,c[2]+d[2]*180];
+  const V=mat.look(e,c,Math.abs(d[1])>0.99?[1,0,0]:[0,1,0]); const Pm=mat.ortho(-115,115,-115,115,20,380); SVP=mat.mul(Pm,V);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,SHADOW.f); gl.viewport(0,0,Q.shadow,Q.shadow); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2,3); gl.useProgram(PR.shadow.p); gl.uniformMatrix4fv(PR.shadow.u.uVP,false,SVP); gl.uniform1f(PR.shadow.u.uT,0);
+  gl.bindVertexArray(VAO); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_INT,0); gl.disable(gl.POLYGON_OFFSET_FILL);
+}
+function renderProbe(cube,pos){
+  const n=Q.probe; const depth=gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER,depth); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,n,n);
+  const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+  const dirs=[[1,0,0,0,-1,0],[-1,0,0,0,-1,0],[0,1,0,0,0,1],[0,-1,0,0,0,-1],[0,0,1,0,-1,0],[0,0,-1,0,-1,0]]; const Pm=mat.persp(Math.PI/2,1,0.2,4000);
+  const keepE=expo; expo=1;
+  for(let i=0;i<6;i++){ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_CUBE_MAP_POSITIVE_X+i,cube,0); gl.viewport(0,0,n,n); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    const d=dirs[i]; const V=mat.look(pos,[pos[0]+d[0],pos[1]+d[1],pos[2]+d[2]],[d[3],d[4],d[5]]); const VP=mat.mul(Pm,V);
+    drawSky(VP); drawScene(VP,pos,{env:false,vol:false}); }
+  expo=keepE; gl.bindTexture(gl.TEXTURE_CUBE_MAP,cube); gl.generateMipmap(gl.TEXTURE_CUBE_MAP); gl.deleteFramebuffer(f); gl.deleteRenderbuffer(depth);
+}
+
+/* ---- camera and input ---- */
+let cam=[136,3.2,-32], yaw=2.78, pitch=0.06, time=0, expo=1, expoT=1;
+const keys={}; let lookDX=0, lookDY=0, moveX=0, moveY=0, running=false;
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; keys[e.code]=1; if(e.code.startsWith('Digit')){ const k=+e.code.slice(5)-1; if(PLACES[k]) goPlace(k); } if(e.code==='KeyT'){ hour=hour>=20?6.2:(hour<9?9:hour<12.5?12.5:hour<17.6?17.6:21.5); $('time').value=hour; updateSun(); } if(e.code==='KeyI') toggle('sInfo'); });
+addEventListener('keyup',e=>{ keys[e.code]=0; });
+cv.addEventListener('click',()=>{ if(!PHONE && document.pointerLockElement!==cv) cv.requestPointerLock && cv.requestPointerLock(); closeSheets(); });
+document.addEventListener('pointerlockchange',()=>document.body.classList.toggle('locked',document.pointerLockElement===cv));
+addEventListener('mousemove',e=>{ if(document.pointerLockElement===cv){ lookDX+=e.movementX; lookDY+=e.movementY; } });
+// touch: left part = joystick to walk, right part = drag to look
+const touches={}; const joy=$('joy');
+function tstart(e){ for(const t of e.changedTouches){ const left=t.clientX<innerWidth*0.42; touches[t.identifier]={left,x:t.clientX,y:t.clientY,x0:t.clientX,y0:t.clientY};
+  if(left){ joy.style.display='block'; joy.style.left=(t.clientX-60)+'px'; joy.style.top=(t.clientY-60)+'px'; joy.firstChild.style.transform=''; } } e.preventDefault(); closeSheets(); }
+function tmove(e){ for(const t of e.changedTouches){ const s=touches[t.identifier]; if(!s) continue;
+  if(s.left){ let dx=t.clientX-s.x0, dy=t.clientY-s.y0; const l=Math.hypot(dx,dy); if(l>50){ dx*=50/l; dy*=50/l; } moveX=dx/50; moveY=-dy/50; joy.firstChild.style.transform=`translate(${dx}px,${dy}px)`; }
+  else { lookDX+=(t.clientX-s.x)*2.2; lookDY+=(t.clientY-s.y)*2.2; s.x=t.clientX; s.y=t.clientY; } } e.preventDefault(); }
+function tend(e){ for(const t of e.changedTouches){ const s=touches[t.identifier]; if(s&&s.left){ moveX=0; moveY=0; joy.style.display='none'; } delete touches[t.identifier]; } }
+cv.addEventListener('touchstart',tstart,{passive:false}); cv.addEventListener('touchmove',tmove,{passive:false}); cv.addEventListener('touchend',tend); cv.addEventListener('touchcancel',tend);
+
+function goPlace(k){ const p=PLACES[k]; cam=[p[1],floorAt(p[1],p[2])+EYE,p[2]]; yaw=p[3]; pitch=p[4]; closeSheets(); }
+function toggle(id){ const el=$(id), on=!el.classList.contains('on'); closeSheets(); if(on) el.classList.add('on'); if(document.pointerLockElement) document.exitPointerLock(); }
+function closeSheets(){ document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on')); }
+$('bPlaces').onclick=e=>{ e.stopPropagation(); toggle('sPlaces'); }; $('bTime').onclick=e=>{ e.stopPropagation(); toggle('sTime'); }; $('bInfo').onclick=e=>{ e.stopPropagation(); toggle('sInfo'); };
+$('placeList').innerHTML=PLACES.map((p,k)=>`<button data-k="${k}">${k+1}. ${p[0]}</button>`).join('');
+$('placeList').onclick=e=>{ const b=e.target.closest('button'); if(b) goPlace(+b.dataset.k); };
+$('time').oninput=e=>{ hour=+e.target.value; updateSun(); };
+document.querySelectorAll('#sTime button').forEach(b=>b.onclick=()=>{ hour=+b.dataset.t; $('time').value=hour; updateSun(); });
+
+function step(dt){
+  // look
+  const sens=0.0022; yaw+=lookDX*sens; pitch=Math.max(-1.35,Math.min(1.35,pitch-lookDY*sens)); lookDX=0; lookDY=0;
+  if(keys.ArrowLeft) yaw-=dt*1.6; if(keys.ArrowRight) yaw+=dt*1.6;
+  // walk: a brisk pace is about 2.6 cubits (1.4 m) a second
+  let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+moveY, s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+moveX;
+  const l=Math.hypot(f,s); if(l>1){ f/=l; s/=l; }
+  const sp=(keys.ShiftLeft||keys.ShiftRight?6.5:2.7)*dt;
+  const fx=Math.cos(yaw), fz=Math.sin(yaw), rx=-Math.sin(yaw), rz=Math.cos(yaw);
+  let nx=cam[0]+(fx*f+rx*s)*sp, nz=cam[2]+(fz*f+rz*s)*sp;
+  const fy=stepY(cam[0],cam[2]);
+  // no climbing onto anything higher than a step
+  if(stepY(nx,cam[2])-fy>1.0) nx=cam[0]; if(stepY(nx,nz)-fy>1.0) nz=cam[2];
+  [nx,nz]=collide(nx,nz,fy); nx=Math.max(-37,Math.min(146,nx)); nz=Math.max(-52,Math.min(52,nz));
+  cam[0]=nx; cam[2]=nz; const ty=stepY(nx,nz)+EYE; cam[1]+= (ty-cam[1])*Math.min(1,dt*10);
+  // eye adaptation: brighter exposure in the house, more in the inner sanctuary, more at night
+  const inHouse=nx>-0.5&&nx<74&&Math.abs(nz)<10.5, inner=inHouse&&nx<20.5;
+  expoT=inner?5.2:inHouse?(nx>64?1.5:2.6):0.62;
+  if(SUN.day<0.6) expoT*= inHouse ? 1.3 : Math.min(9,1/(0.12+0.88*SUN.day));
+  expo+=(expoT-expo)*Math.min(1,dt*1.8);
+  $('where').textContent = inner?'The Most Holy Place':inHouse?(nx>64?'The porch':'The Holy Place'):(nx>76&&nx<90&&Math.abs(nz)<13?'Before the porch':'The court');
+}
+function caption(){
+  const dir=[Math.cos(pitch)*Math.cos(yaw),Math.sin(pitch),Math.cos(pitch)*Math.sin(yaw)]; let best=null, bs=0;
+  for(const s of SPOTS){ const d=[s.p[0]-cam[0],s.p[1]-cam[1],s.p[2]-cam[2]]; const dist=Math.hypot(...d); if(dist>s.r) continue; const c=(d[0]*dir[0]+d[1]*dir[1]+d[2]*dir[2])/(dist||1); const sc=(c+0.3)*(1-dist/s.r); if(c>0.25 && sc>bs){ bs=sc; best=s; } }
+  const el=$('cap');
+  if(best){ if(el.dataset.n!==best.name){ el.dataset.n=best.name; el.innerHTML=`<b>${best.name}</b><span class="he" lang="he" dir="rtl">${best.he}</span><div>${best.text}</div><div class="ref">${best.ref}</div>`; } el.classList.add('on'); }
+  else el.classList.remove('on');
+}
+
+let last=performance.now(), started=false;
+function frame(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now; time+=dt; targets();
+  if(started) step(dt);
+  if(dirtyShadow){ renderShadow(); dirtyShadow=false; }
+  if(dirtyEnv){ ENV.in=ENV.in||cubeTex(Q.probe); ENV.out=ENV.out||cubeTex(Q.probe); renderProbe(ENV.in,[42,FL+6,0]); renderProbe(ENV.out,[100,6,0]); dirtyEnv=false; }
+  const asp=W/H, fov=(asp<1?78:62)*Math.PI/180; const Pm=mat.persp(fov,asp,0.1,6000);
+  const dir=[Math.cos(pitch)*Math.cos(yaw),Math.sin(pitch),Math.cos(pitch)*Math.sin(yaw)]; const V=mat.look(cam,[cam[0]+dir[0],cam[1]+dir[1],cam[2]+dir[2]],[0,1,0]); const VP=mat.mul(Pm,V);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,FLOAT?RT.main:null); gl.viewport(0,0,W,H); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+  drawSky(VP); drawScene(VP,cam,{env:true,vol:true}); drawFlames(VP,V);
+  if(FLOAT){
+    gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(QUAD);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,RT.f1); gl.viewport(0,0,RT.bw,RT.bh); gl.useProgram(PR.bright.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,RT.color); gl.uniform1i(PR.bright.u.uC,0); gl.uniform1f(PR.bright.u.uExpo,expo); gl.drawArrays(gl.TRIANGLES,0,3);
+    for(let k=0;k<2;k++){ gl.useProgram(PR.blur.p); gl.uniform1i(PR.blur.u.uC,0);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,RT.f2); gl.bindTexture(gl.TEXTURE_2D,RT.b1); gl.uniform2f(PR.blur.u.uDir,(1+k)/RT.bw,0); gl.drawArrays(gl.TRIANGLES,0,3);
+      gl.bindFramebuffer(gl.FRAMEBUFFER,RT.f1); gl.bindTexture(gl.TEXTURE_2D,RT.b2); gl.uniform2f(PR.blur.u.uDir,0,(1+k)/RT.bh); gl.drawArrays(gl.TRIANGLES,0,3); }
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null); gl.viewport(0,0,W,H); gl.useProgram(PR.post.p);
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,RT.color); gl.uniform1i(PR.post.u.uC,0); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,RT.b1); gl.uniform1i(PR.post.u.uB,1);
+    gl.uniform1f(PR.post.u.uExpo,expo); gl.uniform1f(PR.post.u.uBloom,0.55); gl.uniform2f(PR.post.u.uRes,W,H); gl.drawArrays(gl.TRIANGLES,0,3);
+  }
+  caption();
+  requestAnimationFrame(frame);
+}
+
+/* ---- start ---- */
+try{
+  build(); wheels(); compile(); upload(); shadowTarget(); makeRelief(); makeHorizon(); LIT=LIGHTS(); updateSun(); targets();
+  window.__temple={tris:I.length/3, verts:P.length/3, float:FLOAT, places:PLACES.length, go:goPlace, setHour:h=>{hour=h;updateSun();}, state:()=>({cam:[...cam],yaw,pitch,expo}),
+    // test hook: hold keys for some seconds of simulated walking (runs the same movement and collision code)
+    sim:(ks,sec,turn)=>{ for(const k of ks) keys[k]=1; for(let t=0;t<sec;t+=1/60){ if(turn) lookDX+=turn; step(1/60); } for(const k of ks) keys[k]=0; return {cam:cam.map(v=>+v.toFixed(2)),where:$('where').textContent}; }};
+  $('ld').textContent=`${(I.length/3/1000).toFixed(0)}k triangles · ${FLOAT?'HDR':'standard'} rendering`;
+  requestAnimationFrame(frame);
+}catch(err){ const m=$('msg'); m.style.display='flex'; m.textContent='Sorry — the temple could not be drawn: '+String(err.message||err).slice(0,400); console.error(err); }
+$('go').onclick=()=>{ $('start').style.display='none'; started=true; if(!PHONE && cv.requestPointerLock) cv.requestPointerLock(); };
+})();
+</script>
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../../sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ if(r.active) r.active.postMessage({keep: location.href.split('#')[0].split('?')[0]}); }).catch(function(e){ console.warn('offline cache not available', e); }); }</script>
+</body>
+</html>

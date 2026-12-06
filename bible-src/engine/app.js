@@ -217,7 +217,7 @@ function renderCurrent(){
   let html=`<div class="cc-top"><span class="num" style="${badgeStyle(s)}">${c+1}</span><span class="cc-place">${esc(p[0])}</span></div>
     <div class="cc-date">&#128339; ${esc(dateText(s.date))}</div>
     <div class="refs">${chipsHTML(s)}</div>
-    <div class="cc-title">${esc(s.title)}</div>`;
+    <div class="cc-title">${esc(s.title)}</div>`+linksHTML(s);
   if(others.length) html+=`<div class="cc-other">${others.map(r=>`<div><b style="color:${COLORS.ot}">${esc(r.ref)}</b> — ${esc(r.d)}</div>`).join('')}</div>`;
   const mv=legFor(c);
   if(mv){
@@ -248,7 +248,7 @@ function renderCurrent(){
   {
     const mainR=s.refs.filter(r=>!r.par && r.src!=='ot');
     $('minfo').innerHTML=`<div class="mline1"><span class="num" style="${badgeStyle(s)}">${c+1}</span><b>${esc(p[0])}</b><span class="mdate">${esc(s.date?s.date.yr:'')} · ${c+1}/${steps.length}</span></div>`+
-      `<div class="refs">${(mainR.length?mainR:s.refs).slice(0,3).map(r=>chip(r)).join('')}</div><div class="mdesc">${esc(s.title)}</div>`;
+      `<div class="refs">${(mainR.length?mainR:s.refs).slice(0,3).map(r=>chip(r)).join('')}</div><div class="mdesc">${esc(s.title)}</div>`+linksHTML(s);
     $('mPrev').disabled=c<=0; $('mNext').disabled=c>=steps.length-1;
   }
   // map caption
@@ -260,6 +260,11 @@ function renderCurrent(){
   renderTimeline();
 }
 
+/* extra pages tied to events, e.g. the 3D walk-through of Solomon's temple (map.json "links"); web only */
+function linksHTML(s){
+  if(!MAP.links || !/^https?:/.test(location.protocol)) return '';
+  return MAP.links.filter(l=>l.hids.includes(s.hid)).map(l=>`<a class="walk" href="${esc(l.href)}">${esc(l.label)}</a>`).join('');
+}
 /* original-language names */
 function nameHTML(id){
   const n=NAMES[id]; if(!n) return '';

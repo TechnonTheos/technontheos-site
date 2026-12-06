@@ -73,6 +73,9 @@ header{padding:10px 14px 6px;border-bottom:1px solid var(--line);background:line
 header h1{margin:0;font-size:20px;letter-spacing:.02em}
 header h1 .home{display:inline-block;text-decoration:none;color:inherit;border:1px solid #c8b68f;border-radius:6px;padding:0 6px;margin-right:4px;font-size:17px;line-height:1.3;vertical-align:1px}
 header h1 .home:hover{background:#efe3c6}
+a.walk{display:inline-block;margin:6px 0 2px;padding:6px 12px;border-radius:8px;background:#3f3224;color:#f8f2e4;font:600 13px system-ui,sans-serif;text-decoration:none;box-shadow:0 1px 3px #0003}
+a.walk:hover{background:#5b4632}
+a.walk::before{content:'\25B6  '}
 header .sub{font-size:12px;color:var(--muted)}
 #legend{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:6px;font:12px system-ui,sans-serif}
 .lg{display:inline-flex;align-items:center;gap:4px}
@@ -1108,7 +1111,7 @@ function renderCurrent(){
   let html=`<div class="cc-top"><span class="num" style="${badgeStyle(s)}">${c+1}</span><span class="cc-place">${esc(p[0])}</span></div>
     <div class="cc-date">&#128339; ${esc(dateText(s.date))}</div>
     <div class="refs">${chipsHTML(s)}</div>
-    <div class="cc-title">${esc(s.title)}</div>`;
+    <div class="cc-title">${esc(s.title)}</div>`+linksHTML(s);
   if(others.length) html+=`<div class="cc-other">${others.map(r=>`<div><b style="color:${COLORS.ot}">${esc(r.ref)}</b> — ${esc(r.d)}</div>`).join('')}</div>`;
   const mv=legFor(c);
   if(mv){
@@ -1139,7 +1142,7 @@ function renderCurrent(){
   {
     const mainR=s.refs.filter(r=>!r.par && r.src!=='ot');
     $('minfo').innerHTML=`<div class="mline1"><span class="num" style="${badgeStyle(s)}">${c+1}</span><b>${esc(p[0])}</b><span class="mdate">${esc(s.date?s.date.yr:'')} · ${c+1}/${steps.length}</span></div>`+
-      `<div class="refs">${(mainR.length?mainR:s.refs).slice(0,3).map(r=>chip(r)).join('')}</div><div class="mdesc">${esc(s.title)}</div>`;
+      `<div class="refs">${(mainR.length?mainR:s.refs).slice(0,3).map(r=>chip(r)).join('')}</div><div class="mdesc">${esc(s.title)}</div>`+linksHTML(s);
     $('mPrev').disabled=c<=0; $('mNext').disabled=c>=steps.length-1;
   }
   // map caption
@@ -1151,6 +1154,11 @@ function renderCurrent(){
   renderTimeline();
 }
 
+/* extra pages tied to events, e.g. the 3D walk-through of Solomon's temple (map.json "links"); web only */
+function linksHTML(s){
+  if(!MAP.links || !/^https?:/.test(location.protocol)) return '';
+  return MAP.links.filter(l=>l.hids.includes(s.hid)).map(l=>`<a class="walk" href="${esc(l.href)}">${esc(l.label)}</a>`).join('');
+}
 /* original-language names */
 function nameHTML(id){
   const n=NAMES[id]; if(!n) return '';
