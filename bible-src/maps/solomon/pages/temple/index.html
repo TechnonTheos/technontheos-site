@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Solomon's Temple — Walk Through</title>
 <!--__PWA_HEAD__-->
 <style>
@@ -15,7 +15,13 @@ button:hover,a.btn:hover{background:#3a2a17ee}
 #top>*{pointer-events:auto}
 #top .ttl{flex:1;text-align:center;font:600 15px Georgia,serif;letter-spacing:.04em;text-shadow:0 1px 4px #000;pointer-events:none}
 @media (max-width:560px){ #top .ttl{visibility:hidden} }
-#where{position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));font:600 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e9d39a;text-shadow:0 1px 3px #000;z-index:4}
+#where{position:fixed;left:10px;bottom:max(10px,env(safe-area-inset-bottom));font:600 12px system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#e9d39a;text-shadow:0 1px 3px #000;z-index:4;pointer-events:none}
+/* phones: the view turns to landscape (as in the Abyssal Garden), a joystick to walk, captions at the top */
+@media (orientation:portrait) and (pointer:coarse){ body.rot{width:100vh;width:100dvh;height:100vw;height:100dvw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%)} }
+body.phone #where{left:auto;right:12px;bottom:auto;top:52px}
+body.phone #cap{bottom:auto;top:48px;width:min(520px,calc(100% - 300px));min-width:260px;padding:7px 11px;font-size:13px;line-height:1.35;max-height:46%;overflow:hidden}
+body.phone #cap b{font-size:14px} body.phone #cap .he{font-size:15px}
+#perf{position:fixed;left:10px;top:52px;font:11px ui-monospace,monospace;color:#cfe;z-index:4;pointer-events:none;text-shadow:0 1px 2px #000}
 #cap{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(620px,calc(100% - 20px));background:#140e08d9;border:1px solid #b8924f66;border-radius:12px;padding:10px 14px;z-index:4;opacity:0;transition:opacity .35s;pointer-events:none}
 #cap.on{opacity:1}
 #cap b{color:#f6d77f;font-size:16px}
@@ -35,8 +41,13 @@ button:hover,a.btn:hover{background:#3a2a17ee}
 #start p{color:#eadcb9;margin:6px 0}
 #start .go{font-size:16px;padding:11px 22px;margin-top:12px;background:#6b4a1f;border-color:#f6d77f}
 #start .k{font:13px system-ui,sans-serif;color:#c9b07a}
-#joy{position:fixed;width:120px;height:120px;border-radius:50%;border:2px solid #f6d77f55;background:#00000022;display:none;z-index:3;pointer-events:none}
-#joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#f6d77f55}
+#joy{position:fixed;left:calc(26px + env(safe-area-inset-left));bottom:calc(26px + env(safe-area-inset-bottom));width:132px;height:132px;border-radius:50%;border:2px solid #f6d77fa0;background:radial-gradient(#0000 40%,#0006);display:none;z-index:3;pointer-events:none;opacity:.7;transition:opacity .25s}
+#joy.act{opacity:1}
+body.phone.on #joy{display:block}
+#joy i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:radial-gradient(#fff3d6dd,#c9a25ccc);box-shadow:0 2px 8px #0008}
+#joy b{position:absolute;left:0;right:0;top:-22px;text-align:center;font:600 11px system-ui,sans-serif;color:#f6d77f;text-shadow:0 1px 3px #000;letter-spacing:.06em}
+#lookHint{position:fixed;right:calc(26px + env(safe-area-inset-right));bottom:calc(40px + env(safe-area-inset-bottom));font:600 12px system-ui,sans-serif;color:#f6d77f;text-shadow:0 1px 3px #000;z-index:3;pointer-events:none;display:none;text-align:center;transition:opacity 1s}
+body.phone.on #lookHint{display:block}
 #msg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:20px;z-index:9;background:#000}
 #cross{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff8;z-index:3;display:none}
 body.locked #cross{display:block}
@@ -54,7 +65,9 @@ body.locked #cross{display:block}
 <div id="where"></div>
 <div id="cross"></div>
 <div id="cap"></div>
-<div id="joy"><i></i></div>
+<div id="joy"><b>WALK</b><i></i></div>
+<div id="lookHint">&#8592; &#8593; &#8595; &#8594;<br>drag here to look</div>
+<div id="perf"></div>
 <div id="sPlaces" class="sheet"><h3>Go to</h3><div id="placeList"></div></div>
 <div id="sTime" class="sheet"><h3>Time of day</h3>
   <input id="time" type="range" min="4.5" max="22" step="0.05" value="7.5">
@@ -76,6 +89,7 @@ body.locked #cross{display:block}
     <li>Jachin and Boaz: bronze, 18 cubits high and 12 around, hollow, four fingers thick, with capitals of 5 cubits, network, chains, lily-work and 200 pomegranates in two rows (1 Kings 7:15–22; Jeremiah 52:21–23).</li>
     <li>The Sea: 10 cubits across, 5 high, 30 around, a handbreadth thick, a brim like a lily, two rows of gourds, on twelve oxen facing out (1 Kings 7:23–26), at the south-east (7:39).</li>
     <li>Ten bronze stands 4 × 4 × 3 cubits on wheels, with lions, oxen and cherubim, each with a basin (7:27–39); the bronze altar 20 × 20 × 10 cubits (2 Chronicles 4:1); the inner court wall of three courses of cut stone and one of cedar beams (1 Kings 6:36).</li>
+    <li>Solomon's own buildings: the House of the Forest of Lebanon, 100 cubits long, 50 wide and 30 high, on four rows of cedar pillars with windows in three rows; the Hall of Pillars, 50 by 30, with a porch; the Hall of the Throne; his own house and a house for Pharaoh's daughter; the great court of three courses of cut stone and a course of cedar (1 Kings 7:1–12). The king's house lay below the temple: people “went up” from it to the house of the LORD (Jeremiah 26:10).</li>
   </ul>
   <p class="k">RECONSTRUCTED</p>
   <ul>
@@ -83,9 +97,10 @@ body.locked #cross{display:block}
     <li>The porch height: 2 Chronicles 3:4 has 120 cubits in the Hebrew, probably a copying error; it is shown at the house's 30.</li>
     <li>The appearance of the cherubim, the lampstands (shown like the tabernacle lampstand, Exodus 25), the tables, the ark (Exodus 25), the carving patterns and the layout of the court.</li>
     <li>The pillars are shown standing free in front of the porch, Jachin on the south (right) and Boaz on the north (7:21).</li>
-    <li>The site: the Temple Mount, with the real skyline from elevation data. No remains of Solomon's temple have been excavated.</li>
+    <li>The site: the hilltop of the Temple Mount with the real ground around it from elevation data (SRTM): the Kidron valley, the Mount of Olives, the City of David on the ridge to the south. The later platform of Herod is left out and the hill is shown falling away naturally. No remains of Solomon's temple have been excavated.</li>
+    <li>The places of the palace buildings, their outward look and the houses of the city are reconstructions; Scripture gives only the sizes above.</li>
   </ul>
-  <p class="k">Walk: W A S D or arrow keys, mouse to look (click first), Shift to run, 1–9 for places, T for time. Phone: left thumb to walk, right thumb to look.</p>
+  <p class="k">Walk: W A S D or arrow keys, mouse to look (click first), Shift to run, 1–9 for places, T for time. Phone: the joystick (left) walks, push it to the edge to go faster; drag on the right to look.</p>
 </div>
 <div id="start"><div class="box">
   <h1>Solomon's Temple</h1>
@@ -103,7 +118,10 @@ body.locked #cross{display:block}
 'use strict';
 const $=id=>document.getElementById(id);
 const PHONE = matchMedia('(pointer:coarse)').matches || Math.min(innerWidth,innerHeight) < 600;
-$('howTo').textContent = PHONE ? 'Left thumb: walk. Right thumb: look around. Tap ☰ Places to jump.' : 'Click to look around with the mouse; walk with W A S D or the arrow keys, Shift to run. Esc frees the mouse.';
+const LOW = PHONE;                                  // the lighter drawing path for phones
+const PORTRAIT = matchMedia('(orientation:portrait) and (pointer:coarse)');
+if(PHONE) document.body.classList.add('phone');
+$('howTo').textContent = PHONE ? 'Turn your phone sideways. Left thumb on the joystick to walk (push to the edge to go faster); drag with the right thumb to look. ☰ Places jumps to each part.' : 'Click to look around with the mouse; walk with W A S D or the arrow keys, Shift to run. Esc frees the mouse.';
 
 /* ============================================================
    1. THE BUILDING — measurements in cubits (1 cubit = 0.525 m, “the old standard”, 2 Chronicles 3:3)
@@ -111,19 +129,27 @@ $('howTo').textContent = PHONE ? 'Left thumb: walk. Right thumb: look around. Ta
    Court floor y = 0; the house stands on a platform, floor y = 3 (reconstruction).
    ============================================================ */
 const CUBIT = 0.525, FL = 3;                       // floor level of the house
+const STEPW = 22;                                  // the steps up to the porch run 44 cubits across the front (reconstruction)
 const P = [], N = [], U = [], M = [], I = [];       // positions, normals, uv (in cubits), material, indices
 const COL = [];                                    // colliders: [x0,z0,x1,z1,y0,y1]
 const FLAMES = [], LAMPS = [], SPOTS = [];
 const MAT = {stone:0, paving:1, goldRelief:2, goldFloor:3, bronze:4, lattice:5, cedar:6, veil:7, platform:10, bread:13, coals:14, water:15,
-             ceiling:16, plaster:17, gold:18, feathers:19, chamber:20, ground:21, doorRelief:22};
+             ceiling:16, plaster:17, gold:18, feathers:19, chamber:20, ground:21, doorRelief:22, foliage:23, house:24, bark:25, roof:26, opening:27, ashlar:28};
+let TESS = 0;                                      // split big faces into cells of this size (for the baked shading)
 function vtx(x,y,z,nx,ny,nz,u,v,m){ P.push(x,y,z); N.push(nx,ny,nz); U.push(u,v); M.push(m); return P.length/3-1; }
 function quad(a,b,c,d){ I.push(a,b,c,a,c,d); }
 function col(x0,z0,x1,z1,y0,y1){ COL.push([Math.min(x0,x1),Math.min(z0,z1),Math.max(x0,x1),Math.max(z0,z1),y0,y1]); }
+function colC(cx,cz,r,y0,y1){ COL.push([cx-r,cz-r,cx+r,cz+r,y0,y1,r]); }          // a round collider (pillars, the Sea, the cherubim)
 /* box with world-aligned texture coordinates (so stone courses and carvings run on across boxes);
    mat: number or {px,nx,py,ny,pz,nz,all}; o.skip: faces to leave out; o.solid=false: walk through */
 function box(x0,y0,z0,x1,y1,z1,mat,o){
   o=o||{}; const sk=o.skip||'', F=f=>typeof mat==='number'?mat:(mat[f]!==undefined?mat[f]:mat.all);
-  const face=(f,pts,n,uv)=>{ if(sk.includes(f)) return; const m=F(f); const ids=pts.map((p,k)=>vtx(p[0],p[1],p[2],n[0],n[1],n[2],uv(p)[0],uv(p)[1],m)); quad(ids[0],ids[1],ids[2],ids[3]); };
+  const t=o.t!==undefined?o.t:TESS;
+  const face=(f,pts,n,uv)=>{ if(sk.includes(f)) return; const m=F(f); const A=pts[0], B=pts[1], D=pts[3];
+    const lu=Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2]), lv=Math.hypot(D[0]-A[0],D[1]-A[1],D[2]-A[2]);
+    const nu=t?Math.max(1,Math.min(64,Math.ceil(lu/t))):1, nv=t?Math.max(1,Math.min(64,Math.ceil(lv/t))):1, b=P.length/3;
+    for(let j=0;j<=nv;j++) for(let i=0;i<=nu;i++){ const s=i/nu, r=j/nv; const p=[0,1,2].map(k=>A[k]+(B[k]-A[k])*s+(D[k]-A[k])*r); const w=uv(p); vtx(p[0],p[1],p[2],n[0],n[1],n[2],w[0],w[1],m); }
+    for(let j=0;j<nv;j++) for(let i=0;i<nu;i++){ const a=b+j*(nu+1)+i; quad(a,a+1,a+nu+2,a+nu+1); } };
   face('px',[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]],[1,0,0],p=>[p[2],p[1]]);
   face('nx',[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],[-1,0,0],p=>[p[2],p[1]]);
   face('py',[[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]],[0,1,0],p=>[p[0],p[2]]);
@@ -139,7 +165,11 @@ function lathe(cx,cy,cz,prof,seg,mat,o){
   const R=o.uvR||Math.max(...prof.map(q=>q[0]));
   for(let j=0;j<=seg;j++){ const a=a0+(a1-a0)*j/seg, ca=Math.cos(a), sa=Math.sin(a);
     for(let i=0;i<n;i++){ const pa=prof[Math.max(0,i-1)], pb=prof[Math.min(n-1,i+1)]; let tr=pb[0]-pa[0], ty=pb[1]-pa[1]; const l=Math.hypot(tr,ty)||1; let nr=ty/l, ny=-tr/l; if(o.flip){nr=-nr;ny=-ny;}
-      vtx(cx+prof[i][0]*ca, cy+prof[i][1], cz+prof[i][0]*sa, nr*ca, ny, nr*sa, a*R, len[i], mat); } }
+      // o.rmod(a,y): radial swelling, e.g. the folds of a robe; the normal leans with the slope of the folds
+      let rr=prof[i][0], nx=nr*ca, nz=nr*sa;
+      if(o.rmod){ const k=o.rmod(a,prof[i][1]), e=0.01, dk=(o.rmod(a+e,prof[i][1])-o.rmod(a-e,prof[i][1]))/(2*e); rr*=k; const tl=-dk/Math.max(k,0.2);
+        nx=nr*(ca-sa*tl); nz=nr*(sa+ca*tl); const nl=Math.hypot(nx,ny,nz)||1; nx/=nl; nz/=nl; ny/=nl; }
+      vtx(cx+rr*ca, cy+prof[i][1], cz+rr*sa, nx, ny, nz, a*R, len[i], mat); } }
   for(let j=0;j<seg;j++) for(let i=0;i<n-1;i++){ const a=base+j*n+i, b=base+(j+1)*n+i; quad(a,b,b+1,a+1); }
 }
 function ellip(cx,cy,cz,rx,ry,rz,mat,seg,ring){
@@ -168,13 +198,13 @@ function xf(fn,t,ry,s){
   for(let v=v0; v<P.length/3; v++){ const x=P[3*v]*s, z=P[3*v+2]*s; P[3*v]=x*c-z*sn+t[0]; P[3*v+1]=P[3*v+1]*s+t[1]; P[3*v+2]=x*sn+z*c+t[2];
     const nx=N[3*v], nz=N[3*v+2]; N[3*v]=nx*c-nz*sn; N[3*v+2]=nx*sn+nz*c; }
 }
-function spot(name,he,text,ref,x,y,z,r){ SPOTS.push({name,he,text,ref,p:[x,y,z],r:r||8}); }
+function spot(name,he,text,ref,x,y,z,r){ SPOTS.push({name,he,text,ref,p:[x,y,z],r:r===0?0:(r||8)}); }   // r = 0: a far landmark, named when looked at
 
 function build(){
-  const S=MAT.stone, GR=MAT.goldRelief;
-  /* --- the ground: court pavement inside the wall, bedrock and soil beyond --- */
-  box(-40,-0.6,-55,150,0,55,{all:S,py:MAT.paving},{solid:false});
-  box(-2600,-0.7,-2600,2600,-0.6,2600,MAT.ground,{solid:false,skip:'nyxz'});
+  const S=MAT.stone, GR=MAT.goldRelief; TESS=2.5;
+  /* --- the court pavement on the levelled hilltop; its sides go down as retaining walls to the real ground --- */
+  box(-40,-0.6,-55,150,0,55,{all:S,py:MAT.paving},{solid:false,skip:'ny'});
+  box(-40.4,-90,-55.4,150.4,-0.6,55.4,MAT.ashlar,{solid:false,skip:'nypy',t:6});
   /* --- the inner court wall: three courses of cut stone and one of cedar beams (1 Kings 6:36) --- */
   const wall=(x0,z0,x1,z1)=>{ box(x0,0,z0,x1,3.9,z1,S); box(x0,3.9,z0,x1,5,z1,MAT.cedar); };
   wall(-40,-55,150,-53); wall(-40,53,150,55); wall(-40,-53,-38,53); wall(148,-53,150,-9); wall(148,9,150,53);
@@ -183,7 +213,7 @@ function build(){
 
   /* --- the platform and the steps to the porch (reconstruction) --- */
   box(-18,0,-28,82,FL,28,{all:MAT.platform},{});
-  for(let k=0;k<4;k++){ const x=82+k; box(x,0,-12,x+1,FL-k*0.75,12,MAT.platform,{solid:false}); }
+  for(let k=0;k<4;k++){ const x=82+k; box(x,0,-STEPW,x+1,FL-k*0.75,STEPW,MAT.platform,{solid:false}); }
 
   /* --- the house: walls 6 cubits thick (reconstruction); inside 60 × 20 × 30 (1 Kings 6:2) --- */
   const IN={pz:GR,nz:GR,px:GR,nx:GR}; // inner faces get carved gold; outer faces stone
@@ -291,32 +321,65 @@ function veil(x,z0,z1){
 }
 /* a cherub 10 cubits high facing east, outer wing to the wall and inner wing to the middle (reconstructed form) */
 function cherub(cx,cz){
-  const y0=FL, G=MAT.gold;
-  // robe and body
-  lathe(cx,y0,cz,[[0,0],[1.35,0],[1.3,0.4],[1.15,2.5],[0.95,5.0],[0.85,6.4],[0.95,7.2],[0.7,7.7],[0.32,8.0],[0.3,8.25]],18,G);
-  ellip(cx,y0+8.95,cz,0.62,0.78,0.6,G,14,10);                       // head
-  ellip(cx+0.12,y0+9.6,cz,0.66,0.32,0.64,G,12,6);                     // hair band
-  // arms folded before the body
-  tube([[cx+0.2,y0+7.2,cz-0.8],[cx+0.75,y0+6.3,cz-0.5],[cx+0.95,y0+6.0,cz]],0.24,G,8);
-  tube([[cx+0.2,y0+7.2,cz+0.8],[cx+0.75,y0+6.3,cz+0.5],[cx+0.95,y0+6.0,cz]],0.24,G,8);
+  const y0=FL, G=MAT.gold, fx=cx;                                     // the figure faces east (+x), toward the house (2 Chronicles 3:13)
+  // a long robe falling in folds to the feet, girded at the waist
+  const folds=(a,y)=>y>6.6?1:1+(0.035+0.03*(6.6-y)/6.6)*Math.sin(a*11)+0.018*Math.sin(a*23+1.3);
+  lathe(cx,y0,cz,[[0,0.25],[1.28,0.25],[1.3,0.55],[1.18,2.5],[1.0,4.6],[0.9,5.6],[0.86,6.3],[0.98,6.9],[1.02,7.25],[0.82,7.7],[0.36,7.98],[0.3,8.25]],40,G,{rmod:folds});
+  lathe(cx,y0+5.55,cz,[[0.93,0],[0.97,0.12],[0.97,0.32],[0.93,0.44]],32,G);                       // girdle
+  for(const s of [-1,1]){ ellip(fx+0.95,y0+0.2,cz+s*0.42,0.5,0.2,0.24,G,12,6); }                  // “they stood on their feet”
+  // the head: face, brow, nose, lips, ears and curled hair
+  ellip(cx,y0+8.95,cz,0.58,0.74,0.56,G,20,14);
+  ellip(fx+0.42,y0+8.56,cz,0.2,0.24,0.34,G,10,7);                                                 // chin and jaw
+  ellip(fx+0.55,y0+9.0,cz,0.12,0.24,0.09,G,8,6);                                                  // nose
+  ellip(fx+0.53,y0+8.68,cz,0.06,0.05,0.17,G,8,5);                                                 // lips
+  for(const s of [-1,1]){
+    tube([[fx+0.44,y0+9.25,cz+s*0.06],[fx+0.5,y0+9.3,cz+s*0.22],[fx+0.43,y0+9.27,cz+s*0.4]],0.06,G,5);   // brow
+    ellip(fx+0.5,y0+9.12,cz+s*0.22,0.05,0.07,0.1,G,8,5);                                          // eyes
+    ellip(fx+0.48,y0+8.86,cz+s*0.26,0.1,0.12,0.12,G,8,5);                                         // cheeks
+    ellip(cx-0.02,y0+9.0,cz+s*0.56,0.1,0.2,0.08,G,8,5); }                                         // ears
+  for(let i=0;i<26;i++){ const a=Math.PI*0.42+i/25*Math.PI*1.16;                                  // curls around the back of the head
+    for(const yy of [9.55,9.25,8.95,8.65]){ if(yy<8.8 && Math.cos(a)>-0.2) continue; ellip(cx+Math.cos(a)*0.6,y0+yy,cz+Math.sin(a)*0.59,0.14,0.15,0.14,G,6,4); } }
+  ellip(cx-0.02,y0+9.42,cz,0.6,0.42,0.58,G,16,8);                                                 // hair over the crown
+  lathe(cx-0.03,y0+9.48,cz,[[0.62,0],[0.64,0.07],[0.62,0.14]],24,G);                              // a band about the head
+  // arms: from the shoulders, the hands brought together before the breast
+  for(const s of [-1,1]){
+    tube([[cx-0.05,y0+7.55,cz+s*0.95],[cx+0.25,y0+6.7,cz+s*1.0],[cx+0.6,y0+6.05,cz+s*0.65],[cx+1.0,y0+6.5,cz+s*0.2]],0.22,G,10);
+    ellip(cx+1.08,y0+6.62,cz+s*0.1,0.16,0.26,0.1,G,8,6); }
   // wings: each 5 cubits, spread level from the shoulders (1 Kings 6:24, 27)
   // standing at z = ±5, each wing reaches 4.45 cubits from the shoulder: to the wall, or to the other cherub's wing at the middle
   for(const dir of [-1,1]) wing(cx-0.35,y0+7.35,cz+dir*0.55,dir,4.45);
-  col(cx-1.35,cz-1.35,cx+1.35,cz+1.35,y0,y0+10);
+  colC(cx,cz,1.4,y0,y0+10);
 }
+/* a spread wing of overlapping feathers: marginal coverts at the top, then coverts, secondaries,
+   and long primaries fanning out toward the tip; each feather is a curved blade with a shaft */
 function wing(x,y,z,dir,span){
-  // a thin feathered blade: upper edge rising then level, lower edge falling to the long primaries
-  const n=18, th=0.12, L=Math.abs(span), base=P.length/3;
-  const top=s=>0.8+0.9*Math.sin(Math.min(1,s/0.45)*Math.PI/2)-0.35*Math.max(0,s-0.75)/0.25;
-  const bot=s=>-1.0-1.6*Math.pow(s,0.8)+1.2*Math.max(0,s-0.8)/0.2*Math.max(0,s-0.8)/0.2;
-  for(const face of [1,-1]){
-    const b0=P.length/3;
-    for(let i=0;i<=n;i++){ const s=i/n, zz=z+dir*L*s, yt=y+top(s), yb=y+bot(s);
-      vtx(x+face*th,yt,zz,face,0,0,L*s,top(s)+3,MAT.feathers); vtx(x+face*th,yb,zz,face,0,0,L*s,bot(s)+3,MAT.feathers); }
-    for(let i=0;i<n;i++){ const a=b0+i*2; quad(a,a+2,a+3,a+1); }
-  }
-  // leading edge (a rounded rim)
-  const rim=[]; for(let i=0;i<=n;i++){ const s=i/n; rim.push([x,y+top(s),z+dir*L*s]); } tube(rim,0.16,MAT.gold,6);
+  const L=Math.abs(span), G=MAT.gold;
+  const top=s=>0.75+0.85*Math.sin(Math.min(1,s/0.42)*Math.PI/2)-0.3*Math.max(0,s-0.78)/0.22;   // the leading edge rises, then runs level
+  const edge=s=>[x, y+top(s), z+dir*L*s];
+  const rim=[]; for(let i=0;i<=24;i++) rim.push(edge(i/24)); tube(rim,0.15,G,8);                // the bone of the wing
+  // the body of the wing behind the feathers, so it reads as one spread surface
+  const bot=s=>-1.2-2.0*Math.pow(s,0.75)+1.4*Math.pow(Math.max(0,s-0.85)/0.15,2);
+  { const n=20, b=P.length/3; for(let i=0;i<=n;i++){ const s=i/n, zz=z+dir*L*s; vtx(x-0.04,y+top(s)-0.05,zz,1,0,0,0,0,MAT.gold); vtx(x-0.04,y+bot(s)*0.72,zz,1,0,0,0,0,MAT.gold); }
+    for(let i=0;i<n;i++){ const a=b+i*2; quad(a,a+2,a+3,a+1); } }
+  const rows=[ // [start below the edge, length, width, count, sweep toward the tip, layer in front]
+    [0.05,0.55,0.26,16,0.15,0.10], [0.35,0.95,0.32,14,0.3,0.07], [0.85,1.55,0.36,12,0.55,0.04], [1.5,2.25,0.38,11,1.0,0.0]];
+  rows.forEach(([d0,len,wd,cnt,sw,lay],ri)=>{
+    for(let k=0;k<cnt;k++){ const s=(k+0.5)/cnt*(ri===3?1.04:0.98); const e=edge(Math.min(1,s));
+      // the feathers hang down near the body and fan outward toward the tip
+      const ang=(0.08+Math.pow(s,1.6)*(ri===3?1.05:0.7))*sw*1.2;
+      const fl=len*(ri===3?0.75+0.55*s:1)*(1-0.15*Math.max(0,s-0.9)/0.1);
+      const dy=-Math.cos(ang), dz=dir*Math.sin(ang);
+      feather([e[0]+lay+0.02*((k%2)?1:-1), e[1]-d0, e[2]], [0,dy,dz], fl, Math.max(wd,L/cnt*1.9)*(1+0.25*(ri===3?s:0)), dir); } });
+}
+function feather(o,d,len,w,dir){
+  const seg=5, b=P.length/3, sx=[0,0,1];                                       // across the feather: along the wing
+  const ax=[0, -d[2], d[1]];                                                   // perpendicular to the feather, in the wing's plane
+  const al=Math.hypot(...ax)||1; ax[1]/=al; ax[2]/=al;
+  for(let i=0;i<=seg;i++){ const t=i/seg, bend=0.12*t*t;                      // a slight curve back toward the wall
+    const half=w*0.5*Math.min(1,Math.sin(Math.min(1,t*1.15)*Math.PI*0.5+0.35))*(t>0.82?Math.sqrt(Math.max(0,(1-t)/0.18)):1);
+    for(const sd of [-1,0,1]){ const px=o[0]-bend+(sd===0?0.025:0), py=o[1]+d[1]*len*t+ax[1]*half*sd, pz=o[2]+d[2]*len*t+ax[2]*half*sd;
+      vtx(px,py,pz,1,0,0,sd,t*len,MAT.feathers); } }
+  for(let i=0;i<seg;i++){ const a=b+i*3; quad(a,a+3,a+4,a+1); quad(a+1,a+4,a+5,a+2); }
 }
 function ark(cx,cz){
   const y=FL, G=MAT.gold;
@@ -360,7 +423,7 @@ function pillar(x,z){
   for(const [h,rr] of [[18.55,R+0.45],[20.4,R+0.62]]){ const n=100;                 // two rows of a hundred pomegranates (7:20; Jeremiah 52:23)
     for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; ellip(x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr,0.13,0.15,0.13,B,6,4); } }
   for(let k=0;k<7;k++){ const pts=[]; const hh=19.0+k*0.25; for(let i=0;i<=40;i++){ const a=i/40*Math.PI*2; pts.push([x+Math.cos(a)*(R+0.62),y+hh+0.08*Math.sin(a*12),z+Math.sin(a)*(R+0.62)]); } tube(pts,0.045,B,4); }   // seven wreaths of chain-work (7:17)
-  col(x-R,z-R,x+R,z+R,0,30);
+  colC(x,z,R+0.1,0,30);
 }
 function sea(x,z){
   const B=MAT.bronze;
@@ -373,7 +436,7 @@ function sea(x,z){
   lathe(x,y,z,[[5.35,5.0],[5.0-th,4.78],[4.85-th,3.9],[4.6-th,2.3],[3.95-th,0.9],[3.0,0.2],[0,0.2]],48,B);
   lathe(x,y+4.35,z,[[4.7-th,0],[0,0]],48,MAT.water);                                     // water within
   for(const [h,rr] of [[3.85,4.92],[3.45,4.82]]){ const n=300; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; ellip(x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr,0.1,0.13,0.1,B,5,3); } }   // ten gourds to a cubit
-  col(x-6.3,z-6.3,x+6.3,z+6.3,0,9);
+  colC(x,z,6.0,0,9);
 }
 function ox(x,z,a){
   xf(()=>{ const B=MAT.bronze;
@@ -400,7 +463,11 @@ function ox(x,z,a){
 }
 function altar(x,z){
   const B=MAT.bronze;
-  box(x-10,0,z-10,x+10,2,z+10,B); box(x-9,2,z-9,x+9,6,z+9,B); box(x-8,6,z-8,x+8,10,z+8,{all:B,py:MAT.coals});
+  // stepped in ledges (after Ezekiel 43:13–17), with a band of bronze network about the middle (after Exodus 27:4–5)
+  const LT=MAT.lattice, net={all:B,px:LT,nx:LT,pz:LT,nz:LT};
+  box(x-10,0,z-10,x+10,2,z+10,B); box(x-10.3,1.7,z-10.3,x+10.3,2.2,z+10.3,B,{solid:false});
+  box(x-9,2,z-9,x+9,6,z+9,net); box(x-9.3,5.8,z-9.3,x+9.3,6.3,z+9.3,B,{solid:false}); box(x-9.15,3.6,z-9.15,x+9.15,3.9,z+9.15,B,{solid:false});
+  box(x-8,6,z-8,x+8,10,z+8,{all:B,py:MAT.coals}); box(x-8.3,9.7,z-8.3,x+8.3,10.15,z+8.3,{all:B,py:MAT.coals},{solid:false});
   for(const [dx,dz] of [[-7.5,-7.5],[7.5,-7.5],[-7.5,7.5],[7.5,7.5]]) box(x+dx-0.5,10,z+dz-0.5,x+dx+0.5,11,z+dz+0.5,B);   // the horns
   for(let k=0;k<12;k++){ const xs=x+10+k*0.75; box(xs,0,z-3,xs+0.75,10-k*0.83,z+3,MAT.platform); }   // steps facing east (Ezekiel 43:17)
   for(let i=0;i<10;i++) FLAMES.push([x-6+Math.random()*12,10.4,z-6+Math.random()*12,0.9]);
@@ -416,26 +483,156 @@ function wheels(){
 }
 
 /* ============================================================
+   1b. THE LAND AROUND — the real ground (SRTM elevation), olive groves on the Mount of Olives,
+       the City of David on the ridge to the south, and Solomon's palace between (1 Kings 7:1–12)
+   ============================================================ */
+const GEO_X = 10;                       // the skyline/terrain point (the summit rock) lies under the Most Holy Place
+const smooth=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
+let SEED=7; const rnd=()=>{ SEED=(SEED*16807)%2147483647; return (SEED-1)/2147483646; };
+const hash2=(x,z)=>{ const s=Math.sin(x*127.1+z*311.7)*43758.5453; return s-Math.floor(s); };
+const vnoise=(x,z)=>{ const i=Math.floor(x), j=Math.floor(z), f=x-i, g=z-j, u=f*f*(3-2*f), v=g*g*(3-2*g);
+  return (hash2(i,j)*(1-u)+hash2(i+1,j)*u)*(1-v)+(hash2(i,j+1)*(1-u)+hash2(i+1,j+1)*u)*v; };
+function cr(p0,p1,p2,p3,t){ return p1+0.5*t*(p2-p0+t*(2*p0-5*p1+4*p2-p3+t*(3*(p1-p2)+p3-p0))); }
+function srtm(x,z){ // ground height in cubits above the court, from the elevation grid (bicubic)
+  const T=TERRAIN, n=T.n, half=(n-1)/2; let c=((x-GEO_X)*CUBIT)/T.step+half, r=half+(z*CUBIT)/T.step;
+  c=Math.max(1,Math.min(n-3.001,c)); r=Math.max(1,Math.min(n-3.001,r)); const c0=Math.floor(c), r0=Math.floor(r), fc=c-c0, fr=r-r0;
+  const row=rr=>cr(T.h[rr*n+c0-1],T.h[rr*n+c0],T.h[rr*n+c0+1],T.h[rr*n+c0+2],fc);
+  return cr(row(r0-1),row(r0),row(r0+1),row(r0+2),fr)/10/CUBIT; }
+function courtDist(x,z){ const dx=Math.max(-40.4-x,0,x-150.4), dz=Math.max(-55.4-z,0,z-55.4); return Math.hypot(dx,dz); }
+// the hilltop as in Solomon's day: the court levelled on the summit and the hill falling away around it
+// (the modern ground here is Herod's great platform, which is left out)
+function ground(x,z){
+  const d=courtDist(x,z); if(d<=0) return -1.6;
+  const raw=srtm(x,z), hill=-1.4-0.09*d-0.03*d*vnoise(x/90,z/90), w=smooth(260,430,d);
+  return raw*w+Math.min(raw,hill)*(1-w) + (vnoise(x/23,z/23)-0.5)*1.6*smooth(20,80,d);
+}
+function groundSlope(x,z){ const e=6; return Math.hypot(ground(x+e,z)-ground(x-e,z),ground(x,z+e)-ground(x,z-e))/(2*e); }
+
+function buildTerrain(){
+  const n=PHONE?141:181, R=4000, cx=55, b=P.length/3, map=t=>R*(0.2*t+0.8*t*t*t);
+  const xs=[], zs=[]; for(let i=0;i<n;i++){ const t=-1+2*i/(n-1); xs.push(cx+map(t)); zs.push(map(t)); }
+  const H=new Float32Array(n*n); for(let j=0;j<n;j++) for(let i=0;i<n;i++) H[j*n+i]=ground(xs[i],zs[j]);
+  for(let j=0;j<n;j++) for(let i=0;i<n;i++){ const i0=Math.max(0,i-1), i1=Math.min(n-1,i+1), j0=Math.max(0,j-1), j1=Math.min(n-1,j+1);
+    const gx=(H[j*n+i1]-H[j*n+i0])/(xs[i1]-xs[i0]), gz=(H[j1*n+i]-H[j0*n+i])/(zs[j1]-zs[j0]); const l=Math.hypot(gx,1,gz);
+    vtx(xs[i],H[j*n+i],zs[j],-gx/l,1/l,-gz/l,xs[i],zs[j],MAT.ground); }
+  for(let j=0;j<n-1;j++) for(let i=0;i<n-1;i++){ const a=b+j*n+i; quad(a,a+n,a+n+1,a+1); }
+}
+function oliveTree(x,z,s,ry){
+  const y=ground(x,z); xf(()=>{ const B=MAT.bark, F=MAT.foliage;
+    tube([[0,-0.6,0],[0.3,1.5,0.15],[0.05,2.8,-0.25],[0.3,3.7,0]],0.45,B,5);                 // a gnarled trunk
+    tube([[0.1,2.5,-0.1],[1.2,3.7,0.6],[1.8,4.5,0.9]],0.2,B,4); tube([[0.1,2.6,0],[-1.1,3.8,-0.7],[-1.6,4.6,-1.0]],0.2,B,4);
+    ellip(0,5.6,0,3.1,2.0,3.1,F,6,4); ellip(1.8,4.9,0.9,2.2,1.6,2.1,F,5,4); ellip(-1.6,5.1,-1.0,2.3,1.6,2.2,F,5,4);
+  },[x,y,z],ry,s);
+}
+// the ridge of the City of David: for a given z, the x of the crest (searched near a line from the Ophel to Siloam)
+function crest(z){ const guess=60+(z-470)*(-150/1180); let bx=guess, bh=-1e9; for(let x=guess-160;x<=guess+160;x+=8){ const h=ground(x,z)-Math.abs(x-guess)*0.02; if(h>bh){ bh=h; bx=x; } } return [bx,ground(bx,z)]; }
+const CITY=[];                                   // [z, west x, east x] of the walled city, every 16 cubits
+function house(x,z,w,d,h){
+  const g=[ground(x-w/2,z-d/2),ground(x+w/2,z-d/2),ground(x-w/2,z+d/2),ground(x+w/2,z+d/2)], lo=Math.min(...g)-1.5, hi=Math.max(...g);
+  box(x-w/2,lo,z-d/2,x+w/2,hi+h,z+d/2,{all:MAT.house,py:MAT.roof},{solid:false,skip:'ny',t:0});
+  box(x-w/2-0.2,hi+h,z-d/2-0.2,x+w/2+0.2,hi+h+0.7,z+d/2+0.2,{all:MAT.house,py:MAT.roof},{solid:false,skip:'ny',t:0});   // a parapet round the roof (Deuteronomy 22:8)
+  if(rnd()<0.35){ const uw=w*(0.35+0.2*rnd()), ud=d*(0.35+0.2*rnd()); box(x-w/2+0.8,hi+h+0.7,z-d/2+0.8,x-w/2+0.8+uw,hi+h+5,z-d/2+0.8+ud,{all:MAT.house,py:MAT.roof},{solid:false,skip:'ny',t:0}); }   // an upper room
+}
+function buildCity(){
+  for(let z=470; z<=1660; z+=16){ const [cx0,ch]=crest(z); let w0=cx0, e0=cx0;
+    for(let x=cx0; x>cx0-170; x-=6){ if(ground(x,z)<ch-26) break; w0=x; } for(let x=cx0; x<cx0+170; x+=6){ if(ground(x,z)<ch-30) break; e0=x; }
+    CITY.push([z,w0,e0]); }
+  // houses packed along lanes, on the ridge and its upper slopes (from the Ophel south to the pool)
+  for(const [z,w0,e0] of CITY){ if(z<520) continue;
+    for(let x=w0+7; x<e0-6; x+=12+rnd()*5){ if(rnd()<0.16) continue; const w=7+rnd()*6, d=7+rnd()*6, h=5.5+rnd()*5; house(x+rnd()*2,z+rnd()*3,w,d,h); } }
+  // the city wall along the slopes, with towers (reconstruction)
+  for(let k=0;k<CITY.length;k++){ const [z,w0,e0]=CITY[k];
+    for(const [xw,s] of [[w0-6,-1],[e0+6,1]]){ const g=ground(xw,z), tower=k%7===0;
+      box(xw-2.5-(tower?2:0),g-3,z-8.2,xw+2.5+(tower?2:0),g+(tower?19:14),z+8.2,{all:MAT.ashlar,py:MAT.roof},{solid:false,skip:'ny',t:0}); } }
+}
+/* Solomon's buildings (1 Kings 7:1–12), on terraces stepping down the Ophel south of the temple (placement reconstructed) */
+function site(x0,z0,x1,z1){ let lo=1e9, hi=-1e9; for(let i=0;i<=5;i++) for(let j=0;j<=5;j++){ const g=ground(x0+(x1-x0)*i/5, z0+(z1-z0)*j/5); lo=Math.min(lo,g); hi=Math.max(hi,g); } return [lo,hi]; }
+function hall(x0,z0,x1,z1,ht,o){ o=o||{};
+  const [lo,hi]=site(x0-4,z0-4,x1+4,z1+4), fl=(lo+hi)/2+1.5;     // the terrace cut into the slope
+  box(x0-4,lo-3,z0-4,x1+4,fl,z1+4,{all:MAT.ashlar,py:MAT.paving},{solid:false,skip:'ny',t:0});                       // the terrace
+  if(o.court){ const c=o.court; // a house round an open courtyard
+    box(x0,fl,z0,x1,fl+ht,z0+c,{all:MAT.stone,py:MAT.plaster},{solid:false,t:0}); box(x0,fl,z1-c,x1,fl+ht,z1,{all:MAT.stone,py:MAT.plaster},{solid:false,t:0});
+    box(x0,fl,z0+c,x0+c,fl+ht,z1-c,{all:MAT.stone,py:MAT.plaster},{solid:false,t:0}); box(x1-c,fl,z0+c,x1,fl+ht,z1-c,{all:MAT.stone,py:MAT.plaster},{solid:false,t:0}); }
+  else box(x0,fl,z0,x1,fl+ht,z1,{all:MAT.stone,py:MAT.plaster},{solid:false,t:0});
+  box(x0-0.5,fl+ht-1.4,z0-0.5,x1+0.5,fl+ht,z1+0.5,{all:MAT.cedar,py:MAT.plaster},{solid:false,t:0,skip:'py'});   // a course of cedar beams
+  box(x0-0.3,fl+ht,z0-0.3,x1+0.3,fl+ht+1.1,z1+0.3,{all:MAT.stone,py:MAT.roof},{solid:false,t:0});              // parapet
+  // windows in rows on the long sides
+  const rows=o.rows||1, nw=o.nwin||Math.round((z1-z0)/9);
+  for(let r=0;r<rows;r++){ const y=fl+(ht-2)*(r+0.75)/(rows+0.35)-1.6;
+    for(let k=0;k<nw;k++){ const zc=z0+(z1-z0)*(k+0.5)/nw;
+      for(const [xa,xb] of [[x0-0.15,x0+0.0],[x1-0.0,x1+0.15]]) box(xa,y,zc-1.2,xb,y+3.4,zc+1.2,MAT.opening,{solid:false,t:0}); } }
+  return fl;
+}
+function buildPalace(){
+  // the king's own house and the house for Pharaoh's daughter, each round a court (7:8)
+  hall(-22,132,62,218,22,{court:17,rows:2,nwin:8});
+  hall(78,138,146,208,18,{court:15,rows:2,nwin:6});
+  // the Hall of the Throne, where he judged, panelled with cedar (7:7)
+  hall(18,238,62,280,26,{rows:1,nwin:4});
+  // the Hall of Pillars, 50 cubits long and 30 wide, with a porch, pillars and a canopy before it (7:6)
+  const fp=hall(25,296,55,346,22,{rows:1,nwin:5});
+  box(23,fp,346,57,fp+0.8,360,MAT.paving,{solid:false,t:0});
+  for(let k=0;k<6;k++) lathe(27.5+k*5.4,fp,358,[[0.95,0],[0.85,0.6],[0.8,15.5],[1.15,16.2],[1.2,16.6]],12,MAT.cedar);
+  box(23,fp+16.6,345,57,fp+18.2,360,{all:MAT.cedar,py:MAT.roof},{solid:false,t:0});
+  // the House of the Forest of Lebanon: 100 long, 50 wide, 30 high, on four rows of cedar pillars,
+  // with windows in three rows, window facing window (7:2–5)
+  hall(15,377,65,477,30,{rows:3,nwin:15});
+  // the great court round about: three courses of cut stone and a course of cedar beams (7:12)
+  const gw=(xa,za,xb,zb)=>{ const L=Math.hypot(xb-xa,zb-za), n=Math.ceil(L/12);
+    for(let i=0;i<n;i++){ const t0=i/n, t1=(i+1)/n, xa0=xa+(xb-xa)*t0, za0=za+(zb-za)*t0, xb0=xa+(xb-xa)*t1, zb0=za+(zb-za)*t1, g=ground((xa0+xb0)/2,(za0+zb0)/2);
+      const x0=Math.min(xa0,xb0)-1.2, x1=Math.max(xa0,xb0)+1.2, z0=Math.min(za0,zb0)-1.2, z1=Math.max(za0,zb0)+1.2;
+      box(x0,g-2,z0,x1,g+4.4,z1,{all:MAT.stone,py:MAT.cedar},{solid:false,skip:'ny',t:0}); box(x0,g+4.4,z0,x1,g+5.8,z1,MAT.cedar,{solid:false,skip:'ny',t:0}); } };
+  gw(-75,-90,200,-90); gw(200,-90,200,500); gw(200,500,-75,500); gw(-75,500,-75,-90);
+}
+function buildGroves(){
+  const want=PHONE?600:1400, cand=[];
+  for(let z=-3000; z<=3000; z+=24) for(let x=-2400; x<=3900; x+=24){
+    const px=x+(hash2(x,z)-0.5)*16, pz=z+(hash2(z,x)-0.5)*16, r=Math.hypot(px-55,pz);
+    if(px<620 && hash2(px*1.7,pz)<0.7) continue;                                            // fewer away from the Mount of Olives
+    if(r>3700 || courtDist(px,pz)<70) continue;
+    if(px>-95 && px<215 && pz>-100 && pz<520) continue;                                    // the palace and the great court
+    const cz=CITY.find(c=>Math.abs(c[0]-pz)<9); if(cz && px>cz[1]-16 && px<cz[2]+16) continue;  // the city
+    if(groundSlope(px,pz)>0.55) continue;
+    const olives=px>620 ? 0.62 : 0.16;                                                      // the Mount of Olives, east across the Kidron
+    const grove=vnoise(px/260,pz/260)+0.35*vnoise(px/70,pz/70);
+    if(grove<0.62-olives*0.4) continue;
+    const facing=px>620 && px<2100 && pz>-1400 && pz<900 ? 0.5 : 0;                        // the slope that faces the temple
+    cand.push([px,pz,grove+olives+facing-r/9000+hash2(px*0.3,pz*0.7)*0.5]); }
+  cand.sort((a,b)=>b[2]-a[2]); for(const [x,z] of cand.slice(0,want)) oliveTree(x,z,0.75+hash2(x,z*2)*0.55,hash2(z,x*3)*6.3);
+}
+let NEAR_I=0, NEAR_V=0;
+function buildWorld(){ TESS=0; SEED=7; buildTerrain(); buildCity(); buildPalace(); buildGroves();
+  spot('The House of the Forest of Lebanon','בֵּית יַעַר הַלְּבָנוֹן','Solomon’s great hall, 100 cubits long, 50 wide and 30 high, on four rows of cedar pillars with cedar beams, with windows in three rows. Here hung the 500 shields of gold. It took Solomon thirteen years to build his own house.','1 Kings 7:1–5; 10:16–17',40,ground(40,427)+22,427,0);
+  spot('The Hall of Pillars','אוּלָם הָעַמּוּדִים','50 cubits long and 30 wide, with a porch in front and pillars and a canopy before it.','1 Kings 7:6',40,ground(40,321)+14,321,0);
+  spot('The Hall of the Throne','אוּלָם הַכִּסֵּא','The hall of judgment where Solomon sat to judge, panelled with cedar from floor to rafters; there stood his great throne of ivory overlaid with gold.','1 Kings 7:7; 10:18–20',40,ground(40,259)+14,259,0);
+  spot('The king’s house','בֵּית הַמֶּלֶךְ','Solomon’s own house, in the other court behind the hall, and a house like it for Pharaoh’s daughter, his wife. All were of costly stones, cut to measure and sawn with saws.','1 Kings 7:8–11',20,ground(20,175)+12,175,0);
+  spot('The City of David','עִיר דָּוִד','The old city on the ridge to the south, taken by David from the Jebusites. Solomon brought the ark up from the City of David to the temple.','2 Samuel 5:7–9; 1 Kings 8:1',crest(1000)[0],crest(1000)[1]+8,1000,0);
+  spot('The Mount of Olives','הַר הַזֵּיתִים','The ridge east of the city across the Kidron valley, covered with olive groves. Here David went up weeping when he fled from Absalom.','2 Samuel 15:30; Zechariah 14:4',1900,ground(1900,0)+10,0,0);
+  spot('The Kidron valley','נַחַל קִדְרוֹן','The brook and valley below the temple to the east, between the city and the Mount of Olives.','2 Samuel 15:23; 1 Kings 2:37',700,ground(700,-120)+3,-120,0);
+}
+
+/* ============================================================
    2. WALKING — floor height, collisions, places
    ============================================================ */
 // the platform floor, and four steps of 0.75 cubit down from it to the court
 function floorAt(x,z){
-  if(x>=82 && x<86 && Math.abs(z)<=12) return FL - Math.floor(x-82)*0.75;
+  if(x>=82 && x<86 && Math.abs(z)<=STEPW) return FL - Math.floor(x-82)*0.75;
   if(x>=-18 && x<82 && Math.abs(z)<=28) return FL;
   return 0;
 }
 const stepY=floorAt;
-const EYE=3.2, RAD=0.6;
+const EYE=3.2, RAD=0.45;
 function collide(px,pz,fy){
   for(let it=0;it<2;it++) for(const c of COL){
     if(c[5] <= fy+0.8 || c[4] >= fy+EYE) continue;                  // below the knees (a step) or overhead
+    if(c[6]){ const cx=(c[0]+c[2])/2, cz=(c[1]+c[3])/2, dx=px-cx, dz=pz-cz, d=Math.hypot(dx,dz), R=c[6]+RAD; if(d<R && d>1e-6){ px=cx+dx/d*R; pz=cz+dz/d*R; } continue; }
     const x0=c[0]-RAD, z0=c[1]-RAD, x1=c[2]+RAD, z1=c[3]+RAD;
     if(px>x0 && px<x1 && pz>z0 && pz<z1){ const dx=Math.min(px-x0,x1-px), dz=Math.min(pz-z0,z1-pz);
       if(dx<dz) px = (px-x0<x1-px)?x0:x1; else pz = (pz-z0<z1-pz)?z0:z1; } }
   return [px,pz];
 }
 const PLACES = [
-  ['The court', 136, -32, 2.78, 0.06],
+  ['The court', 104, -24, 2.27, 0.1],
   ['Before the porch', 100, 0, Math.PI, 0.12],
   ['Jachin and Boaz', 88, 0, Math.PI, 0.42],
   ['The porch', 72, 0, Math.PI, 0.05],
@@ -443,8 +640,40 @@ const PLACES = [
   ['The golden altar and the veil', 27, 0, Math.PI, 0.05],
   ['The Most Holy Place', 18.5, 0, Math.PI, 0.12],
   ['The Sea', 104, 22, Math.PI*0.82, 0.05],
-  ['The bronze altar', 128, -16, Math.PI*0.86, 0.08]
+  ['The bronze altar', 128, -16, Math.PI*0.86, 0.08],
+  ['South: the palace and the City of David', 71, 27.3, Math.PI*0.55, -0.03],
+  ['East: the Mount of Olives', 81.6, 16, 0, 0.04]
 ];
+
+/* ============================================================
+   2b. BAKED AMBIENT OCCLUSION — how much of the surrounding light each point of the temple can see.
+       The temple is drawn into a grid of half-cubit cells; from every vertex rays go out over the
+       hemisphere and the ones that strike something nearby darken it (corners, under furniture, folds).
+   ============================================================ */
+const AO=[];
+function bakeAO(){
+  const VS=0.5, X0=-46, Y0=-3, Z0=-61, NX=Math.ceil((156-X0)/VS), NY=Math.ceil((42-Y0)/VS), NZ=Math.ceil((61-Z0)/VS), G=new Uint8Array(NX*NY*NZ);
+  const cell=(x,y,z)=>{ const i=Math.floor((x-X0)/VS), j=Math.floor((y-Y0)/VS), k=Math.floor((z-Z0)/VS); return (i<0||j<0||k<0||i>=NX||j>=NY||k>=NZ)?-1:(j*NZ+k)*NX+i; };
+  for(let t=0;t<NEAR_I;t+=3){ const a=I[t]*3, b=I[t+1]*3, c=I[t+2]*3;
+    const e1=[P[b]-P[a],P[b+1]-P[a+1],P[b+2]-P[a+2]], e2=[P[c]-P[a],P[c+1]-P[a+1],P[c+2]-P[a+2]];
+    const L=Math.max(Math.hypot(...e1),Math.hypot(...e2),Math.hypot(e1[0]-e2[0],e1[1]-e2[1],e1[2]-e2[2])), n=Math.min(400,Math.ceil(L/(VS*0.6)));
+    for(let i=0;i<=n;i++) for(let j=0;j<=n-i;j++){ const u=i/n, v=j/n; const q=cell(P[a]+e1[0]*u+e2[0]*v,P[a+1]+e1[1]*u+e2[1]*v,P[a+2]+e1[2]*u+e2[2]*v); if(q>=0) G[q]=1; } }
+  // directions over the hemisphere, more of them toward the normal (cosine weighted)
+  const NR=LOW?10:14, DIRS=[]; for(let k=0;k<NR;k++){ const r=Math.sqrt((k+0.5)/NR), a=k*2.39996; DIRS.push([r*Math.cos(a),r*Math.sin(a),Math.sqrt(1-r*r)]); }
+  const STEPS=[0.45,0.8,1.2,1.7,2.3,3.0,3.9,5.0,6.4,8.2,10.5];
+  for(let v=0; v<NEAR_V; v++){
+    const px=P[3*v], py=P[3*v+1], pz=P[3*v+2], nx=N[3*v], ny=N[3*v+1], nz=N[3*v+2];
+    if(cell(px,py,pz)<0){ AO[v]=1; continue; }
+    // a frame about the normal
+    let tx=Math.abs(ny)<0.9?-nz:0, ty=Math.abs(ny)<0.9?0:nz, tz=Math.abs(ny)<0.9?nx:-ny; const tl=Math.hypot(tx,ty,tz)||1; tx/=tl; ty/=tl; tz/=tl;
+    const bx=ny*tz-nz*ty, by=nz*tx-nx*tz, bz=nx*ty-ny*tx;
+    const ox=px+nx*0.55, oy=py+ny*0.55, oz=pz+nz*0.55; let occ=0;
+    for(const d of DIRS){ const dx=tx*d[0]+bx*d[1]+nx*d[2], dy=ty*d[0]+by*d[1]+ny*d[2], dz=tz*d[0]+bz*d[1]+nz*d[2];
+      for(const s of STEPS){ const q=cell(ox+dx*s,oy+dy*s,oz+dz*s); if(q<0) break; if(G[q]){ occ+=1-Math.pow(s/12,0.7); break; } } }
+    AO[v]=Math.max(0.12,1-occ/NR*1.15);
+  }
+  for(let v=NEAR_V; v<P.length/3; v++) AO[v]=1;
+}
 
 /* ============================================================
    3. RENDERER (WebGL2): HDR, sun shadows, light shafts, reflection probes, bloom
@@ -454,16 +683,17 @@ if(!gl){ const m=$('msg'); m.style.display='flex'; m.innerHTML='This walk-throug
 const FLOAT = !!gl.getExtension('EXT_color_buffer_float');
 gl.getExtension('OES_texture_float_linear');
 const HDRF = FLOAT ? gl.RGBA16F : gl.RGBA8;
-const Q = PHONE ? {scale:Math.min(1.5,devicePixelRatio)*0.62, shadow:1024, probe:64, vol:6} : {scale:Math.min(2,devicePixelRatio)*0.85, shadow:2048, probe:128, vol:12};
+const Q = PHONE ? {scale:Math.min(2,devicePixelRatio)*0.62, shadow:2048, probe:64, vol:5} : {scale:Math.min(2,devicePixelRatio)*0.9, shadow:2048, probe:128, vol:12};   // the drawing scale then adapts to the device (dyn)
 
 function sh(type,src){ const s=gl.createShader(type); gl.shaderSource(s,src); gl.compileShader(s); if(!gl.getShaderParameter(s,gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)+'\n'+src.split('\n').map((l,i)=>(i+1)+': '+l).join('\n').slice(0,4000)); return s; }
-function prog(vs,fs){ const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs)); gl.bindAttribLocation(p,0,'aP'); gl.bindAttribLocation(p,1,'aN'); gl.bindAttribLocation(p,2,'aU'); gl.bindAttribLocation(p,3,'aM'); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u={}; const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS); for(let i=0;i<n;i++){ const a=gl.getActiveUniform(p,i); u[a.name.replace('[0]','')]=gl.getUniformLocation(p,a.name); } return {p,u}; }
+function prog(vs,fs){ const p=gl.createProgram(); gl.attachShader(p,sh(gl.VERTEX_SHADER,vs)); gl.attachShader(p,sh(gl.FRAGMENT_SHADER,fs)); gl.bindAttribLocation(p,0,'aP'); gl.bindAttribLocation(p,1,'aN'); gl.bindAttribLocation(p,2,'aU'); gl.bindAttribLocation(p,3,'aM'); gl.bindAttribLocation(p,4,'aAO'); gl.linkProgram(p); if(!gl.getProgramParameter(p,gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p)); const u={}; const n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS); for(let i=0;i<n;i++){ const a=gl.getActiveUniform(p,i); u[a.name.replace('[0]','')]=gl.getUniformLocation(p,a.name); } return {p,u}; }
 
 const COMMON = `
 precision highp float; precision highp int; precision highp sampler2DShadow;
+#define LOW ${LOW?1:0}
 float h12(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fract(p.x*p.y); }
 float vn(vec2 p){ vec2 i=floor(p), f=fract(p); vec2 u=f*f*(3.-2.*f); return mix(mix(h12(i),h12(i+vec2(1.,0.)),u.x),mix(h12(i+vec2(0.,1.)),h12(i+vec2(1.,1.)),u.x),u.y); }
-float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<4;i++){ s+=a*vn(p); p=p*2.03+vec2(17.1,31.7); a*=.5; } return s; }
+float fbm(vec2 p){ float s=0., a=.5; for(int i=0;i<${LOW?3:4};i++){ s+=a*vn(p); p=p*2.03+vec2(17.1,31.7); a*=.5; } return s; }
 `;
 /* --- carved relief: one tile of the wall carving (10 × 11 cubits), drawn once into a texture ---
    a band of gourds, then panels of a cherub and a palm tree between frames, then a band of open flowers (1 Kings 6:18, 29) */
@@ -510,22 +740,22 @@ const FULL_VS = `#version 300 es
 layout(location=0) in vec3 aP; out vec2 vUV; void main(){ vUV=aP.xy*0.5+0.5; gl_Position=vec4(aP.xy,0.,1.); }`;
 
 const MAIN_VS = `#version 300 es
-layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aU; layout(location=3) in float aM;
+layout(location=0) in vec3 aP; layout(location=1) in vec3 aN; layout(location=2) in vec2 aU; layout(location=3) in float aM; layout(location=4) in float aAO;
 uniform mat4 uVP; uniform float uT;
-out vec3 vP; out vec3 vN; out vec2 vU; flat out int vM;
+out vec3 vP; out vec3 vN; out vec2 vU; flat out int vM; out float vAO;
 void main(){ vec3 p=aP; int m=int(aM+0.5);
   if(m==7){ float s=smoothstep(0.,1.,(${(FL+11.5).toFixed(1)}-p.y)/2.); p.x+=sin(p.z*2.6+uT*0.7)*0.18*s + sin(p.z*7.1-uT*1.3)*0.03*s; }
-  vP=p; vN=aN; vU=aU; vM=m; gl_Position=uVP*vec4(p,1.); }`;
+  vP=p; vN=aN; vU=aU; vM=m; vAO=aAO; gl_Position=uVP*vec4(p,1.); }`;
 
 const SHADOW_FS = `#version 300 es
 precision mediump float; void main(){}`;
 
 const MAIN_FS = `#version 300 es
 ${COMMON}
-in vec3 vP; in vec3 vN; in vec2 vU; flat in int vM; out vec4 oC;
-uniform vec3 uCam; uniform float uT;
+in vec3 vP; in vec3 vN; in vec2 vU; flat in int vM; in float vAO; out vec4 oC;
+uniform vec3 uCam; uniform float uT; uniform vec3 uAltP, uAltC;
 uniform vec3 uSunDir, uSunCol, uSkyZ, uSkyH, uAmbIn;
-uniform sampler2DShadow uShadow; uniform mat4 uSVP; uniform float uSunOn;
+uniform sampler2DShadow uShadow, uShadow2; uniform mat4 uSVP, uSVP2; uniform float uSunOn;
 uniform sampler2D uRelief;
 uniform samplerCube uEnvIn, uEnvOut; uniform int uUseEnv; uniform float uEnvLod;
 uniform vec3 uLP[14]; uniform vec4 uLC[14]; uniform int uNL;
@@ -534,8 +764,15 @@ const vec3 GOLD=vec3(1.0,0.76,0.33), BRONZE=vec3(0.66,0.42,0.23);
 bool inside(vec3 p){ return p.x>-0.2 && p.x<74.2 && abs(p.z)<10.2 && p.y>${(FL-0.5).toFixed(2)} && p.y<${(FL+31).toFixed(2)}; }
 vec3 bump(vec3 N, vec3 p, float h, float k){ vec3 dpx=dFdx(p), dpy=dFdy(p); float dhx=dFdx(h)*k, dhy=dFdy(h)*k; vec3 r1=cross(dpy,N), r2=cross(N,dpx); float det=dot(dpx,r1); vec3 g=sign(det)*(dhx*r1+dhy*r2); return normalize(abs(det)*N-g); }
 float shadowAt(vec3 p){ vec4 s=uSVP*vec4(p,1.); vec3 q=s.xyz/s.w*0.5+0.5; if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.; return texture(uShadow,vec3(q.xy,q.z-0.0015)); }
-float shadowPCF(vec3 p, vec3 n){ vec3 pp=p+n*0.06; vec4 s=uSVP*vec4(pp,1.); vec3 q=s.xyz/s.w*0.5+0.5; if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.;
-  float r=0., e=1./float(${Q.shadow}); for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) r+=texture(uShadow,vec3(q.xy+vec2(float(i),float(j))*e,q.z-0.0008)); return r/9.; }
+float shadowFar(vec3 p, vec3 n){ vec4 s=uSVP2*vec4(p+n*1.2,1.); vec3 q=s.xyz/s.w*0.5+0.5; if(q.x<0.||q.x>1.||q.y<0.||q.y>1.||q.z>1.) return 1.; return texture(uShadow2,vec3(q.xy,q.z-0.0004)); }
+float shadowPCF(vec3 p, vec3 n){ vec3 pp=p+n*0.06; vec4 s=uSVP*vec4(pp,1.); vec3 q=s.xyz/s.w*0.5+0.5; if(q.x<0.02||q.x>0.98||q.y<0.02||q.y>0.98||q.z>1.) return shadowFar(p,n);
+  float e=1./float(${Q.shadow});
+#if LOW
+  return 0.5*(texture(uShadow,vec3(q.xy+vec2(0.5,-0.25)*e,q.z-0.0008))+texture(uShadow,vec3(q.xy-vec2(0.5,-0.25)*e,q.z-0.0008)));
+#else
+  float r=0.; for(int i=-1;i<=1;i++) for(int j=-1;j<=1;j++) r+=texture(uShadow,vec3(q.xy+vec2(float(i),float(j))*e,q.z-0.0008)); return r/9.;
+#endif
+}
 vec3 envLook(vec3 R, vec3 p, float lod){
   if(uUseEnv==0) return inside(p)? uAmbIn*1.2 : mix(uSkyH,uSkyZ,clamp(R.y*0.5+0.5,0.,1.))*0.9;
   if(inside(p)){ // box-projected interior probe (the house and porch)
@@ -557,13 +794,33 @@ void main(){
   int m=vM; vec3 p=vP, N=normalize(vN), V=normalize(uCam-p);
   if((m==7||m==19) && dot(N,V)<0.) N=-N;
   vec3 alb=vec3(0.7); float rough=0.8, metal=0., ao=1.; vec3 emis=vec3(0.); float h=0.;
-  if(m==0||m==20||m==10){ float id; h=ashlar(vU*(m==10?vec2(1.4,1.8):vec2(1.)),id);
+  if(m==0||m==20||m==10||m==28){ float id; h=ashlar(vU*(m==10?vec2(1.4,1.8):m==28?vec2(0.42,0.5):vec2(1.)),id);
     alb=mix(vec3(0.74,0.66,0.52),vec3(0.82,0.75,0.61),id)*(0.82+0.18*fbm(vU*1.7)); rough=0.85;
     if(m==20){ float wx=fract(vU.x/4.), wy=fract((vU.y-${FL}.)/5.83); if(wx>0.45&&wx<0.55&&wy>0.35&&wy<0.75&&vU.y>${FL+1}.){ alb*=0.12; h=-0.5; } }
     N=bump(N,p,h,0.25); ao=0.75+0.25*h; }
   else if(m==1){ vec2 g=vU/vec2(4.,3.); vec2 f=fract(g+vec2(0.5*mod(floor(g.y),2.),0.)); float d=min(min(f.x,1.-f.x)*4.,min(f.y,1.-f.y)*3.);
     h=smoothstep(0.02,0.07,d)*(0.85+0.15*fbm(vU*2.)); alb=vec3(0.66,0.59,0.47)*(0.75+0.25*h)*(0.82+0.18*h12(floor(g)))*(0.85+0.15*fbm(vU*0.35)); rough=0.92; N=bump(N,p,h,0.3); }
-  else if(m==21){ float f=fbm(vU*0.08)*0.6+fbm(vU*0.7)*0.4; alb=mix(vec3(0.52,0.45,0.34),vec3(0.66,0.62,0.52),f); rough=1.; }
+  else if(m==21){ // the hills in autumn: red-brown soil, dry golden grass, pale limestone, terraces of dry-stone walls
+    vec2 w=p.xz; float slope=1.-N.y; float n1=fbm(w*0.011), n2=fbm(w*0.085), n3=vn(w*0.55), dk=length(uCam-p);
+    vec3 soil=mix(vec3(0.36,0.24,0.16),vec3(0.47,0.33,0.22),n2), grass=mix(vec3(0.47,0.39,0.24),vec3(0.6,0.51,0.33),n3), rock=mix(vec3(0.5,0.47,0.41),vec3(0.63,0.6,0.53),n3);
+    alb=mix(soil,grass,smoothstep(0.36,0.64,n1+0.2*n2)*0.85);
+    float rk=smoothstep(0.62,0.82,n2*0.8+n3*0.25+slope*1.1); alb=mix(alb,rock,rk*0.85);
+    // scrub: dark bushes of the hill country, scattered thick in places
+    float sc=smoothstep(0.66,0.8,vn(w*0.9+n1*3.)+0.25*n1)*smoothstep(0.55,0.2,slope); alb=mix(alb,vec3(0.13,0.15,0.08)*(0.8+0.4*n3),sc*0.85*smoothstep(1500.,300.,dk)+sc*0.4*smoothstep(300.,1500.,dk));
+    float terr=smoothstep(0.1,0.25,slope)*smoothstep(0.8,0.5,slope), tl=fract(p.y/5.0+n1*0.8), wall=smoothstep(0.84,0.92,tl)*smoothstep(1.,0.95,tl)*terr;
+    alb=mix(alb,rock*0.8,wall); h=n2*0.5+rk*0.4*n3+wall*0.7+sc*0.5; N=bump(N,p,h,0.9); rough=0.95; ao=0.75+0.25*n2-0.15*wall-0.2*sc; }
+  else if(m==23){ // olive leaves: grey-green above, silvery beneath, in clumps
+    float l=fbm(p.xz*0.7+p.y*0.9), l2=vn(vec2(p.x+p.z,p.y)*3.3); alb=mix(vec3(0.16,0.2,0.12),vec3(0.36,0.4,0.3),l)*(0.78+0.35*l2);
+    rough=0.7; h=l*0.7+l2*0.4; N=bump(N,p,h,1.4); ao=0.45+0.55*clamp(vN.y*0.5+0.55,0.,1.); }
+  else if(m==25){ alb=vec3(0.33,0.29,0.23)*(0.65+0.35*fbm(vU*vec2(2.5,0.7))); rough=0.95; h=fbm(vU*vec2(4.,1.)); N=bump(N,p,h,0.3); }
+  else if(m==24){ // houses: fieldstone walls, partly plastered, with small dark windows and doors
+    float id; h=ashlar(vU*vec2(2.2,2.6),id); vec3 c=mix(vec3(0.66,0.58,0.46),vec3(0.8,0.73,0.6),id); float pl=smoothstep(0.42,0.6,fbm(vU*0.22));
+    alb=mix(c,vec3(0.83,0.78,0.67),pl*0.75)*(0.82+0.18*fbm(vU*1.1)); h=mix(h,0.5,pl);
+    vec2 cl=vU/vec2(4.6,3.9); vec2 f=fract(cl); float rr=h12(floor(cl)+vec2(floor(p.x*0.07),floor(p.z*0.07)));
+    if(rr>0.6 && f.x>0.4 && f.x<0.6 && f.y>0.3 && f.y<0.66 && abs(N.y)<0.5){ alb*=0.1; h=-0.4; }
+    rough=0.92; N=bump(N,p,h,0.2); }
+  else if(m==26){ alb=vec3(0.56,0.49,0.39)*(0.75+0.25*fbm(vU*0.6)); rough=0.97; }
+  else if(m==27){ alb=vec3(0.015,0.012,0.01); rough=1.; ao=0.3; }
   else if(m==2||m==22){ // carved cedar overlaid with gold
     vec2 q=vU-vec2(0.,${FL}.); if(m==22) q=vec2(vU.x*1.0, vU.y-${FL}.); q=vec2(mod(q.x,10.),mod(q.y,11.));
     h=texture(uRelief,q/vec2(10.,11.)).r; alb=GOLD*(0.55+0.45*h); rough=0.24+0.2*(1.-h)+0.06*vn(vU*8.); metal=1.; N=bump(N,p,h,0.55); ao=0.55+0.45*h; }
@@ -571,11 +828,10 @@ void main(){
     h=seam; alb=GOLD*(0.75+0.25*seam); rough=0.32+0.08*vn(vU*5.); metal=1.; N=bump(N,p,h,0.08); }
   else if(m==16){ vec2 c=fract(vU/vec2(3.,3.)); float b=max(smoothstep(0.82,0.86,c.x)*smoothstep(1.,0.97,c.x), smoothstep(0.82,0.86,c.y)*smoothstep(1.,0.97,c.y)); h=1.-b; alb=GOLD*(0.6+0.4*h); rough=0.35; metal=1.; N=bump(N,p,h,0.3); ao=0.6+0.4*h; }
   else if(m==18){ alb=GOLD; rough=0.2+0.08*vn(vU*6.); metal=1.; }
-  else if(m==19){ // feathers: rounded coverts near the shoulder, long primaries toward the lower edge
-    float row=floor(vU.y/0.42); vec2 c=vec2(vU.x/0.36+0.5*mod(row,2.), fract(vU.y/0.42)); float d=length(vec2(fract(c.x)-0.5, (1.-c.y)*0.95));
-    float cov=smoothstep(0.56,0.42,d)*(0.7+0.3*c.y);
-    float pf=fract(vU.x/0.42); float pri=smoothstep(0.,0.12,pf)*smoothstep(1.,0.8,pf)*(0.75+0.25*smoothstep(0.47,0.5,abs(pf-0.5)+0.47));
-    float k=smoothstep(2.4,1.6,vU.y); h=mix(cov,pri,k); alb=GOLD*(0.6+0.4*h); rough=0.22+0.1*(1.-h); metal=1.; N=bump(N,p,h,0.3); ao=0.7+0.3*h; }
+  else if(m==19){ // one feather: a raised shaft, and barbs sweeping out from it toward the tip
+    float u=vU.x, au=abs(u); float shaft=1.-smoothstep(0.04,0.13,au);
+    float barbs=0.5+0.5*sin((vU.y*16.-au*5.)*6.2832); float edge=smoothstep(1.,0.75,au);
+    h=max(shaft,0.45+0.3*barbs*smoothstep(0.1,0.25,au))*edge; alb=GOLD*(0.62+0.38*h); rough=0.2+0.12*(1.-h); metal=1.; N=bump(N,p,h,0.18); ao=0.75+0.25*edge; }
   else if(m==4||m==5){ float pt=fbm(vU*0.9+vec2(4.,9.)); float pat=smoothstep(0.62,0.85,pt); alb=mix(BRONZE,vec3(0.3,0.27,0.18),pat*0.5)*(0.9+0.1*vn(vU*6.)); rough=0.3+0.18*pt; metal=1.-0.3*pat;
     if(m==5){ vec2 g=vU*vec2(2.2,2.2); float a=abs(fract(g.x+g.y)-0.5), b=abs(fract(g.x-g.y)-0.5); h=1.-smoothstep(0.06,0.12,min(a,b)); alb*=0.65+0.35*h; N=bump(N,p,h,0.18); } }
   else if(m==6){ float g=fbm(vec2(vU.x*0.4,vU.y*6.)+vec2(0.,vU.x)); alb=mix(vec3(0.38,0.19,0.1),vec3(0.55,0.3,0.15),g); rough=0.6; h=g; N=bump(N,p,h,0.05); }
@@ -587,20 +843,28 @@ void main(){
   else if(m==15){ alb=vec3(0.02,0.04,0.05); rough=0.06; vec2 w=vec2(vn(vU*3.+uT*0.4),vn(vU*3.7-uT*0.3)); N=normalize(N+vec3(w.x-0.5,0.,w.y-0.5)*0.12); }
   else if(m==17){ alb=vec3(0.85,0.81,0.72)*(0.85+0.15*fbm(vU*0.9)); rough=0.95; }
   // ---- light ----
-  vec3 col=emis; float NV=max(dot(N,V),1e-3);
-  if(uSunOn>0.){ float s=shadowPCF(p,normalize(vN)); col+=brdf(N,V,uSunDir,alb,rough,metal)*uSunCol*s; if(m==7) col+=alb*uSunCol*max(-dot(N,uSunDir),0.)*0.35*s; }
-  for(int i=0;i<14;i++){ if(i>=uNL) break; vec3 d=uLP[i]-p; float l2=dot(d,d); vec3 L=d*inversesqrt(l2); float r=uLC[i].w; float fall=1./(l2+r*r)*smoothstep(900.,200.,l2);
-    float flick=0.88+0.12*vn(vec2(uT*7.+float(i)*13.,float(i))); col+=brdf(N,V,L,alb,max(rough,0.15),metal)*uLC[i].rgb*fall*flick; }
+  vec3 col=emis; float NV=max(dot(N,V),1e-3); bool ins=inside(p); float bao=vAO;
+  if(uSunOn>0.){ float s=shadowPCF(p,normalize(vN)); col+=brdf(N,V,uSunDir,alb,rough,metal)*uSunCol*s;
+    if(m==7) col+=alb*uSunCol*max(-dot(N,uSunDir),0.)*0.35*s;
+    if(m==23) col+=alb*uSunCol*0.35*pow(max(dot(-V,uSunDir),0.),3.)*s; }              // light through the leaves
+  float lo=mix(1.,bao,0.65);
+  if(ins){ // the lamps of the house (only the house can see them)
+    for(int i=0;i<14;i++){ if(i>=uNL) break; vec3 d=uLP[i]-p; float l2=dot(d,d); vec3 L=d*inversesqrt(l2); float r=uLC[i].w; float fall=1./(l2+r*r)*smoothstep(900.,200.,l2);
+      float flick=0.88+0.12*vn(vec2(uT*7.+float(i)*13.,float(i))); col+=brdf(N,V,L,alb,max(rough,0.15),metal)*uLC[i].rgb*fall*flick*lo; } }
+  else { // the fire on the altar lights the court
+    vec3 d=uAltP-p; float l2=dot(d,d); vec3 L=d*inversesqrt(l2); float flick=0.85+0.15*vn(vec2(uT*5.,3.));
+    col+=brdf(N,V,L,alb,max(rough,0.2),metal)*uAltC/(l2+16.)*smoothstep(40000.,2000.,l2)*flick*lo; }
   vec3 F0=mix(vec3(0.04),alb,metal); vec2 ab=envBRDF(rough,NV);
   vec3 R=reflect(-V,N); vec3 spec=envLook(R,p,rough*uEnvLod)*(F0*ab.x+ab.y);
   vec3 dif=envLook(N,p,uEnvLod)*alb*(1.-metal);
-  col+=(spec+dif*(inside(p)?0.9:0.6))*ao;
-  // ---- light shafts in the dusty air of the house; a light haze outside ----
-  if(uVol>0. && uSunOn>0.){ vec3 rd=p-uCam; float len=length(rd); rd/=len; float L=min(len,70.); float dl=L/float(uVolN); float j=h12(gl_FragCoord.xy+fract(uT)*31.); float acc=0.;
-    for(int i=0;i<16;i++){ if(i>=uVolN) break; vec3 q=uCam+rd*(float(i)+j)*dl; acc+=shadowAt(q)*(inside(q)?1.:0.12); }
+  col+=(spec*mix(1.,bao,0.8)+dif*(ins?0.9:0.6)*bao)*ao;
+  // ---- light shafts in the dusty air of the house ----
+  if(uVol>0. && uSunOn>0. && (ins || inside(uCam))){ vec3 rd=p-uCam; float len=length(rd); rd/=len; float L=min(len,74.); float dl=L/float(uVolN);
+    float j=fract(52.9829189*fract(dot(gl_FragCoord.xy,vec2(0.06711056,0.00583715)))+fract(uT*7.)); float acc=0.;
+    for(int i=0;i<16;i++){ if(i>=uVolN) break; vec3 q=uCam+rd*(float(i)+j)*dl; if(inside(q)) acc+=shadowAt(q); }
     float mu=dot(rd,uSunDir), g=0.45, ph=(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5)*0.08; col+=uSunCol*acc*dl*uVol*ph; }
-  // aerial perspective
-  float dist=length(uCam-p); col=mix(col, uSkyH*1.1, 1.-exp(-dist/4200.));
+  // aerial perspective: the haze of the hills, the same as the sky's distant land (distance in metres)
+  float dist=length(uCam-p)*${CUBIT}; col=mix(col, uSkyH*1.05, 1.-exp(-dist/7000.));
   if(uLDR==1){ col*=uExpo; col=col*(2.51*col+0.03)/(col*(2.43*col+0.59)+0.14); col=pow(clamp(col,0.,1.),vec3(1./2.2)); }
   oC=vec4(col,1.); }`;
 
@@ -619,7 +883,7 @@ void main(){
   if(el<hz.x){ // the real hills around Jerusalem, hazy with distance
     float dist=max(hz.y,300.); float lit=0.55+0.45*max(dot(normalize(vec3(d.x,0.6,d.z)),uSunDir),0.);
     vec3 land=mix(vec3(0.42,0.4,0.31),vec3(0.62,0.58,0.47),fbm(vec2(az*0.3,el*2.)))*(uSunCol*0.35+uSkyZ*0.8)*lit;
-    c=mix(land,uSkyH,1.-exp(-dist/9000.)); }
+    c=mix(land,uSkyH*1.05,1.-exp(-dist/7000.)); }
   if(uLDR==1){ c*=uExpo; c=c*(2.51*c+0.03)/(c*(2.43*c+0.59)+0.14); c=pow(clamp(c,0.,1.),vec3(1./2.2)); }
   oC=vec4(c,1.); }`;
 
@@ -632,6 +896,24 @@ const FLAME_FS = `#version 300 es
 precision highp float; in vec2 vC; in float vS; in float vZ; out vec4 oC; uniform float uT, uExpo; uniform int uLDR;
 void main(){ vec2 q=vC; float w=0.55-0.35*(q.y*0.5+0.5); float d=length(vec2(q.x/max(w,0.05),(q.y+0.35)*0.75)); float core=exp(-d*d*4.); float glow=exp(-d*d*1.2)*0.25;
   float big=smoothstep(0.3,0.8,vZ); vec3 c=vec3(1.,0.5,0.15)*glow*mix(6.,3.,big) + mix(vec3(1.,0.85,0.55)*14.,vec3(1.,0.45,0.1)*4.,big)*core; if(uLDR==1){ c*=uExpo; c=c/(1.+c); } oC=vec4(c,1.); }`;
+
+/* dust drifting in the air of the house, glinting where the sunbeams cross it */
+const DUST_VS = `#version 300 es
+${COMMON}
+layout(location=0) in vec3 aP;
+uniform mat4 uVP, uSVP; uniform sampler2DShadow uShadow; uniform float uT, uPx; uniform vec3 uCam, uSunDir;
+out float vI;
+void main(){
+  vec3 lo=vec3(0.,${FL}.,-10.), sz=vec3(74.,29.5,20.);
+  vec3 p=aP+vec3(sin(uT*0.13+aP.y*1.7+aP.z)*0.9+uT*0.05, sin(uT*0.09+aP.x*0.7)*0.6-uT*0.03, cos(uT*0.11+aP.x*1.3)*0.9);
+  p=lo+mod(p-lo,sz);
+  vec4 s=uSVP*vec4(p,1.); vec3 q=s.xyz/s.w*0.5+0.5; float lit=texture(uShadow,vec3(q.xy,q.z-0.002));
+  vec3 d=p-uCam; float dist=length(d); float mu=dot(d/max(dist,1e-3),uSunDir);
+  vI=lit*(0.2+2.8*pow(max(mu,0.),6.))*smoothstep(38.,4.,dist)*smoothstep(0.3,1.2,dist);
+  vec4 c=uVP*vec4(p,1.); gl_Position=c; gl_PointSize=clamp(uPx*0.045/max(c.w,0.1),1.,3.5); }`;
+const DUST_FS = `#version 300 es
+precision highp float; in float vI; out vec4 oC; uniform vec3 uSunCol; uniform float uExpo; uniform int uLDR;
+void main(){ vec2 q=gl_PointCoord-0.5; float a=smoothstep(0.5,0.1,length(q)); vec3 c=uSunCol*vI*a*0.07; if(uLDR==1){ c*=uExpo; c=c/(1.+c); } oC=vec4(c,1.); }`;
 
 const POST_FS = `#version 300 es
 precision highp float; in vec2 vUV; out vec4 oC; uniform sampler2D uC, uB; uniform float uExpo, uBloom; uniform vec2 uRes;
@@ -648,7 +930,7 @@ void main(){ vec3 s=texture(uC,vUV).rgb*0.227; s+=texture(uC,vUV+uDir*1.385).rgb
 let PR={};
 function compile(){
   PR.main=prog(MAIN_VS,MAIN_FS); PR.shadow=prog(MAIN_VS,SHADOW_FS); PR.sky=prog(FULL_VS,SKY_FS); PR.flame=prog(FLAME_VS,FLAME_FS);
-  PR.relief=prog(FULL_VS,RELIEF_FS);
+  PR.relief=prog(FULL_VS,RELIEF_FS); PR.dust=prog(DUST_VS,DUST_FS);
   if(FLOAT){ PR.post=prog(FULL_VS,POST_FS); PR.bright=prog(FULL_VS,BRIGHT_FS); PR.blur=prog(FULL_VS,BLUR_FS); }
 }
 
@@ -668,11 +950,11 @@ const mat={
 };
 
 /* ---- buffers ---- */
-let VAO, NIDX, FVAO, NF, QUAD;
+let VAO, NIDX, FVAO, NF, QUAD, DVAO, ND=0;
 function upload(){
   VAO=gl.createVertexArray(); gl.bindVertexArray(VAO);
   const put=(loc,arr,n)=>{ const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0); };
-  put(0,P,3); put(1,N,3); put(2,U,2); put(3,M,1);
+  put(0,P,3); put(1,N,3); put(2,U,2); put(3,M,1); put(4,AO,1);
   const ib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(I),gl.STATIC_DRAW); NIDX=I.length;
   // flames: one quad each
   const fp=[], fn=[], fu=[], fi=[]; FLAMES.forEach((f,k)=>{ const s=f[3]||0.13; const b=fp.length/3; for(const [u,v] of [[-1,-1],[1,-1],[1,1],[-1,1]]){ fp.push(f[0],f[1],f[2]); fn.push(s,k*0.37,0); fu.push(u,v); } fi.push(b,b+1,b+2,b,b+2,b+3); });
@@ -680,6 +962,8 @@ function upload(){
   const put2=(loc,arr,n)=>{ const b=gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER,b); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(arr),gl.STATIC_DRAW); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc,n,gl.FLOAT,false,0,0); };
   put2(0,fp,3); put2(1,fn,3); put2(2,fu,2); const fib=gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,fib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(fi),gl.STATIC_DRAW); NF=fi.length;
   QUAD=gl.createVertexArray(); gl.bindVertexArray(QUAD); put2(0,[-1,-1,0, 3,-1,0, -1,3,0],3);
+  const dp=[]; ND=LOW?700:2200; for(let i=0;i<ND;i++) dp.push(Math.random()*74, FL+Math.random()*29.5, -10+Math.random()*20);
+  DVAO=gl.createVertexArray(); gl.bindVertexArray(DVAO); put2(0,dp,3);
   gl.bindVertexArray(null);
 }
 
@@ -688,17 +972,20 @@ function tex2d(w,h,fmt,filter,wrap){ const t=gl.createTexture(); gl.bindTexture(
 function fbo(color,depth){ const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); if(color) gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,color,0); if(depth) gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth); return f; }
 let RT={}, W=0, H=0;
 function targets(){
-  const w=Math.max(2,Math.round(innerWidth*Q.scale)), h=Math.max(2,Math.round(innerHeight*Q.scale)); if(w===W && h===H) return; W=w; H=h; cv.width=w; cv.height=h;
+  const cw=cv.clientWidth||innerWidth, ch=cv.clientHeight||innerHeight;       // the canvas size on the page (turned sideways on an upright phone)
+  const w=Math.max(2,Math.round(cw*Q.scale*dyn)), h=Math.max(2,Math.round(ch*Q.scale*dyn)); if(w===W && h===H) return; W=w; H=h; cv.width=w; cv.height=h;
   if(!FLOAT) return;
+  for(const k of ['color','b1','b2']) if(RT[k]) gl.deleteTexture(RT[k]); for(const k of ['main','f1','f2']) if(RT[k]) gl.deleteFramebuffer(RT[k]); if(RT.depth) gl.deleteRenderbuffer(RT.depth);
   RT.color=tex2d(w,h,HDRF); RT.depth=gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER,RT.depth); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,w,h);
   RT.main=fbo(RT.color,RT.depth);
   const bw=Math.max(1,w>>2), bh=Math.max(1,h>>2); RT.bw=bw; RT.bh=bh; RT.b1=tex2d(bw,bh,HDRF); RT.b2=tex2d(bw,bh,HDRF); RT.f1=fbo(RT.b1); RT.f2=fbo(RT.b2);
 }
-let SHADOW={};
-function shadowTarget(){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,Q.shadow,Q.shadow);
+let SHADOW={}, SHADOW2={};
+function shadowTarget(){ SHADOW=shadowMap(Q.shadow); SHADOW2=shadowMap(LOW?1024:2048); }
+function shadowMap(n){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texStorage2D(gl.TEXTURE_2D,1,gl.DEPTH_COMPONENT24,n,n);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0); SHADOW={t,f}; }
+  const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0); return {t,f,n}; }
 let RELIEF, HORT;
 function makeRelief(){ const w=640, h=704; RELIEF=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,RELIEF); const lv=Math.floor(Math.log2(Math.max(w,h)))+1; gl.texStorage2D(gl.TEXTURE_2D,lv,gl.RGBA8,w,h);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
@@ -735,21 +1022,26 @@ function updateSun(){ SUN=sunAt(hour); const hh=Math.floor(hour), mm=Math.round(
 let dirtyShadow=true, dirtyEnv=true;
 
 /* ---- drawing ---- */
-const LIGHTS=()=>{ const lp=new Float32Array(14*3), lc=new Float32Array(14*4); const n=Math.min(14,LAMPS.length);
-  for(let i=0;i<n;i++){ const L=LAMPS[i]; lp.set([L[0],L[1],L[2]],i*3); const big=L[3]||0.3; const k=L[3]>1?22:(L[3]?3:9); lc.set([k*1.0,k*0.55,k*0.22,big],i*4); } return {lp,lc,n}; };
+const LIGHTS=()=>({inner:LAMPS.filter(L=>!(L[3]>1)), alt:LAMPS.find(L=>L[3]>1), lp:new Float32Array(14*3), lc:new Float32Array(14*4)});
+// the lamps nearest the eye: all of them on a computer, the six nearest on a phone (the far ones add little)
+function setLamps(u,eye){ const K=LOW?6:14, list=LIT.inner.map(L=>[L,(L[0]-eye[0])**2+(L[2]-eye[2])**2]).sort((a,b)=>a[1]-b[1]).slice(0,K);
+  list.forEach(([L],i)=>{ LIT.lp.set([L[0],L[1],L[2]],i*3); const k=L[3]?3:9; LIT.lc.set([k,k*0.55,k*0.22,L[3]||0.3],i*4); });
+  gl.uniform3fv(u.uLP,LIT.lp); gl.uniform4fv(u.uLC,LIT.lc); gl.uniform1i(u.uNL,list.length);
+  const A=LIT.alt; gl.uniform3fv(u.uAltP,[A[0],A[1],A[2]]); gl.uniform3fv(u.uAltC,[22,12.1,4.8]); }
 let LIT;
 function drawScene(VP,cam,opt){
   const u=PR.main.u; gl.useProgram(PR.main.p);
   gl.uniformMatrix4fv(u.uVP,false,VP); gl.uniform3fv(u.uCam,cam); gl.uniform1f(u.uT,time);
   gl.uniform3fv(u.uSunDir,SUN.dir); gl.uniform3fv(u.uSunCol,SUN.col); gl.uniform3fv(u.uSkyZ,SUN.zen); gl.uniform3fv(u.uSkyH,SUN.hor); gl.uniform3fv(u.uAmbIn,SUN.amb);
-  gl.uniform1f(u.uSunOn,1); gl.uniformMatrix4fv(u.uSVP,false,SVP);
+  gl.uniform1f(u.uSunOn,1); gl.uniformMatrix4fv(u.uSVP,false,SVP); gl.uniformMatrix4fv(u.uSVP2,false,SVP2);
+  gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D,SHADOW2.t); gl.uniform1i(u.uShadow2,5);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,SHADOW.t); gl.uniform1i(u.uShadow,0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,RELIEF); gl.uniform1i(u.uRelief,1);
   // while a probe is being drawn its cube map must not be bound for reading (a feedback loop)
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_CUBE_MAP,opt.env?ENV.in:null); gl.uniform1i(u.uEnvIn,2);
   gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_CUBE_MAP,opt.env?ENV.out:null); gl.uniform1i(u.uEnvOut,3);
   gl.uniform1i(u.uUseEnv,opt.env?1:0); gl.uniform1f(u.uEnvLod,ENVLOD);
-  gl.uniform3fv(u.uLP,LIT.lp); gl.uniform4fv(u.uLC,LIT.lc); gl.uniform1i(u.uNL,LIT.n);
+  setLamps(u,cam);
   gl.uniform1f(u.uVol,opt.vol?0.025:0); gl.uniform1i(u.uVolN,Q.vol); gl.uniform1f(u.uExpo,expo); gl.uniform1i(u.uLDR,FLOAT?0:1);
   gl.bindVertexArray(VAO); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_INT,0);
 }
@@ -757,13 +1049,23 @@ function drawSky(VP){ const u=PR.sky.u; gl.useProgram(PR.sky.p); gl.uniformMatri
   gl.activeTexture(gl.TEXTURE4); gl.bindTexture(gl.TEXTURE_2D,HORT); gl.uniform1i(u.uHor,4); gl.bindVertexArray(QUAD); gl.depthMask(false); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.TRIANGLES,0,3); gl.depthMask(true); gl.enable(gl.DEPTH_TEST); }
 function drawFlames(VP,view){ const u=PR.flame.u; gl.useProgram(PR.flame.p); gl.uniformMatrix4fv(u.uVP,false,VP); gl.uniform3fv(u.uRight,[view[0],view[4],view[8]]); gl.uniform3fv(u.uUp,[view[1],view[5],view[9]]); gl.uniform1f(u.uT,time); gl.uniform1f(u.uExpo,expo); gl.uniform1i(u.uLDR,FLOAT?0:1);
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE); gl.depthMask(false); gl.bindVertexArray(FVAO); gl.drawElements(gl.TRIANGLES,NF,gl.UNSIGNED_SHORT,0); gl.depthMask(true); gl.disable(gl.BLEND); }
-let SVP;
+function drawDust(VP){ if(SUN.day<=0.01 || cam[0]>96) return; const u=PR.dust.u; gl.useProgram(PR.dust.p);
+  gl.uniformMatrix4fv(u.uVP,false,VP); gl.uniformMatrix4fv(u.uSVP,false,SVP); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,SHADOW.t); gl.uniform1i(u.uShadow,0);
+  gl.uniform1f(u.uT,time); gl.uniform1f(u.uPx,H); gl.uniform3fv(u.uCam,cam); gl.uniform3fv(u.uSunDir,SUN.dir); gl.uniform3fv(u.uSunCol,SUN.col); gl.uniform1f(u.uExpo,expo); gl.uniform1i(u.uLDR,FLOAT?0:1);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE); gl.depthMask(false); gl.bindVertexArray(DVAO); gl.drawArrays(gl.POINTS,0,ND); gl.depthMask(true); gl.disable(gl.BLEND); }
+let SVP, SVP2;
 function renderShadow(){
+  { // the wide map: the hills, the palace and the city (everything), coarser
+    const d=SUN.dir, c=[600,0,200], e=[c[0]+d[0]*4000,c[1]+d[1]*4000,c[2]+d[2]*4000];
+    const V=mat.look(e,c,Math.abs(d[1])>0.99?[1,0,0]:[0,1,0]); SVP2=mat.mul(mat.ortho(-1750,1750,-1750,1750,200,8500),V);
+    gl.bindFramebuffer(gl.FRAMEBUFFER,SHADOW2.f); gl.viewport(0,0,SHADOW2.n,SHADOW2.n); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
+    gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(3,6); gl.useProgram(PR.shadow.p); gl.uniformMatrix4fv(PR.shadow.u.uVP,false,SVP2); gl.uniform1f(PR.shadow.u.uT,0);
+    gl.bindVertexArray(VAO); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_INT,0); gl.disable(gl.POLYGON_OFFSET_FILL); }
   const d=SUN.dir, c=[55,10,0], e=[c[0]+d[0]*180,c[1]+d[1]*180,c[2]+d[2]*180];
   const V=mat.look(e,c,Math.abs(d[1])>0.99?[1,0,0]:[0,1,0]); const Pm=mat.ortho(-115,115,-115,115,20,380); SVP=mat.mul(Pm,V);
   gl.bindFramebuffer(gl.FRAMEBUFFER,SHADOW.f); gl.viewport(0,0,Q.shadow,Q.shadow); gl.clear(gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
   gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(2,3); gl.useProgram(PR.shadow.p); gl.uniformMatrix4fv(PR.shadow.u.uVP,false,SVP); gl.uniform1f(PR.shadow.u.uT,0);
-  gl.bindVertexArray(VAO); gl.drawElements(gl.TRIANGLES,NIDX,gl.UNSIGNED_INT,0); gl.disable(gl.POLYGON_OFFSET_FILL);
+  gl.bindVertexArray(VAO); gl.drawElements(gl.TRIANGLES,NEAR_I,gl.UNSIGNED_INT,0); gl.disable(gl.POLYGON_OFFSET_FILL);   // only the temple and court cast sun shadows
 }
 function renderProbe(cube,pos){
   const n=Q.probe; const depth=gl.createRenderbuffer(); gl.bindRenderbuffer(gl.RENDERBUFFER,depth); gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT24,n,n);
@@ -777,25 +1079,46 @@ function renderProbe(cube,pos){
 }
 
 /* ---- camera and input ---- */
-let cam=[136,3.2,-32], yaw=2.78, pitch=0.06, time=0, expo=1, expoT=1;
-const keys={}; let lookDX=0, lookDY=0, moveX=0, moveY=0, running=false;
-addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; keys[e.code]=1; if(e.code.startsWith('Digit')){ const k=+e.code.slice(5)-1; if(PLACES[k]) goPlace(k); } if(e.code==='KeyT'){ hour=hour>=20?6.2:(hour<9?9:hour<12.5?12.5:hour<17.6?17.6:21.5); $('time').value=hour; updateSun(); } if(e.code==='KeyI') toggle('sInfo'); });
+let cam=[104,3.2,-24], yaw=2.27, pitch=0.1, time=0, expo=1, expoT=1;
+const keys={}; let lookDX=0, lookDY=0, moveX=0, moveY=0;
+addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT') return; keys[e.code]=1; if(e.code.startsWith('Digit')){ const k=(+e.code.slice(5)||10)-1; if(PLACES[k]) goPlace(k); } if(e.code==='Minus') goPlace(10); if(e.code==='Equal') goPlace(11);
+  if(e.code==='KeyT'){ hour=hour>=20?6.2:(hour<9?9:hour<12.5?12.5:hour<17.6?17.6:21.5); $('time').value=hour; updateSun(); } if(e.code==='KeyI') toggle('sInfo'); if(e.code==='KeyH') showPerf=!showPerf; });
 addEventListener('keyup',e=>{ keys[e.code]=0; });
-cv.addEventListener('click',()=>{ if(!PHONE && document.pointerLockElement!==cv) cv.requestPointerLock && cv.requestPointerLock(); closeSheets(); });
+function releaseAll(){ for(const k in keys) keys[k]=0; moveX=0; moveY=0; for(const id in touches) delete touches[id]; joyHome(); }
+addEventListener('blur',releaseAll); document.addEventListener('visibilitychange',()=>{ if(document.hidden) releaseAll(); last=performance.now(); });
+function lockMouse(){ try{ const r=cv.requestPointerLock&&cv.requestPointerLock(); if(r&&r.catch) r.catch(()=>0); }catch(e){} }
+cv.addEventListener('click',()=>{ if(!PHONE && document.pointerLockElement!==cv) lockMouse(); closeSheets(); });
 document.addEventListener('pointerlockchange',()=>document.body.classList.toggle('locked',document.pointerLockElement===cv));
 addEventListener('mousemove',e=>{ if(document.pointerLockElement===cv){ lookDX+=e.movementX; lookDY+=e.movementY; } });
-// touch: left part = joystick to walk, right part = drag to look
-const touches={}; const joy=$('joy');
-function tstart(e){ for(const t of e.changedTouches){ const left=t.clientX<innerWidth*0.42; touches[t.identifier]={left,x:t.clientX,y:t.clientY,x0:t.clientX,y0:t.clientY};
-  if(left){ joy.style.display='block'; joy.style.left=(t.clientX-60)+'px'; joy.style.top=(t.clientY-60)+'px'; joy.firstChild.style.transform=''; } } e.preventDefault(); closeSheets(); }
-function tmove(e){ for(const t of e.changedTouches){ const s=touches[t.identifier]; if(!s) continue;
-  if(s.left){ let dx=t.clientX-s.x0, dy=t.clientY-s.y0; const l=Math.hypot(dx,dy); if(l>50){ dx*=50/l; dy*=50/l; } moveX=dx/50; moveY=-dy/50; joy.firstChild.style.transform=`translate(${dx}px,${dy}px)`; }
-  else { lookDX+=(t.clientX-s.x)*2.2; lookDY+=(t.clientY-s.y)*2.2; s.x=t.clientX; s.y=t.clientY; } } e.preventDefault(); }
-function tend(e){ for(const t of e.changedTouches){ const s=touches[t.identifier]; if(s&&s.left){ moveX=0; moveY=0; joy.style.display='none'; } delete touches[t.identifier]; } }
-cv.addEventListener('touchstart',tstart,{passive:false}); cv.addEventListener('touchmove',tmove,{passive:false}); cv.addEventListener('touchend',tend); cv.addEventListener('touchcancel',tend);
 
-function goPlace(k){ const p=PLACES[k]; cam=[p[1],floorAt(p[1],p[2])+EYE,p[2]]; yaw=p[3]; pitch=p[4]; closeSheets(); }
-function toggle(id){ const el=$(id), on=!el.classList.contains('on'); closeSheets(); if(on) el.classList.add('on'); if(document.pointerLockElement) document.exitPointerLock(); }
+/* touch: a joystick on the left to walk (it moves to wherever the thumb comes down), drag on the right to look.
+   When the phone is held upright the page is turned sideways (as in the Abyssal Garden), so touch points are turned too. */
+const touches={}; const joy=$('joy'), knob=joy.querySelector('i'); const JR=54;
+function rotated(){ return PHONE && document.body.classList.contains('rot') && PORTRAIT.matches; }
+function pt(t){ return rotated() ? [t.clientY, innerWidth-t.clientX] : [t.clientX, t.clientY]; }
+function viewW(){ return rotated()?innerHeight:innerWidth; }
+function joyHome(){ joy.style.left=''; joy.style.top=''; joy.style.bottom=''; knob.style.transform=''; joy.classList.remove('act'); }
+function onUI(t){ const el=t.target; return el && el.closest && el.closest('button,a,input,.sheet,#start'); }
+function tstart(e){ if(!started) return;
+  for(const t of e.changedTouches){ if(onUI(t)) continue; const [x,y]=pt(t); const left=x<viewW()*0.45 && !Object.values(touches).some(s=>s.left);
+    touches[t.identifier]={left,x,y,x0:x,y0:y};
+    if(left){ joy.classList.add('act'); joy.style.left=(x-66)+'px'; joy.style.top=(y-66)+'px'; joy.style.bottom='auto'; knob.style.transform=''; }
+    else hideHint(); e.preventDefault(); }
+  closeSheets(); }
+function tmove(e){ for(const t of e.changedTouches){ const s=touches[t.identifier]; if(!s) continue; const [x,y]=pt(t);
+    if(s.left){ let dx=x-s.x0, dy=y-s.y0; const l=Math.hypot(dx,dy); if(l>JR){ dx*=JR/l; dy*=JR/l; } moveX=dx/JR; moveY=-dy/JR; knob.style.transform=`translate(${dx}px,${dy}px)`; }
+    else { const k=Math.PI*1.0/viewW()/0.0022; lookDX+=(x-s.x)*k; lookDY+=(y-s.y)*k; s.x=x; s.y=y; }
+    e.preventDefault(); } }
+function tend(e){ for(const t of e.changedTouches){ const s=touches[t.identifier]; if(s&&s.left){ moveX=0; moveY=0; joyHome(); } delete touches[t.identifier]; }
+  if(!e.touches || e.touches.length===0){ moveX=0; moveY=0; for(const id in touches) delete touches[id]; joyHome(); } }
+document.addEventListener('touchstart',tstart,{passive:false}); document.addEventListener('touchmove',tmove,{passive:false});
+document.addEventListener('touchend',tend); document.addEventListener('touchcancel',tend);
+document.addEventListener('gesturestart',e=>e.preventDefault()); document.addEventListener('dblclick',e=>e.preventDefault());
+let hintT=0; function hideHint(){ const h=$('lookHint'); if(h) h.style.opacity='0'; }
+
+let fly=false;   // (a viewpoint in the air, for testing only)
+function goPlace(k){ const p=PLACES[k]; if(!p) return; fly=false; cam=[p[1],floorAt(p[1],p[2])+EYE,p[2]]; yaw=p[3]; pitch=p[4]; closeSheets(); }
+function toggle(id){ const el=$(id), on=!el.classList.contains('on'); closeSheets(); if(on) el.classList.add('on'); if(document.pointerLockElement) document.exitPointerLock(); releaseAll(); }
 function closeSheets(){ document.querySelectorAll('.sheet').forEach(s=>s.classList.remove('on')); }
 $('bPlaces').onclick=e=>{ e.stopPropagation(); toggle('sPlaces'); }; $('bTime').onclick=e=>{ e.stopPropagation(); toggle('sTime'); }; $('bInfo').onclick=e=>{ e.stopPropagation(); toggle('sInfo'); };
 $('placeList').innerHTML=PLACES.map((p,k)=>`<button data-k="${k}">${k+1}. ${p[0]}</button>`).join('');
@@ -803,46 +1126,59 @@ $('placeList').onclick=e=>{ const b=e.target.closest('button'); if(b) goPlace(+b
 $('time').oninput=e=>{ hour=+e.target.value; updateSun(); };
 document.querySelectorAll('#sTime button').forEach(b=>b.onclick=()=>{ hour=+b.dataset.t; $('time').value=hour; updateSun(); });
 
+// one small move with the ledge check and the colliders (the walk is cut into such steps so nothing is skipped)
+function moveBy(dx,dz){
+  const fy=stepY(cam[0],cam[2]); let nx=cam[0]+dx, nz=cam[2]+dz;
+  if(stepY(nx,cam[2])-fy>1.0) nx=cam[0]; if(stepY(nx,nz)-fy>1.0) nz=cam[2];     // no climbing onto anything higher than a step
+  [nx,nz]=collide(nx,nz,fy); cam[0]=Math.max(-37,Math.min(146,nx)); cam[2]=Math.max(-52,Math.min(52,nz)); }
 function step(dt){
   // look
   const sens=0.0022; yaw+=lookDX*sens; pitch=Math.max(-1.35,Math.min(1.35,pitch-lookDY*sens)); lookDX=0; lookDY=0;
   if(keys.ArrowLeft) yaw-=dt*1.6; if(keys.ArrowRight) yaw+=dt*1.6;
-  // walk: a brisk pace is about 2.6 cubits (1.4 m) a second
+  // walk: a brisk pace is about 2.7 cubits (1.4 m) a second; the joystick at its edge, or Shift, goes faster
   let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+moveY, s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+moveX;
   const l=Math.hypot(f,s); if(l>1){ f/=l; s/=l; }
-  const sp=(keys.ShiftLeft||keys.ShiftRight?6.5:2.7)*dt;
+  const joyRun=Math.hypot(moveX,moveY)>0.92;
+  const sp=(keys.ShiftLeft||keys.ShiftRight?6.5:joyRun?5.2:(PHONE?3.4:2.7))*dt;
   const fx=Math.cos(yaw), fz=Math.sin(yaw), rx=-Math.sin(yaw), rz=Math.cos(yaw);
-  let nx=cam[0]+(fx*f+rx*s)*sp, nz=cam[2]+(fz*f+rz*s)*sp;
-  const fy=stepY(cam[0],cam[2]);
-  // no climbing onto anything higher than a step
-  if(stepY(nx,cam[2])-fy>1.0) nx=cam[0]; if(stepY(nx,nz)-fy>1.0) nz=cam[2];
-  [nx,nz]=collide(nx,nz,fy); nx=Math.max(-37,Math.min(146,nx)); nz=Math.max(-52,Math.min(52,nz));
-  cam[0]=nx; cam[2]=nz; const ty=stepY(nx,nz)+EYE; cam[1]+= (ty-cam[1])*Math.min(1,dt*10);
+  const mx=(fx*f+rx*s)*sp, mz=(fz*f+rz*s)*sp, n=Math.max(1,Math.ceil(Math.hypot(mx,mz)/0.2));
+  // walking into a wall or a door post: rather than stopping dead, slide off toward the way that is open
+  const x0=cam[0], z0=cam[2], want=mx*mx+mz*mz;
+  const tryMove=a=>{ cam[0]=x0; cam[2]=z0; const c=Math.cos(a), sn=Math.sin(a), ax=(mx*c-mz*sn)*c, az=(mx*sn+mz*c)*c; for(let i=0;i<n;i++) moveBy(ax/n,az/n); return (cam[0]-x0)*mx+(cam[2]-z0)*mz; };
+  let best=tryMove(0), bestA=0;
+  if(want>1e-8 && best<want*0.35){ for(const a of [0.45,-0.45,0.85,-0.85,1.2,-1.2]){ const g=tryMove(a); if(g>best+want*0.02){ best=g; bestA=a; } } tryMove(bestA); }
+  const nx=cam[0], nz=cam[2]; const ty=stepY(nx,nz)+EYE; if(!fly) cam[1]+=(ty-cam[1])*Math.min(1,dt*10);
   // eye adaptation: brighter exposure in the house, more in the inner sanctuary, more at night
   const inHouse=nx>-0.5&&nx<74&&Math.abs(nz)<10.5, inner=inHouse&&nx<20.5;
   expoT=inner?5.2:inHouse?(nx>64?1.5:2.6):0.62;
   if(SUN.day<0.6) expoT*= inHouse ? 1.3 : Math.min(9,1/(0.12+0.88*SUN.day));
   expo+=(expoT-expo)*Math.min(1,dt*1.8);
-  $('where').textContent = inner?'The Most Holy Place':inHouse?(nx>64?'The porch':'The Holy Place'):(nx>76&&nx<90&&Math.abs(nz)<13?'Before the porch':'The court');
+  $('where').textContent = inner?'The Most Holy Place':inHouse?(nx>64?'The porch':'The Holy Place'):(nx>74&&nx<90&&Math.abs(nz)<STEPW+1?'Before the porch':floorAt(nx,nz)>=FL?'Beside the house':'The court');
 }
 function caption(){
   const dir=[Math.cos(pitch)*Math.cos(yaw),Math.sin(pitch),Math.cos(pitch)*Math.sin(yaw)]; let best=null, bs=0;
-  for(const s of SPOTS){ const d=[s.p[0]-cam[0],s.p[1]-cam[1],s.p[2]-cam[2]]; const dist=Math.hypot(...d); if(dist>s.r) continue; const c=(d[0]*dir[0]+d[1]*dir[1]+d[2]*dir[2])/(dist||1); const sc=(c+0.3)*(1-dist/s.r); if(c>0.25 && sc>bs){ bs=sc; best=s; } }
+  for(const s of SPOTS){ const d=[s.p[0]-cam[0],s.p[1]-cam[1],s.p[2]-cam[2]]; const dist=Math.hypot(...d); const c=(d[0]*dir[0]+d[1]*dir[1]+d[2]*dir[2])/(dist||1);
+    if(s.r===0){ if(c>0.985 && dist>60){ const sc=0.02+(c-0.985); if(sc>bs){ bs=sc; best=s; } } continue; }   // a far landmark, when looked at
+    if(dist>s.r) continue; const sc=(c+0.3)*(1-dist/s.r); if(c>0.25 && sc>bs){ bs=sc; best=s; } }
   const el=$('cap');
   if(best){ if(el.dataset.n!==best.name){ el.dataset.n=best.name; el.innerHTML=`<b>${best.name}</b><span class="he" lang="he" dir="rtl">${best.he}</span><div>${best.text}</div><div class="ref">${best.ref}</div>`; } el.classList.add('on'); }
   else el.classList.remove('on');
 }
 
-let last=performance.now(), started=false;
+/* ---- the frame: the drawing size follows the speed of the device, aiming at a smooth picture ---- */
+let envT=-1, last=performance.now(), started=false, dyn=1, ftAvg=16, dynT=0, showPerf=false, perfT=0, frames=0;
 function frame(now){
-  const dt=Math.min(0.05,(now-last)/1000); last=now; time+=dt; targets();
+  const ms=now-last; last=now; const dt=Math.min(0.1,Math.max(0,ms/1000)); time+=dt;
+  if(started && ms<250){ ftAvg+=(ms-ftAvg)*0.08; dynT+=dt;
+    if(dynT>0.7){ dynT=0; if(ftAvg>23 && dyn>0.45) dyn=Math.max(0.45,dyn*(ftAvg>40?0.72:0.86)); else if(ftAvg<17.5 && dyn<1) dyn=Math.min(1,dyn*1.05); } }
+  targets();
   if(started) step(dt);
   if(dirtyShadow){ renderShadow(); dirtyShadow=false; }
-  if(dirtyEnv){ ENV.in=ENV.in||cubeTex(Q.probe); ENV.out=ENV.out||cubeTex(Q.probe); renderProbe(ENV.in,[42,FL+6,0]); renderProbe(ENV.out,[100,6,0]); dirtyEnv=false; }
-  const asp=W/H, fov=(asp<1?78:62)*Math.PI/180; const Pm=mat.persp(fov,asp,0.1,6000);
+  if(dirtyEnv && time-envT>0.45){ envT=time; ENV.in=ENV.in||cubeTex(Q.probe); ENV.out=ENV.out||cubeTex(Q.probe); renderProbe(ENV.in,[42,FL+6,0]); renderProbe(ENV.out,[100,6,0]); dirtyEnv=false; }
+  const asp=W/H, fov=(asp<1?78:64)*Math.PI/180; const Pm=mat.persp(fov,asp,0.12,9000);
   const dir=[Math.cos(pitch)*Math.cos(yaw),Math.sin(pitch),Math.cos(pitch)*Math.sin(yaw)]; const V=mat.look(cam,[cam[0]+dir[0],cam[1]+dir[1],cam[2]+dir[2]],[0,1,0]); const VP=mat.mul(Pm,V);
   gl.bindFramebuffer(gl.FRAMEBUFFER,FLOAT?RT.main:null); gl.viewport(0,0,W,H); gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT); gl.enable(gl.DEPTH_TEST); gl.disable(gl.CULL_FACE);
-  drawSky(VP); drawScene(VP,cam,{env:true,vol:true}); drawFlames(VP,V);
+  drawSky(VP); drawScene(VP,cam,{env:true,vol:true}); drawFlames(VP,V); drawDust(VP);
   if(FLOAT){
     gl.disable(gl.DEPTH_TEST); gl.bindVertexArray(QUAD);
     gl.bindFramebuffer(gl.FRAMEBUFFER,RT.f1); gl.viewport(0,0,RT.bw,RT.bh); gl.useProgram(PR.bright.p); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,RT.color); gl.uniform1i(PR.bright.u.uC,0); gl.uniform1f(PR.bright.u.uExpo,expo); gl.drawArrays(gl.TRIANGLES,0,3);
@@ -854,19 +1190,34 @@ function frame(now){
     gl.uniform1f(PR.post.u.uExpo,expo); gl.uniform1f(PR.post.u.uBloom,0.55); gl.uniform2f(PR.post.u.uRes,W,H); gl.drawArrays(gl.TRIANGLES,0,3);
   }
   caption();
-  requestAnimationFrame(frame);
+  frames++; perfT+=ms; if(perfT>500){ $('perf').textContent=showPerf?`${(frames*1000/perfT).toFixed(0)} fps · ${W}×${H} (${Math.round(dyn*100)}%)`:''; frames=0; perfT=0; }
+  if(!lost) requestAnimationFrame(frame);
 }
 
 /* ---- start ---- */
-try{
-  build(); wheels(); compile(); upload(); shadowTarget(); makeRelief(); makeHorizon(); LIT=LIGHTS(); updateSun(); targets();
-  window.__temple={tris:I.length/3, verts:P.length/3, float:FLOAT, places:PLACES.length, go:goPlace, setHour:h=>{hour=h;updateSun();}, state:()=>({cam:[...cam],yaw,pitch,expo}),
-    // test hook: hold keys for some seconds of simulated walking (runs the same movement and collision code)
-    sim:(ks,sec,turn)=>{ for(const k of ks) keys[k]=1; for(let t=0;t<sec;t+=1/60){ if(turn) lookDX+=turn; step(1/60); } for(const k of ks) keys[k]=0; return {cam:cam.map(v=>+v.toFixed(2)),where:$('where').textContent}; }};
-  $('ld').textContent=`${(I.length/3/1000).toFixed(0)}k triangles · ${FLOAT?'HDR':'standard'} rendering`;
+let lost=false;
+function fail(err){ const m=$('msg'); m.style.display='flex'; m.textContent='Sorry — the temple could not be drawn: '+String(err.message||err).slice(0,400); console.error(err); }
+cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); lost=true; const m=$('msg'); m.style.display='flex'; m.innerHTML='The phone stopped the 3D drawing (it ran short of graphics memory).<br><br><button onclick="location.reload()">Reload the temple</button>'; });
+const go=$('go'); go.disabled=true; go.style.opacity=0.5;
+const later=fn=>new Promise(r=>setTimeout(()=>{ try{ fn(); r(); }catch(e){ fail(e); } },30));
+(async()=>{
+  const t0=performance.now(), ld=$('ld');
+  await later(()=>{ build(); wheels(); NEAR_I=I.length; NEAR_V=P.length/3; ld.textContent='Laying out the hills, the groves and the city…'; });
+  await later(()=>{ buildWorld(); ld.textContent='Lighting the temple…'; });
+  const ta=performance.now(); await later(()=>{ bakeAO(); }); const aoMs=performance.now()-ta;
+  await later(()=>{ compile(); upload(); shadowTarget(); makeRelief(); makeHorizon(); LIT=LIGHTS(); updateSun(); targets(); });
+  window.__temple={tris:I.length/3, verts:P.length/3, near:NEAR_I/3, float:FLOAT, places:PLACES.length, buildMs:Math.round(performance.now()-t0), aoMs:Math.round(aoMs), go:goPlace, look:(x,y,z,yw,pt)=>{ fly=true; cam=[x,y,z]; yaw=yw; pitch=pt; }, setHour:h=>{hour=h;updateSun();}, state:()=>({cam:[...cam],yaw,pitch,expo,dyn,ftAvg}),
+    // test hook: hold keys (or the joystick [x,y]) for some seconds of simulated walking (the same movement and collision code)
+    sim:(ks,sec,turn,js)=>{ for(const k of ks) keys[k]=1; if(js){ moveX=js[0]; moveY=js[1]; } for(let t=0;t<sec;t+=1/60){ if(turn) lookDX+=turn; step(1/60); } for(const k of ks) keys[k]=0; moveX=0; moveY=0; return {cam:cam.map(v=>+v.toFixed(2)),where:$('where').textContent}; },
+    start:()=>go.onclick()};
+  ld.textContent=`${(I.length/3/1000).toFixed(0)}k triangles · ${FLOAT?'HDR':'standard'} rendering`; go.disabled=false; go.style.opacity=1;
   requestAnimationFrame(frame);
-}catch(err){ const m=$('msg'); m.style.display='flex'; m.textContent='Sorry — the temple could not be drawn: '+String(err.message||err).slice(0,400); console.error(err); }
-$('go').onclick=()=>{ $('start').style.display='none'; started=true; if(!PHONE && cv.requestPointerLock) cv.requestPointerLock(); };
+})();
+go.onclick=()=>{ if(go.disabled) return; $('start').style.display='none'; started=true; document.body.classList.add('on'); last=performance.now();
+  if(PHONE){ document.body.classList.add('rot'); const de=document.documentElement;
+    if(de.requestFullscreen) de.requestFullscreen().then(()=>screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape')).catch(()=>0);
+    setTimeout(hideHint,7000); }
+  else lockMouse(); };
 })();
 </script>
 <!--__PWA_SW__-->

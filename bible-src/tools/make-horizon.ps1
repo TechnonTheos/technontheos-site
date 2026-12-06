@@ -1,7 +1,8 @@
 # Computes the real skyline seen from a point (for the 3D temple): for each of 360 compass directions, the highest
 # elevation angle of the terrain out to 25 km, and its distance. Reads the cached AWS Terrarium tiles (SRTM).
-# Usage: tools\make-horizon.ps1 -Lat 31.7780 -Lon 35.2354 -Eye 3 -TileDir <tiles> -Out <file.js> -Name HORIZON
-param([double]$Lat, [double]$Lon, [double]$Eye = 3, [string]$TileDir, [string]$Out, [string]$Name = 'HORIZON')
+# Usage: tools\make-horizon.ps1 -Lat 31.7780 -Lon 35.2354 -Eye 3 -TileDir <tiles> -Out <file.js> -Name HORIZON [-GridN 145 -GridStep 30]
+# With -GridN it also writes TERRAIN, a grid of ground heights around the point.
+param([double]$Lat, [double]$Lon, [double]$Eye = 3, [string]$TileDir, [string]$Out, [string]$Name = 'HORIZON', [int]$GridN = 0, [double]$GridStep = 30)
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
 using System; using System.Collections.Generic; using System.Drawing; using System.Drawing.Imaging; using System.IO;
 public class Terr {
@@ -45,5 +46,17 @@ for($a = 0; $a -lt 360; $a++){
 }
 $js = "/* Skyline from $Lat, $Lon (ground $([Math]::Round($h0 - $Eye)) m): for each compass degree from north, clockwise:`n   elevation angle of the highest terrain (degrees), its distance (m) and its height (m). From SRTM via AWS Terrarium tiles. */`n" +
       "const $Name = {ground:$([Math]::Round($h0 - $Eye)), ang:[$($ang -join ',')], dist:[$($dst -join ',')], elev:[$($elv -join ',')]};`n"
+# optional: a square grid of ground heights centred on the point (rows north to south, columns west to east),
+# in decimetres above the centre's ground, for the 3D terrain around the site
+if($GridN -gt 0){
+  $g0 = $h0 - $Eye; $half = ($GridN - 1) / 2; $vals = New-Object System.Collections.Generic.List[string]
+  for($r = 0; $r -lt $GridN; $r++){ for($c = 0; $c -lt $GridN; $c++){
+    $dn = ($half - $r) * $GridStep; $de = ($c - $half) * $GridStep
+    $h = $t.H($Lat + $dn / 111320, $Lon + $de / (111320 * [Math]::Cos($Lat * [Math]::PI / 180)))
+    if([double]::IsNaN($h)){ $h = $g0 }
+    $vals.Add([string][Math]::Round(($h - $g0) * 10)) } }
+  $js += "/* Ground heights: $GridN x $GridN points every $GridStep m, rows north to south, decimetres above $([Math]::Round($g0)) m. */`n" +
+         "const TERRAIN = {n:$GridN, step:$GridStep, h:[$($vals -join ',')]};`n"
+}
 [IO.File]::WriteAllText($Out, $js, (New-Object Text.UTF8Encoding $false))
 "ground $([Math]::Round($h0 - $Eye)) m; east (90 deg): $($ang[90]) deg at $($dst[90]) m; max $([Math]::Round(($ang | Measure-Object -Maximum).Maximum,2)) deg"
