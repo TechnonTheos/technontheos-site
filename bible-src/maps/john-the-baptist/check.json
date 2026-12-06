@@ -1,0 +1,5 @@
+{
+ "place": {"temple":["ναος","ιερος"],"einkarem":["ορεινος"],"wilderness":["ερημος"],"bethabara":["ιορδανης","βηθανια"],"aenon":["αινων"],"machaerus":["φυλακη","δεσμωτηριον"]},
+ "key_ot": {"announce":[452],"call":[4397,4057]},
+ "key_nt": {"preaching":["ιωαννης"],"questioned":["ιωαννης"],"question":["ιωαννης"],"death":["ιωαννης","ηλιας"]}
+}

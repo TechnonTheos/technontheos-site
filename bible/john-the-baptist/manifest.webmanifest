@@ -1,0 +1,24 @@
+{
+    "name":  "John the Baptist — The Voice in the Wilderness",
+    "short_name":  "John the Baptist",
+    "description":  "Follow John the Baptist through the four Gospels: Gabriel and Zechariah in the temple, his birth in the hill country of Judea, the wilderness, the Jordan at Bethany beyond the Jordan, the baptism of Jesus, “Behold, the Lamb of God”, Aenon near Salim, and prison and death at Machaerus, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}
