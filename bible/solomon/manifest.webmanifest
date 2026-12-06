@@ -1,0 +1,24 @@
+{
+    "name":  "Solomon — The Temple and the Kingdom",
+    "short_name":  "Solomon",
+    "description":  "Follow Solomon through 1 Kings 1–11 and 2 Chronicles 1–9: Gihon, Gibeon, the temple on Mount Moriah, Hiram of Tyre, the fortress cities, Hamath and Tadmor, the fleet at Ezion-geber and the queen of Sheba, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}

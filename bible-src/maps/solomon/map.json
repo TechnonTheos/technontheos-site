@@ -1,0 +1,42 @@
+{
+  "id": "solomon",
+  "title": "Solomon",
+  "pageTitle": "Solomon — The Temple and the Kingdom",
+  "subtitle": "Follow King Solomon from his anointing at Gihon to the temple, the kingdom and its division",
+  "shortName": "Solomon",
+  "offlineFile": "Solomon-Map.html",
+  "description": "Follow Solomon through 1 Kings 1–11 and 2 Chronicles 1–9: Gihon, Gibeon, the temple on Mount Moriah, Hiram of Tyre, the fortress cities, Hamath and Tadmor, the fleet at Ezion-geber and the queen of Sheba, on a terrain map. Works offline.",
+  "storageKey": "sl",
+  "center": [32.4, 35.8],
+  "bounds": {"s": 29.0, "n": 35.8, "w": 33.6, "e": 38.8},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "The land", "title": "Show the land from Dan to Beersheba", "box": {"s": 31.1, "n": 33.4, "w": 34.4, "e": 36.1}},
+    {"id": "kingdom", "label": "Solomon's realm", "title": "Show the realm, from the Gulf of Aqaba to Hamath and Tadmor", "box": {"s": 29.3, "n": 35.5, "w": 34.0, "e": 38.6}},
+    {"id": "jerusalem", "label": "Jerusalem", "title": "Zoom to the temple mount, the City of David and the Gihon spring", "box": {"s": 31.765, "n": 31.792, "w": 35.222, "e": 35.252}},
+    {"id": "south", "label": "Ezion-geber", "title": "Zoom to the Arabah and the port at Ezion-geber", "box": {"s": 29.3, "n": 31.2, "w": 34.6, "e": 35.6}}
+  ],
+  "relief": [
+    {"box": {"s": 31.1, "n": 33.4, "w": 34.4, "e": 36.1}, "step": 0.005}
+  ],
+  "city": {"id": "jerusalem", "lat": 31.776, "lon": 35.238, "dlat": 0.02, "dlon": 0.02},
+  "books": [
+    {"abbr": "1 Kgs", "name": "1 Kings", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"abbr": "2 Chr", "name": "2 Chronicles", "match": "2 chronicles|2chronicles|2 chron|2chron|2 chr|2chr|2 ch|2ch"}
+  ],
+  "sources": [
+    {"id": "kg", "name": "Kings", "book": "1 Kings", "abbr": "1 Kgs", "chapters": [1, 11], "color": "#1f5fa8", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"id": "ch", "name": "Chronicles", "book": "2 Chronicles", "abbr": "2 Chr", "chapters": [1, 9], "color": "#c0392b", "match": "2 chronicles|2chronicles|2 chron|2chron|2 chr|2chr|2 ch|2ch"}
+  ],
+  "defaultMode": "kg",
+  "allName": "All together",
+  "sourceKind": "account",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "3:9",
+  "verseExampleAll": "1 Kgs 8:27",
+  "searchHint": "Search a place, event or verse — e.g. Gibeon, temple, Sheba, 1 Kgs 10",
+  "lakeBoatText": "By ship",
+  "hebrewFirst": true
+}
