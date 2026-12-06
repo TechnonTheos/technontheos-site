@@ -1,0 +1,24 @@
+{
+    "name":  "David — Shepherd, Fugitive, King",
+    "short_name":  "David",
+    "description":  "Follow David through 1 Samuel 16 – 1 Kings 2 and 1 Chronicles: Bethlehem, Goliath, the years as a fugitive, Ziklag, Hebron, Jerusalem, Absalom\u0027s revolt and the last days, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}

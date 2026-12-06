@@ -1,0 +1,9 @@
+{
+ "place": {"bethlehem":[1035,1022],"gibeah":[1390,1389],"ramah":[7414,5121],"elah":[425],"nob":[5011],"gath":[1661],"adullam":[5725],
+  "mizpehmoab":[4708,4124],"hereth":[2802],"keilah":[7084],"horesh":[2793,2128],"ziph":[2128],"maon":[4584],"engedi":[5872],"carmel":[3760,3761],
+  "ziklag":[6860],"aphek":[663],"besor":[1308],"hebron":[2275],"jerusalem":[3389,6726,2982],"cityofdavid":[3389,6726],"gihon":[1521],
+  "araunah":[728,771],"rephaim":[7497],"kiriathjearim":[7157,1184,1173],"zobah":[6678],"valleyofsalt":[4417],"helam":[2431,3383],"rabbah":[7237],
+  "olives":[2132],"bahurim":[980],"jordanford":[3383],"mahanaim":[4266],"gilgal":[1537]},
+ "key_ot": {"arktojerusalem":[1732],"covenant":[1732],"araunah":[4179,771],"salt":[],"flight":[]},
+ "key_nt": {"anointed":["δαυιδ","βηθλεεμ"],"goliath":["δαυιδ"],"nob":["δαυιδ","αβιαθαρ"],"covenant":["δαυιδ"],"bathsheba":["ουριας"],"death":["δαυιδ"]}
+}

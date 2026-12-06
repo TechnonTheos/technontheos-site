@@ -1,0 +1,45 @@
+{
+  "id": "david",
+  "title": "David",
+  "pageTitle": "David — Shepherd, Fugitive, King",
+  "subtitle": "Follow David from Bethlehem to the throne in Jerusalem",
+  "shortName": "David",
+  "offlineFile": "David-Map.html",
+  "description": "Follow David through 1 Samuel 16 – 1 Kings 2 and 1 Chronicles: Bethlehem, Goliath, the years as a fugitive, Ziklag, Hebron, Jerusalem, Absalom's revolt and the last days, on a terrain map. Works offline.",
+  "storageKey": "dv",
+  "center": [31.9, 35.3],
+  "bounds": {"s": 29.6, "n": 34.6, "w": 33.8, "e": 37.0},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "David's kingdom", "title": "Show the land, from the Negev to Gilead", "box": {"s": 31.0, "n": 32.75, "w": 34.4, "e": 36.1}},
+    {"id": "empire", "label": "Zobah to Edom", "title": "Show David's wars, from Zobah and Damascus to Edom", "box": {"s": 30.4, "n": 34.2, "w": 34.2, "e": 36.8}},
+    {"id": "judah", "label": "Judah & Philistia", "title": "Zoom to the years as a fugitive: Gath, Adullam, Keilah, Ziph, En-gedi, Ziklag", "box": {"s": 31.25, "n": 31.85, "w": 34.5, "e": 35.45}},
+    {"id": "jerusalem", "label": "Jerusalem", "title": "Zoom to the City of David, the Gihon spring and Araunah's threshing floor", "box": {"s": 31.765, "n": 31.792, "w": 35.222, "e": 35.252}},
+    {"id": "flight", "label": "Flight from Absalom", "title": "Zoom to the Mount of Olives, the Jordan fords and Mahanaim", "box": {"s": 31.72, "n": 32.25, "w": 35.15, "e": 35.75}}
+  ],
+  "relief": [
+    {"box": {"s": 31.0, "n": 32.75, "w": 34.4, "e": 36.1}, "step": 0.005}
+  ],
+  "city": {"id": "jerusalem", "lat": 31.776, "lon": 35.237, "dlat": 0.02, "dlon": 0.02},
+  "books": [
+    {"abbr": "1 Sam", "name": "1 Samuel", "match": "1 samuel|1samuel|1 sam|1sam|1 sa|1sa|1 sm|1sm"},
+    {"abbr": "2 Sam", "name": "2 Samuel", "match": "2 samuel|2samuel|2 sam|2sam|2 sa|2sa|2 sm|2sm"},
+    {"abbr": "1 Kgs", "name": "1 Kings", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"abbr": "1 Chr", "name": "1 Chronicles", "match": "1 chronicles|1chronicles|1 chron|1chron|1 chr|1chr|1 ch|1ch"}
+  ],
+  "sources": [
+    {"id": "sk", "name": "Samuel & Kings", "book": "2 Samuel", "abbr": "2 Sam", "chapters": 24, "color": "#1f5fa8", "match": "2 samuel|2samuel|2 sam|2sam|2 sa|2sa|2 sm|2sm"},
+    {"id": "ch", "name": "Chronicles", "book": "1 Chronicles", "abbr": "1 Chr", "chapters": 29, "color": "#c0392b", "match": "1 chronicles|1chronicles|1 chron|1chron|1 chr|1chr|1 ch|1ch"}
+  ],
+  "defaultMode": "sk",
+  "allName": "All together",
+  "sourceKind": "account",
+  "otherName": "Other references",
+  "otherLegend": "Other (Psalms and the rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "15:30",
+  "verseExampleAll": "1 Sam 17:49",
+  "searchHint": "Search a place, event or verse — e.g. Goliath, Adullam, Mahanaim, 2 Sam 11",
+  "lakeBoatText": "Across the water",
+  "hebrewFirst": true
+}

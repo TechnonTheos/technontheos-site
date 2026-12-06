@@ -100,7 +100,7 @@ for src, items in tracks.items():
             res = 'OK — place named (H%s)' % [w for w in want if w in found][0]
         elif hid in AT:
             a = AT[hid]; abk = bk
-            if ' ' in a: n, a = a.rsplit(' ', 1); abk = OT.get(n, n)   # a book name or OSIS abbreviation (Num)
+            if ' ' in a: n, a = a.rsplit(' ', 1); abk = BOOKABBR.get(n) or OT.get(n, n)   # map.json abbreviation (1 Sam), book name or OSIS (Num)
             av = heb_range(abk, *parse(a)); ah = [w for w in want if any(w in heb.get(v, ()) for v in av)]
             if ah: res = 'OK — place named in context, %s %s (H%s)' % (OSIS2NAME[abk], a, ah[0]) + ('; not named for this event itself' if 'not named' in NOTES.get(hid, '') else '')
             else: res = '**place not found at %s %s**' % (OSIS2NAME[abk], a); problems += 1
