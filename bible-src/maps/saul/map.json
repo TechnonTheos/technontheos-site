@@ -1,0 +1,37 @@
+{
+  "id": "saul",
+  "title": "Saul",
+  "pageTitle": "Saul — Israel's First King",
+  "subtitle": "Follow King Saul and his son Jonathan from Gibeah to Mount Gilboa",
+  "shortName": "Saul",
+  "offlineFile": "Saul-Map.html",
+  "description": "Follow Saul and Jonathan through 1 Samuel 9–31: the donkeys and the anointing, Jabesh-gilead, Michmash, Amalek, Goliath, the pursuit of David, and the last night at En-dor and Mount Gilboa. Works offline.",
+  "storageKey": "sa",
+  "center": [31.9, 35.2],
+  "bounds": {"s": 30.5, "n": 33.2, "w": 34.0, "e": 36.3},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "Saul's kingdom", "title": "Show the whole kingdom, from the Negev to the Jezreel Valley", "box": {"s": 31.0, "n": 32.75, "w": 34.55, "e": 35.9}},
+    {"id": "benjamin", "label": "Gibeah & Michmash", "title": "Zoom to Benjamin: Gibeah, Ramah, Geba and Michmash", "box": {"s": 31.76, "n": 31.95, "w": 35.13, "e": 35.42}},
+    {"id": "judah", "label": "Wilderness of Judah", "title": "Zoom to Ziph, Maon, Carmel and En-gedi", "box": {"s": 31.33, "n": 31.62, "w": 34.95, "e": 35.45}},
+    {"id": "gilboa", "label": "Gilboa & Jabesh", "title": "Zoom to Mount Gilboa, En-dor, Beth-shan and Jabesh-gilead", "box": {"s": 32.3, "n": 32.72, "w": 35.2, "e": 35.75}}
+  ],
+  "relief": [
+    {"box": {"s": 31.0, "n": 32.75, "w": 34.55, "e": 35.9}, "step": 0.005}
+  ],
+  "sources": [
+    {"id": "saul", "name": "Saul", "book": "1 Samuel", "abbr": "1 Sam", "chapters": [9, 31], "color": "#1f5fa8", "match": "1 samuel|1samuel|1 sam|1sam|1 sa|1sa|1 sm|1sm"},
+    {"id": "jonathan", "name": "Jonathan", "book": "1 Samuel", "abbr": "1 Sam", "chapters": [13, 31], "color": "#c98a00", "match": "1 samuel|1samuel|1 sam|1sam|1 sa|1sa|1 sm|1sm"}
+  ],
+  "defaultMode": "saul",
+  "allName": "All together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "17:49",
+  "verseExampleAll": "1 Sam 31:4",
+  "searchHint": "Search a place, event or verse — e.g. Michmash, Goliath, En-gedi, 1 Sam 28",
+  "lakeBoatText": "Across the water",
+  "hebrewFirst": true
+}
