@@ -31,14 +31,68 @@ h4{font:600 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.0
 .card.featured p{font-size:16px}
 footer{max-width:1040px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#7a6548}
 @media (max-width:520px){ header h1{font-size:24px} .grid{grid-template-columns:1fr} }
-</style>
+/* desktop: a faint relief map with Jerusalem at the centre, and the maps laid out as one winding road */
+@media (min-width:900px){
+body::before{content:'';position:fixed;inset:0;background:url(landing-map.jpg) center/auto 100% no-repeat;opacity:.05;pointer-events:none;z-index:-1}
+.card{border-width:3px}
+.card.featured{border-width:4px}
+main.trail{position:relative}
+main.trail .grid{display:block}
+main.trail .card{position:relative;z-index:1;width:44%}
+main.trail .card.l{margin-right:auto}
+main.trail .card.r{margin-left:auto}
+main.trail .grid .card+.card{margin-top:-40px}
+main.trail h4{position:relative;z-index:1;width:44%;margin:18px 0 8px}
+main.trail .grid+h4{margin-top:-24px}
+main.trail h4.l{text-align:right}
+main.trail h4.r{margin-left:auto}
+main.trail h2{text-align:center;border:0;margin:34px 0 10px;position:relative;z-index:1}
+main.trail h2 span{background:#f8f2e4;border:3px solid #a8895a;border-radius:999px;padding:4px 20px}
+main.trail .card.featured{width:62%;margin:20px auto 0}
+#trail{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+}</style>
 </head>
 <body>
 <header><h1>Footsteps Through Scripture</h1><p>Follow the people of the Bible on a terrain map, passage by passage. Works offline.</p></header>
 <main>
 <a class="card live featured" href="jesus/"><h3>Jesus</h3><p>Every place in Matthew, Mark, Luke and John, in each gospel&#39;s order or all four together, with the Old Testament prophecies before them and, after them, Acts through Revelation.</p><span class="go">Open map &rarr;</span></a>
-<section><h2>Old Testament</h2><h4>Beginnings and the Patriarchs</h4><div class="grid"><a class="card live " href="patriarchs/"><h3>The Patriarchs</h3><div class="people">Noah (prologue), Abraham, Isaac, Jacob, Joseph</div><p>Ararat; Ur to Haran to Canaan and Egypt; Jacob&#39;s flight to Haran and return; Joseph sold into Egypt.</p><span class="go">Open map &rarr;</span></a></div><h4>Exodus and Conquest</h4><div class="grid"><a class="card live " href="moses/"><h3>Moses</h3><div class="people">with Aaron and Miriam</div><p>Egypt, Midian, the Red Sea, Sinai, the wilderness camps of Numbers 33, Mount Nebo. The main route theories as options.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="joshua/"><h3>Joshua</h3><div class="people">with Caleb</div><p>Crossing the Jordan, Jericho, Ai, Gibeon, the southern and northern campaigns, Shiloh.</p><span class="go">Open map &rarr;</span></a></div><h4>The Judges</h4><div class="grid"><a class="card live " href="judges/"><h3>The Judges</h3><div class="people">Deborah and Barak, Gideon, Samson, Ruth and Naomi, Samuel</div><p>Mount Tabor, the spring of Harod, Timnah and Gaza, Bethlehem and Moab, Samuel&#39;s yearly circuit.</p><span class="go">Open map &rarr;</span></a></div><h4>The Kingdom</h4><div class="grid"><a class="card live " href="saul/"><h3>Saul</h3><p>Gibeah, Jabesh-gilead, Gilgal, Michmash, Endor, Mount Gilboa.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="david/"><h3>David</h3><p>Bethlehem, the valley of Elah, the years fleeing Saul, Hebron, Jerusalem, Absalom&#39;s revolt.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="solomon/"><h3>Solomon</h3><p>Mostly Jerusalem: the temple and palace, Gibeon, the trade cities.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="elijah-elisha/"><h3>Elijah and Elisha</h3><p>The brook Cherith, Zarephath, Mount Carmel, Horeb, the Jordan, Shunem, Samaria, Damascus.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="jonah/"><h3>Jonah</h3><p>Joppa, toward Tarshish, Nineveh.</p><span class="go">Open map &rarr;</span></a></div><h4>Exile and Return</h4><div class="grid"><a class="card live " href="jeremiah/"><h3>Jeremiah</h3><p>Anathoth, Jerusalem, Mizpah, Tahpanhes in Egypt.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="exile/"><h3>Exile and Return</h3><div class="people">Daniel, Ezekiel, Esther and Mordecai, Ezra, Nehemiah</div><p>Jerusalem to Babylon, the Chebar canal, Susa and the Ulai, the return to rebuild Jerusalem.</p><span class="go">Open map &rarr;</span></a></div></section><section><h2>New Testament</h2><h4>Around Jesus</h4><div class="grid"><a class="card live " href="mary-joseph/"><h3>Mary and Joseph</h3><p>Nazareth, Bethlehem, Egypt, Nazareth, Jerusalem.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="john-the-baptist/"><h3>John the Baptist</h3><p>The Judean hill country, the wilderness, Bethany beyond the Jordan, Aenon, Machaerus.</p><span class="go">Open map &rarr;</span></a></div><h4>The Church</h4><div class="grid"><a class="card live " href="peter/"><h3>Peter</h3><p>Galilee, Jerusalem, Samaria, Lydda, Joppa, Caesarea, Antioch.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="paul/"><h3>Paul</h3><div class="people">with Silas and Timothy</div><p>Tarsus, Damascus, Arabia, three journeys, arrest, shipwreck, Rome.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="barnabas/"><h3>Barnabas</h3><p>Cyprus, Antioch, the first journey, back to Cyprus.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="philip/"><h3>Philip the evangelist</h3><p>Samaria, the Gaza road, Azotus, Caesarea.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="priscilla-aquila/"><h3>Priscilla and Aquila</h3><p>Rome, Corinth, Ephesus, Rome.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="john/"><h3>John the apostle</h3><p>Patmos and the seven churches of Revelation.</p><span class="go">Open map &rarr;</span></a></div></section>
+<section><h2><span>Old Testament</span></h2><h4>Beginnings and the Patriarchs</h4><div class="grid"><a class="card live " href="patriarchs/"><h3>The Patriarchs</h3><div class="people">Noah (prologue), Abraham, Isaac, Jacob, Joseph</div><p>Ararat; Ur to Haran to Canaan and Egypt; Jacob&#39;s flight to Haran and return; Joseph sold into Egypt.</p><span class="go">Open map &rarr;</span></a></div><h4>Exodus and Conquest</h4><div class="grid"><a class="card live " href="moses/"><h3>Moses</h3><div class="people">with Aaron and Miriam</div><p>Egypt, Midian, the Red Sea, Sinai, the wilderness camps of Numbers 33, Mount Nebo. The main route theories as options.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="joshua/"><h3>Joshua</h3><div class="people">with Caleb</div><p>Crossing the Jordan, Jericho, Ai, Gibeon, the southern and northern campaigns, Shiloh.</p><span class="go">Open map &rarr;</span></a></div><h4>The Judges</h4><div class="grid"><a class="card live " href="judges/"><h3>The Judges</h3><div class="people">Deborah and Barak, Gideon, Samson, Ruth and Naomi, Samuel</div><p>Mount Tabor, the spring of Harod, Timnah and Gaza, Bethlehem and Moab, Samuel&#39;s yearly circuit.</p><span class="go">Open map &rarr;</span></a></div><h4>The Kingdom</h4><div class="grid"><a class="card live " href="saul/"><h3>Saul</h3><p>Gibeah, Jabesh-gilead, Gilgal, Michmash, Endor, Mount Gilboa.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="david/"><h3>David</h3><p>Bethlehem, the valley of Elah, the years fleeing Saul, Hebron, Jerusalem, Absalom&#39;s revolt.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="solomon/"><h3>Solomon</h3><p>Mostly Jerusalem: the temple and palace, Gibeon, the trade cities.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="elijah-elisha/"><h3>Elijah and Elisha</h3><p>The brook Cherith, Zarephath, Mount Carmel, Horeb, the Jordan, Shunem, Samaria, Damascus.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="jonah/"><h3>Jonah</h3><p>Joppa, toward Tarshish, Nineveh.</p><span class="go">Open map &rarr;</span></a></div><h4>Exile and Return</h4><div class="grid"><a class="card live " href="jeremiah/"><h3>Jeremiah</h3><p>Anathoth, Jerusalem, Mizpah, Tahpanhes in Egypt.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="exile/"><h3>Exile and Return</h3><div class="people">Daniel, Ezekiel, Esther and Mordecai, Ezra, Nehemiah</div><p>Jerusalem to Babylon, the Chebar canal, Susa and the Ulai, the return to rebuild Jerusalem.</p><span class="go">Open map &rarr;</span></a></div></section><section><h2><span>New Testament</span></h2><h4>Around Jesus</h4><div class="grid"><a class="card live " href="mary-joseph/"><h3>Mary and Joseph</h3><p>Nazareth, Bethlehem, Egypt, Nazareth, Jerusalem.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="john-the-baptist/"><h3>John the Baptist</h3><p>The Judean hill country, the wilderness, Bethany beyond the Jordan, Aenon, Machaerus.</p><span class="go">Open map &rarr;</span></a></div><h4>The Church</h4><div class="grid"><a class="card live " href="peter/"><h3>Peter</h3><p>Galilee, Jerusalem, Samaria, Lydda, Joppa, Caesarea, Antioch.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="paul/"><h3>Paul</h3><div class="people">with Silas and Timothy</div><p>Tarsus, Damascus, Arabia, three journeys, arrest, shipwreck, Rome.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="barnabas/"><h3>Barnabas</h3><p>Cyprus, Antioch, the first journey, back to Cyprus.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="philip/"><h3>Philip the evangelist</h3><p>Samaria, the Gaza road, Azotus, Caesarea.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="priscilla-aquila/"><h3>Priscilla and Aquila</h3><p>Rome, Corinth, Ephesus, Rome.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="john/"><h3>John the apostle</h3><p>Patmos and the seven churches of Revelation.</p><span class="go">Open map &rarr;</span></a></div></section>
 </main>
+<script>
+(function(){
+  var mq=matchMedia('(min-width:900px)'), m=document.querySelector('main'), NS='http://www.w3.org/2000/svg', svg=null;
+  var cards=[].slice.call(m.querySelectorAll('.card')), n=0;
+  cards.forEach(function(c){
+    if(c.classList.contains('featured')) return;
+    var s=(n++%2)?'r':'l'; c.classList.add(s);
+    if(!c.previousElementSibling){ var h=c.parentNode.previousElementSibling; if(h && h.tagName=='H4') h.classList.add(s); }
+  });
+  function box(c){ var r=c.getBoundingClientRect(), mr=m.getBoundingClientRect(); return {l:r.left-mr.left, t:r.top-mr.top, w:r.width, h:r.height}; }
+  // where the road leaves (o) or reaches (i) a card, and which way it points there
+  function end(c, b, out){
+    if(c.classList.contains('featured')) return {x:b.l+b.w/2, y:out?b.t+b.h:b.t, dx:0, dy:out?1:-1};
+    var y=b.t+b.h*(out?.64:.36);
+    return c.classList.contains('l') ? {x:b.l+b.w, y:y, dx:1, dy:0} : {x:b.l, y:y, dx:-1, dy:0};
+  }
+  function draw(){
+    if(!mq.matches){ m.classList.remove('trail'); if(svg) svg.style.display='none'; return; }
+    m.classList.add('trail');
+    if(!svg){ svg=document.createElementNS(NS,'svg'); svg.id='trail'; svg.setAttribute('aria-hidden','true'); m.insertBefore(svg, m.firstChild); }
+    svg.style.display='';
+    var W=m.clientWidth, H=m.scrollHeight; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var d='', dots='';
+    for(var i=0;i+1<cards.length;i++){
+      var a=end(cards[i], box(cards[i]), true), b=end(cards[i+1], box(cards[i+1]), false);
+      var k=Math.max(50, Math.abs(b.x-a.x)*.55, Math.abs(b.y-a.y)*.35);
+      d+='M'+a.x+' '+a.y+'C'+(a.x+a.dx*k)+' '+(a.y+a.dy*k)+' '+(b.x+b.dx*k)+' '+(b.y+b.dy*k)+' '+b.x+' '+b.y;
+      dots+='<circle cx="'+a.x+'" cy="'+a.y+'" r="5"/><circle cx="'+b.x+'" cy="'+b.y+'" r="5"/>';
+    }
+    svg.innerHTML='<path d="'+d+'" fill="none" stroke="#8a6a3f" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" opacity=".75"/><g fill="#9b3a1f">'+dots+'</g>';
+  }
+  draw(); addEventListener('resize', draw); addEventListener('load', draw);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
 <footer>Each map opens with a mobile or desktop layout and keeps working offline once opened. Places, roads and dates are best estimates; each map explains its sources.</footer>
 <script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
 </body>

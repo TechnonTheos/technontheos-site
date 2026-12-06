@@ -99,7 +99,7 @@ function Card($mp, $cls){
 }
 $body = ''
 foreach($tst in @('Old Testament','New Testament')){
-  $body += "<section><h2>$tst</h2>"
+  $body += "<section><h2><span>$tst</span></h2>"
   foreach($g in ($cat.groups | Where-Object { $_.testament -eq $tst })){
     $body += "<h4>$(HE $g.name)</h4><div class=""grid"">" + (($g.maps | ForEach-Object { Card $_ '' }) -join '') + "</div>"
   }
@@ -141,7 +141,26 @@ h4{font:600 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.0
 .card.featured p{font-size:16px}
 footer{max-width:1040px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#7a6548}
 @media (max-width:520px){ header h1{font-size:24px} .grid{grid-template-columns:1fr} }
-</style>
+/* desktop: a faint relief map with Jerusalem at the centre, and the maps laid out as one winding road */
+@media (min-width:900px){
+body::before{content:'';position:fixed;inset:0;background:url(landing-map.jpg) center/auto 100% no-repeat;opacity:.05;pointer-events:none;z-index:-1}
+.card{border-width:3px}
+.card.featured{border-width:4px}
+main.trail{position:relative}
+main.trail .grid{display:block}
+main.trail .card{position:relative;z-index:1;width:44%}
+main.trail .card.l{margin-right:auto}
+main.trail .card.r{margin-left:auto}
+main.trail .grid .card+.card{margin-top:-40px}
+main.trail h4{position:relative;z-index:1;width:44%;margin:18px 0 8px}
+main.trail .grid+h4{margin-top:-24px}
+main.trail h4.l{text-align:right}
+main.trail h4.r{margin-left:auto}
+main.trail h2{text-align:center;border:0;margin:34px 0 10px;position:relative;z-index:1}
+main.trail h2 span{background:#f8f2e4;border:3px solid #a8895a;border-radius:999px;padding:4px 20px}
+main.trail .card.featured{width:62%;margin:20px auto 0}
+#trail{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+}</style>
 </head>
 <body>
 <header><h1>$(HE $cat.title)</h1><p>$(HE $cat.subtitle)</p></header>
@@ -149,12 +168,48 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#
 $featured
 $body
 </main>
+<script>
+(function(){
+  var mq=matchMedia('(min-width:900px)'), m=document.querySelector('main'), NS='http://www.w3.org/2000/svg', svg=null;
+  var cards=[].slice.call(m.querySelectorAll('.card')), n=0;
+  cards.forEach(function(c){
+    if(c.classList.contains('featured')) return;
+    var s=(n++%2)?'r':'l'; c.classList.add(s);
+    if(!c.previousElementSibling){ var h=c.parentNode.previousElementSibling; if(h && h.tagName=='H4') h.classList.add(s); }
+  });
+  function box(c){ var r=c.getBoundingClientRect(), mr=m.getBoundingClientRect(); return {l:r.left-mr.left, t:r.top-mr.top, w:r.width, h:r.height}; }
+  // where the road leaves (o) or reaches (i) a card, and which way it points there
+  function end(c, b, out){
+    if(c.classList.contains('featured')) return {x:b.l+b.w/2, y:out?b.t+b.h:b.t, dx:0, dy:out?1:-1};
+    var y=b.t+b.h*(out?.64:.36);
+    return c.classList.contains('l') ? {x:b.l+b.w, y:y, dx:1, dy:0} : {x:b.l, y:y, dx:-1, dy:0};
+  }
+  function draw(){
+    if(!mq.matches){ m.classList.remove('trail'); if(svg) svg.style.display='none'; return; }
+    m.classList.add('trail');
+    if(!svg){ svg=document.createElementNS(NS,'svg'); svg.id='trail'; svg.setAttribute('aria-hidden','true'); m.insertBefore(svg, m.firstChild); }
+    svg.style.display='';
+    var W=m.clientWidth, H=m.scrollHeight; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var d='', dots='';
+    for(var i=0;i+1<cards.length;i++){
+      var a=end(cards[i], box(cards[i]), true), b=end(cards[i+1], box(cards[i+1]), false);
+      var k=Math.max(50, Math.abs(b.x-a.x)*.55, Math.abs(b.y-a.y)*.35);
+      d+='M'+a.x+' '+a.y+'C'+(a.x+a.dx*k)+' '+(a.y+a.dy*k)+' '+(b.x+b.dx*k)+' '+(b.y+b.dy*k)+' '+b.x+' '+b.y;
+      dots+='<circle cx="'+a.x+'" cy="'+a.y+'" r="5"/><circle cx="'+b.x+'" cy="'+b.y+'" r="5"/>';
+    }
+    svg.innerHTML='<path d="'+d+'" fill="none" stroke="#8a6a3f" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" opacity=".75"/><g fill="#9b3a1f">'+dots+'</g>';
+  }
+  draw(); addEventListener('resize', draw); addEventListener('load', draw);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
 <footer>Each map opens with a mobile or desktop layout and keeps working offline once opened. Places, roads and dates are best estimates; each map explains its sources.</footer>
 <script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
 </body>
 </html>
 "@
 Write-Text "$Site\index.html" $landing
+Copy-Item "$src\landing-map.jpg" "$Site\landing-map.jpg" -Force
 $rootManifest = [ordered]@{ name='Footsteps Through Scripture'; short_name='Bible Maps'; description=$cat.subtitle; start_url='./'; scope='./'; display='standalone'
   background_color='#f8f2e4'; theme_color='#3f3224'
   icons=@(@{src='icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
@@ -164,7 +219,7 @@ Write-Text "$Site\manifest.webmanifest" ($rootManifest | ConvertTo-Json -Depth 4
 $swjs = @"
 // Offline cache for the Bible maps. The build stamps a new version so phones fetch the new pages.
 const CACHE='footsteps-$ver';
-const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','landing-map.jpg'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{
   // carry over map pages saved by the previous version (still readable offline; refreshed on the next online visit)
