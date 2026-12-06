@@ -1,0 +1,51 @@
+{
+  "id": "paul",
+  "title": "Paul",
+  "pageTitle": "Paul — Apostle to the Nations, with Silas and Timothy",
+  "subtitle": "Follow Paul from the road to Damascus through his three journeys to Rome, with Silas and Timothy",
+  "shortName": "Paul",
+  "offlineFile": "Paul-Map.html",
+  "description": "Follow Paul through Acts and his letters, with Silas and Timothy: Stephen's death and the road to Damascus, Arabia, Tarsus and Antioch, the three journeys through Cyprus, Galatia, Macedonia, Greece and Asia, arrest in Jerusalem, two years at Caesarea, the storm and shipwreck on Malta, and Rome, on a terrain map. Works offline.",
+  "storageKey": "pa",
+  "center": [37.5, 25.0],
+  "bounds": {"s": 30.6, "n": 43.2, "w": 0.5, "e": 38.6},
+  "home": "world",
+  "kMin": 14,
+  "views": [
+    {"id": "world", "label": "Jerusalem to Rome", "title": "Show Paul's whole world, from Jerusalem to Rome", "box": {"s": 31.0, "n": 42.6, "w": 1.0, "e": 37.4}},
+    {"id": "east", "label": "Syria & Asia Minor", "title": "Show Jerusalem, Antioch, Tarsus, Cyprus and Galatia", "box": {"s": 31.4, "n": 39.6, "w": 29.5, "e": 37.4}},
+    {"id": "aegean", "label": "Macedonia, Greece & Asia", "title": "Show Philippi, Thessalonica, Athens, Corinth, Troas and Ephesus", "box": {"s": 36.3, "n": 41.4, "w": 21.6, "e": 28.6}},
+    {"id": "voyage", "label": "Voyage to Rome", "title": "Show the voyage from Caesarea by Crete and Malta to Rome", "box": {"s": 32.0, "n": 42.3, "w": 3.0, "e": 35.5}},
+    {"id": "judea", "label": "Judea & Damascus", "title": "Zoom to Jerusalem, Caesarea and Damascus", "box": {"s": 31.5, "n": 33.8, "w": 34.5, "e": 36.6}}
+  ],
+  "relief": [
+    {"box": {"s": 36.3, "n": 41.4, "w": 21.6, "e": 28.6}, "step": 0.02}
+  ],
+  "city": {"id": "jerusalem", "lat": 31.776, "lon": 35.233, "dlat": 0.012, "dlon": 0.014},
+  "books": [
+    {"abbr": "Acts", "name": "Acts", "match": "acts|ac"},
+    {"abbr": "Gal", "name": "Galatians", "match": "galatians|gal|ga"},
+    {"abbr": "2 Cor", "name": "2 Corinthians", "match": "2 corinthians|2corinthians|2 cor|2cor|2 co|2co"},
+    {"abbr": "1 Thess", "name": "1 Thessalonians", "match": "1 thessalonians|1thessalonians|1 thess|1thess|1 th|1th"},
+    {"abbr": "Phil", "name": "Philippians", "match": "philippians|phil|php"},
+    {"abbr": "1 Tim", "name": "1 Timothy", "match": "1 timothy|1timothy|1 tim|1tim|1 ti|1ti"},
+    {"abbr": "2 Tim", "name": "2 Timothy", "match": "2 timothy|2timothy|2 tim|2tim|2 ti|2ti"},
+    {"abbr": "Titus", "name": "Titus", "match": "titus|tit"},
+    {"abbr": "1 Pet", "name": "1 Peter", "match": "1 peter|1peter|1 pet|1pet|1 pe|1pe"}
+  ],
+  "sources": [
+    {"id": "paul", "name": "Paul", "book": "Acts", "abbr": "Acts", "chapters": [7, 28], "color": "#c0392b", "match": "acts|ac"},
+    {"id": "silas", "name": "Silas", "book": "Acts", "abbr": "Acts", "chapters": [15, 18], "color": "#1f5fa8", "match": "acts|ac"},
+    {"id": "timothy", "name": "Timothy", "book": "Acts", "abbr": "Acts", "chapters": [16, 20], "color": "#2e7d32", "match": "acts|ac"}
+  ],
+  "defaultMode": "paul",
+  "allName": "All together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "17:22",
+  "verseExampleAll": "Acts 27:41",
+  "searchHint": "Search a place, event or verse — e.g. Damascus, Philippi, Malta, Acts 17",
+  "lakeBoatText": "By ship"
+}

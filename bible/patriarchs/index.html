@@ -978,7 +978,7 @@ const VIEWS = {}; MAP.views.forEach(v=>VIEWS[v.id]=v.box);
 const HOME = VIEWS[MAP.home] || MAP.bounds;
 const NEUTRAL = '#5b4632';
 const BOUNDS = MAP.bounds;
-const K_MIN = 60, K_MAX = 160000;
+const K_MIN = MAP.kMin || 60, K_MAX = 160000;   // a map spanning a wide area (Paul) may allow zooming further out
 const LAT0 = MAP.center[0], LON0 = MAP.center[1];
 const COSL = Math.cos(LAT0*Math.PI/180);
 const GLAT0 = LAT0.toFixed(4), GLON0 = LON0.toFixed(4);   // map center written into the shaders
