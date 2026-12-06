@@ -5,7 +5,7 @@
 # Jerusalem, Bethlehem, Hebron, Beersheba, Elusa, Nessana, Kadesh-barnea ('Ain el-Qudeirat),
 # across the Tih plateau by Nakhl, down to Wadi esh-Sheikh and Mount Sinai. The line is approximate.
 # Usage: tools\make-landing-map.ps1 -TileDir <cached z8 terrain tiles> -OutDir <bible-src>
-param([string]$TileDir, [string]$OutDir, [double]$Scale = 2)
+param([string]$TileDir, [string]$OutDir, [double]$Scale = 3)
 Add-Type -ReferencedAssemblies System.Drawing -TypeDefinition @"
 using System; using System.Drawing; using System.Drawing.Drawing2D; using System.Drawing.Imaging; using System.IO; using System.Text;
 public class LandMap {
@@ -71,7 +71,7 @@ public class LandMap {
       using(var p0=new Pen(Color.FromArgb(70,120,90,50), 14f)){ p0.LineJoin=LineJoin.Round; p0.StartCap=LineCap.Round; p0.EndCap=LineCap.Round; gr.DrawLines(p0, wob); }
       using(var p1=new Pen(Color.FromArgb(150,104,74,38), 3.2f)){ p1.LineJoin=LineJoin.Round; p1.DashPattern=new float[]{5f,1.2f,2.5f,1.6f}; gr.DrawLines(p1, wob); }
     }    var enc=Array.Find(ImageCodecInfo.GetImageEncoders(), c=>c.MimeType=="image/jpeg");
-    var ep=new EncoderParameters(1); ep.Param[0]=new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 70L);
+    var ep=new EncoderParameters(1); ep.Param[0]=new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 60L);
     outBmp.Save(Path.Combine(outDir,"landing-map.jpg"), enc, ep);
     // the same road for the page to pan along (image pixels, thinned to every ~8 px)
     var sb=new StringBuilder("{\"w\":"+ow+",\"h\":"+oh+",\"road\":["); PointF last=new PointF(-99,-99); bool first=true; var pp=gp.PathPoints;
