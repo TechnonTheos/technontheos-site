@@ -58,12 +58,19 @@ public class LandMap {
     var pts=new PointF[st2.GetLength(0)];
     for(int i=0;i<pts.Length;i++) pts[i]=new PointF((float)(PX(st2[i,1])*scale),(float)(PY(st2[i,0])*scale));
     var gp=new GraphicsPath(); gp.AddCurve(pts, 0.5f); gp.Flatten(new Matrix(), 0.5f);
+    // drawn as an ancient track: a band of worn ground and a faint, wavering trodden line, with no paving or centre line
+    var fp=gp.PathPoints; var wob=new PointF[fp.Length]; double acc=0;
+    for(int i=0;i<fp.Length;i++){
+      if(i>0) acc+=Math.Sqrt(Math.Pow(fp[i].X-fp[i-1].X,2)+Math.Pow(fp[i].Y-fp[i-1].Y,2));
+      double w=Math.Sin(acc*0.09)*1.6+Math.Sin(acc*0.031+1.7)*2.4;
+      int j=Math.Min(fp.Length-1,i+1), k=Math.Max(0,i-1); double nx=fp[k].Y-fp[j].Y, ny=fp[j].X-fp[k].X, nl=Math.Sqrt(nx*nx+ny*ny); if(nl<1e-6){ nx=0; ny=0; nl=1; }
+      wob[i]=new PointF((float)(fp[i].X+nx/nl*w),(float)(fp[i].Y+ny/nl*w));
+    }
     using(var gr=Graphics.FromImage(outBmp)){
       gr.SmoothingMode=SmoothingMode.AntiAlias;
-      using(var p1=new Pen(Color.FromArgb(150,92,64,30), 9f)){ p1.LineJoin=LineJoin.Round; p1.StartCap=LineCap.Round; p1.EndCap=LineCap.Round; gr.DrawPath(p1, gp); }
-      using(var p2=new Pen(Color.FromArgb(230,236,222,190), 3.5f)){ p2.DashPattern=new float[]{4f,3f}; gr.DrawPath(p2, gp); }
-    }
-    var enc=Array.Find(ImageCodecInfo.GetImageEncoders(), c=>c.MimeType=="image/jpeg");
+      using(var p0=new Pen(Color.FromArgb(70,120,90,50), 14f)){ p0.LineJoin=LineJoin.Round; p0.StartCap=LineCap.Round; p0.EndCap=LineCap.Round; gr.DrawLines(p0, wob); }
+      using(var p1=new Pen(Color.FromArgb(150,104,74,38), 3.2f)){ p1.LineJoin=LineJoin.Round; p1.DashPattern=new float[]{5f,1.2f,2.5f,1.6f}; gr.DrawLines(p1, wob); }
+    }    var enc=Array.Find(ImageCodecInfo.GetImageEncoders(), c=>c.MimeType=="image/jpeg");
     var ep=new EncoderParameters(1); ep.Param[0]=new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, 70L);
     outBmp.Save(Path.Combine(outDir,"landing-map.jpg"), enc, ep);
     // the same road for the page to pan along (image pixels, thinned to every ~8 px)
