@@ -105,7 +105,7 @@ $body = ''
 foreach($tst in @('Old Testament','New Testament')){
   $body += "<section><h2><span>$tst</span></h2>"
   foreach($g in ($cat.groups | Where-Object { $_.testament -eq $tst })){
-    $body += "<h4>$(HE $g.name)</h4><div class=""grid"">" + (($g.maps | ForEach-Object { Card $_ '' }) -join '') + "</div>"
+    $body += "<h4><span>$(HE $g.name)</span></h4><div class=""grid"">" + (($g.maps | ForEach-Object { Card $_ '' }) -join '') + "</div>"
   }
   $body += "</section>"
 }
@@ -147,19 +147,19 @@ footer{max-width:1040px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#
 @media (max-width:520px){ header h1{font-size:24px} .grid{grid-template-columns:1fr} }
 /* desktop: a faint relief map with Jerusalem at the centre, and the maps laid out as one winding road */
 @media (min-width:900px){
-body::before{content:'';position:fixed;inset:0;background:url(landing-map.jpg) center/auto 100% no-repeat;opacity:.05;pointer-events:none;z-index:-1}
+body::before{content:'';position:fixed;inset:0;background:url(landing-map.jpg) center/auto 100% no-repeat;opacity:.25;pointer-events:none;z-index:-1}
 .card{border-width:3px}
 .card.featured{border-width:4px}
 main.trail{position:relative}
 main.trail .grid{display:block}
-main.trail .card{position:relative;z-index:1;width:44%}
-main.trail .card.l{margin-right:auto}
-main.trail .card.r{margin-left:auto}
-main.trail .grid .card+.card{margin-top:-40px}
-main.trail h4{position:relative;z-index:1;width:44%;margin:18px 0 8px}
-main.trail .grid+h4{margin-top:-24px}
+main.trail .card{position:relative;z-index:1;width:35%}
+main.trail .card.l{margin:0 auto 0 4%}
+main.trail .card.r{margin:0 4% 0 auto}
+main.trail .grid .card+.card{margin-top:-14px}
+main.trail h4{position:relative;z-index:1;width:35%;margin:18px 4% 8px}
+main.trail .grid+h4{margin-top:-10px}
 main.trail h4.l{text-align:right}
-main.trail h4.r{margin-left:auto}
+main.trail h4.r{margin-left:auto}main.trail h4 span{background:#f8f2e4;padding:1px 6px;border-radius:4px}
 main.trail h2{text-align:center;border:0;margin:34px 0 10px;position:relative;z-index:1}
 main.trail h2 span{background:#f8f2e4;border:3px solid #a8895a;border-radius:999px;padding:4px 20px}
 main.trail .card.featured{width:62%;margin:20px auto 0}
@@ -182,26 +182,28 @@ $body
     if(!c.previousElementSibling){ var h=c.parentNode.previousElementSibling; if(h && h.tagName=='H4') h.classList.add(s); }
   });
   function box(c){ var r=c.getBoundingClientRect(), mr=m.getBoundingClientRect(); return {l:r.left-mr.left, t:r.top-mr.top, w:r.width, h:r.height}; }
-  // where the road leaves (o) or reaches (i) a card, and which way it points there
-  function end(c, b, out){
-    if(c.classList.contains('featured')) return {x:b.l+b.w/2, y:out?b.t+b.h:b.t, dx:0, dy:out?1:-1};
-    var y=b.t+b.h*(out?.64:.36);
-    return c.classList.contains('l') ? {x:b.l+b.w, y:y, dx:1, dy:0} : {x:b.l, y:y, dx:-1, dy:0};
-  }
+  // One continuous road: it leaves the bottom of the Jesus card, sweeps across to the inner edge of the
+  // next card, runs behind it, makes a hairpin turn just outside its outer edge and comes back the other way.
   function draw(){
     if(!mq.matches){ m.classList.remove('trail'); if(svg) svg.style.display='none'; return; }
     m.classList.add('trail');
     if(!svg){ svg=document.createElementNS(NS,'svg'); svg.id='trail'; svg.setAttribute('aria-hidden','true'); m.insertBefore(svg, m.firstChild); }
     svg.style.display='';
     var W=m.clientWidth, H=m.scrollHeight; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
-    var d='', dots='';
-    for(var i=0;i+1<cards.length;i++){
-      var a=end(cards[i], box(cards[i]), true), b=end(cards[i+1], box(cards[i+1]), false);
-      var k=Math.max(50, Math.abs(b.x-a.x)*.55, Math.abs(b.y-a.y)*.35);
-      d+='M'+a.x+' '+a.y+'C'+(a.x+a.dx*k)+' '+(a.y+a.dy*k)+' '+(b.x+b.dx*k)+' '+(b.y+b.dy*k)+' '+b.x+' '+b.y;
-      dots+='<circle cx="'+a.x+'" cy="'+a.y+'" r="5"/><circle cx="'+b.x+'" cy="'+b.y+'" r="5"/>';
+    var f=box(cards[0]), px=f.l+f.w/2, py=f.t+f.h, hx=0, hy=1, d='M'+px+' '+py;
+    for(var i=1;i<cards.length;i++){
+      var b=box(cards[i]), s=cards[i].classList.contains('l')?-1:1;
+      var inner=s<0?b.l+b.w:b.l, outer=(s<0?b.l:b.l+b.w)+s*8, cy=b.t+b.h/2, r=Math.min(30,b.h*.28);
+      var k=Math.max(60, Math.abs(inner-px)*.5);
+      d+='C'+(px+hx*k)+' '+(py+hy*k)+' '+(inner-s*k)+' '+(cy-r)+' '+inner+' '+(cy-r);
+      if(i==cards.length-1){ d+='L'+(b.l+b.w/2)+' '+(cy-r); break; }
+      d+='L'+outer+' '+(cy-r)+'C'+(outer+s*r*1.35)+' '+(cy-r)+' '+(outer+s*r*1.35)+' '+(cy+r)+' '+outer+' '+(cy+r)+'L'+inner+' '+(cy+r);
+      px=inner; py=cy+r; hx=-s; hy=0;
     }
-    svg.innerHTML='<path d="'+d+'" fill="none" stroke="#8a6a3f" stroke-width="3" stroke-dasharray="9 7" stroke-linecap="round" opacity=".75"/><g fill="#9b3a1f">'+dots+'</g>';
+    svg.innerHTML='<g fill="none" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="'+d+'" stroke="#8a6a3f" stroke-width="17"/>'+
+      '<path d="'+d+'" stroke="#efe1c1" stroke-width="12"/>'+
+      '<path d="'+d+'" stroke="#9b7b4a" stroke-width="1.6" stroke-dasharray="10 9"/></g>';
   }
   draw(); addEventListener('resize', draw); addEventListener('load', draw);
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
