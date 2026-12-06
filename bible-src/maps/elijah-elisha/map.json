@@ -1,0 +1,43 @@
+{
+  "id": "elijah-elisha",
+  "title": "Elijah and Elisha",
+  "pageTitle": "Elijah and Elisha — The Prophets of Fire and Healing",
+  "subtitle": "Follow Elijah from the drought to the chariot of fire, and Elisha from the plow to his last arrow",
+  "shortName": "Elijah & Elisha",
+  "offlineFile": "Elijah-and-Elisha-Map.html",
+  "description": "Follow Elijah and Elisha through 1 Kings 17 – 2 Kings 13: the brook Cherith, Zarephath, Mount Carmel, Horeb, Abel-meholah, the Jordan and the chariot of fire, Jericho, Shunem, Naaman, Dothan, Samaria and Damascus, on a terrain map. Works offline.",
+  "storageKey": "ee",
+  "center": [32.0, 35.3],
+  "bounds": {"s": 28.0, "n": 34.2, "w": 33.0, "e": 36.9},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "The land", "title": "Show Israel and Judah, from Zarephath to Beersheba", "box": {"s": 31.1, "n": 33.6, "w": 34.5, "e": 36.4}},
+    {"id": "horeb", "label": "To Horeb", "title": "Show Elijah's flight south to Horeb, the mountain of God", "box": {"s": 28.3, "n": 33.7, "w": 33.3, "e": 36.5}},
+    {"id": "carmel", "label": "Carmel & Jezreel", "title": "Zoom to Mount Carmel, Jezreel, Shunem and Dothan", "box": {"s": 32.38, "n": 32.75, "w": 34.98, "e": 35.42}},
+    {"id": "jericho", "label": "Bethel to the Jordan", "title": "Zoom to Gilgal, Bethel, Jericho and the Jordan crossing where Elijah was taken up", "box": {"s": 31.78, "n": 32.07, "w": 35.15, "e": 35.62}},
+    {"id": "gilead", "label": "Jordan Valley", "title": "Zoom to Abel-meholah, the brook Cherith and Tishbe", "box": {"s": 32.2, "n": 32.55, "w": 35.4, "e": 35.85}}
+  ],
+  "relief": [
+    {"box": {"s": 31.1, "n": 33.6, "w": 34.5, "e": 36.4}, "step": 0.005}
+  ],
+  "city": {"id": "jericho", "lat": 31.855, "lon": 35.49, "dlat": 0.03, "dlon": 0.07},
+  "books": [
+    {"abbr": "1 Kgs", "name": "1 Kings", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"abbr": "2 Kgs", "name": "2 Kings", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"}
+  ],
+  "sources": [
+    {"id": "elijah", "name": "Elijah", "book": "1 Kings", "abbr": "1 Kgs", "chapters": [17, 21], "color": "#c0392b", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"id": "elisha", "name": "Elisha", "book": "2 Kings", "abbr": "2 Kgs", "chapters": [2, 13], "color": "#1f5fa8", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"}
+  ],
+  "defaultMode": "elijah",
+  "allName": "Both together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "18:38",
+  "verseExampleAll": "2 Kgs 2:11",
+  "searchHint": "Search a place, event or verse — e.g. Carmel, Zarephath, Naaman, 2 Kgs 6",
+  "lakeBoatText": "By boat",
+  "hebrewFirst": true
+}
