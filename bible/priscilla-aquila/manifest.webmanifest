@@ -1,0 +1,24 @@
+{
+    "name":  "Priscilla and Aquila — Tentmakers of Rome, Corinth and Ephesus, with Apollos",
+    "short_name":  "Priscilla \u0026 Aquila",
+    "description":  "Follow Priscilla (Prisca) and Aquila through Acts 18, 1 Corinthians 16, Romans 16 and 2 Timothy 4, with Apollos of Alexandria: expelled from Rome under Claudius, tentmaking with Paul in Corinth, sailing with him to Ephesus, teaching Apollos the way of God more accurately, a church in their house, back in Rome and again in Ephesus, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}

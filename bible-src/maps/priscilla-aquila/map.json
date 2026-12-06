@@ -1,0 +1,45 @@
+{
+  "id": "priscilla-aquila",
+  "title": "Priscilla and Aquila",
+  "pageTitle": "Priscilla and Aquila — Tentmakers of Rome, Corinth and Ephesus, with Apollos",
+  "subtitle": "Follow the tentmaking couple from Rome to Corinth, Ephesus and back to Rome, with Apollos, whom they taught",
+  "shortName": "Priscilla & Aquila",
+  "offlineFile": "Priscilla-and-Aquila-Map.html",
+  "description": "Follow Priscilla (Prisca) and Aquila through Acts 18, 1 Corinthians 16, Romans 16 and 2 Timothy 4, with Apollos of Alexandria: expelled from Rome under Claudius, tentmaking with Paul in Corinth, sailing with him to Ephesus, teaching Apollos the way of God more accurately, a church in their house, back in Rome and again in Ephesus, on a terrain map. Works offline.",
+  "storageKey": "pq",
+  "center": [37.0, 22.0],
+  "bounds": {"s": 29.8, "n": 43.2, "w": 2.0, "e": 31.5},
+  "home": "world",
+  "kMin": 18,
+  "views": [
+    {"id": "world", "label": "Rome to Ephesus", "title": "Show Rome, Corinth, Ephesus and Alexandria", "box": {"s": 30.6, "n": 42.6, "w": 3.0, "e": 30.4}},
+    {"id": "aegean", "label": "Corinth & Ephesus", "title": "Zoom to Corinth, Cenchreae and Ephesus across the Aegean", "box": {"s": 36.8, "n": 39.0, "w": 22.2, "e": 27.8}},
+    {"id": "corinth", "label": "Corinth", "title": "Zoom to Corinth and its port Cenchreae", "box": {"s": 37.80, "n": 38.00, "w": 22.75, "e": 23.10}}
+  ],
+  "relief": [
+    {"box": {"s": 36.8, "n": 39.0, "w": 22.2, "e": 27.8}, "step": 0.01}
+  ],
+  "city": {"id": "corinth", "lat": 37.90, "lon": 22.93, "dlat": 0.04, "dlon": 0.09},
+  "books": [
+    {"abbr": "Acts", "name": "Acts", "match": "acts|ac"},
+    {"abbr": "1 Cor", "name": "1 Corinthians", "match": "1 corinthians|1corinthians|1 cor|1cor|1 co|1co"},
+    {"abbr": "Rom", "name": "Romans", "match": "romans|rom|ro"},
+    {"abbr": "1 Tim", "name": "1 Timothy", "match": "1 timothy|1timothy|1 tim|1tim|1 ti|1ti"},
+    {"abbr": "2 Tim", "name": "2 Timothy", "match": "2 timothy|2timothy|2 tim|2tim|2 ti|2ti"},
+    {"abbr": "Titus", "name": "Titus", "match": "titus|tit"}
+  ],
+  "sources": [
+    {"id": "couple", "name": "Priscilla and Aquila", "book": "Acts", "abbr": "Acts", "chapters": [18, 18], "color": "#8e2c6b", "match": "acts|ac"},
+    {"id": "apollos", "name": "Apollos", "book": "Acts", "abbr": "Acts", "chapters": [18, 19], "color": "#1f5fa8", "match": "acts|ac"}
+  ],
+  "defaultMode": "couple",
+  "allName": "Both together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "18:26",
+  "verseExampleAll": "Rom 16:3",
+  "searchHint": "Search a place, event or verse — e.g. Corinth, Apollos, Ephesus, Acts 18",
+  "lakeBoatText": "By ship"
+}
