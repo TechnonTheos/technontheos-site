@@ -1,0 +1,43 @@
+{
+  "id": "jeremiah",
+  "title": "Jeremiah",
+  "pageTitle": "Jeremiah — The Prophet of the Fall of Jerusalem",
+  "subtitle": "Follow Jeremiah from Anathoth through the last kings of Judah, the siege and fall of Jerusalem, to Tahpanhes in Egypt",
+  "shortName": "Jeremiah",
+  "offlineFile": "Jeremiah-Map.html",
+  "description": "Follow the prophet Jeremiah in time order through his book and 2 Kings 22–25: Anathoth, the temple gate, the Valley of Hinnom, the court of the guard and the cistern, the fall of Jerusalem, Ramah and Mizpah, Geruth Chimham and Tahpanhes in Egypt, with Megiddo and Riblah, on a terrain map. Works offline.",
+  "storageKey": "jr",
+  "center": [31.9, 35.0],
+  "bounds": {"s": 29.4, "n": 37.2, "w": 30.6, "e": 38.6},
+  "home": "judah",
+  "views": [
+    {"id": "judah", "label": "Judah", "title": "Show Judah, from Lachish to Mizpah", "box": {"s": 31.45, "n": 32.0, "w": 34.75, "e": 35.5}},
+    {"id": "benjamin", "label": "Anathoth & Mizpah", "title": "Zoom to Jerusalem, Anathoth, Perath, Ramah and Mizpah", "box": {"s": 31.76, "n": 31.90, "w": 35.16, "e": 35.32}},
+    {"id": "city", "label": "Jerusalem", "title": "Zoom to the temple, the king's house and the court of the guard, and the Valley of Hinnom", "box": {"s": 31.765, "n": 31.786, "w": 35.222, "e": 35.248}},
+    {"id": "egypt", "label": "To Egypt", "title": "Show the way down to Tahpanhes and Memphis", "box": {"s": 29.7, "n": 32.0, "w": 30.9, "e": 35.5}},
+    {"id": "world", "label": "Egypt to the Euphrates", "title": "Show the whole stage: Egypt, Judah, Riblah and Carchemish", "box": {"s": 29.6, "n": 37.0, "w": 30.8, "e": 38.4}}
+  ],
+  "relief": [
+    {"box": {"s": 31.45, "n": 32.0, "w": 34.75, "e": 35.5}, "step": 0.004}
+  ],
+  "city": {"id": "jerusalem", "lat": 31.776, "lon": 35.236, "dlat": 0.015, "dlon": 0.018},
+  "books": [
+    {"abbr": "Jer", "name": "Jeremiah", "match": "jeremiah|jer|je|jr"},
+    {"abbr": "2 Kgs", "name": "2 Kings", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"}
+  ],
+  "sources": [
+    {"id": "jer", "name": "Jeremiah", "book": "Jeremiah", "abbr": "Jer", "chapters": [1, 52], "color": "#7a3b12", "match": "jeremiah|jer|je|jr"},
+    {"id": "kgs", "name": "Kings", "book": "2 Kings", "abbr": "2 Kgs", "chapters": [22, 25], "color": "#1f5fa8", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"}
+  ],
+  "defaultMode": "jer",
+  "allName": "Both together",
+  "sourceKind": "account",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "38:6",
+  "verseExampleAll": "2 Kgs 25:9",
+  "searchHint": "Search a place, event or verse — e.g. Anathoth, cistern, Tahpanhes, Jer 32",
+  "lakeBoatText": "By boat",
+  "hebrewFirst": true
+}

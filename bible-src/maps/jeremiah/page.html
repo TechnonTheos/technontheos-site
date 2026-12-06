@@ -1,0 +1,23 @@
+<!-- Map-specific footer text. Each section starts with a marker line (at-sign + section name in a comment); build.ps1 puts it into engine/template.html. Sections: help, terrain, roads, dates (may be empty), about. -->
+<!--@help-->
+          <li><b>Pick an account</b>: <b>Jeremiah</b> follows the prophet's life <b>in time order</b> &mdash; the book itself is arranged by theme, so its chapters are visited out of order (the chapter box still finds any chapter). <b>Kings</b> follows the history of Judah's last kings in 2&nbsp;Kings 22&ndash;25: Josiah's reform, his death at Megiddo, the exiles of 597 and 586. <b>Both together</b> puts them in one time line, grouped by reign.</li>
+          <li>Most of Jeremiah's life happens in and around Jerusalem: use the quick views to zoom to the city (the temple, the king's house and the court of the guard, the Valley of Hinnom), to Anathoth and Mizpah, or out to Egypt and the Euphrates.</li>
+          <li>The <b>timeline</b> across the top shows the approximate year by reign; click it to jump.</li>
+          <li><b>Play</b> (or <kbd>Space</kbd>) walks the account: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day) and a height profile.</li>
+          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>38:6</i>, <i>Jer 29:11</i> or <i>2 Kgs 25:9</i>).</li>
+          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dashed</b> = the same event in the other account; <b>dotted</b> = other Scripture (purple).</li>
+          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
+<!--@terrain-->
+        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): sharp over Jerusalem, about 55&nbsp;m detail within a few km of every other place, medium detail across Judah and the Delta, and coarser toward Riblah and the Euphrates.</p>
+<!--@roads-->
+        <p>Routes follow roads known from the Iron Age (brown lines): the ridge route north past Ramah and Mizpah, the road down to Jericho by which Zedekiah fled, the road north by Megiddo and Hazor to Riblah that Neco and Nebuchadnezzar used, and the way down to Egypt through the Shephelah, Gaza and the coast to Tahpanhes. Within Jerusalem the places of the temple and the king's house are shown; the exact sites of the Benjamin Gate and the court of the guard are not known.</p>
+<!--@dates-->
+      <details>
+        <summary>Dates</summary>
+        <p>Years are approximate. Jeremiah was called in the thirteenth year of Josiah, 627/626&nbsp;BC (1:2), and prophesied until the fall of Jerusalem in Zedekiah's eleventh year (1:3) and after. Josiah died at Megiddo in 609; Jehoiakim reigned 609&ndash;598; Jehoiachin was taken to Babylon in 597; Jerusalem fell in the summer of 586 (some reckon 587). Many of Jeremiah's chapters carry no date; they are placed here by their content (for example the loincloth at Perath and the potter's house in Jehoiakim's reign), and those places are marked &ldquo;date uncertain&rdquo; or approximate.</p>
+      </details>
+<!--@about-->
+        <p>Every setting of Jeremiah's life in the book of Jeremiah is listed in time order, with the parallel history in 2&nbsp;Kings 22&ndash;25. "Other references" include Jeremiah 31 (Rachel weeping in Ramah; the new covenant), Lamentations 1, 2&nbsp;Chronicles 35&ndash;36, Daniel 9 and Ezra 1 on his seventy years, and the New Testament: Matthew 2 and 16 and Hebrews 8.</p>
+        <p>Where a place is uncertain the map says so: Perath (the Hebrew is the name of the Euphrates; many think of Ein Prat near Anathoth), the Benjamin Gate and the court of the guard within Jerusalem, and Geruth Chimham near Bethlehem. Babylon and Pathros (Upper Egypt) are off the map.</p>
+        <p>Checked against the original languages: every reference was looked up in the Hebrew text (Westminster Leningrad Codex) or the Greek New Testament (SBLGNT), and where the text names the place, the place name was found in the passage.</p>
+        <p>The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles). Works fully offline &mdash; no internet needed.</p>

@@ -1,0 +1,6 @@
+{
+ "place": {"jerusalem":[3389],"temple":[1004],"courtguard":[4307],"benjamingate":[1144],"hinnom":[2011],"anathoth":[6068],"perath":[6578],
+  "ramah":[7414],"mizpah":[4708,4709],"geruth":[1628],"megiddo":[4023],"riblah":[7247],"babylon":[894],"tahpanhes":[8471]},
+ "key_ot": {"megiddo":[3414],"secret":[3414],"letter":[3414],"field":[1285],"fall":[3389],"ramah":[7414]},
+ "key_nt": {"call":["ιερεμιας"],"field":["διαθηκη"],"ramah":["ιερεμιας"]}
+}
