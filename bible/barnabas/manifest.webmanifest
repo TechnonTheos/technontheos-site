@@ -1,0 +1,24 @@
+{
+    "name":  "Barnabas — Son of Encouragement, with John Mark",
+    "short_name":  "Barnabas",
+    "description":  "Follow Barnabas through Acts 4–15 and Galatians 2, with his cousin John Mark: the field sold in Jerusalem, Saul brought to the apostles, Antioch and Tarsus, the famine relief, the first journey through Cyprus, Pamphylia, Pisidia and Lycaonia, the council in Jerusalem, the parting from Paul and the voyage to Cyprus, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}

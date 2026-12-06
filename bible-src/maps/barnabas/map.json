@@ -1,0 +1,43 @@
+{
+  "id": "barnabas",
+  "title": "Barnabas",
+  "pageTitle": "Barnabas — Son of Encouragement, with John Mark",
+  "subtitle": "Follow Barnabas from Jerusalem to Antioch, Cyprus and Galatia, with his cousin John Mark",
+  "shortName": "Barnabas",
+  "offlineFile": "Barnabas-Map.html",
+  "description": "Follow Barnabas through Acts 4–15 and Galatians 2, with his cousin John Mark: the field sold in Jerusalem, Saul brought to the apostles, Antioch and Tarsus, the famine relief, the first journey through Cyprus, Pamphylia, Pisidia and Lycaonia, the council in Jerusalem, the parting from Paul and the voyage to Cyprus, on a terrain map. Works offline.",
+  "storageKey": "bn",
+  "center": [35.0, 33.5],
+  "bounds": {"s": 30.8, "n": 39.4, "w": 28.6, "e": 37.4},
+  "home": "world",
+  "views": [
+    {"id": "world", "label": "Jerusalem to Galatia", "title": "Show Jerusalem, Antioch, Cyprus and Galatia", "box": {"s": 31.4, "n": 38.7, "w": 29.6, "e": 36.8}},
+    {"id": "cyprus", "label": "Cyprus", "title": "Zoom to Cyprus: Salamis and Paphos", "box": {"s": 34.5, "n": 35.8, "w": 32.1, "e": 34.7}},
+    {"id": "galatia", "label": "Pisidia & Lycaonia", "title": "Zoom to Perga, Antioch in Pisidia, Iconium, Lystra and Derbe", "box": {"s": 36.7, "n": 38.6, "w": 30.4, "e": 33.8}},
+    {"id": "antioch", "label": "Antioch & Tarsus", "title": "Zoom to Antioch, Seleucia and Tarsus", "box": {"s": 35.9, "n": 37.2, "w": 34.6, "e": 36.6}}
+  ],
+  "relief": [
+    {"box": {"s": 31.4, "n": 38.7, "w": 29.6, "e": 36.8}, "step": 0.02}
+  ],
+  "city": {"id": "antioch", "lat": 36.17, "lon": 36.05, "dlat": 0.06, "dlon": 0.14},
+  "books": [
+    {"abbr": "Acts", "name": "Acts", "match": "acts|ac"},
+    {"abbr": "Gal", "name": "Galatians", "match": "galatians|gal|ga"},
+    {"abbr": "Col", "name": "Colossians", "match": "colossians|col"},
+    {"abbr": "1 Pet", "name": "1 Peter", "match": "1 peter|1peter|1 pet|1pet|1 pe|1pe"}
+  ],
+  "sources": [
+    {"id": "barnabas", "name": "Barnabas", "book": "Acts", "abbr": "Acts", "chapters": [4, 15], "color": "#1f5fa8", "match": "acts|ac"},
+    {"id": "mark", "name": "John Mark", "book": "Acts", "abbr": "Acts", "chapters": [12, 15], "color": "#c0392b", "match": "acts|ac"}
+  ],
+  "defaultMode": "barnabas",
+  "allName": "Both together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "11:24",
+  "verseExampleAll": "Acts 15:39",
+  "searchHint": "Search a place, event or verse — e.g. Cyprus, Lystra, Antioch, Acts 13",
+  "lakeBoatText": "By ship"
+}
