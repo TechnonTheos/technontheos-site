@@ -220,6 +220,9 @@ body.mobile .mapbtns .pl{display:none}
 body.mobile .mapbtns.open .pl{display:block;width:auto;padding:0 12px;font-size:14px;text-align:left}
 body.mobile .mapbtns.open .pl::before{content:none}
 body.mobile #zlayout::before{font-size:17px}
+#zhomeic{display:none}
+body.mobile #zhomeic{display:block}
+body.mobile #zhomeic::before{font-size:21px}
 #zlayout.on,#zmenu.on{background:#2b2118!important;color:#fff}
 /* thin timeline */
 body.mobile #timeline{top:4px;left:4px;right:4px;padding:0;border-radius:6px}
@@ -251,6 +254,7 @@ body.mobile #geo .regions path,body.mobile #geoT path[fill-opacity=".16"]{fill-o
       <g id="lyrLabel"></g>
     </svg>
     <div class="mapbtns">
+      <button id="zhomeic" title="All Bible maps" aria-label="All Bible maps" data-ic="&#8962;" onclick="location.href='../'">&#8962;</button>
       <div class="row"><button id="zin" title="Zoom in" data-ic="+">+</button><button id="zout" title="Zoom out" data-ic="&minus;">&minus;</button></div>
       <button id="zcur" title="Center on the current step" data-ic="&#9678;">&#9678; Current</button>
       <button id="zmenu" title="Places: whole route, Jerusalem to Rome, Syria &amp; Asia Minor, Macedonia, Greece &amp; Asia, Voyage to Rome, Judea &amp; Damascus" data-ic="&#9776;">&#9776; Places</button>
@@ -603,15 +607,19 @@ const H = [
  {id:"philippi",p:"philippi",t:"At the place of prayer by the river they speak to the women; Lydia, a seller of purple goods from Thyatira, believes and is baptized with her household. Paul casts a spirit of divination out of a slave girl; her owners drag Paul and Silas before the magistrates, and they are beaten with rods and put in the stocks. At midnight they pray and sing hymns; an earthquake opens the doors. “What must I do to be saved?” — “Believe in the Lord Jesus, and you will be saved, you and your household”"},
  {id:"thessalonica",p:"thessalonica",t:"Passing through Amphipolis and Apollonia they come to Thessalonica. Three Sabbaths Paul reasons from the Scriptures that the Christ had to suffer and rise; some Jews and a great many devout Greeks and leading women believe. A mob attacks the house of Jason: “These men who have turned the world upside down have come here also”",m:["amphipolis","apollonia"]},
  {id:"berea",p:"berea",t:"By night the brothers send Paul and Silas to Berea. The Bereans receive the word with all eagerness, examining the Scriptures daily to see if these things are so. When Jews from Thessalonica come stirring up the crowds, the brothers send Paul off toward the sea; Silas and Timothy remain"},
+ {id:"silasstays",p:"berea",t:"Silas and Timothy remain at Berea when Paul is sent away to Athens; they receive his command to come to him as soon as possible",at:"Acts 17:10"},
  {id:"athens",p:"athens",t:"Waiting at Athens, his spirit is provoked to see the city full of idols. He reasons in the synagogue and in the marketplace daily; on the Areopagus: “What you worship as unknown, this I proclaim to you … The God who made the world and everything in it … in him we live and move and have our being.” Some mock the resurrection; Dionysius the Areopagite and a woman named Damaris believe"},
+ {id:"timsent",p:"thessalonica",t:"“When we could bear it no longer, we were willing to be left behind at Athens alone, and we sent Timothy, our brother and God's coworker in the gospel of Christ, to establish and exhort you in your faith.” He brings back good news of their faith and love",m:["athens"],at:"Acts 17:1"},
  {id:"corinth",p:"corinth",t:"At Corinth Paul stays with Aquila and Priscilla, Jews lately come from Italy, tentmakers like himself. When Silas and Timothy arrive from Macedonia he is occupied with the word. “Do not be afraid … for I have many in this city who are my people.” He stays a year and six months; the proconsul Gallio refuses to judge the case brought against him",at:"Acts 18:1"},
  {id:"ephesus1",p:"ephesus",t:"At Cenchreae he cuts his hair, for he is under a vow. With Priscilla and Aquila he sails to Ephesus, leaves them there, reasons in the synagogue, and sets sail promising, “I will return to you if God wills”",m:["cenchreae"]},
  {id:"caesarea1",p:"caesarea",t:"He lands at Caesarea, goes up and greets the church, and goes down to Antioch",m:["jerusalem","antioch"]},
  /* ---- The third journey ---- */
  {id:"galatia",p:"galatia",t:"After spending some time in Antioch he departs and goes from one place to the next through the region of Galatia and Phrygia, strengthening all the disciples",m:["antioch"]},
  {id:"ephesus",p:"ephesus",t:"At Ephesus twelve disciples who knew only John's baptism receive the Holy Spirit. Paul reasons daily in the hall of Tyrannus for two years, so that all the residents of Asia hear the word; handkerchiefs from his skin heal the sick; magic books worth 50,000 pieces of silver are burned. Demetrius the silversmith starts a riot: “Great is Artemis of the Ephesians!” — two hours in the theater"},
+ {id:"timmacedonia",p:"philippi",t:"Paul sends two of his helpers, Timothy and Erastus, ahead into Macedonia, while he himself stays in Asia for a while"},
  {id:"macedonia",p:"philippi",t:"After the uproar ceases, Paul sends for the disciples, encourages them, says farewell and departs for Macedonia (by way of Troas, 2 Corinthians 2:12â€“13)"},
  {id:"greece",p:"corinth",t:"He goes through those regions encouraging the believers, and comes to Greece, where he spends three months (the letter to the Romans was written about this time, probably from Corinth). A plot against him as he is about to sail for Syria turns him back through Macedonia",m:["philippi"]},
+ {id:"timtroas",p:"troas",t:"Timothy and the others with Paul go on ahead and wait for him at Troas"},
  {id:"philippi2",p:"philippi",t:"His companions — Sopater, Aristarchus and Secundus, Gaius, Timothy, Tychicus and Trophimus — go ahead to Troas; “we sailed away from Philippi after the days of Unleavened Bread”"},
  {id:"eutychus",p:"troas",t:"On the first day of the week, gathered to break bread in an upper room with many lamps, Paul talks until midnight. A young man named Eutychus, sinking into a deep sleep, falls from the third story and is taken up dead. Paul bends over him and embraces him: “Do not be alarmed, for his life is in him.” They break bread and talk until daybreak",at:"Acts 20:6"},
  {id:"assos",p:"assos",t:"The others go ahead by ship; Paul goes on foot to Assos, where they take him aboard",m:["troas"]},
@@ -635,19 +643,14 @@ const H = [
  {id:"puteoli",p:"puteoli",t:"After three months they sail in an Alexandrian ship with the Twin Brothers as its figurehead, putting in at Syracuse three days, then Rhegium, and on the second day Puteoli, where brothers invite them to stay seven days",m:["syracuse","rhegium"]},
  {id:"appius",p:"forumappius",t:"“And so we came to Rome.” The brothers there come as far as the Forum of Appius and Three Taverns to meet them. On seeing them Paul thanks God and takes courage",m:["threetaverns"]},
  {id:"rome",p:"rome",t:"Paul is allowed to stay by himself, with the soldier who guards him. He calls together the local leaders of the Jews; some are convinced, others disbelieve. Two whole years in his own rented quarters, welcoming all who come to him, proclaiming the kingdom of God and teaching about the Lord Jesus Christ with all boldness and without hindrance"},
+ {id:"timrome",p:"rome",t:"“Paul and Timothy, servants of Christ Jesus”: Timothy is with Paul in his imprisonment as he writes to Philippi, Colossae and Philemon. “I have no one like him … as a son with a father he has served with me in the gospel”",at:"Acts 28:16"},
  /* ---- After Acts (from the letters; order uncertain) ---- */
  {id:"crete",p:"crete",t:"From the letter to Titus: “This is why I left you in Crete, so that you might put what remained into order, and appoint elders in every town as I directed you”"},
+ {id:"silvanus",p:"rome",t:"Later Silas — Silvanus — is with Peter: “By Silvanus, a faithful brother as I regard him, I have written briefly to you … She who is at Babylon … sends you greetings”"},
+ {id:"timephesus",p:"ephesus",t:"“As I urged you when I was going to Macedonia, remain at Ephesus so that you may charge certain persons not to teach any different doctrine.” — “Let no one despise you for your youth”"},
  {id:"nicopolis",p:"nicopolis",t:"“When I send Artemas or Tychicus to you, do your best to come to me at Nicopolis, for I have decided to spend the winter there”"},
  {id:"lastletter",p:"rome",t:"In chains again in Rome, Onesiphorus searched for him earnestly and found him. “I am already being poured out as a drink offering, and the time of my departure has come. I have fought the good fight, I have finished the race, I have kept the faith.” Only Luke is with him: “Do your best to come before winter”"},
- /* ---- Silas and Timothy apart from Paul ---- */
- {id:"silasstays",p:"berea",t:"Silas and Timothy remain at Berea when Paul is sent away to Athens; they receive his command to come to him as soon as possible",at:"Acts 17:10"},
- {id:"timsent",p:"thessalonica",t:"“When we could bear it no longer, we were willing to be left behind at Athens alone, and we sent Timothy, our brother and God's coworker in the gospel of Christ, to establish and exhort you in your faith.” He brings back good news of their faith and love",m:["athens"],at:"Acts 17:1"},
- {id:"timmacedonia",p:"philippi",t:"Paul sends two of his helpers, Timothy and Erastus, ahead into Macedonia, while he himself stays in Asia for a while"},
- {id:"timtroas",p:"troas",t:"Timothy and the others with Paul go on ahead and wait for him at Troas"},
- {id:"timrome",p:"rome",t:"“Paul and Timothy, servants of Christ Jesus”: Timothy is with Paul in his imprisonment as he writes to Philippi, Colossae and Philemon. “I have no one like him … as a son with a father he has served with me in the gospel”",at:"Acts 28:16"},
- {id:"timephesus",p:"ephesus",t:"“As I urged you when I was going to Macedonia, remain at Ephesus so that you may charge certain persons not to teach any different doctrine.” — “Let no one despise you for your youth”"},
  {id:"timcome",p:"rome",t:"“Do your best to come to me soon … When you come, bring the cloak that I left with Carpus at Troas, also the books, and above all the parchments”",at:"2 Tim 1:17"},
- {id:"silvanus",p:"rome",t:"Later Silas — Silvanus — is with Peter: “By Silvanus, a faithful brother as I regard him, I have written briefly to you … She who is at Babylon … sends you greetings”"}
 ];
 
 /* each person's passages, in time order: [reference, event id]. Bare references are in Acts. */
@@ -1169,9 +1172,12 @@ function renderTimeline(){
     o+=`<rect x="${f1(x0)}" y="${BY}" width="${f1(x1-x0)}" height="${BH}" fill="${g.name===''?'#e5dac2':g.ot?'#e3d6ea':i%2?'#efe3c6':'#e8d9b6'}" rx="2"/>`;
     if(!M && g.name && x1-x0>60) o+=`<text x="${f1((x0+x1)/2)}" y="14" class="tlp">${g.name}</text>`; });
   // ticks
-  let lastX=-99;
-  ticks.forEach(([y,t])=>{ const x=X(y); if(x-lastX<Math.max(M?40:34, t.length*(M?5:5.8)+8)) return; lastX=x;   // keep labels from overlapping
+  // keep labels from overlapping: compare each label's own left and right edges (the first and last are not centred)
+  let lastR=-Infinity;
+  ticks.forEach(([y,t])=>{ const x=X(y), tw=t.length*(M?5.4:6.2);
     const anchor = x<24?'start':x>w-10?'end':'middle';
+    const L = anchor==='start'?x:anchor==='end'?x-tw:x-tw/2;
+    if(L<lastR+(M?8:12)) return; lastR=L+tw;
     o+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${BY+BH}" y2="${BY+BH+4}" stroke="#8a7454"/><text x="${f1(x)}" y="${LY}" class="tlt" style="text-anchor:${anchor}${M?';font-size:9px':''}">${t}</text>`; });
   // steps
   const col=i=>single()?COLORS[state.mode]:COLORS[(steps[i].refs.find(r=>r.main)||steps[i].refs[0]).src];

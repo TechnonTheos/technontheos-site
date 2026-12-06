@@ -360,9 +360,12 @@ function renderTimeline(){
     o+=`<rect x="${f1(x0)}" y="${BY}" width="${f1(x1-x0)}" height="${BH}" fill="${g.name===''?'#e5dac2':g.ot?'#e3d6ea':i%2?'#efe3c6':'#e8d9b6'}" rx="2"/>`;
     if(!M && g.name && x1-x0>60) o+=`<text x="${f1((x0+x1)/2)}" y="14" class="tlp">${g.name}</text>`; });
   // ticks
-  let lastX=-99;
-  ticks.forEach(([y,t])=>{ const x=X(y); if(x-lastX<Math.max(M?40:34, t.length*(M?5:5.8)+8)) return; lastX=x;   // keep labels from overlapping
+  // keep labels from overlapping: compare each label's own left and right edges (the first and last are not centred)
+  let lastR=-Infinity;
+  ticks.forEach(([y,t])=>{ const x=X(y), tw=t.length*(M?5.4:6.2);
     const anchor = x<24?'start':x>w-10?'end':'middle';
+    const L = anchor==='start'?x:anchor==='end'?x-tw:x-tw/2;
+    if(L<lastR+(M?8:12)) return; lastR=L+tw;
     o+=`<line x1="${f1(x)}" x2="${f1(x)}" y1="${BY+BH}" y2="${BY+BH+4}" stroke="#8a7454"/><text x="${f1(x)}" y="${LY}" class="tlt" style="text-anchor:${anchor}${M?';font-size:9px':''}">${t}</text>`; });
   // steps
   const col=i=>single()?COLORS[state.mode]:COLORS[(steps[i].refs.find(r=>r.main)||steps[i].refs[0]).src];

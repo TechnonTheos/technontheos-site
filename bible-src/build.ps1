@@ -72,6 +72,8 @@ foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
   $sw = "<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ if(r.active) r.active.postMessage({keep: location.href.split('#')[0].split('?')[0]}); }).catch(function(e){ console.warn('offline cache not available', e); }); }</script>"
   $web = $t.Replace('{{HOME_LINK}}','<a class="home" href="../" title="All Bible maps">&#8962;</a> ').Replace('<!--__PWA_HEAD__-->',$head).Replace('<!--__PWA_SW__-->',$sw)
   $web = $web.Replace('<button id="zfit"', '<button id="zhome" class="pl" title="All Bible maps" onclick="location.href=''../''">&#8962; All Bible maps</button>' + "`n      " + '<button id="zfit"')
+  # phone layout: a home button always at the top of the map buttons (desktop has the house in the title)
+  $web = $web.Replace('<div class="mapbtns">', '<div class="mapbtns">' + "`n      " + '<button id="zhomeic" title="All Bible maps" aria-label="All Bible maps" data-ic="&#8962;" onclick="location.href=''../''">&#8962;</button>')
   Write-Text "$Site\$id\index.html" $web
   $manifest = [ordered]@{ name=$m.pageTitle; short_name=$m.shortName; description=$m.description; start_url='./'; scope='./'; display='standalone'
     background_color='#f8f2e4'; theme_color='#3f3224'
@@ -252,7 +254,7 @@ Write-Text "$Site\manifest.webmanifest" ($rootManifest | ConvertTo-Json -Depth 4
 $swjs = @"
 // Offline cache for the Bible maps. The build stamps a new version so phones fetch the new pages.
 const CACHE='footsteps-$ver';
-const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','landing-map.jpg'];
+const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.ico','landing-map.jpg'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{
   // carry over map pages saved by the previous version (still readable offline; refreshed on the next online visit)
@@ -293,4 +295,12 @@ function New-Icon($size, $path){
   $b.Save($path, [Drawing.Imaging.ImageFormat]::Png); $g.Dispose(); $b.Dispose()
 }
 New-Icon 512 "$Site\icon-512.png"; New-Icon 192 "$Site\icon-192.png"; New-Icon 180 "$Site\apple-touch-icon.png"
+# favicon.ico (browsers ask for it at the site root): the same icon at 16, 32 and 48 px, each stored as PNG inside the ICO
+$icoSizes = 16,32,48; $pngs = foreach($z in $icoSizes){ $tmp = [IO.Path]::GetTempFileName(); New-Icon $z $tmp; ,([IO.File]::ReadAllBytes($tmp)); Remove-Item $tmp }
+$ms = New-Object IO.MemoryStream; $bw = New-Object IO.BinaryWriter $ms
+$bw.Write([uint16]0); $bw.Write([uint16]1); $bw.Write([uint16]$icoSizes.Count)
+$off = 6 + 16*$icoSizes.Count
+for($k=0; $k -lt $icoSizes.Count; $k++){ $z=$icoSizes[$k]; $bw.Write([byte]$z); $bw.Write([byte]$z); $bw.Write([byte]0); $bw.Write([byte]0); $bw.Write([uint16]1); $bw.Write([uint16]32); $bw.Write([uint32]$pngs[$k].Length); $bw.Write([uint32]$off); $off += $pngs[$k].Length }
+foreach($p in $pngs){ $bw.Write([byte[]]$p) }
+$bw.Flush(); [IO.File]::WriteAllBytes("$Site\favicon.ico", $ms.ToArray()); $bw.Dispose()
 Write-Host "Built landing page and offline cache in $Site ($($built.Count) map(s): $($built -join ', '))"
