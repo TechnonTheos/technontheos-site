@@ -1,0 +1,24 @@
+{
+    "name":  "Jonah — From Joppa to Nineveh",
+    "short_name":  "Jonah",
+    "description":  "Follow the prophet Jonah through the book of Jonah and 2 Kings 14:25: Gath-hepher, the ship at Joppa bound for Tarshish, the storm and the great fish, the long road round the Fertile Crescent, Nineveh\u0027s repentance and the booth east of the city, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}
