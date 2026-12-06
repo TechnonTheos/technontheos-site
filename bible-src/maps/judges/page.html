@@ -1,0 +1,25 @@
+<!-- Map-specific footer text. Each section starts with a marker line (at-sign + section name in a comment); build.ps1 puts it into engine/template.html. Sections: help, terrain, roads, dates (may be empty), about. -->
+<!--@help-->
+          <li><b>Pick a person</b> to follow their story in the order it is told: <b>Deborah &amp; Barak</b> (Judges 4&ndash;5), <b>Gideon</b> (Judges 6&ndash;8), <b>Ruth &amp; Naomi</b> (Ruth), <b>Samson</b> (Judges 13&ndash;16) or <b>Samuel</b> (1&nbsp;Samuel 1&ndash;25). <b>All together</b> puts them in one time line, grouped into periods.</li>
+          <li>Each person has a color; a marker visited by several people shows all their colors (Bethlehem: Ruth and Samuel).</li>
+          <li>The <b>timeline</b> across the top shows the approximate year; click it to jump.</li>
+          <li><b>Play</b> (or <kbd>Space</kbd>) walks the journey: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day) and a height profile.</li>
+          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>7:20</i>, <i>Ruth 1:16</i> or <i>1 Sam 3:10</i>).</li>
+          <li><b>Strong line</b> = already traveled; <b>faint line</b> = still ahead; thick segment = the move into the current stop. Tribe names show the territories of Joshua 13&ndash;19.</li>
+          <li><b>Dashed circles</b> are general areas; each place's note says how sure its location is.</li>
+          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dotted</b> = other Scripture (purple). The ark's capture and return (1&nbsp;Samuel 4&ndash;6) and Samuel at En-dor (1&nbsp;Samuel 28) appear as other references.</li>
+          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
+<!--@terrain-->
+        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): about 55&nbsp;m detail within a few km of every stop, wider detail over Mount Tabor, and medium detail across the whole land.</p>
+<!--@roads-->
+        <p>Each move follows the shortest way along routes known from the Iron Age (brown lines; thin faint lines = tracks): the ridge route through the hill country, the Jezreel Valley, the Jordan Valley, the Sorek valley down to the Philistine cities, and the road across the Jordan to Moab. The text is respected where it names a way &mdash; Gideon's pursuit over the Jordan to Succoth and Penuel and up the caravan road east of Nobah and Jogbehah (8:4&ndash;11).</p>
+<!--@dates-->
+      <details>
+        <summary>Dates</summary>
+        <p>Years are approximate and the order of some judges is uncertain. The default counts back from Solomon's temple by 1&nbsp;Kings 6:1 (the Exodus about 1446&nbsp;BC), which spreads the judges over about 1380&ndash;1050&nbsp;BC: Deborah about 1235, Gideon about 1190, Ruth about 1140 (three generations before David), Samson and Samuel about 1100&ndash;1015. Many historians date the Exodus about 1260&nbsp;BC, which leaves about 150 years for the judges &mdash; switch here to draw the earlier stories closer to Saul (whose reign stays about 1050&ndash;1010).</p>
+        <label><input type="radio" name="chron" value="early"> Judges about 1380–1050 BC</label> &nbsp; <label><input type="radio" name="chron" value="late"> about 1200–1050 BC</label>
+      </details>
+<!--@about-->
+        <p>Every journey and setting of Deborah and Barak, Gideon, Samson, Ruth and Naomi, and Samuel is listed in the order of their books. Other judges (Othniel, Ehud, Jephthah and the rest) are not given routes. "Other references" are passages elsewhere in the Bible that recall these events (Hebrews 11, the Psalms, Isaiah, Matthew 1, Acts 3 and 13).</p>
+        <p>Checked against the original languages: every reference was looked up in the Hebrew text (Westminster Leningrad Codex) or the Greek New Testament (SBLGNT), and where the text names the place, the place name was found in the passage. English verse numbers are used here.</p>
+        <p>Many sites are debated (Ophrah, Kedesh, Ramah, Mizpah, Gilgal, Etam, Lehi); each note says so. The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles). Works fully offline &mdash; no internet needed.</p>

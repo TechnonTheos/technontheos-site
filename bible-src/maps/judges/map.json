@@ -1,0 +1,42 @@
+{
+  "id": "judges",
+  "title": "The Judges",
+  "pageTitle": "The Judges — Deborah to Samuel",
+  "subtitle": "Follow Deborah and Barak, Gideon, Samson, Ruth and Naomi, and Samuel",
+  "shortName": "Judges",
+  "offlineFile": "The-Judges-Map.html",
+  "description": "Follow Deborah and Barak, Gideon, Samson, Ruth and Naomi, and Samuel through Judges, Ruth and 1 Samuel on a terrain map of the land of Israel. Works offline.",
+  "storageKey": "jg",
+  "center": [32, 35],
+  "bounds": {"s": 30.8, "n": 33.6, "w": 33.9, "e": 36.5},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "Land of Israel", "title": "Show the whole land", "box": {"s": 31.25, "n": 33.25, "w": 34.3, "e": 36.1}},
+    {"id": "jezreel", "label": "Jezreel & Galilee", "title": "Zoom to the Jezreel Valley and Galilee: Deborah, Barak and Gideon", "box": {"s": 32.4, "n": 33.2, "w": 35.0, "e": 35.8}},
+    {"id": "benjamin", "label": "Shiloh & Ramah", "title": "Zoom to Samuel's country: Shiloh, Ramah, Mizpah, Bethel and Gilgal", "box": {"s": 31.7, "n": 32.1, "w": 35.05, "e": 35.55}},
+    {"id": "shephelah", "label": "Samson's country", "title": "Zoom to the Sorek valley and the Philistine cities", "box": {"s": 31.45, "n": 31.9, "w": 34.4, "e": 35.15}},
+    {"id": "moab", "label": "Bethlehem & Moab", "title": "Zoom to Bethlehem and the fields of Moab", "box": {"s": 31.35, "n": 31.9, "w": 35.1, "e": 35.95}}
+  ],
+  "relief": [
+    {"box": {"s": 31.25, "n": 33.25, "w": 34.3, "e": 36.1}, "step": 0.005}
+  ],
+  "sources": [
+    {"id": "deborah", "name": "Deborah & Barak", "book": "Judges", "abbr": "Judg", "chapters": [4, 5], "color": "#8e44ad", "match": "judges|judg|jdg"},
+    {"id": "gideon", "name": "Gideon", "book": "Judges", "abbr": "Judg", "chapters": [6, 8], "color": "#2e7d32", "match": "judges|judg|jdg"},
+    {"id": "ruth", "name": "Ruth & Naomi", "book": "Ruth", "abbr": "Ruth", "chapters": 4, "color": "#c98a00", "match": "ruth|ru|rth"},
+    {"id": "samson", "name": "Samson", "book": "Judges", "abbr": "Judg", "chapters": [13, 16], "color": "#c0392b", "match": "judges|judg|jdg"},
+    {"id": "samuel", "name": "Samuel", "book": "1 Samuel", "abbr": "1 Sam", "chapters": [1, 25], "color": "#1f5fa8", "match": "1 samuel|1samuel|1 sam|1sam|1 sa|1sa|1 sm|1sm"}
+  ],
+  "defaultMode": "deborah",
+  "allName": "All together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "7:20",
+  "verseExampleAll": "Ruth 1:16",
+  "searchHint": "Search a place, event or verse — e.g. Tabor, fleece, Timnah, Ruth 2",
+  "lakeBoatText": "Across the water",
+  "hebrewFirst": true,
+  "chronDefault": "early"
+}

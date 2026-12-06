@@ -1,0 +1,10 @@
+{
+ "place": {"deborahpalm":[7414,1008],"kedesh":[6943],"tabor":[8396],"kishon":[7028],"zaanannim":[6815],"ophrah":[6084],"harod":[5878],
+  "midiancamp":[4176],"jordanford":[3383],"succoth":[5523],"penuel":[6439],"jogbehah":[3011],"zorah":[6881],"timnah":[8553,8554],
+  "ashkelon":[831],"etam":[5862],"lehi":[3896],"gaza":[5804],"sorek":[7796],"bethlehem":[1035,672],"boazfield":[1035],"moab":[4124],
+  "shiloh":[7887],"ramah":[7414,7436,6689,5121],"mizpah":[4709,4708],"bethel":[1008],"gilgal":[1537]},
+ "key_ot": {"battle":[7028,5516],"trumpets":[4080],"ephraimwaters":[6159,2062],"arkcaptured":[727,7887],"arkreturn":[727],"call":[7887],
+  "mizpah":[8050],"endor":[5874,8050]},
+ "key_nt": {"battle":["βαρακ"],"trumpets":["γεδεων"],"obed":["ρουθ","ιωβηδ","βοες","βοος"],"dagon":["σαμψων"],"call":["σαμουηλ"],
+  "king":["σαμουηλ","σαουλ"],"death":["σαμουηλ"]}
+}
