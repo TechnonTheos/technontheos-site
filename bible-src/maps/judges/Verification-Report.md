@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | deborah | Judges 4:1-5 | palm | deborahpalm | OK — place named (H7414) (5 verses) |
 | deborah | Judges 4:6-10 | kedesh | kedesh | OK — place named (H6943) (5 verses) |

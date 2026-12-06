@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | jonah | 2 Kings 14:25 | prophet | gathhepher | OK — place named (H1662) (1 verses) |
 | jonah | Jonah 1:1-2 | call | gathhepher | OK — place named in context, 2 Kings 14:25 (H1662) (2 verses) |

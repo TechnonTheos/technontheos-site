@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | kg | 1 Kings 1:32-40 | anointed | gihon | OK — place named (H1521) (9 verses) |
 | kg | 1 Kings 1:41-53 | adonijah | jerusalem | OK — place named in context, 1 Kings 2:11 (H3389) (13 verses) |

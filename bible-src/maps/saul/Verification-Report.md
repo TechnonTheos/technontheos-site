@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | saul | 1 Samuel 9:1-3 | donkeys | gibeah | OK — place named in context, 1 Samuel 10:26 (H1390) (3 verses) |
 | saul | 1 Samuel 9:4 | search | shalishah | OK — place named (H8031) (1 verses) |

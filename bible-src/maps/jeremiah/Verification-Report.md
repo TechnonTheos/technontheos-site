@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | jer | Jeremiah 1:1-19 | call | anathoth | OK — place named (H6068) (19 verses) |
 | jer | Jeremiah 11:18-23 | anathothplot | anathoth | OK — place named (H6068) (6 verses) |

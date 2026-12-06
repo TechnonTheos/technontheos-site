@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | sk | 1 Samuel 16:1-13 | anointed | bethlehem | OK — place named (H1035) (13 verses) |
 | sk | 1 Samuel 16:14-23 | harp | gibeah | OK — place named in context, 1 Samuel 15:34 (H1390) (10 verses) |

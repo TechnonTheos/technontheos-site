@@ -1,0 +1,24 @@
+{
+    "name":  "Mary and Joseph — From Nazareth to Bethlehem, Egypt and Back",
+    "short_name":  "Mary \u0026 Joseph",
+    "description":  "Follow Mary and Joseph through Matthew 1–2 and Luke 1–2: the annunciation at Nazareth, the visit to Elizabeth, the census journey to Bethlehem, the shepherds, the presentation in the temple, the Magi, the flight to Egypt and the return to Nazareth, the boy Jesus in the temple; and Mary at Cana, Capernaum, the cross and the upper room, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../icon-512.png"
+                  }
+              ]
+}

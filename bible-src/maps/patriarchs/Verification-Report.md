@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | noah | Genesis 6:9-8:5 | flood | ararat | OK — place named (H780) (43 verses) |
 | noah | Genesis 8:6-9:17 | covenantbow | ararat | OK — place named in context, Genesis 8:4 (H780) (34 verses) |

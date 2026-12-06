@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | daniel | Daniel 1:1-2 | siege | jerusalem | OK — place named (H3389) (2 verses) |
 | daniel | Daniel 1:3-21 | court | babylon | OK — place named in context, Daniel 1:1 (H894) (19 verses) |

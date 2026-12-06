@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | elijah | 1 Kings 17:1 | drought | samaria | OK — place named in context, 1 Kings 16:29 (H8111) (1 verses) |
 | elijah | 1 Kings 17:2-7 | cherith | cherith | OK — place named (H3747) (6 verses) |

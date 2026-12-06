@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | ex | Exodus 1:1-22 | oppression | rameses | OK — place named (H7486) (22 verses) |
 | ex | Exodus 2:1-10 | birth | rameses | OK — place named in context, Exodus 1:11 (H7486); not named for this event itself (10 verses) |

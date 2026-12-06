@@ -5,7 +5,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 ## Passages on the routes
 
-| Route | Passage | Event | Place | Hebrew check |
+| Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
 | joshua | Exodus 17:8-16 | amalek | rephidim | OK — place named (H7508) (9 verses) |
 | joshua | Exodus 24:12-18 | sinaiup | sinai | OK — place named (H5514) (7 verses) |

@@ -73,39 +73,55 @@ AT = dict(re.findall(r'\{id:"(\w+)".*?,at:"([^"]+)"\}', js))
 tsrc = js[js.index('const TRACKS'):js.index('const OTHER')]
 tracks = {m.group(1): re.findall(r'\["([^"]+)","(\w+)"', m.group(2)) for m in re.finditer(r'\n (\w+):\[(.*?)\n \]', tsrc, re.S)}
 other = re.findall(r'\n \["([^"]+)","(\w+)","', js[js.index('const OTHER'):js.index('const BC')])
-BOOK = {s['id']: OT[s.get('book', s['name'])] for s in MAP['sources']}
 OSIS2NAME = {v: k for k, v in OT.items()}
-BOOKABBR = {b['abbr']: OT[b['name']] for b in MAP.get('books', [])}   # map.json abbreviations -> OSIS
+BOOKNAME = {b['abbr']: b['name'] for b in MAP.get('books', [])}       # map.json abbreviations -> book names
+def bookref(n):
+    """A book name, map.json abbreviation or OSIS code -> ('ot', OSIS, name) or ('nt', name, name)."""
+    n = BOOKNAME.get(n, n)
+    if n in OT: return ('ot', OT[n], n)
+    if n in NT: return ('nt', n, n)
+    if n in OSIS2NAME: return ('ot', n, OSIS2NAME[n])
+    raise KeyError('unknown book: ' + n)
+BOOK = {s['id']: bookref(s.get('book', s['name'])) for s in MAP['sources']}
+BOOKABBR = {b['abbr']: OT[b['name']] for b in MAP.get('books', []) if b['name'] in OT}   # map.json abbreviations -> OSIS
 PLACE, KOT, KNT = CFG.get('place', {}), CFG.get('key_ot', {}), CFG.get('key_nt', {})
+def verses(bk, r):
+    """The verse keys of a passage, and the words found in it (Strong's numbers or folded Greek lemmas)."""
+    if bk[0] == 'ot':
+        vids = heb_range(bk[1], *r); ok = vids and all(v in heb for v in vids)
+        return vids, (set().union(*(heb[v] for v in vids)) if ok else None)
+    keys = gnt_range(bk[1], *r)
+    return keys, (set().union(*(gnt[k] for k in keys)) if keys else None)
+def hits(want, found, bk): return [w for w in want if (w in found if bk[0] == 'ot' else fold(str(w)) in found)]
+def tag(bk, w): return ('H%s' % w) if bk[0] == 'ot' else ('Greek %s' % w)
 
 lines = ['# %s — original-language check' % MAP['title'], '',
          "Hebrew: Westminster Leningrad Codex (OSHB morphhb), Strong's-number lemmas. Greek: SBLGNT (MorphGNT lemmas).",
          'English verse numbers are used on the map; where Hebrew numbering differs it is mapped automatically and shown.', '']
 problems = 0
-lines += ['## Passages on the routes', '', '| Route | Passage | Event | Place | Hebrew check |', '|---|---|---|---|---|']
+lines += ['## Passages on the routes', '', '| Route | Passage | Event | Place | Original-language check |', '|---|---|---|---|---|']
 for src, items in tracks.items():
     for ref0, hid in items:
         bk, ref = BOOK[src], ref0
         mb = re.match(r'^([1-3]?\s?[A-Za-z]+)\s+(\d.*)$', ref0)          # a passage from another book: "Num 13:21"
-        if mb: bk, ref = BOOKABBR.get(mb.group(1), mb.group(1)), mb.group(2)
-        r = parse(ref); vids = heb_range(bk, *r) if r else []
-        label = '%s %s' % (OSIS2NAME.get(bk, bk), ref)
-        if not vids or any(v not in heb for v in vids):
+        if mb: bk, ref = bookref(mb.group(1)), mb.group(2)
+        r = parse(ref); vids, found = verses(bk, r) if r else ([], None)
+        label = '%s %s' % (bk[2], ref)
+        if found is None:
             lines.append('| %s | %s | %s | %s | **MISSING verses** |' % (src, label, hid, H.get(hid))); problems += 1; continue
         place = H[hid]; want = PLACE.get(place)
-        found = set().union(*(heb[v] for v in vids))
         if want is None:
             res = 'place not named, not located (see the event and place notes)'
-        elif [w for w in want if w in found]:
-            res = 'OK — place named (H%s)' % [w for w in want if w in found][0]
+        elif hits(want, found, bk):
+            res = 'OK — place named (%s)' % tag(bk, hits(want, found, bk)[0])
         elif hid in AT:
             a = AT[hid]; abk = bk
-            if ' ' in a: n, a = a.rsplit(' ', 1); abk = BOOKABBR.get(n) or OT.get(n, n)   # map.json abbreviation (1 Sam), book name or OSIS (Num)
-            av = heb_range(abk, *parse(a)); ah = [w for w in want if any(w in heb.get(v, ()) for v in av)]
-            if ah: res = 'OK — place named in context, %s %s (H%s)' % (OSIS2NAME[abk], a, ah[0]) + ('; not named for this event itself' if 'not named' in NOTES.get(hid, '') else '')
-            else: res = '**place not found at %s %s**' % (OSIS2NAME[abk], a); problems += 1
+            if ' ' in a: n, a = a.rsplit(' ', 1); abk = bookref(n)   # map.json abbreviation (1 Sam), book name or OSIS (Num)
+            _, af = verses(abk, parse(a)); ah = hits(want, af or set(), abk)
+            if ah: res = 'OK — place named in context, %s %s (%s)' % (abk[2], a, tag(abk, ah[0])) + ('; not named for this event itself' if 'not named' in NOTES.get(hid, '') else '')
+            else: res = '**place not found at %s %s**' % (abk[2], a); problems += 1
         else: res = '**place not found in passage**'; problems += 1
-        hv = '' if vids[0] == '%s.%d.%d' % (bk, r[0], r[1]) else ' — Hebrew %s' % vids[0].split('.', 1)[1].replace('.', ':')
+        hv = '' if bk[0] == 'nt' or vids[0] == '%s.%d.%d' % (bk[1], r[0], r[1]) else ' — Hebrew %s' % vids[0].split('.', 1)[1].replace('.', ':')
         lines.append('| %s | %s | %s | %s | %s (%d verses%s) |' % (src, label, hid, place, res, len(vids), hv))
 lines += ['', '## Other references', '', '| Reference | Event | Check |', '|---|---|---|']
 for ref, hid in other:
