@@ -584,11 +584,11 @@ const OTHER = [
 ];
 
 /* ============================================================
-   DATES — [year, "when" phrase]. BC(n) = a value inside the year n BC.
+   DATES — [year, "when" phrase]. BC(n) = the start of the year n BC; the fraction added is the time of year.
    Josiah's thirteenth year is 627/626 BC; Jehoiakim reigned 609–598, Zedekiah 597–586. Jerusalem fell in the summer of 586
    (some reckon 587). Jehoiachin was released in 561. Several of Jeremiah's undated passages are placed by their content.
    ============================================================ */
-const BC = n => 1.5 - n;
+const BC = n => 1 - n;   // the start of the year n BC: BC(n)+0.0 … +0.99 runs through that year
 const DATES = {
  call:[BC(627),"thirteenth year of Josiah (1:2)"], reform:[BC(622),"Josiah's eighteenth year (2 Kings 22:3)"], anathothplot:[BC(620),"date uncertain"],
  megiddo:[BC(609)+0.4,""], jehoahaz:[BC(609)+0.7,"after three months (2 Kings 23:31)"], gate:[BC(609)+0.8,""], trial:[BC(609)+0.85,"beginning of the reign of Jehoiakim (26:1)"],

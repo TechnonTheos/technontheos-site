@@ -1,0 +1,23 @@
+<!-- Map-specific footer text. Each section starts with a marker line (at-sign + section name in a comment); build.ps1 puts it into engine/template.html. Sections: help, terrain, roads, dates (may be empty), about. -->
+<!--@help-->
+          <li><b>Pick a person</b>: <b>Daniel</b> in Babylon (Daniel 1&ndash;12), <b>Ezekiel</b> among the exiles by the Chebar (Ezekiel), <b>Esther</b> and Mordecai in Susa, <b>Ezra</b> (his book tells the first return under Zerubbabel and the rebuilding of the temple before his own journey) and <b>Nehemiah</b> with the walls of Jerusalem. Ezra and Nehemiah meet at the reading of the Law (Nehemiah 8), which is on both routes. <b>All together</b> puts all five in one time line, grouped into periods.</li>
+          <li>Each route is in time order. Daniel's and Ezekiel's books are not wholly in time order (Daniel 7&ndash;8 come before Daniel 5), so some chapters are visited out of order; the chapter box still finds any chapter.</li>
+          <li>Where Ezekiel or Daniel is carried somewhere &ldquo;in visions of God&rdquo; &mdash; Ezekiel to the temple in Jerusalem, Daniel to Susa &mdash; the leg is marked &#10024; as a vision, not a journey.</li>
+          <li><b>Play</b> (or <kbd>Space</kbd>) walks the account: a traveler moves along each road, then the next passage opens. Each move shows the distance, an estimated travel time (walking 4.5&nbsp;km/h, plus an hour per 600&nbsp;m of climbing, about 7 hours a day) and a height profile.</li>
+          <li>Use <kbd>&larr;</kbd> <kbd>&rarr;</kbd> or Prev/Next, the chapter box, or type a verse (e.g. <i>6:22</i>, <i>Esth 4:14</i> or <i>Neh 8:10</i>).</li>
+          <li>Reference chips: <b>filled</b> = passage you are reading; <b>dashed</b> = the same event on another person's route; <b>dotted</b> = other Scripture (purple).</li>
+          <li>Hover a marker for details; click it to jump to the next visit there. Drag to pan, scroll or pinch to zoom.</li>
+<!--@terrain-->
+        <p>The relief is drawn live by your graphics card from real elevation data (SRTM): about 55&nbsp;m detail within a few km of every place, medium detail over Judah, Babylonia and Elam, and coarser across the Syrian desert and the Zagros.</p>
+<!--@roads-->
+        <p>Routes follow known ancient roads (brown lines): the road of the return from Babylon up the Euphrates by Hit and Mari, across the desert by Tadmor to Damascus and south to Jerusalem (about 1,500&nbsp;km; Ezra's company took four months, Ezra 7:9 &mdash; which way they went is not said); the Persian royal road from Babylon to Susa; and the roads through the Zagros to Ecbatana. The Euphrates and Tigris are drawn in their ancient courses only roughly.</p>
+<!--@dates-->
+      <details>
+        <summary>Dates</summary>
+        <p>Years are approximate. Nebuchadnezzar first took captives in 605&nbsp;BC; Ezekiel's visions are dated by the years of King Jehoiachin's exile (from 597); Jerusalem fell in 586. Babylon fell to Cyrus in October 539, and his decree followed in 538. The second temple was finished in the sixth year of Darius, 515. The Ahasuerus of Esther is Xerxes&nbsp;I (486&ndash;465). Ezra came in the seventh year of Artaxerxes&nbsp;I (458) and Nehemiah in his twentieth (445). Some of Daniel's and Ezekiel's chapters carry no date and are placed by their content.</p>
+      </details>
+<!--@about-->
+        <p>Every setting in the lives of the five is listed in time order. "Other references" include Psalm 137 (&ldquo;By the waters of Babylon&rdquo;), Ezekiel 14 on Daniel, Isaiah 44&ndash;45 and 2&nbsp;Chronicles 36 on Cyrus, Haggai and Zechariah on the rebuilding of the temple, and the New Testament: Matthew 24, Hebrews 11 and Revelation 21.</p>
+        <p>Where a place is uncertain the map says so: the plain of Dura, Tel-abib and the valley by the Chebar, the Ahava canal, and the point on the Tigris where Daniel stood. The Chebar is the &ldquo;great canal&rdquo; near Nippur named in Babylonian tablets of the time.</p>
+        <p>Checked against the original languages: every reference was looked up in the Hebrew and Aramaic text (Westminster Leningrad Codex) or the Greek New Testament (SBLGNT), and where the text names the place, the place name was found in the passage. English verse numbers are used here (the Hebrew numbering differs in Daniel 4&ndash;6 and Nehemiah 4).</p>
+        <p>The shaded relief is built from real elevation data (SRTM, via AWS Open Data Terrain Tiles). Works fully offline &mdash; no internet needed.</p>

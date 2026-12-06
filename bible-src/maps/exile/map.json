@@ -1,0 +1,48 @@
+{
+  "id": "exile",
+  "title": "Exile and Return",
+  "pageTitle": "Exile and Return — Daniel, Ezekiel, Esther, Ezra and Nehemiah",
+  "subtitle": "Follow Daniel and Ezekiel in Babylon, Esther in Susa, and Ezra and Nehemiah back to rebuild Jerusalem",
+  "shortName": "Exile & Return",
+  "offlineFile": "Exile-and-Return-Map.html",
+  "description": "Follow Daniel, Ezekiel, Esther and Mordecai, Ezra and Nehemiah: Babylon and the plain of Dura, the Chebar canal and Tel-abib, the Tigris, Susa and the Ulai, Ecbatana, the Ahava canal and the long road back to Jerusalem, the second temple and the rebuilt walls, on a terrain map. Works offline.",
+  "storageKey": "ex",
+  "center": [33.0, 42.0],
+  "bounds": {"s": 28.8, "n": 37.4, "w": 33.4, "e": 50.4},
+  "home": "world",
+  "views": [
+    {"id": "world", "label": "Jerusalem to Susa", "title": "Show the whole stage, from Jerusalem to Babylon, Susa and Ecbatana", "box": {"s": 29.6, "n": 36.4, "w": 34.0, "e": 49.4}},
+    {"id": "babylonia", "label": "Babylon & the Chebar", "title": "Zoom to Babylon, the plain of Dura, the Tigris, and the Chebar canal by Nippur", "box": {"s": 31.9, "n": 33.3, "w": 44.0, "e": 45.5}},
+    {"id": "persia", "label": "Susa & Ecbatana", "title": "Zoom to Susa and the Ulai, and north to Ecbatana", "box": {"s": 31.6, "n": 35.1, "w": 46.8, "e": 49.4}},
+    {"id": "judah", "label": "Jerusalem", "title": "Zoom to Jerusalem and Judah", "box": {"s": 31.55, "n": 32.15, "w": 34.7, "e": 35.5}}
+  ],
+  "relief": [
+    {"box": {"s": 29.6, "n": 36.4, "w": 34.0, "e": 49.4}, "step": 0.02}
+  ],
+  "city": {"id": "babylon", "lat": 32.54, "lon": 44.42, "dlat": 0.05, "dlon": 0.06},
+  "books": [
+    {"abbr": "Dan", "name": "Daniel", "match": "daniel|dan|dn"},
+    {"abbr": "Ezek", "name": "Ezekiel", "match": "ezekiel|ezek|eze|ezk"},
+    {"abbr": "Esth", "name": "Esther", "match": "esther|esth|est"},
+    {"abbr": "Ezra", "name": "Ezra", "match": "ezra|ezr"},
+    {"abbr": "Neh", "name": "Nehemiah", "match": "nehemiah|neh|ne"}
+  ],
+  "sources": [
+    {"id": "daniel", "name": "Daniel", "book": "Daniel", "abbr": "Dan", "chapters": [1, 12], "color": "#c0392b", "match": "daniel|dan|dn"},
+    {"id": "ezekiel", "name": "Ezekiel", "book": "Ezekiel", "abbr": "Ezek", "chapters": [1, 48], "color": "#2e7d32", "match": "ezekiel|ezek|eze|ezk"},
+    {"id": "esther", "name": "Esther", "book": "Esther", "abbr": "Esth", "chapters": [1, 10], "color": "#c98a00", "match": "esther|esth|est"},
+    {"id": "ezra", "name": "Ezra", "book": "Ezra", "abbr": "Ezra", "chapters": [1, 10], "color": "#1f5fa8", "match": "ezra|ezr"},
+    {"id": "nehemiah", "name": "Nehemiah", "book": "Nehemiah", "abbr": "Neh", "chapters": [1, 13], "color": "#0e7c86", "match": "nehemiah|neh|ne"}
+  ],
+  "defaultMode": "daniel",
+  "allName": "All together",
+  "sourceKind": "person",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "6:22",
+  "verseExampleAll": "Neh 8:10",
+  "searchHint": "Search a place, event or verse — e.g. Susa, lions, Chebar, Neh 2",
+  "lakeBoatText": "By boat",
+  "hebrewFirst": true
+}

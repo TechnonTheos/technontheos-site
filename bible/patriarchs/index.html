@@ -785,12 +785,12 @@ const OTHER = [
 ];
 
 /* ============================================================
-   DATES — [year, "when" phrase]. Years use the same scale as the Jesus map: BC(n) = a value inside the year n BC.
+   DATES — [year, "when" phrase]. Years use the same scale as the Jesus map: BC(n) = the start of the year n BC; the fraction added is the time of year.
    Default (“long sojourn”): the ages in the Hebrew text, counted back from the Exodus c. 1446 BC (1 Kings 6:1)
    with 430 years in Egypt (Exodus 12:40): Abraham born 2166 BC, Jacob enters Egypt 1876 BC.
    The flood: 290 years of the Genesis 11 genealogy before Abram's birth, +2 → 2458 BC.
    ============================================================ */
-const BC = n => 1.5 - n;
+const BC = n => 1 - n;   // the start of the year n BC: BC(n)+0.0 … +0.99 runs through that year
 const DATES = {
  flood:[BC(2458),"Noah 600 (7:6)"], covenantbow:[BC(2457),"a year after the flood began"], vineyard:[BC(2400),"after the flood"],
  nations:[BC(2350),"the generations after the flood"], babel:[BC(2300),"in the days of Peleg (10:25)"],

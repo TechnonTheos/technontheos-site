@@ -163,11 +163,11 @@ const OTHER = [
 ];
 
 /* ============================================================
-   DATES — [year, "when" phrase]. BC(n) = a value inside the year n BC.
+   DATES — [year, "when" phrase]. BC(n) = the start of the year n BC; the fraction added is the time of year.
    Ahab reigned about 874–853 BC; Jehu's revolt is about 841 BC (Assyrian records date his tribute that year);
    Joash of Israel reigned about 798–782. The order of Elisha's stories in 2 Kings 4–8 is not strictly in time.
    ============================================================ */
-const BC = n => 1.5 - n;
+const BC = n => 1 - n;   // the start of the year n BC: BC(n)+0.0 … +0.99 runs through that year
 const DATES = {
  drought:[BC(860),"in Ahab's reign"], cherith:[BC(860)+0.1,""], zarephath:[BC(859),""], widowson:[BC(858),""],
  obadiah:[BC(857),"the third year (18:1)"], carmel:[BC(857)+0.1,""], rain:[BC(857)+0.12,""], flight:[BC(857)+0.15,""], broom:[BC(857)+0.17,""],

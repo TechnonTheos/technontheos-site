@@ -1,0 +1,6 @@
+{
+ "place": {"jerusalem":[3389,3390],"temple":[1004],"babylon":[894,895],"dura":[1757],"tigris":[2313],"chebar":[3529],"telabib":[8512],
+  "valley":[1237],"susa":[7800],"ulai":[195],"ecbatana":[307],"ahava":[163]},
+ "key_ot": {"chebar":[894],"court":[1840],"decree":[3566],"prophets":[2292,2148,2216]},
+ "key_nt": {"lions":["λεων"],"seventy":["δανιηλ"],"newtemple":["ιερουσαλημ"]}
+}
