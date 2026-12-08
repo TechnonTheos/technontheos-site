@@ -125,6 +125,7 @@ const PLACES = {
   rhinocorura:["Rhinocorura",31.1300,33.8000,"ctx",3,""],
   raphia:["Raphia",31.2900,34.2500,"ctx",3,""],
   legio:["Legio (Megiddo)",32.5850,35.1850,"ctx",2,"Guarded the Aruna pass where the Via Maris entered the Jezreel Valley."],
+  armageddon:["Armageddon (Har-Magedon)",32.5847,35.1843,"site",2,"“The place that in Hebrew is called Armageddon” (Revelation 16:16), where the kings of the earth are gathered for the battle of 19:19. Usually read as ‘mountain of Megiddo’, the pass and valley of many battles (Judges 5:19; 2 Kings 23:29); many read it as a symbol rather than a place on the map."],
   shiloh:["Shiloh",32.0550,35.2890,"ctx",3,"On the ridge road through Samaria."],
   bethhoron:["Beth Horon",31.8770,35.1200,"ctx",3,"Pass on the main road from Jerusalem down to Lydda and Joppa."],
   gibeon:["Gibeon",31.8470,35.1850,"ctx",3,""],
@@ -291,7 +292,7 @@ const DATES = {
  thomas:[30.29,"one week later"], tiberias:[30.31,"during the forty days"], commission:[30.33,"during the forty days"], ascension:[30.37,"forty days after the resurrection"],
  stephen:[31.5,""], damascusroad:[33.5,""], ananias:[33.51,"days after the Damascus road"], paultemple:[36.5,"three years after his conversion (Gal 1:18)"], paulcorinth:[51.0,"second missionary journey"],
  paulantonia:[57.4,"after his arrest in the temple"], paulrome:[66.5,"Paul's last imprisonment"], patmos:[95.0,"reign of Domitian"],
- revzion:[96.1,"vision of the future (written c. AD 95)","","Future"], secondcoming:[96.3,"promised, not yet happened","","Future"],
+ revzion:[96.1,"vision of the future (written c. AD 95)","","Future"], whiterider:[96.2,"vision of the future (written c. AD 95)","","Future"], secondcoming:[96.3,"promised, not yet happened","","Future"],
  newjerusalem:[96.6,"vision of the future (written c. AD 95)","","Future"]
 };
 /* extra shift (years) applied under the AD 33 chronology */
@@ -400,6 +401,7 @@ const NAMES = {
   moabplains:["Ἀραβωθ Μωαβ (LXX)","עַרְבוֹת מוֹאָב","ʿArvot Moʾav","'plains of Moab'","OT"],
   galileemtn:["τὸ ὄρος","","","'the mountain' (Matt 28:16)",""],
   mtbeatitudes:["τὸ ὄρος","","","'the mountain' (Matt 5:1)",""],
+  armageddon:["Ἁρμαγεδών","","","Revelation calls the name Hebrew; usually read as har Megiddo, ‘mountain of Megiddo’",""],
   corinth:["Κόρινθος","","","",""], patmos:["Πάτμος","","","",""], rome:["Ῥώμη","","","",""]
 };
 
@@ -571,17 +573,18 @@ const H = [
  {id:"tiberias",p:"shore",t:"By the Sea of Tiberias: the miraculous catch, breakfast, and Peter restored"},
  {id:"commission",p:"galileemtn",t:"On a mountain in Galilee, gives the Great Commission"},
  {id:"ascension",p:"mtolives",t:"Ascends into heaven from the Mount of Olives, near Bethany"},
- {id:"stephen",p:"jerusalem",t:"Stephen sees Jesus standing at the right hand of God"},
- {id:"damascusroad",p:"damascusroad",t:"Appears to Saul (Paul) on the road near Damascus",m:["damascus"]},
- {id:"ananias",p:"damascus",t:"Speaks to Ananias in a vision in Damascus: 'Go … he is my chosen instrument'"},
- {id:"paultemple",p:"temple",t:"Speaks to Paul in a trance while he prays in the temple"},
- {id:"paulcorinth",p:"corinth",t:"Speaks to Paul in a night vision at Corinth"},
- {id:"paulantonia",p:"antonia",t:"Stands by Paul at night in the barracks at Jerusalem"},
- {id:"paulrome",p:"rome",t:"'The Lord stood by me and strengthened me' — Paul's defense in Rome"},
- {id:"patmos",p:"patmos",t:"Reveals himself to John on the island of Patmos"},
- {id:"revzion",p:"temple",t:"Vision: the Lamb standing on Mount Zion with the 144,000"},
- {id:"secondcoming",p:"mtolives",t:"Promised return: 'this same Jesus will come in the same way as you saw him go'",m:["jerusalem"]},
- {id:"newjerusalem",p:"jerusalem",t:"Vision: the New Jerusalem — God and the Lamb are its temple and its light"}
+ {id:"stephen",appear:1,p:"jerusalem",t:"Stephen sees Jesus standing at the right hand of God"},
+ {id:"damascusroad",appear:1,p:"damascusroad",t:"Appears to Saul (Paul) on the road near Damascus",m:["damascus"]},
+ {id:"ananias",appear:1,p:"damascus",t:"Speaks to Ananias in a vision in Damascus: 'Go … he is my chosen instrument'"},
+ {id:"paultemple",appear:1,p:"temple",t:"Speaks to Paul in a trance while he prays in the temple"},
+ {id:"paulcorinth",appear:1,p:"corinth",t:"Speaks to Paul in a night vision at Corinth"},
+ {id:"paulantonia",appear:1,p:"antonia",t:"Stands by Paul at night in the barracks at Jerusalem"},
+ {id:"paulrome",appear:1,p:"rome",t:"'The Lord stood by me and strengthened me' — Paul's defense in Rome"},
+ {id:"patmos",appear:1,p:"patmos",t:"Reveals himself to John on the island of Patmos"},
+ {id:"revzion",appear:1,p:"temple",t:"Vision: the Lamb standing on Mount Zion with the 144,000"},
+ {id:"whiterider",appear:1,p:"armageddon",t:"Vision: heaven opens, and the Word of God, Faithful and True, rides out on a white horse with the armies of heaven against the beast and the kings of the earth",n:"Revelation 19 names no place on earth; the kings' armies were gathered at Armageddon (16:16)."},
+ {id:"secondcoming",appear:1,p:"mtolives",t:"Promised return: 'this same Jesus will come in the same way as you saw him go'",m:["jerusalem"]},
+ {id:"newjerusalem",appear:1,p:"jerusalem",t:"Vision: the New Jerusalem — God and the Lamb are its temple and its light"}
 ];
 
 /* ============================================================
@@ -946,6 +949,8 @@ const OTHER = [
  ["Revelation 1:9-18","patmos","John sees the risen Christ on Patmos"],
  ["2 Timothy 4:16-17","paulrome","'The Lord stood by me and strengthened me'"],
  ["Revelation 14:1","revzion","The Lamb standing on Mount Zion"],
+ ["Revelation 16:16","whiterider","The kings of the whole world gathered 'at the place that in Hebrew is called Armageddon'"],
+ ["Revelation 19:11-19","whiterider","Heaven opened: the rider on the white horse, called Faithful and True and the Word of God, 'King of kings and Lord of lords', followed by the armies of heaven"],
  ["Revelation 21:1-3, 22-23; 22:1-5","newjerusalem","The holy city, New Jerusalem; the Lamb is its lamp"]
 ];
 

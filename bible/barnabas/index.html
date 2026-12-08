@@ -1655,6 +1655,8 @@ function getLeg(a,b,boat){
 /* the move made at step i (null if the traveler stays in the same place) */
 function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
+  // an appearance or vision (H entry appear:1, e.g. the risen Jesus to Paul, or Revelation): no journey is drawn into it
+  if(HIDX[s.hid] && HIDX[s.hid].appear) return null;
   // "All together" on a map of several people: the move is from that person's own last stop, not from whoever came before
   const who=t=>t.refs.filter(r=>r.main).map(r=>r.src), me=PERSON && !single() ? who(s) : [];
   let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue;
