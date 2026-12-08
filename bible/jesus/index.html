@@ -523,10 +523,10 @@ const PLACES = {
   bethsaida:["Bethsaida",32.9100,35.6310,"town",2,"Hometown of Philip, Andrew and Peter (John 1:44); et-Tell or el-Araj."],
   feed5000:["Desolate place near Bethsaida",32.8920,35.6500,"site",3,"Feeding of the 5,000. Luke 9:10 places it near Bethsaida; tradition commemorates it at Tabgha on the NW shore."],
   gennesaret:["Plain of Gennesaret",32.8580,35.5220,"area",3,"Fertile plain on the NW shore between Magdala and Capernaum."],
-  magdala:["Magdala (Dalmanutha / Magadan)",32.8250,35.5160,"town",2,"Home of Mary Magdalene. 'Dalmanutha' (Mark 8:10) and 'Magadan' (Matt 15:39) are usually placed here."],
+  magdala:["Magdala (Dalmanutha / Magadan)",32.8247,35.5145,"town",2,"Home of Mary Magdalene. 'Dalmanutha' (Mark 8:10) and 'Magadan' (Matt 15:39) are usually placed here."],
   tyre:["Tyre",33.2710,35.1960,"town",1,"Phoenician port city."],
   sidon:["Sidon",33.5630,35.3710,"town",1,"Phoenician port city, about 35 km north of Tyre."],
-  decapolis:["Decapolis (east shore)",32.7700,35.7050,"area",2,"Region of the 'Ten Cities'. Mark 7:31 places the healing of the deaf man here, and by context the feeding of the 4,000."],
+  decapolis:["Decapolis (east shore)",32.7750,35.6480,"area",2,"Region of the 'Ten Cities'. Mark 7:31 places the healing of the deaf man here, and by context the feeding of the 4,000."],
   caesarea:["Caesarea Philippi",33.2480,35.6940,"town",1,"At the springs of the Jordan below Mount Hermon (Banias)."],
   transfig:["Mount Tabor (trad. Transfiguration)",32.6870,35.3900,"mtn",2,"The gospels say only 'a high mountain'. Tabor is the traditional site; many scholars favor Mount Hermon near Caesarea Philippi."],
   perea:["Judea beyond the Jordan (Perea)",31.9800,35.6600,"area",2,"East of the Jordan, ruled by Herod Antipas. The towns are not named."],
@@ -633,65 +633,65 @@ const PLACES = {
    ============================================================ */
 const ROADS = [
  {name:"Via Maris — Way of the Philistines (Egypt to Gaza)",kind:"road",note:"The ancient international highway along the north Sinai coast.",
-  pts:["egypt",[30.92,31.95],"pelusium",[31.07,33.10],"rhinocorura","raphia","gaza"]},
+  pts:["egypt",[30.92,31.95],[30.9206,32.0799],[30.9067,32.1136],[30.9054,32.165],[30.8751,32.2353],[30.8751,32.2705],[30.9029,32.3043],[30.9193,32.3424],[30.9825,32.4186],"pelusium",[31.0398,32.6807],[31.0346,32.6929],[31.0346,32.7632],[31.0628,32.8347],[31.0628,33.0832],[31.07,33.1],[31.062,33.1195],[31.0525,33.1305],[31.043,33.1573],[31.047,33.1873],[31.0633,33.2252],[31.066,33.3277],[31.0959,33.4019],[31.0959,33.577],[31.1014,33.6133],[31.1014,33.6827],[31.1299,33.749],"rhinocorura","raphia","gaza"]},
  {name:"Via Maris — Gaza to the Aruna pass",kind:"road",note:"Coastal plain trunk road, turning inland through Lydda and the Aruna pass to Megiddo.",
   pts:["gaza","ashkelon","azotus","jamnia","lydda","antipatris",[32.30,34.97],[32.44,35.04],[32.51,35.12],"legio"]},
  {name:"Via Maris — Jezreel Valley to the Sea of Galilee",kind:"road",note:"Crossed the valley past Mount Tabor, descended by the Arbel pass to Magdala and ran along the shore to Capernaum, where a Roman milestone was found.",
-  pts:["legio",[32.62,35.27],[32.66,35.35],[32.70,35.41],[32.76,35.44],[32.805,35.47],"magdala","gennesaret","shore","capernaum"]},
+  pts:["legio",[32.62,35.27],[32.66,35.35],[32.672,35.3796],[32.6742,35.3966],[32.68,35.406],[32.7,35.41],[32.76,35.44],[32.7789,35.4478],[32.7969,35.4673],[32.805,35.47],[32.8275,35.4974],"magdala",[32.8291,35.5111],[32.8399,35.5119],"gennesaret",[32.868,35.5338],"shore",[32.8817,35.568],"capernaum"]},
  {name:"Via Maris — Capernaum to Damascus",kind:"road",note:"Crossed the Jordan below Lake Huleh and climbed the Golan to Damascus (the 'way of the sea', Matt 4:15).",
   pts:["capernaum",[32.93,35.60],[33.005,35.627],[33.05,35.72],[33.15,35.86],[33.30,36.02],"damascusroad","damascus"]},
  {name:"Coastal road — Joppa to Caesarea and Ptolemais",kind:"road",note:"Coastal route north along the Plain of Sharon and around Mount Carmel.",
-  pts:["joppa",[32.20,34.81],"caesareamar","dora",[32.75,34.955],[32.82,35.03],"ptolemais"]},
+  pts:["joppa",[32.0617,34.7602],[32.0985,34.7806],[32.2,34.81],[32.262,34.8406],[32.2863,34.8441],[32.3165,34.8597],[32.3798,34.8701],[32.4174,34.8709],[32.435,34.8796],[32.4726,34.8856],[32.4844,34.8917],"caesareamar",[32.5246,34.9016],[32.5412,34.9024],[32.5607,34.9127],"dora",[32.6434,34.9301],[32.7027,34.9386],[32.741,34.9548],[32.75,34.955],[32.7698,34.9783],[32.7849,34.9885],[32.8008,35.0073],[32.8146,35.0372],[32.842,35.0628],[32.8839,35.0858],[32.8918,35.0867],[32.907,35.0875],[32.9186,35.0816],[32.9222,35.0747],"ptolemais"]},
  {name:"Coastal road — Ptolemais to Tyre and Sidon",kind:"road",note:"Milestones of the Roman road north of Acre date to Claudius (AD 56).",
-  pts:["ptolemais",[33.05,35.11],[33.18,35.17],"tyre","sarepta","sidon","berytus"]},
+  pts:["ptolemais",[33.05,35.11],[33.0769,35.1101],[33.0965,35.105],[33.1124,35.1144],[33.1326,35.1504],[33.1717,35.1787],[33.1818,35.1985],[33.2028,35.2087],[33.2361,35.2105],[33.2571,35.2182],[33.2643,35.213],"tyre",[33.2759,35.2128],[33.338,35.2489],[33.3626,35.2489],[33.3727,35.2549],[33.4016,35.2574],[33.4392,35.2798],"sarepta",[33.4776,35.3166],[33.5303,35.3484],[33.5447,35.3647],"sidon",[33.5808,35.3851],[33.6325,35.3851],[33.7221,35.4386],[33.7462,35.4386],[33.8203,35.4829],[33.8445,35.4931],"berytus"]},
  {name:"Caesarea–Legio road",kind:"road",note:"Linked Pilate's capital with the Jezreel Valley.",
   pts:["caesareamar",[32.48,35.00],[32.51,35.12]]},
  {name:"Joppa–Lydda road",kind:"road",note:"",pts:["joppa","lydda"]},
  {name:"Ptolemais–Sepphoris–Tiberias road",kind:"road",note:"Linked the port of Ptolemais with Sepphoris and Tiberias by way of Cana; paved under Rome later.",
-  pts:["ptolemais",[32.86,35.15],[32.80,35.22],"sepphoris","cana",[32.78,35.42],[32.79,35.50],"tiberias"]},
+  pts:["ptolemais",[32.922,35.0745],[32.9183,35.0822],[32.86,35.15],[32.8,35.22],"sepphoris","cana",[32.78,35.42],[32.79,35.5],"tiberias"]},
  {name:"Sepphoris–Legio road",kind:"road",note:"South road from Sepphoris, passing west of Nazareth.",
   pts:["sepphoris",[32.72,35.25],[32.65,35.22],"legio"]},
  {name:"Nazareth paths",kind:"track",note:"Local paths: Nazareth to Sepphoris (about 4 miles), to Cana, and down to the Jezreel Valley.",
-  pts:["sepphoris","nazareth",[32.66,35.31],[32.62,35.27]]},
+  pts:["sepphoris","nazareth",[32.6918,35.2996],[32.6853,35.3065],[32.6802,35.303],[32.6745,35.3082],[32.66,35.31],[32.62,35.27]]},
  {name:"Nazareth–Cana path",kind:"track",note:"",pts:["nazareth","cana"]},
- {name:"Mount Tabor path",kind:"track",note:"",pts:["transfig",[32.70,35.41]]},
- {name:"Nain path",kind:"track",note:"",pts:[[32.66,35.35],"nain","jezreel"]},
+ {name:"Mount Tabor path",kind:"track",note:"",pts:["transfig",[32.6842,35.3945],[32.6856,35.3962],[32.6834,35.397],[32.6849,35.3979],[32.6813,35.3987],[32.682,35.4021],[32.6928,35.4013],[32.7,35.41]]},
+ {name:"Nain path",kind:"track",note:"",pts:[[32.66,35.35],"nain",[32.6279,35.3334],[32.6214,35.3258],"jezreel"]},
  {name:"Jezreel Valley road",kind:"road",note:"East–west road from Megiddo past Jezreel to Scythopolis.",
   pts:["legio","jezreel",[32.53,35.42],"scythopolis"]},
  {name:"Lake road (Magdala–Tiberias–Sennabris)",kind:"road",note:"Along the west shore of the Sea of Galilee.",
-  pts:["magdala","tiberias",[32.75,35.545],[32.72,35.556],[32.70,35.572]]},
+  pts:["magdala",[32.8081,35.5229],[32.7965,35.5382],"tiberias",[32.779,35.5348],[32.774,35.5382],[32.7711,35.5365],[32.7675,35.5416],[32.7581,35.5467],[32.753,35.5441],[32.75,35.545],[32.72,35.556],[32.7,35.572]]},
  {name:"Tiberias–Scythopolis road",kind:"road",note:"Down the west side of the Jordan Valley (milestones near Beit Yosef).",
-  pts:[[32.70,35.572],[32.62,35.555],[32.55,35.54],"scythopolis"]},
+  pts:[[32.7,35.572],[32.6962,35.5762],[32.6897,35.5762],[32.6643,35.5694],[32.6463,35.5593],[32.6238,35.5576],[32.62,35.555],[32.55,35.54],"scythopolis"]},
  {name:"Jordan Valley road (Scythopolis–Jericho)",kind:"road",note:"The eastern pilgrim route ran down the valley (milestones at Tirat Zvi and Sde Eliyahu).",
   pts:["scythopolis","aenon",[32.25,35.52],[32.105,35.51],"archelais",[31.92,35.46],"jericho"]},
  {name:"Jordan fords",kind:"track",note:"Crossings at Adam and near Jericho (Bethany beyond the Jordan).",
   pts:[[32.105,35.51],"adamford",[32.08,35.63]]},
  {name:"Pella–Scythopolis road",kind:"road",note:"",pts:["scythopolis","pella"]},
  {name:"Perea road (east of the Jordan)",kind:"road",note:"Jewish towns east of the Jordan; pilgrims used it to avoid Samaria (5–7 days from Galilee).",
-  pts:["pella",[32.33,35.60],"succoth",[32.08,35.63],"perea","livias","moabplains"]},
+  pts:["pella",[32.33,35.6],"succoth",[32.08,35.63],[32.0481,35.6433],[32.043,35.6551],[32.0336,35.6619],[32.0235,35.6602],[32.0054,35.6678],[31.9974,35.656],[31.9909,35.6619],"perea",[31.9671,35.6611],[31.931,35.6382],[31.9079,35.6289],"livias","moabplains"]},
  {name:"Jericho ford road",kind:"road",note:"From Perea across the Jordan near Bethany beyond the Jordan to Jericho.",
   pts:["livias","bethabara","jericho"]},
  {name:"Decapolis road (Gadara–Pella–Gerasa–Philadelphia)",kind:"road",note:"",
-  pts:[[32.70,35.572],[32.68,35.62],"gadara",[32.55,35.66],"pella",[32.35,35.75],"gerasa",[32.10,35.92],"philadelphia"]},
+  pts:[[32.7,35.572],[32.68,35.62],[32.6808,35.6371],[32.675,35.6422],[32.6585,35.6779],"gadara",[32.55,35.66],[32.5407,35.6576],[32.5386,35.6628],[32.5299,35.65],[32.5183,35.6551],[32.4959,35.6304],"pella",[32.35,35.75],"gerasa",[32.1,35.92],"philadelphia"]},
  {name:"East shore road (Gadara–Hippos–Bethsaida)",kind:"road",note:"Along the eastern shore of the Sea of Galilee.",
-  pts:[[32.68,35.62],[32.73,35.635],[32.76,35.648],"kursi",[32.86,35.663],"feed5000","bethsaida",[32.90,35.615],"capernaum"]},
- {name:"Hippos path",kind:"track",note:"",pts:["kursi","hippos","decapolis"]},
+  pts:[[32.68,35.62],[32.73,35.635],[32.76,35.648],[32.7982,35.6427],[32.8234,35.6512],"kursi",[32.86,35.663],"feed5000","bethsaida",[32.9092,35.618],[32.8984,35.6077],[32.8919,35.5906],"capernaum"]},
+ {name:"Hippos path",kind:"track",note:"",pts:["kursi",[32.8234,35.6516],[32.8047,35.6516],[32.778,35.6693],"hippos",[32.7779,35.6573],[32.7765,35.6599],[32.7736,35.6582],[32.7715,35.6539],[32.7736,35.6531],[32.7729,35.6497],"decapolis"]},
  {name:"Bethsaida–Upper Jordan path",kind:"track",note:"",pts:["bethsaida",[32.96,35.64],[33.005,35.627]]},
  {name:"Golan road (Caesarea Philippi–Gamla–Hippos)",kind:"road",note:"Across the Golan heights.",
-  pts:["caesarea",[33.10,35.77],[32.98,35.76],"gamla",[32.83,35.70],"hippos"]},
+  pts:["caesarea",[33.1,35.77],[32.98,35.76],"gamla",[32.8982,35.743],[32.8867,35.7336],[32.8586,35.7336],[32.837,35.7132],[32.83,35.7],[32.818,35.6927],[32.8152,35.6876],[32.808,35.6842],[32.7993,35.6757],[32.7928,35.6748],[32.7878,35.6765],[32.7813,35.6731],[32.7785,35.6774],[32.7756,35.6757],[32.7734,35.6655],"hippos"]},
  {name:"Upper Jordan road (to Caesarea Philippi)",kind:"road",note:"North along the Jordan to its springs at Banias.",
   pts:[[33.005,35.627],[33.10,35.63],[33.18,35.65],"caesarea"]},
  {name:"Tyre–Caesarea Philippi road",kind:"road",note:"Inland road from Tyre to Banias (Roman bridge at Banias).",
   pts:["tyre",[33.27,35.33],[33.30,35.48],[33.26,35.60],"caesarea"]},
- {name:"Sidon–Caesarea Philippi road",kind:"road",note:"",pts:["sidon",[33.50,35.48],[33.38,35.57],"caesarea"]},
- {name:"Caesarea Philippi–Damascus road",kind:"road",note:"",pts:["caesarea",[33.33,35.86],[33.30,36.02]]},
+ {name:"Sidon–Caesarea Philippi road",kind:"road",note:"",pts:["sidon",[33.5,35.48],[33.38,35.57],[33.3728,35.5916],[33.3519,35.614],[33.3064,35.6483],[33.2682,35.6629],[33.2566,35.6758],[33.2537,35.6879],"caesarea"]},
+ {name:"Caesarea Philippi–Damascus road",kind:"road",note:"",pts:["caesarea",[33.2471,35.6963],[33.25,35.7032],[33.2464,35.7126],[33.2485,35.7204],[33.2449,35.7229],[33.2435,35.7315],[33.2471,35.7332],[33.2514,35.7452],[33.2514,35.7538],[33.268,35.7907],[33.2738,35.8079],[33.3034,35.8431],[33.3143,35.8517],[33.33,35.86],[33.3,36.02]]},
  {name:"Ridge road through Samaria (Way of the Patriarchs)",kind:"road",note:"The shortest way from Galilee to Jerusalem — about 3 days (Josephus); Galileans customarily used it at the festivals.",
-  pts:["jezreel","samvillage",[32.37,35.26],[32.29,35.24],"sychar",[32.13,35.27],"shiloh",[31.99,35.25],"bethel","ramah","jerusalem"]},
+  pts:["jezreel","samvillage",[32.37,35.26],[32.3282,35.2365],[32.3037,35.2466],[32.29,35.24],[32.2716,35.2702],[32.2399,35.2973],[32.2283,35.2973],"sychar",[32.13,35.27],[32.0766,35.2698],"shiloh",[31.99,35.25],"bethel","ramah","jerusalem"]},
  {name:"Sebaste path",kind:"track",note:"",pts:["sebaste",[32.29,35.24]]},
  {name:"Ridge road — Jerusalem to Hebron and Beersheba",kind:"road",note:"South along the hill country through Bethlehem.",
   pts:["jerusalem","bethlehem",[31.63,35.13],"hebron",[31.40,34.97],"beersheba"]},
  {name:"Shechem–Scythopolis road (via Tirzah)",kind:"road",note:"From the Shechem pass down the Wadi Far'ah to the Jordan Valley.",
-  pts:["sychar",[32.27,35.36],[32.33,35.45],"aenon"]},
+  pts:["sychar",[32.2291,35.3044],[32.2479,35.3095],[32.2566,35.3162],[32.2696,35.3502],[32.27,35.36],[32.2812,35.3604],[32.2791,35.3655],[32.2913,35.3961],[32.2913,35.4088],[32.2957,35.4165],[32.2978,35.4334],[32.33,35.45],"aenon"]},
  {name:"Jerusalem–Jericho road (Ascent of Adummim)",kind:"road",note:"Main route from Jericho up to Jerusalem along Wadi Qelt; it rounded the south slope of the Mount of Olives past Bethany.",
   pts:["jerusalem",[31.7745,35.2400],[31.7735,35.2500],"bethany",[31.79,35.30],"adummim",[31.835,35.395],"jericho"]},
  {name:"Mount of Olives path (Bethany–Bethphage–Temple)",kind:"track",note:"Over the Mount of Olives and across the Kidron to the temple — the Palm Sunday approach.",
@@ -699,7 +699,7 @@ const ROADS = [
  {name:"Jerusalem streets",kind:"street",note:"",pts:["temple","jerusalem"]},
  {name:"Jezreel Valley crossing",kind:"road",note:"From the Nazareth hills across the valley to Jezreel and the road south.",pts:[[32.62,35.27],"jezreel"]},
  {name:"Ephraim–Jericho road",kind:"road",note:"From the hill country near Bethel down to Jericho.",
-  pts:["bethel","ephraim",[31.93,35.36],[31.89,35.41],"jericho"]},
+  pts:["bethel","ephraim",[31.93,35.36],[31.928,35.3634],[31.9251,35.3584],[31.9122,35.3626],[31.9035,35.3829],[31.8906,35.4015],[31.89,35.41],[31.8929,35.4177],[31.8807,35.432],"jericho"]},
  {name:"Beth Horon road (Jerusalem–Lydda)",kind:"road",note:"Main descent from Jerusalem to the coastal plain.",
   pts:["jerusalem",[31.81,35.21],"gibeon","bethhoron",[31.91,35.03],"lydda"]},
  {name:"Emmaus road",kind:"track",note:"Road west from Jerusalem toward Emmaus.",pts:[[31.81,35.21],"emmaus"]},
@@ -708,12 +708,12 @@ const ROADS = [
   pts:["bethlehem",[31.69,35.12],[31.68,35.00],"maresha",[31.63,34.75],"ashkelon"]},
  {name:"Hebron–Marisa–Gaza road",kind:"road",note:"",pts:["hebron","maresha",[31.55,34.70],"gaza"]},
  {name:"King's Highway",kind:"road",note:"Ancient highway along the Transjordan plateau from Damascus to the Gulf of Aqaba (Numbers 20:17).",
-  pts:["damascus",[33.15,36.30],[32.85,36.35],"bostra",[32.30,36.20],"philadelphia","heshbon","medeba","dibon",[31.45,35.76],"kirhareseth",[30.85,35.60],[30.55,35.56],"petra",[29.95,35.20],[29.70,35.05],"aila"]},
+  pts:["damascus",[33.15,36.3],[32.85,36.35],"bostra",[32.3,36.2],"philadelphia","heshbon","medeba","dibon",[31.4782,35.7792],[31.471,35.7875],[31.4696,35.7767],[31.4645,35.7825],[31.4631,35.7775],[31.4559,35.7784],[31.45,35.76],[31.4387,35.7502],[31.4322,35.7535],[31.4293,35.7468],[31.4249,35.7527],[31.4076,35.7527],[31.3931,35.7611],[31.3823,35.762],[31.3418,35.7393],[31.2456,35.73],[31.2268,35.7207],[31.2123,35.7199],[31.1928,35.7115],"kirhareseth",[30.85,35.6],[30.55,35.56],"petra",[29.95,35.2],[29.7,35.05],"aila"]},
  {name:"Descent to the Plains of Moab",kind:"track",note:"",pts:["heshbon",[31.79,35.72],"moabplains"]},
  {name:"Arabah track",kind:"track",note:"Up the Arabah valley from Aila past Punon.",pts:["aila",[29.95,35.12],[30.35,35.33],"punon",[30.85,35.60]]},
  {name:"Sinai track — Egypt to the Wilderness of Sin and Horeb",kind:"track",note:"Traditional southern Exodus route along the Gulf of Suez.",
-  pts:["egypt",[30.45,31.95],[30.05,32.45],[29.75,32.62],[29.40,32.82],"wildsin",[28.95,33.38],"horeb"]},
- {name:"Sinai track — Horeb to Aila",kind:"track",note:"",pts:["horeb",[28.80,33.95],[29.05,34.45],"aila"]}
+  pts:["egypt",[30.45,31.95],[30.05,32.45],[29.9876,32.5166],[29.9259,32.5656],[29.6661,32.7172],[29.6082,32.7172],[29.5447,32.7534],[29.5166,32.7534],[29.4,32.82],"wildsin",[28.95,33.38],[28.9466,33.38],[28.9233,33.3933],[28.9158,33.3942],[28.85,33.4717],[28.835,33.5057],[28.8075,33.5217],[28.7925,33.5387],[28.7842,33.5576],[28.75,33.5982],[28.7409,33.6077],[28.7359,33.6086],[28.7367,33.6067],[28.735,33.6067],[28.7325,33.6209],[28.7275,33.62],[28.7217,33.6152],[28.7225,33.619],[28.7209,33.6181],"horeb"]},
+ {name:"Sinai track — Horeb to Aila",kind:"track",note:"",pts:["horeb",[28.7253,33.6227],[28.7297,33.6376],[28.7187,33.6542],[28.7224,33.6616],[28.7216,33.6832],[28.7319,33.7063],[28.7421,33.7179],[28.7596,33.7577],[28.7669,33.8007],[28.7954,33.8802],[28.7954,33.9249],[28.7998,33.9349],[28.8,33.95],[29.05,34.45],[29.0993,34.5059],[29.1375,34.5927],[29.1865,34.6609],[29.2773,34.7126],[29.3463,34.7746],[29.4153,34.8139],[29.4861,34.8841],[29.5442,34.9544],"aila"]}
 ];
 /* events reached by boat on the Sea of Galilee (when both ends are on the lake) */
 const BOAT_ARRIVALS = ["storm","gerasenes","jairus","paralytic","feed5000","walkwater","gennesaret","dalmanutha","leaven","bethsaidablind"];
@@ -1183,7 +1183,7 @@ const TRACKS = {   // each gospel's own passages, in its own order
   ["15:21-28","tyre"],
   ["15:29-38","feed4000"],
   ["15:39-16:4","dalmanutha"],
-  ["16:5-12","leaven"],
+  ["16:5-12","leaven",{p:"bethsaida",d:"Reaching the other side (Bethsaida, Mark 8:22), warns of the leaven of the Pharisees and Sadducees"}],
   ["16:13-28","confession"],
   ["17:1-13","transfig"],
   ["17:14-21","epileptic"],
@@ -2033,7 +2033,7 @@ const elevCache=new Map();
 function elevC(lat,lon){
   const key=lat.toFixed(4)+','+lon.toFixed(4); let v=elevCache.get(key);
   if(v===undefined){ v=elevAt(lat,lon); if(v===null) return 0;
-    if(v<0 && !(lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3)) v=0;           // sea surface
+    if(v<0 && !(inRiftLL(lat,lon))) v=0;           // sea surface
     if(elevCache.size>300000) elevCache.clear(); elevCache.set(key,v); }
   return v;
 }
@@ -2072,6 +2072,8 @@ const TGL={ok:false};
 let DEMG=null;                                   // decoded elevation grids (metres), same order as DEM
 
 /* ---------------- elevation on the CPU (for leg profiles) ---------------- */
+/* the Jordan rift and the Arabah: ground below sea level there is land, not sea */
+const inRiftLL=(lat,lon)=>(lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3)||(lon>35&&lon<35.8&&lat>29.6&&lat<31.5);
 const smooth=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
 function elevAt(lat,lon){                        // mirrors the GPU blending (bilinear instead of cubic)
   if(!DEMG) return null;
@@ -2120,7 +2122,13 @@ function travelText(leg, prof){
   const hrsTxt=h=>{ const r=Math.round(h*2)/2; return `about ${r} hour${r===1?'':'s'}`; };
   if(leg.walk) return 'on foot across the water';
   if(leg.time) return leg.time;
-  if(leg.boat){ const h=leg.km/5; return h<1 ? 'under an hour by boat' : `${hrsTxt(h)} by boat`; }
+  if(leg.boat){
+    // ships sailed on through the night; a voyage from an inland city starts with the walk to the port
+    const h=(leg.km-(leg.landKm||0))/5;
+    let t = h<1 ? 'under an hour by boat' : h<36 ? `${hrsTxt(h)} by boat` : `about ${Math.round(h/24)} days at sea`;
+    if(leg.landKm){ const w=leg.landKm/4.5; t=(w<7.5 ? hrsTxt(w) : `about ${Math.max(1,Math.round(w/7))} day${Math.round(w/7)>1?'s':''}`)+' on foot to or from the port, and '+t; }
+    return t;
+  }
   const hrs=leg.km/4.5 + (prof ? prof.up/600 : 0);
   if(hrs<1) return `about ${Math.max(5,Math.round(hrs*60/5)*5)} minutes on foot`;
   if(hrs<7.5) return `${hrsTxt(hrs)} on foot`;
@@ -2206,7 +2214,7 @@ float H(vec2 ll, out float st, out float wf){
     any=true; }
   return h;
 }
-bool inRift(vec2 ll){ return ll.y>35.3&&ll.y<35.8&&ll.x>29.6&&ll.x<33.3; }
+bool inRift(vec2 ll){ return (ll.y>35.3&&ll.y<35.8&&ll.x>29.6&&ll.x<33.3)||(ll.y>35.&&ll.y<35.8&&ll.x>29.6&&ll.x<31.5); }
 `;
 const GLSL_SHADE=`
 float hs(vec2 p){ uvec2 q=uvec2(ivec2(p)+ivec2(1<<20)); q=q*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; return float(n>>8)*(1./16777216.); }
@@ -2397,7 +2405,7 @@ function cpuRelief(b,step){
   const mStep=step*111320, ex=2.5;
   for(let y=0;y<Hd;y++){ const lat=b.n-(y+.5)*step;
     for(let x=0;x<Wd;x++){ const lon=b.w+(x+.5)*dlo, i=y*Wd+x, v=h[i]; let r,g,bl;
-      const rift=lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3;
+      const rift=inRiftLL(lat,lon);
       const lake=(lat>32.69&&lat<32.93&&lon>35.49&&lon<35.68&&v<-205)||(lat>30.9&&lat<31.8&&lon>35.33&&lon<35.62&&v<-394);
       if((v<=.5&&!rift)||lake){ [r,g,bl]=lake?[.651,.788,.875]:[.706,.82,.89]; }
       else {
@@ -2498,10 +2506,26 @@ function shortest(a,b){
 const legCache=new Map();
 function isBoatLeg(a,b,hid){ return LAKE_SET.has(a)&&LAKE_SET.has(b)&&(BOAT_SET.has(hid)||a==='sea'||b==='sea'||a==='kursi'||b==='kursi'); }
 function polyKm(pts){ let t=0; for(let i=1;i<pts.length;i++) t+=kmDist(pts[i-1],pts[i]); return t; }
+/* a leg as lines to draw: a voyage from an inland place walks to the port, sails, and walks up from the port */
+function legParts(leg, pts=leg.pts){   // pts: the leg's points, or the first part of them (while it is being walked)
+  if(!leg.sea) return [{pts, boat:!!leg.boat}];
+  const [i,j]=leg.sea;
+  return [{pts:pts.slice(0,i+1), boat:false}, {pts:pts.slice(i,j+1), boat:true}, {pts:pts.slice(j), boat:false}].filter(P=>P.pts.length>1);
+}
 /* path for one leg: along the roads (best guess), by boat, or straight */
 function getLeg(a,b,boat){
   const pa=PLACES[a], pb=PLACES[b], A=[pa[1],pa[2]], B=[pb[1],pb[2]];
-  if(boat) return {pts:[A,B], roads:[MAP.lakeBoatText], boat:true, km:kmDist(A,B)};
+  if(boat){
+    // sea lanes traced around the land (tools/route-fit.html); otherwise straight across the water
+    // ({p, a, b}: an inland place; the points before index a and after index b are the way overland to and from the port)
+    let pts=[A,B], sea=null;
+    const fw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[a+'>'+b], bw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[b+'>'+a];
+    if(fw){ pts=[A,...(fw.p||fw),B]; if(fw.p) sea=[fw.a,fw.b]; }
+    else if(bw){ pts=[A,...(bw.p||bw).slice().reverse(),B]; if(bw.p) sea=[pts.length-1-bw.b, pts.length-1-bw.a]; }
+    const leg={pts, roads:[MAP.lakeBoatText], boat:true, km:polyKm(pts)};
+    if(sea && (sea[0]>0 || sea[1]<pts.length-1)){ leg.sea=sea; leg.landKm=polyKm(pts.slice(0,sea[0]+1))+polyKm(pts.slice(sea[1])); }
+    return leg;
+  }
   if(!state.roads) return {pts:[A,B], roads:[], straight:true, km:kmDist(A,B)};
   const key=a+'>'+b; if(legCache.has(key)) return legCache.get(key);
   const d=kmDist(A,B); let res=null;
@@ -2517,7 +2541,11 @@ function getLeg(a,b,boat){
 /* the move made at step i (null if the traveler stays in the same place) */
 function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
-  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue; a=pl; break; }
+  // "All together" on a map of several people: the move is from that person's own last stop, not from whoever came before
+  const who=t=>t.refs.filter(r=>r.main).map(r=>r.src), me=PERSON && !single() ? who(s) : [];
+  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue;
+    if(me.length && !who(steps[j]).some(x=>me.includes(x))) continue;
+    a=pl; break; }
   if(!a || a===s.place) return null;
   if(typeof SEA_LEGS!=='undefined' && SEA_LEGS[s.hid] && LAKE_SET.has(a) && LAKE_SET.has(s.place)){
     // a special passage over the water (e.g. Jonah in the great fish): its own words, icon, note and time
@@ -2529,7 +2557,10 @@ function legFor(i){
     const base=getLeg(a,s.place,true);
     return {a, b:s.place, leg:{...base, boat:true, walk:true, roads:[WATER_WALK[s.hid]]}};
   }
-  return {a, b:s.place, leg:getLeg(a,s.place,isBoatLeg(a,s.place,s.hid))};
+  let leg=getLeg(a,s.place,isBoatLeg(a,s.place,s.hid));
+  // two ports with no road between them: the way was by sea
+  if(leg.straight && state.roads && leg.km>20 && LAKE_SET.has(a) && LAKE_SET.has(s.place)) leg=getLeg(a,s.place,true);
+  return {a, b:s.place, leg};
 }
 /* the last move that brought him to the current place (even if he has stayed there since) */
 function lastLegInto(i){
@@ -2647,10 +2678,11 @@ function collapsed(id){ const p=PLACES[id]; return view.k<2500 && MAP.city && id
 function currentLegSVG(color){
   // the last move into the current place (stays visible while the traveler remains somewhere)
   const L=lastLegInto(cur()); if(!L) return '';
-  const arr=polyScreen(L.leg.pts), d=pathD(arr);
-  return `<path d="${d}" stroke="${L.leg.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${L.leg.boat?9:7.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path d="${d}" stroke="${color}" stroke-width="${L.leg.boat?3.6:4.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
-    midArrow(arr,color,1);
+  let o='';
+  for(const P of legParts(L.leg)){ const d=pathD(polyScreen(P.pts));
+    o+=`<path d="${d}" stroke="${P.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${P.boat?9:7.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+      `<path d="${d}" stroke="${color}" stroke-width="${P.boat?3.6:4.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  return o+midArrow(polyScreen(L.leg.pts),color,1);
 }
 function zoomRank(){ return view.k<230?1 : view.k<650?2 : 3; }
 
@@ -2691,8 +2723,8 @@ function draw(){
     for(const sg of segs.values()){
       if(state.soFar && !sg.past) continue;
       const arr=polyScreen(sg.leg.pts); if(offScreen(arr)) continue;
-      const d=pathD(arr), B=sg.leg.boat?'B':'';
-      if(sg.cur && !state.legOnly) acc['C'+B]+=d; else if(sg.past) acc['P'+B]+=d; else acc['F'+B]+=d;
+      for(const P of legParts(sg.leg)){ const d=pathD(polyScreen(P.pts)), B=P.boat?'B':'';
+        if(sg.cur && !state.legOnly) acc['C'+B]+=d; else if(sg.past) acc['P'+B]+=d; else acc['F'+B]+=d; }
       const aop = state.legOnly ? 0.2 : (sg.past||sg.cur)?1:0.45;
       if(screenLen(arr)>44) arrows+=midArrow(arr,color,aop);
     }
@@ -2761,9 +2793,11 @@ function draw(){
   // "play the journey": the leg drawn so far and the traveler
   if(PLAY.move){
     const m=PLAY.move, u=Math.max(0,Math.min(1,(performance.now()-m.t0)/m.dur)), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-    const col=modeColor(), part=polyScreen(partialPts(m.leg.pts,e)), [tx,ty]=part[part.length-1];
-    lyrRoute.insertAdjacentHTML('beforeend',`<path d="${pathD(part)}" stroke="${m.leg.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${m.leg.boat?9:8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(part)}" stroke="${col}" stroke-width="${m.leg.boat?3.6:4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
-    mk+=`<circle cx="${f1(tx)}" cy="${f1(ty)}" r="13" fill="#fffaf0" stroke="${col}" stroke-width="3"/><text x="${f1(tx)}" y="${f1(ty+5.5)}" text-anchor="middle" font-size="15">${m.leg.icon || (m.leg.boat&&!m.leg.walk?'⛵':'🚶')}</text>`;
+    const col=modeColor(), pp=partialPts(m.leg.pts,e), part=polyScreen(pp), [tx,ty]=part[part.length-1];
+    const parts=legParts(m.leg,pp), afloat=parts.length ? parts[parts.length-1].boat : m.leg.boat;
+    lyrRoute.insertAdjacentHTML('beforeend',parts.map(P=>{ const d=pathD(polyScreen(P.pts));
+      return `<path d="${d}" stroke="${P.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${P.boat?9:8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${P.boat?3.6:4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }).join(''));
+    mk+=`<circle cx="${f1(tx)}" cy="${f1(ty)}" r="13" fill="#fffaf0" stroke="${col}" stroke-width="3"/><text x="${f1(tx)}" y="${f1(ty+5.5)}" text-anchor="middle" font-size="15">${m.leg.icon || (afloat&&!m.leg.walk?'⛵':'🚶')}</text>`;
   }
   if(profHover){ const [hx,hy]=toS(profHover[0],profHover[1]);
     mk+=`<circle cx="${f1(hx)}" cy="${f1(hy)}" r="7" fill="#1d150e" stroke="#fffaf0" stroke-width="2.5"/><text class="lbl cur" x="${f1(hx+11)}" y="${f1(hy-8)}" font-size="13">${fmtM(profHover[2])}</text>`; }
@@ -3060,6 +3094,24 @@ document.querySelectorAll('input[name=chron]').forEach(r=>{ r.checked = r.value=
 window.addEventListener('resize',()=>{ resize(); renderTimeline(); });
 if(window.ResizeObserver) new ResizeObserver(()=>{ resize(); renderTimeline(); }).observe($('mapwrap'));
 
+/* route check (console / tools): every leg drawn in every mode and route theory, with its path */
+window.__legs=function(){
+  const keep={mode:state.mode, theory:state.theory, idx:{...state.idx}}, out=[];
+  const theories=[...new Set([state.theory, ...[...document.querySelectorAll('input[name=theory]')].map(r=>r.value)])];
+  for(const th of theories) for(const mode of GOS.concat('all')){
+    state.theory=th; state.mode=mode; legCache.clear(); buildSteps();
+    steps.forEach((s,i)=>{ const L=legFor(i); if(L) out.push({mode, theory:th, hid:s.hid, ref:(s.refs[0]||{}).ref, a:L.a, b:L.b, boat:!!L.leg.boat, walk:!!L.leg.walk, special:!!(L.leg.walk||L.leg.icon), sea:L.leg.sea, straight:!!L.leg.straight, km:L.leg.km, roads:L.leg.roads, pts:L.leg.pts}); });
+  }
+  Object.assign(state, {mode:keep.mode, theory:keep.theory, idx:keep.idx}); legCache.clear(); buildSteps();
+  return out;
+};
+window.__roads=()=>ROADS.map(r=>({name:r.name, kind:r.kind, raw:r.pts, pts:r.pts.map(tokLL)}));
+window.__places=()=>PLACES;
+window.__elev=(lat,lon)=>elevAt(lat,lon);
+window.__water=(lat,lon)=>{ const v=elevAt(lat,lon); if(v===null) return null;   // same test as the relief colours
+  const rift=inRiftLL(lat,lon);
+  const lake=(lat>32.69&&lat<32.93&&lon>35.49&&lon<35.68&&v<-205)||(lat>30.9&&lat<31.8&&lon>35.33&&lon<35.62&&v<-394);
+  return (v<=.5&&!rift)||lake; };
 /* ---------------- start ---------------- */
 $('optLite').checked=!!state.lite;
 $('optLite').addEventListener('change',e=>{ state.lite=e.target.checked; save(); location.reload(); });

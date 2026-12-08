@@ -152,7 +152,7 @@ const ROADS = [
  {name:"Jerusalem to the hill country (Ein Karem)",kind:"road",note:"",pts:["jerusalem",[31.77,35.19],"einkarem"]},
  {name:"Jerusalem down to Jericho",kind:"road",note:"The steep road through the Judean wilderness.",pts:["jerusalem",[31.79,35.27],[31.78,35.32],"wilderness",[31.84,35.40],"jericho"]},
  {name:"Jericho to the Jordan",kind:"road",note:"East across the plain to the crossing.",pts:["jericho",[31.85,35.49],"bethabara"]},
- {name:"Jordan Valley road",kind:"road",note:"North along the valley to Aenon and Beth-shean.",pts:["jericho",[31.95,35.48],[32.10,35.52],[32.25,35.53],"aenon",[32.50,35.50],[32.70,35.56],"tiberias"]},
- {name:"Into Perea and up to Machaerus",kind:"road",note:"Across the Jordan, south through Perea along the hills above the Dead Sea, and up to the fortress.",pts:["bethabara",[31.80,35.62],[31.70,35.66],[31.60,35.65],"machaerus"]},
+ {name:"Jordan Valley road",kind:"road",note:"North along the valley to Aenon and Beth-shean.",pts:["jericho",[31.95,35.48],[32.1,35.52],[32.25,35.53],"aenon",[32.5,35.5],[32.7,35.56],[32.7112,35.5656],[32.743,35.5656],"tiberias"]},
+ {name:"Into Perea and up to Machaerus",kind:"road",note:"Across the Jordan, south through Perea along the hills above the Dead Sea, and up to the fortress.",pts:["bethabara",[31.8,35.62],[31.7,35.66],[31.6,35.65],[31.5963,35.6448],[31.5935,35.6431],[31.5927,35.6372],[31.5913,35.6339],[31.587,35.6356],[31.5863,35.6339],[31.5848,35.6347],[31.5855,35.6322],[31.5827,35.6305],[31.5834,35.6313],[31.5819,35.6305],[31.5776,35.6322],[31.5769,35.6305],[31.5683,35.6347],[31.5632,35.6322],"machaerus"]},
  {name:"Ridge road to Samaria",kind:"road",note:"",pts:["jerusalem",[31.93,35.24],[32.05,35.25],[32.2135,35.2817],"sebaste"]}
 ];

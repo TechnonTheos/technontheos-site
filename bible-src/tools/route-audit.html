@@ -1,0 +1,76 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Route audit</title>
+<!-- Serve the site root locally (python -m http.server), build the maps, then open /bible-src/tools/route-audit.html.
+     It loads every built map and lists legs that cross water on foot, boat legs that cross land,
+     legs drawn as straight lines because no road joins the places, and roads that run through water. -->
+<style>body{font:13px system-ui;margin:16px} pre{white-space:pre-wrap} iframe{width:900px;height:600px;position:absolute;left:-2000px}</style>
+<pre id="out">running…</pre>
+<script>
+const MAPS=(new URLSearchParams(location.search).get('maps')||'barnabas,david,elijah-elisha,exile,jeremiah,jesus,john,john-the-baptist,jonah,joshua,judges,mary-joseph,moses,patriarchs,paul,peter,philip,priscilla-aquila,saul,solomon').split(',');
+const R=6371, rad=Math.PI/180, STEEP=+(new URLSearchParams(location.search).get('steep')||0.3);
+const km=(a,b)=>{ const dLa=(b[0]-a[0])*rad, dLo=(b[1]-a[1])*rad, x=Math.sin(dLa/2)**2+Math.cos(a[0]*rad)*Math.cos(b[0]*rad)*Math.sin(dLo/2)**2; return 2*R*Math.asin(Math.min(1,Math.sqrt(x))); };
+// km of a polyline that lies on water (or on land), sampled every 100 m; ends trimmed by `trim` km
+function along(pts, W, wantWater, trim){
+  const tot=pts.slice(1).reduce((s,p,i)=>s+km(pts[i],p),0); let d=0, hit=0, first=null, last=null;
+  for(let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i], L=km(a,b), n=Math.max(1,Math.ceil(L/0.1));
+    for(let k=0;k<n;k++){ const t=(k+.5)/n, p=[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t], at=d+L*t;
+      if(at<trim || at>tot-trim) continue; const w=W(p[0],p[1]); if(w===null) continue;
+      if(w===wantWater){ hit+=L/n; if(!first) first=p; last=p; } }
+    d+=L; }
+  return {hit, first, last};
+}
+const f=p=>p?p[0].toFixed(3)+','+p[1].toFixed(3):'';
+// steepest stretch of a walking line: the grade over any 400 m, from the map's own elevation data.
+// Ancient roads kept to about 15% at most, even on switchbacks; a straight line over 30% is a cliff or gorge wall.
+function steep(pts, E){
+  const s=[]; let d=0;
+  for(let i=1;i<pts.length;i++){ const a=pts[i-1], b=pts[i], L=km(a,b), n=Math.max(1,Math.ceil(L/0.1));
+    for(let k=(i===1?0:1);k<=n;k++){ const t=k/n, p=[a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]; const h=E(p[0],p[1]); s.push({d:d+L*t, h, p}); }
+    d+=L; }
+  let best={g:0};
+  for(let i=0,j=0;i<s.length;i++){ while(j<s.length && s[j].d-s[i].d<0.4) j++; if(j>=s.length) break;
+    if(s[i].h===null||s[j].h===null) continue; const g=Math.abs(s[j].h-s[i].h)/((s[j].d-s[i].d)*1000);
+    if(g>best.g) best={g, p:s[i].p, q:s[j].p, dh:Math.round(s[j].h-s[i].h)}; }
+  return best;
+}
+async function audit(id){
+  // the maps' offline cache would serve the last build: drop it and fetch fresh
+  for(const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+  for(const k of await caches.keys()) await caches.delete(k);
+  await fetch('/bible/'+id+'/',{cache:'reload'});
+  const fr=document.createElement('iframe'); fr.src='/bible/'+id+'/?audit='+Date.now(); document.body.appendChild(fr);
+  await new Promise(r=>fr.onload=r);
+  for(let t=0;t<100 && !fr.contentWindow.__legs;t++) await new Promise(r=>setTimeout(r,100));
+  const w=fr.contentWindow; if(!w.__legs) return id+': no audit hook (rebuild?)\n';
+  const legs=w.__legs(), seen=new Map(), lines=[];
+  // the elevation data is decoded after the page starts
+  const p0=legs.length?legs[0].pts[0]:w.__roads()[0].pts[0];
+  for(let t=0;t<200 && !(w.__elev && w.__elev(p0[0],p0[1])!==null);t++) await new Promise(r=>setTimeout(r,100));
+  if(!w.__elev || w.__elev(p0[0],p0[1])===null) return id+': elevation data did not load\n';
+  const W=w.__water;
+  for(const L of legs){
+    const key=L.a+'>'+L.b+(L.boat?'~':''); if(seen.has(key)){ seen.get(key).modes.add(L.mode); continue; }
+    const o={...L, modes:new Set([L.mode]), issues:[]}; seen.set(key,o);
+    // a voyage from an inland place: the way to and from the port is checked as walking
+    const parts = L.sea ? [{pts:L.pts.slice(0,L.sea[0]+1),boat:false},{pts:L.pts.slice(L.sea[0],L.sea[1]+1),boat:true},{pts:L.pts.slice(L.sea[1]),boat:false}].filter(P=>P.pts.length>1)
+                        : [{pts:L.pts, boat:L.boat}];
+    if(L.special) continue;   // miracles and visions (the Red Sea, walking on the water, Philip carried away ...)
+    for(const P of parts){
+      if(P.boat){ const r=along(P.pts,W,false,1.2); if(r.hit>0.4) o.issues.push(`boat over land ${r.hit.toFixed(1)} km (${f(r.first)}…${f(r.last)})`); }
+      else { const r=along(P.pts,W,true,0.15); if(r.hit>0.2) o.issues.push(`on foot through water ${r.hit.toFixed(1)} km (${f(r.first)}…${f(r.last)})`);
+        if(L.straight && L.km>3) o.issues.push(`straight line, no road, ${L.km.toFixed(0)} km`);
+        const g=steep(P.pts,w.__elev); if(g.g>STEEP) o.issues.push(`cliff ${Math.round(g.g*100)}% (${g.dh} m in 400 m at ${f(g.p)}…${f(g.q)})`); } }
+  }
+  for(const o of seen.values()) if(o.issues.length) lines.push(`  ${o.a} > ${o.b}  [${o.hid} ${o.ref||''}; ${[...o.modes].join('/')}${o.theory?'; theory '+o.theory:''}]  ${o.issues.join('; ')}`);
+  // places drawn in the water (other than places on the water itself)
+  const P=w.__places();
+  for(const id in P){ const p=P[id]; if(p[3]==='off'||p[3]==='water') continue; if(W(p[1],p[2])) lines.push(`  PLACE ${id} "${p[0]}" (${p[1]},${p[2]}, ${p[3]}) is in the water`); }
+  for(const r of w.__roads()){ const x=along(r.pts,W,true,0.3); if(x.hit>0.2) lines.push(`  ROAD "${r.name}" through water ${x.hit.toFixed(1)} km (${f(x.first)}…${f(x.last)})`);
+    const g=steep(r.pts,w.__elev); if(g.g>STEEP) lines.push(`  ROAD "${r.name}" cliff ${Math.round(g.g*100)}% (${g.dh} m in 400 m at ${f(g.p)}…${f(g.q)})`); }
+  fr.remove();
+  return `${id}: ${seen.size} legs, ${lines.length} problems\n`+lines.join('\n')+(lines.length?'\n':'');
+}
+(async()=>{ let s=''; for(const id of MAPS){ try{ s+=await audit(id); }catch(e){ s+=id+': '+e+'\n'; } document.getElementById('out').textContent=s+'\nrunning…'; }
+  document.getElementById('out').textContent=s+'\ndone'; window.__done=true; })();
+</script>

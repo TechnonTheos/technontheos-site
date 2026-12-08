@@ -9,7 +9,8 @@ bible-src/
   catalog.json     the landing page: every planned map, grouped by Old/New Testament
   engine/          shared by all maps: template.html (page) and app.js (map, routes, terrain, Play, search, 3D, mobile)
   tools/           make-dem.ps1 (elevation data), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py (Jesus map),
-                   check-map.py (Hebrew/Greek check for every other map, set up by the map's check.json)
+                   check-map.py (Hebrew/Greek check for every other map, set up by the map's check.json),
+                   route-audit.html, route-fit.html, apply-route-fit.py (roads and voyages against water and cliffs; below)
   maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/<slug>/
   out/             single offline files (not committed)
 ```
@@ -29,6 +30,23 @@ bible-src/
 
 `maps/jesus/` is the complete example. In combined maps (Patriarchs, Judges, Exile and Return) the sources are
 the people instead of books, so each person gets a colour and their own route, and "All" shows them together.
+
+## Roads and voyages
+
+Each move is drawn along `ROADS` (best guess); a voyage between two places in `LAKESIDE` sails, and two ports
+with no road between them are joined by sea. A road written as a few straight waypoints can cut across a bay or
+down a cliff, so after adding or changing roads, build and serve the site root locally
+(`python -m http.server 8766`), then:
+
+1. Open `/bible-src/tools/route-audit.html` (optionally `?maps=jesus,paul`). It lists every leg that walks
+   through water, sails over land, climbs more than 30% over 400 m, or has no road, using each map's own
+   elevation data (the same test that colours water on the map).
+2. Run a save endpoint on 127.0.0.1:8767 (it stores each POST body under `?name=`), open
+   `/bible-src/tools/route-fit.html?maps=...`, then `python -I tools/apply-route-fit.py <folder>`.
+   Segments that fail are re-traced along the easiest ground (valleys, passes, grades under about 25%, away
+   from the water's edge); voyages are traced around the land into `SEA_ROUTES`, with the walk to and from an
+   inland city's port drawn on foot. Segments that pass are left exactly as written.
+3. Build again and re-run the audit.
 
 ## Build and publish
 

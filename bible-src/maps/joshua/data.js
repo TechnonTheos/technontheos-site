@@ -287,16 +287,16 @@ const FEATURE_LABELS = [
    ROADS — ancient routes (best guesses); points are place ids or [lat, lon]
    ============================================================ */
 const ROADS = [
- {name:"Wadi Feiran to Mount Sinai",kind:"road",note:"Through the oasis and over the Watiya pass.",pts:["rephidim",[28.62,33.80],"sinai"]},
- {name:"Mount Sinai to Kadesh",kind:"track",note:"North-east through the mountains, then across central Sinai.",pts:["sinai",[28.65,34.15],[28.896,34.413],[29.30,34.45],[29.80,34.50],[30.30,34.48],"kadesh"]},
+ {name:"Wadi Feiran to Mount Sinai",kind:"road",note:"Through the oasis and over the Watiya pass.",pts:["rephidim",[28.7005,33.6352],[28.6918,33.645],[28.6708,33.6581],[28.6593,33.722],[28.6332,33.7629],[28.62,33.8],[28.6201,33.8106],[28.6259,33.8196],[28.6274,33.8671],[28.6209,33.8777],[28.6187,33.8867],[28.61,33.894],[28.5999,33.9145],[28.5949,33.9186],[28.5927,33.9259],[28.584,33.9358],[28.5718,33.9464],[28.5588,33.9521],[28.5559,33.9578],[28.5537,33.9562],[28.5458,33.9619],[28.5472,33.9628],[28.5414,33.9701],[28.5414,33.975],[28.54,33.9734],[28.5407,33.975],[28.5378,33.9742],"sinai"]},
+ {name:"Mount Sinai to Kadesh",kind:"track",note:"North-east through the mountains, then across central Sinai.",pts:["sinai",[28.5394,33.9734],[28.5409,33.9742],[28.5387,33.9718],[28.5358,33.9734],[28.5358,33.9775],[28.5344,33.9767],[28.5301,33.9857],[28.5322,33.9865],[28.5272,33.989],[28.525,33.9971],[28.5286,34.0004],[28.5279,34.0028],[28.5301,34.0037],[28.538,34.0208],[28.5438,34.0249],[28.5626,34.0453],[28.5669,34.0453],[28.5719,34.0421],[28.5698,34.0478],[28.6088,34.0936],[28.624,34.1262],[28.6312,34.1344],[28.6413,34.1385],[28.65,34.15],[28.896,34.413],[29.3,34.45],[29.8,34.5],[30.3,34.48],"kadesh"]},
  {name:"Negev road (Kadesh to Hebron)",kind:"track",note:"North through the Negev past Beersheba to the hill country.",pts:["kadesh",[30.96,34.42],[31.10,34.65],"beersheba",[31.30,34.92],[31.40,35.00],"hebron"]},
- {name:"Ridge route",kind:"road",note:"Along the watershed of the hill country.",pts:["hebron","eshcol",[31.62,35.13],[31.70,35.20],"jerusalem",[31.85,35.22],"bethel",[31.98,35.24],"shiloh",[32.12,35.27],"shechem"]},
- {name:"Jordan Valley road",kind:"road",note:"Up the valley from Jericho to Beth-shan and the north.",pts:["jericho",[31.95,35.50],[32.10,35.53],[32.33,35.56],[32.50,35.50],[32.70,35.57],[32.87,35.54],"hazor"]},
+ {name:"Ridge route",kind:"road",note:"Along the watershed of the hill country.",pts:["hebron","eshcol",[31.62,35.13],[31.7,35.2],"jerusalem",[31.85,35.22],"bethel",[31.98,35.24],"shiloh",[32.0777,35.2702],[32.12,35.27],"shechem"]},
+ {name:"Jordan Valley road",kind:"road",note:"Up the valley from Jericho to Beth-shan and the north.",pts:["jericho",[31.95,35.5],[32.1,35.53],[32.33,35.56],[32.5,35.5],[32.5321,35.5184],[32.5725,35.5508],[32.5978,35.5508],[32.6419,35.5695],[32.6759,35.5695],[32.6889,35.5747],[32.6975,35.5747],[32.7,35.57],[32.7424,35.5678],[32.7475,35.5644],[32.7525,35.5644],[32.7908,35.5397],[32.7973,35.5397],[32.8045,35.5354],[32.8204,35.5243],[32.8312,35.5124],[32.8399,35.5133],[32.8442,35.5184],[32.863,35.5312],[32.87,35.54],"hazor"]},
  {name:"Hazor to Dan and the Beqaa",kind:"road",note:"North past the springs of the Jordan into the Beqaa toward Lebo-hamath.",pts:["hazor",[33.10,35.60],"dan",[33.40,35.75],[33.70,35.90],[34.00,36.15],"rehob"]},
- {name:"Hazor to Merom and Sidon",kind:"track",note:"West across Upper Galilee to the coast.",pts:["hazor","merom",[33.20,35.33],[33.40,35.33],"sidon"]},
- {name:"Wadi Far'ah (Adam to Shechem)",kind:"road",note:"From the ford at Adam up to Shechem.",pts:["adam",[32.20,35.43],[32.29,35.31],"shechem"]},
+ {name:"Hazor to Merom and Sidon",kind:"track",note:"West across Upper Galilee to the coast.",pts:["hazor",[33.0126,35.5455],[33.009,35.5421],[33.0104,35.5275],[33.0054,35.5173],[33.0068,35.4787],[32.9989,35.4608],[32.9989,35.4265],[33.0025,35.4197],"merom",[33.2,35.33],[33.4,35.33],[33.4346,35.33],[33.4959,35.3662],[33.5176,35.3662],[33.5248,35.3705],[33.5616,35.3705],"sidon"]},
+ {name:"Wadi Far'ah (Adam to Shechem)",kind:"road",note:"From the ford at Adam up to Shechem.",pts:["adam",[32.2,35.43],[32.2374,35.3827],[32.2843,35.3327],[32.29,35.31],[32.2859,35.312],[32.2794,35.3044],[32.2599,35.3044],[32.2571,35.2993],[32.2506,35.3044],[32.2333,35.3036],[32.2188,35.2926],"shechem"]},
  {name:"Adam to the Jordan Valley road",kind:"road",note:"",pts:["adam",[32.10,35.53]]},
- {name:"Ascent from Jericho to Ai and Bethel",kind:"road",note:"Up the wadis from Gilgal and Jericho to the ridge.",pts:["gilgal","jericho",[31.88,35.35],"ai","bethel"]},
+ {name:"Ascent from Jericho to Ai and Bethel",kind:"road",note:"Up the wadis from Gilgal and Jericho to the ridge.",pts:["gilgal","jericho",[31.8608,35.4299],[31.8608,35.4147],[31.8651,35.3877],[31.88,35.35],"ai","bethel"]},
  {name:"Jericho to Jerusalem",kind:"road",note:"The steep ascent through the wilderness.",pts:["jericho",[31.84,35.39],[31.80,35.30],"jerusalem"]},
  {name:"Gilgal to Gibeon",kind:"track",note:"Joshua's all-night march up from Gilgal (10:9).",pts:["gilgal",[31.86,35.38],[31.87,35.28],"gibeon"]},
  {name:"Descent of Beth-horon",kind:"road",note:"From Gibeon down past Beth-horon to the Aijalon valley.",pts:["gibeon","bethhoron","aijalon",[31.80,34.97],"azekah"]},
@@ -304,7 +304,7 @@ const ROADS = [
  {name:"Lachish up to Hebron",kind:"road",note:"From the Shephelah up into the hill country.",pts:["eglon",[31.52,35.00],"hebron","debir"]},
  {name:"Gibeon to the ridge",kind:"road",note:"",pts:["gibeon",[31.85,35.22]]},
  {name:"Plains of Moab to the Jordan crossing",kind:"road",note:"From the camp at Shittim down to the fords opposite Jericho.",pts:["shittim","jordanford","gilgal"]},
- {name:"Shechem to Mount Ebal",kind:"track",note:"Up the north side of the pass.",pts:["shechem","ebal"]},
- {name:"Shiloh to Timnath-serah",kind:"track",note:"West across the hill country of Ephraim.",pts:["shiloh",[32.04,35.20],"timnathserah"]},
+ {name:"Shechem to Mount Ebal",kind:"track",note:"Up the north side of the pass.",pts:["shechem",[32.2147,35.2776],[32.2183,35.2751],[32.2211,35.2759],[32.2183,35.2784],[32.2204,35.2784],[32.2197,35.2801],[32.224,35.2784],[32.2276,35.2725],"ebal"]},
+ {name:"Shiloh to Timnath-serah",kind:"track",note:"West across the hill country of Ephraim.",pts:["shiloh",[32.04,35.2],[32.0355,35.1811],[32.0175,35.1472],"timnathserah"]},
  {name:"Way of the Sea (coast)",kind:"road",note:"The coastal highway.",pts:["gaza",[31.67,34.57],[31.85,34.75],[32.10,34.93],[32.45,35.05],[32.58,35.18],[32.70,35.30],[32.87,35.54]]}
 ];

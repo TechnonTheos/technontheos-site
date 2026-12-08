@@ -638,13 +638,15 @@ const FEATURE_LABELS = [
    ROADS — Roman roads (best guesses); points are place ids or [lat, lon]
    ============================================================ */
 const ROADS = [
- {name:"Along the north shore",kind:"road",note:"",pts:["shore","capernaum"]},
- {name:"Capernaum to Mount Tabor",kind:"road",note:"",pts:["shore",[32.82,35.50],[32.76,35.45],"tabor"]},
- {name:"Through Samaria",kind:"road",note:"South from Galilee by Ginae.",pts:["tabor",[32.60,35.32],"samvillage",[32.33,35.25],"samaria",[32.21,35.28],[32.05,35.25],[31.93,35.24],[31.82,35.23],"jerusalem"]},
- {name:"Jordan Valley road",kind:"road",note:"The way Galilean pilgrims often took to avoid Samaria.",pts:["samvillage",[32.50,35.50],[32.30,35.54],[32.10,35.53],[31.95,35.48],"jericho",[31.84,35.40],[31.82,35.33],[31.79,35.27],"olives"]},
+ {name:"Along the north shore",kind:"road",note:"",pts:["shore",[32.8817,35.5688],"capernaum"]},
+ {name:"Capernaum to Mount Tabor",kind:"road",note:"",pts:["shore",[32.8722,35.5437],[32.8678,35.5395],[32.8685,35.5352],[32.8664,35.5318],[32.8563,35.5249],[32.8476,35.5155],[32.8389,35.5104],[32.8331,35.5036],[32.8288,35.501],[32.8266,35.5036],[32.823,35.495],[32.8208,35.4942],[32.82,35.5],[32.76,35.45],[32.7521,35.4348],[32.7262,35.4041],[32.6938,35.3846],[32.6902,35.3786],[32.6909,35.3803],[32.6887,35.3803],[32.6894,35.3837],[32.688,35.3829],[32.6858,35.388],"tabor"]},
+ {name:"Through Samaria",kind:"road",note:"South from Galilee by Ginae.",pts:["tabor",[32.6859,35.3881],[32.6866,35.3864],[32.6852,35.3872],[32.6866,35.383],[32.6852,35.3847],[32.6859,35.3821],[32.6837,35.3838],[32.6852,35.3804],[32.6837,35.3813],[32.6852,35.3779],[32.6823,35.377],[32.6512,35.3404],[32.6368,35.3302],[32.6296,35.3217],[32.6267,35.32],[32.6,35.32],"samvillage",[32.4427,35.2939],[32.4232,35.2931],[32.3921,35.2693],[32.3502,35.2557],[32.3379,35.2439],[32.3336,35.2507],[32.33,35.25],"samaria",[32.21,35.28],[32.05,35.25],[31.93,35.24],[31.82,35.23],"jerusalem"]},
+ {name:"Jordan Valley road",kind:"road",note:"The way Galilean pilgrims often took to avoid Samaria.",pts:["samvillage",[32.4753,35.362],[32.4818,35.3773],[32.4876,35.4062],[32.4868,35.4198],[32.5006,35.4411],[32.5,35.5],[32.3,35.54],[32.1,35.53],[31.95,35.48],"jericho",[31.84,35.4],[31.82,35.33],[31.79,35.27],"olives"]},
  {name:"Jerusalem: the city",kind:"street",note:"",pts:["olives","gethsemane","temple","jerusalem","golgotha","upperroom"]},
- {name:"The circuit of the seven churches",kind:"road",note:"The Roman roads of Asia join the seven cities in the order of the letters: north from Ephesus by Smyrna to Pergamum, south-east by Thyatira, Sardis and Philadelphia to Laodicea, and back down the Maeander valley to Ephesus.",pts:["ephesus",[38.18,27.25],"smyrna",[38.70,27.10],"pergamum",[39.05,27.55],"thyatira",[38.70,27.95],"sardis",[38.42,28.30],"philadelphia",[38.10,28.85],"laodicea",[37.90,28.60],[37.85,28.00],[37.88,27.65],"ephesus"]}
+ {name:"The circuit of the seven churches",kind:"road",note:"The Roman roads of Asia join the seven cities in the order of the letters: north from Ephesus by Smyrna to Pergamum, south-east by Thyatira, Sardis and Philadelphia to Laodicea, and back down the Maeander valley to Ephesus.",pts:["ephesus",[38.18,27.25],[38.2668,27.1969],[38.3557,27.1337],[38.4063,27.1291],"smyrna",[38.4437,27.1645],[38.4545,27.1654],[38.495,27.1232],[38.5029,27.1122],[38.5037,27.1003],[38.5203,27.0857],[38.6041,27.0921],[38.6258,27.1058],[38.6649,27.1058],[38.6844,27.0875],[38.7,27.1],[38.7257,27.0878],[38.7499,27.0891],[38.7499,27.0852],[38.755,27.0814],[38.764,27.0956],[38.7741,27.0969],[38.7852,27.1046],[38.7953,27.1033],[38.8075,27.0956],[38.8277,27.0956],[38.8458,27.1072],[38.8539,27.1072],[38.865,27.1149],[38.8751,27.1149],[38.8862,27.1227],[38.9226,27.1227],[38.9296,27.1188],[38.9579,27.1188],[38.966,27.1239],[38.9942,27.1252],[39.0134,27.1368],[39.0346,27.1394],[39.0599,27.1484],[39.1215,27.1859],[39.1245,27.1871],[39.1285,27.182],[39.1275,27.1846],"pergamum",[39.1271,27.1869],[39.1314,27.1915],[39.1249,27.1989],[39.1249,27.2499],[39.1069,27.2962],[39.1062,27.3138],[39.0968,27.3378],[39.0939,27.3971],[39.0838,27.436],[39.0506,27.5175],[39.0462,27.5369],[39.05,27.55],"thyatira",[38.7,27.95],"sardis",[38.42,28.3],"philadelphia",[38.1,28.85],"laodicea",[37.9,28.6],[37.85,28],[37.88,27.65],"ephesus"]}
 ];
+// sea lanes traced around the land by tools/route-fit.html (between the two places, both directions)
+const SEA_ROUTES = {"patmos>ephesus":{p:[[37.3194,26.5547],[37.3194,26.5637],[37.3266,26.5819],[37.3266,26.6],[37.3303,26.6091],[37.3375,26.6136],[37.3483,26.6136],[37.4207,26.5683],[37.6088,26.5683],[37.6233,26.5592],[37.7318,26.5592],[37.7535,26.5728],[37.7788,26.6045],[37.9489,27.0305],[37.9489,27.0532],[37.9525,27.0622],[37.9525,27.2707],[37.9561,27.2797]],a:0,b:18},"jerusalem>patmos":{p:[[32.0148,34.728],[33.4462,33.0013],[34.4175,30.6579],[36.4111,28.2529],[36.5134,28.0063],[36.7434,27.7288],[36.7945,27.6979],[36.9223,27.3896],[36.9223,27.2971],[37.0246,27.0504],[37.2035,26.8346],[37.3057,26.5879]],a:1,b:12}};
 
 </script>
 <script>
@@ -1174,7 +1176,7 @@ const elevCache=new Map();
 function elevC(lat,lon){
   const key=lat.toFixed(4)+','+lon.toFixed(4); let v=elevCache.get(key);
   if(v===undefined){ v=elevAt(lat,lon); if(v===null) return 0;
-    if(v<0 && !(lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3)) v=0;           // sea surface
+    if(v<0 && !(inRiftLL(lat,lon))) v=0;           // sea surface
     if(elevCache.size>300000) elevCache.clear(); elevCache.set(key,v); }
   return v;
 }
@@ -1213,6 +1215,8 @@ const TGL={ok:false};
 let DEMG=null;                                   // decoded elevation grids (metres), same order as DEM
 
 /* ---------------- elevation on the CPU (for leg profiles) ---------------- */
+/* the Jordan rift and the Arabah: ground below sea level there is land, not sea */
+const inRiftLL=(lat,lon)=>(lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3)||(lon>35&&lon<35.8&&lat>29.6&&lat<31.5);
 const smooth=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
 function elevAt(lat,lon){                        // mirrors the GPU blending (bilinear instead of cubic)
   if(!DEMG) return null;
@@ -1261,7 +1265,13 @@ function travelText(leg, prof){
   const hrsTxt=h=>{ const r=Math.round(h*2)/2; return `about ${r} hour${r===1?'':'s'}`; };
   if(leg.walk) return 'on foot across the water';
   if(leg.time) return leg.time;
-  if(leg.boat){ const h=leg.km/5; return h<1 ? 'under an hour by boat' : `${hrsTxt(h)} by boat`; }
+  if(leg.boat){
+    // ships sailed on through the night; a voyage from an inland city starts with the walk to the port
+    const h=(leg.km-(leg.landKm||0))/5;
+    let t = h<1 ? 'under an hour by boat' : h<36 ? `${hrsTxt(h)} by boat` : `about ${Math.round(h/24)} days at sea`;
+    if(leg.landKm){ const w=leg.landKm/4.5; t=(w<7.5 ? hrsTxt(w) : `about ${Math.max(1,Math.round(w/7))} day${Math.round(w/7)>1?'s':''}`)+' on foot to or from the port, and '+t; }
+    return t;
+  }
   const hrs=leg.km/4.5 + (prof ? prof.up/600 : 0);
   if(hrs<1) return `about ${Math.max(5,Math.round(hrs*60/5)*5)} minutes on foot`;
   if(hrs<7.5) return `${hrsTxt(hrs)} on foot`;
@@ -1347,7 +1357,7 @@ float H(vec2 ll, out float st, out float wf){
     any=true; }
   return h;
 }
-bool inRift(vec2 ll){ return ll.y>35.3&&ll.y<35.8&&ll.x>29.6&&ll.x<33.3; }
+bool inRift(vec2 ll){ return (ll.y>35.3&&ll.y<35.8&&ll.x>29.6&&ll.x<33.3)||(ll.y>35.&&ll.y<35.8&&ll.x>29.6&&ll.x<31.5); }
 `;
 const GLSL_SHADE=`
 float hs(vec2 p){ uvec2 q=uvec2(ivec2(p)+ivec2(1<<20)); q=q*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; return float(n>>8)*(1./16777216.); }
@@ -1538,7 +1548,7 @@ function cpuRelief(b,step){
   const mStep=step*111320, ex=2.5;
   for(let y=0;y<Hd;y++){ const lat=b.n-(y+.5)*step;
     for(let x=0;x<Wd;x++){ const lon=b.w+(x+.5)*dlo, i=y*Wd+x, v=h[i]; let r,g,bl;
-      const rift=lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3;
+      const rift=inRiftLL(lat,lon);
       const lake=(lat>32.69&&lat<32.93&&lon>35.49&&lon<35.68&&v<-205)||(lat>30.9&&lat<31.8&&lon>35.33&&lon<35.62&&v<-394);
       if((v<=.5&&!rift)||lake){ [r,g,bl]=lake?[.651,.788,.875]:[.706,.82,.89]; }
       else {
@@ -1639,10 +1649,26 @@ function shortest(a,b){
 const legCache=new Map();
 function isBoatLeg(a,b,hid){ return LAKE_SET.has(a)&&LAKE_SET.has(b)&&(BOAT_SET.has(hid)||a==='sea'||b==='sea'||a==='kursi'||b==='kursi'); }
 function polyKm(pts){ let t=0; for(let i=1;i<pts.length;i++) t+=kmDist(pts[i-1],pts[i]); return t; }
+/* a leg as lines to draw: a voyage from an inland place walks to the port, sails, and walks up from the port */
+function legParts(leg, pts=leg.pts){   // pts: the leg's points, or the first part of them (while it is being walked)
+  if(!leg.sea) return [{pts, boat:!!leg.boat}];
+  const [i,j]=leg.sea;
+  return [{pts:pts.slice(0,i+1), boat:false}, {pts:pts.slice(i,j+1), boat:true}, {pts:pts.slice(j), boat:false}].filter(P=>P.pts.length>1);
+}
 /* path for one leg: along the roads (best guess), by boat, or straight */
 function getLeg(a,b,boat){
   const pa=PLACES[a], pb=PLACES[b], A=[pa[1],pa[2]], B=[pb[1],pb[2]];
-  if(boat) return {pts:[A,B], roads:[MAP.lakeBoatText], boat:true, km:kmDist(A,B)};
+  if(boat){
+    // sea lanes traced around the land (tools/route-fit.html); otherwise straight across the water
+    // ({p, a, b}: an inland place; the points before index a and after index b are the way overland to and from the port)
+    let pts=[A,B], sea=null;
+    const fw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[a+'>'+b], bw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[b+'>'+a];
+    if(fw){ pts=[A,...(fw.p||fw),B]; if(fw.p) sea=[fw.a,fw.b]; }
+    else if(bw){ pts=[A,...(bw.p||bw).slice().reverse(),B]; if(bw.p) sea=[pts.length-1-bw.b, pts.length-1-bw.a]; }
+    const leg={pts, roads:[MAP.lakeBoatText], boat:true, km:polyKm(pts)};
+    if(sea && (sea[0]>0 || sea[1]<pts.length-1)){ leg.sea=sea; leg.landKm=polyKm(pts.slice(0,sea[0]+1))+polyKm(pts.slice(sea[1])); }
+    return leg;
+  }
   if(!state.roads) return {pts:[A,B], roads:[], straight:true, km:kmDist(A,B)};
   const key=a+'>'+b; if(legCache.has(key)) return legCache.get(key);
   const d=kmDist(A,B); let res=null;
@@ -1658,7 +1684,11 @@ function getLeg(a,b,boat){
 /* the move made at step i (null if the traveler stays in the same place) */
 function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
-  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue; a=pl; break; }
+  // "All together" on a map of several people: the move is from that person's own last stop, not from whoever came before
+  const who=t=>t.refs.filter(r=>r.main).map(r=>r.src), me=PERSON && !single() ? who(s) : [];
+  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue;
+    if(me.length && !who(steps[j]).some(x=>me.includes(x))) continue;
+    a=pl; break; }
   if(!a || a===s.place) return null;
   if(typeof SEA_LEGS!=='undefined' && SEA_LEGS[s.hid] && LAKE_SET.has(a) && LAKE_SET.has(s.place)){
     // a special passage over the water (e.g. Jonah in the great fish): its own words, icon, note and time
@@ -1670,7 +1700,10 @@ function legFor(i){
     const base=getLeg(a,s.place,true);
     return {a, b:s.place, leg:{...base, boat:true, walk:true, roads:[WATER_WALK[s.hid]]}};
   }
-  return {a, b:s.place, leg:getLeg(a,s.place,isBoatLeg(a,s.place,s.hid))};
+  let leg=getLeg(a,s.place,isBoatLeg(a,s.place,s.hid));
+  // two ports with no road between them: the way was by sea
+  if(leg.straight && state.roads && leg.km>20 && LAKE_SET.has(a) && LAKE_SET.has(s.place)) leg=getLeg(a,s.place,true);
+  return {a, b:s.place, leg};
 }
 /* the last move that brought him to the current place (even if he has stayed there since) */
 function lastLegInto(i){
@@ -1788,10 +1821,11 @@ function collapsed(id){ const p=PLACES[id]; return view.k<2500 && MAP.city && id
 function currentLegSVG(color){
   // the last move into the current place (stays visible while the traveler remains somewhere)
   const L=lastLegInto(cur()); if(!L) return '';
-  const arr=polyScreen(L.leg.pts), d=pathD(arr);
-  return `<path d="${d}" stroke="${L.leg.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${L.leg.boat?9:7.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path d="${d}" stroke="${color}" stroke-width="${L.leg.boat?3.6:4.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
-    midArrow(arr,color,1);
+  let o='';
+  for(const P of legParts(L.leg)){ const d=pathD(polyScreen(P.pts));
+    o+=`<path d="${d}" stroke="${P.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${P.boat?9:7.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+      `<path d="${d}" stroke="${color}" stroke-width="${P.boat?3.6:4.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  return o+midArrow(polyScreen(L.leg.pts),color,1);
 }
 function zoomRank(){ return view.k<230?1 : view.k<650?2 : 3; }
 
@@ -1832,8 +1866,8 @@ function draw(){
     for(const sg of segs.values()){
       if(state.soFar && !sg.past) continue;
       const arr=polyScreen(sg.leg.pts); if(offScreen(arr)) continue;
-      const d=pathD(arr), B=sg.leg.boat?'B':'';
-      if(sg.cur && !state.legOnly) acc['C'+B]+=d; else if(sg.past) acc['P'+B]+=d; else acc['F'+B]+=d;
+      for(const P of legParts(sg.leg)){ const d=pathD(polyScreen(P.pts)), B=P.boat?'B':'';
+        if(sg.cur && !state.legOnly) acc['C'+B]+=d; else if(sg.past) acc['P'+B]+=d; else acc['F'+B]+=d; }
       const aop = state.legOnly ? 0.2 : (sg.past||sg.cur)?1:0.45;
       if(screenLen(arr)>44) arrows+=midArrow(arr,color,aop);
     }
@@ -1902,9 +1936,11 @@ function draw(){
   // "play the journey": the leg drawn so far and the traveler
   if(PLAY.move){
     const m=PLAY.move, u=Math.max(0,Math.min(1,(performance.now()-m.t0)/m.dur)), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-    const col=modeColor(), part=polyScreen(partialPts(m.leg.pts,e)), [tx,ty]=part[part.length-1];
-    lyrRoute.insertAdjacentHTML('beforeend',`<path d="${pathD(part)}" stroke="${m.leg.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${m.leg.boat?9:8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(part)}" stroke="${col}" stroke-width="${m.leg.boat?3.6:4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
-    mk+=`<circle cx="${f1(tx)}" cy="${f1(ty)}" r="13" fill="#fffaf0" stroke="${col}" stroke-width="3"/><text x="${f1(tx)}" y="${f1(ty+5.5)}" text-anchor="middle" font-size="15">${m.leg.icon || (m.leg.boat&&!m.leg.walk?'⛵':'🚶')}</text>`;
+    const col=modeColor(), pp=partialPts(m.leg.pts,e), part=polyScreen(pp), [tx,ty]=part[part.length-1];
+    const parts=legParts(m.leg,pp), afloat=parts.length ? parts[parts.length-1].boat : m.leg.boat;
+    lyrRoute.insertAdjacentHTML('beforeend',parts.map(P=>{ const d=pathD(polyScreen(P.pts));
+      return `<path d="${d}" stroke="${P.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${P.boat?9:8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${P.boat?3.6:4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }).join(''));
+    mk+=`<circle cx="${f1(tx)}" cy="${f1(ty)}" r="13" fill="#fffaf0" stroke="${col}" stroke-width="3"/><text x="${f1(tx)}" y="${f1(ty+5.5)}" text-anchor="middle" font-size="15">${m.leg.icon || (afloat&&!m.leg.walk?'⛵':'🚶')}</text>`;
   }
   if(profHover){ const [hx,hy]=toS(profHover[0],profHover[1]);
     mk+=`<circle cx="${f1(hx)}" cy="${f1(hy)}" r="7" fill="#1d150e" stroke="#fffaf0" stroke-width="2.5"/><text class="lbl cur" x="${f1(hx+11)}" y="${f1(hy-8)}" font-size="13">${fmtM(profHover[2])}</text>`; }
@@ -2201,6 +2237,24 @@ document.querySelectorAll('input[name=chron]').forEach(r=>{ r.checked = r.value=
 window.addEventListener('resize',()=>{ resize(); renderTimeline(); });
 if(window.ResizeObserver) new ResizeObserver(()=>{ resize(); renderTimeline(); }).observe($('mapwrap'));
 
+/* route check (console / tools): every leg drawn in every mode and route theory, with its path */
+window.__legs=function(){
+  const keep={mode:state.mode, theory:state.theory, idx:{...state.idx}}, out=[];
+  const theories=[...new Set([state.theory, ...[...document.querySelectorAll('input[name=theory]')].map(r=>r.value)])];
+  for(const th of theories) for(const mode of GOS.concat('all')){
+    state.theory=th; state.mode=mode; legCache.clear(); buildSteps();
+    steps.forEach((s,i)=>{ const L=legFor(i); if(L) out.push({mode, theory:th, hid:s.hid, ref:(s.refs[0]||{}).ref, a:L.a, b:L.b, boat:!!L.leg.boat, walk:!!L.leg.walk, special:!!(L.leg.walk||L.leg.icon), sea:L.leg.sea, straight:!!L.leg.straight, km:L.leg.km, roads:L.leg.roads, pts:L.leg.pts}); });
+  }
+  Object.assign(state, {mode:keep.mode, theory:keep.theory, idx:keep.idx}); legCache.clear(); buildSteps();
+  return out;
+};
+window.__roads=()=>ROADS.map(r=>({name:r.name, kind:r.kind, raw:r.pts, pts:r.pts.map(tokLL)}));
+window.__places=()=>PLACES;
+window.__elev=(lat,lon)=>elevAt(lat,lon);
+window.__water=(lat,lon)=>{ const v=elevAt(lat,lon); if(v===null) return null;   // same test as the relief colours
+  const rift=inRiftLL(lat,lon);
+  const lake=(lat>32.69&&lat<32.93&&lon>35.49&&lon<35.68&&v<-205)||(lat>30.9&&lat<31.8&&lon>35.33&&lon<35.62&&v<-394);
+  return (v<=.5&&!rift)||lake; };
 /* ---------------- start ---------------- */
 $('optLite').checked=!!state.lite;
 $('optLite').addEventListener('change',e=>{ state.lite=e.target.checked; save(); location.reload(); });

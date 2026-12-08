@@ -714,20 +714,20 @@ const FEATURE_LABELS = [
    ROADS — ancient routes (best guesses); points are place ids or [lat, lon]
    ============================================================ */
 const ROADS = [
- {name:"Ridge route",kind:"road",note:"Along the watershed of the hill country, from Beersheba through Jerusalem and Bethel to Shechem.",pts:["beersheba",[31.30,34.92],[31.40,35.00],[31.5248,35.1020],[31.62,35.13],[31.72,35.20],"jerusalem",[31.82,35.23],"bethel",[31.98,35.23],"gilgal",[32.10,35.25],[32.2135,35.2817]]},
+ {name:"Ridge route",kind:"road",note:"Along the watershed of the hill country, from Beersheba through Jerusalem and Bethel to Shechem.",pts:["beersheba",[31.3,34.92],[31.4,35],[31.5248,35.102],[31.62,35.13],[31.72,35.2],"jerusalem",[31.82,35.23],"bethel",[31.98,35.23],[32.0154,35.2275],[32.0168,35.2199],"gilgal",[32.0324,35.2185],[32.0469,35.2126],[32.0736,35.2404],[32.1,35.25],[32.2135,35.2817]]},
  {name:"Shechem to Samaria",kind:"road",note:"West through the valley to Ahab's capital.",pts:[[32.2135,35.2817],[32.24,35.24],"samaria"]},
  {name:"Samaria to Dothan and Jezreel",kind:"road",note:"North over the hills to the Dothan valley, then down past En-gannim into the Jezreel Valley.",pts:["samaria",[32.33,35.22],"dothan",[32.46,35.30],"jezreel","shunem"]},
- {name:"Along the Kishon to Carmel",kind:"road",note:"West along the valley under the Carmel ridge.",pts:["jezreel",[32.585,35.18],[32.62,35.12],"carmel"]},
+ {name:"Along the Kishon to Carmel",kind:"road",note:"West along the valley under the Carmel ridge.",pts:["jezreel",[32.585,35.18],[32.62,35.12],[32.6338,35.103],[32.6511,35.0945],[32.6526,35.0886],"carmel"]},
  {name:"Shunem to Carmel",kind:"road",note:"The Shunammite rode about 30 km across the valley to Elisha on Carmel (2 Kings 4:24–25).",pts:["shunem",[32.60,35.25],[32.585,35.18]]},
- {name:"Coastal road north",kind:"road",note:"From Carmel along the coast past Akko and Tyre to Zarephath and Sidon.",pts:["carmel",[32.75,35.05],[32.92,35.09],[33.10,35.15],[33.27,35.20],"zarephath","sidon"]},
+ {name:"Coastal road north",kind:"road",note:"From Carmel along the coast past Akko and Tyre to Zarephath and Sidon.",pts:["carmel",[32.75,35.05],[32.7602,35.038],[32.7674,35.044],[32.7833,35.044],[32.7992,35.0525],[32.8216,35.0576],[32.8607,35.0781],[32.8918,35.0841],[32.9026,35.0901],[32.92,35.09],[32.9977,35.1316],[33.0122,35.1316],[33.0281,35.141],[33.0476,35.141],[33.083,35.165],[33.091,35.165],[33.1,35.15],[33.1181,35.1595],[33.1427,35.1604],[33.163,35.1724],[33.1832,35.1982],[33.2027,35.2093],[33.254,35.2119],[33.27,35.2],[33.2787,35.2051],[33.2888,35.2163],[33.3242,35.2395],[33.3329,35.2472],[33.3372,35.2489],[33.3632,35.2489],[33.3733,35.2549],[33.3871,35.2549],[33.3928,35.2584],[33.4015,35.2584],[33.4326,35.2738],[33.4463,35.285],"zarephath",[33.4895,35.3252],[33.5068,35.3449],[33.5473,35.369],"sidon"]},
  {name:"Jezreel down to the Jordan Valley",kind:"road",note:"East by Beth-shan, then south along the valley.",pts:["jezreel",[32.50,35.42],[32.50,35.50],[32.45,35.54],"abelmeholah",[32.25,35.54],"jordanadam",[31.95,35.50],"jericho"]},
- {name:"Into Gilead by the Wadi el-Yabis",kind:"track",note:"Across the Jordan and up the wadi toward Tishbe.",pts:["abelmeholah",[32.37,35.575],"cherith",[32.39,35.68],"tishbe"]},
- {name:"Samaria down the Wadi Far'ah to the Jordan",kind:"road",note:"The way down to the ford at Adam.",pts:[[32.2135,35.2817],[32.25,35.35],[32.20,35.43],[32.13,35.50],"jordanadam"]},
- {name:"Bethel down to Jericho",kind:"road",note:"The steep descent through the wilderness to the Jordan Valley.",pts:["bethel",[31.92,35.27],[31.88,35.34],[31.86,35.40],"jericho"]},
+ {name:"Into Gilead by the Wadi el-Yabis",kind:"track",note:"Across the Jordan and up the wadi toward Tishbe.",pts:["abelmeholah",[32.37,35.575],[32.3893,35.5886],[32.3943,35.5996],[32.3922,35.6055],[32.3965,35.6123],"cherith",[32.3957,35.6219],[32.3936,35.6304],[32.395,35.6313],[32.3979,35.6381],[32.3964,35.6415],[32.4015,35.6551],[32.4029,35.6611],[32.4029,35.6662],[32.4015,35.6721],[32.395,35.6755],[32.3929,35.6789],[32.39,35.68],"tishbe"]},
+ {name:"Samaria down the Wadi Far'ah to the Jordan",kind:"road",note:"The way down to the ford at Adam.",pts:[[32.2135,35.2817],[32.2245,35.2989],[32.2505,35.3167],[32.25,35.35],[32.2,35.43],[32.13,35.5],"jordanadam"]},
+ {name:"Bethel down to Jericho",kind:"road",note:"The steep descent through the wilderness to the Jordan Valley.",pts:["bethel",[31.92,35.27],[31.88,35.34],[31.86,35.4],[31.8572,35.4068],[31.8594,35.4211],"jericho"]},
  {name:"Jericho to the Jordan crossing",kind:"road",note:"East across the plain to the ford opposite Jericho.",pts:["jericho",[31.85,35.49],"jordancross","ascension"]},
- {name:"Into Gilead and Aram",kind:"road",note:"Across the Jordan, up to Ramoth-gilead, and north on the King's Highway to Damascus.",pts:["jordanadam",[32.20,35.62],[32.33,35.80],[32.45,35.92],"ramothgilead",[32.62,36.10],[32.90,36.20],[33.20,36.25],"damascus"]},
- {name:"Beersheba into the wilderness to Horeb",kind:"track",note:"South across the Negev and the Sinai to the mountain of God — Elijah's forty days (1 Kings 19:8). The way is a guess.",pts:["beersheba",[31.10,34.80],"broom",[30.65,34.45],[30.20,34.10],[29.90,33.75],[29.30,33.65],[28.80,33.60],[28.62,33.85],"horeb"]},
- {name:"Around the south of the Dead Sea into Moab",kind:"road",note:"“By the way of the wilderness of Edom” (2 Kings 3:8): down from Judah past Arad, round the south end of the Dead Sea and up into Moab.",pts:["jerusalem",[31.62,35.13],[31.45,35.15],[31.28,35.13],[31.15,35.30],[31.05,35.40],"edomvalley",[31.05,35.62],[31.12,35.68],"kirhareseth"]}
+ {name:"Into Gilead and Aram",kind:"road",note:"Across the Jordan, up to Ramoth-gilead, and north on the King's Highway to Damascus.",pts:["jordanadam",[32.2,35.62],[32.2267,35.6268],[32.2433,35.6379],[32.2527,35.6353],[32.2592,35.6413],[32.2672,35.6599],[32.2961,35.6879],[32.2997,35.7058],[32.3322,35.7779],[32.33,35.8],[32.45,35.92],"ramothgilead",[32.62,36.1],[32.9,36.2],[33.2,36.25],"damascus"]},
+ {name:"Beersheba into the wilderness to Horeb",kind:"track",note:"South across the Negev and the Sinai to the mountain of God — Elijah's forty days (1 Kings 19:8). The way is a guess.",pts:["beersheba",[31.1,34.8],"broom",[30.65,34.45],[30.2,34.1],[29.9,33.75],[29.3,33.65],[28.8,33.6],[28.7966,33.5979],[28.7807,33.6005],[28.7512,33.6133],[28.7459,33.6244],[28.7452,33.639],[28.7338,33.6458],[28.7247,33.6561],[28.7187,33.6681],[28.7058,33.6758],[28.6907,33.7066],[28.6907,33.7143],[28.6877,33.7211],[28.6801,33.7366],[28.6748,33.7417],[28.6446,33.8076],[28.628,33.8273],[28.6227,33.8384],[28.6212,33.8376],[28.6227,33.8495],[28.6212,33.8487],[28.6212,33.8513],[28.62,33.85],[28.6209,33.8513],[28.6166,33.8513],[28.6108,33.857],[28.6079,33.866],[28.6079,33.8741],[28.6036,33.8839],[28.6036,33.8937],[28.5992,33.9035],[28.5884,33.9109],[28.584,33.9166],[28.571,33.9272],[28.5645,33.937],[28.5544,33.9427],[28.5522,33.9476],[28.5363,33.9655],[28.5327,33.9753],[28.5378,33.9786],[28.5421,33.9762],[28.5399,33.9729],[28.5399,33.9762],[28.5392,33.9737],[28.5378,33.9745],"horeb"]},
+ {name:"Around the south of the Dead Sea into Moab",kind:"road",note:"“By the way of the wilderness of Edom” (2 Kings 3:8): down from Judah past Arad, round the south end of the Dead Sea and up into Moab.",pts:["jerusalem",[31.62,35.13],[31.45,35.15],[31.28,35.13],[31.15,35.3],[31.05,35.4],[31.0117,35.5172],[31.0167,35.5356],[31.0109,35.5473],[31.0001,35.549],"edomvalley",[30.9968,35.5712],[30.9954,35.5704],[30.9946,35.5721],[30.9939,35.5779],[30.9968,35.5812],[30.9896,35.5971],[30.991,35.5979],[30.9918,35.6063],[31.0048,35.6146],[31.012,35.6146],[31.0185,35.6121],[31.0185,35.618],[31.0279,35.6163],[31.05,35.62],[31.12,35.68],"kirhareseth"]}
 ];
 
 </script>
@@ -1258,7 +1258,7 @@ const elevCache=new Map();
 function elevC(lat,lon){
   const key=lat.toFixed(4)+','+lon.toFixed(4); let v=elevCache.get(key);
   if(v===undefined){ v=elevAt(lat,lon); if(v===null) return 0;
-    if(v<0 && !(lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3)) v=0;           // sea surface
+    if(v<0 && !(inRiftLL(lat,lon))) v=0;           // sea surface
     if(elevCache.size>300000) elevCache.clear(); elevCache.set(key,v); }
   return v;
 }
@@ -1297,6 +1297,8 @@ const TGL={ok:false};
 let DEMG=null;                                   // decoded elevation grids (metres), same order as DEM
 
 /* ---------------- elevation on the CPU (for leg profiles) ---------------- */
+/* the Jordan rift and the Arabah: ground below sea level there is land, not sea */
+const inRiftLL=(lat,lon)=>(lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3)||(lon>35&&lon<35.8&&lat>29.6&&lat<31.5);
 const smooth=(a,b,x)=>{ const t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); };
 function elevAt(lat,lon){                        // mirrors the GPU blending (bilinear instead of cubic)
   if(!DEMG) return null;
@@ -1345,7 +1347,13 @@ function travelText(leg, prof){
   const hrsTxt=h=>{ const r=Math.round(h*2)/2; return `about ${r} hour${r===1?'':'s'}`; };
   if(leg.walk) return 'on foot across the water';
   if(leg.time) return leg.time;
-  if(leg.boat){ const h=leg.km/5; return h<1 ? 'under an hour by boat' : `${hrsTxt(h)} by boat`; }
+  if(leg.boat){
+    // ships sailed on through the night; a voyage from an inland city starts with the walk to the port
+    const h=(leg.km-(leg.landKm||0))/5;
+    let t = h<1 ? 'under an hour by boat' : h<36 ? `${hrsTxt(h)} by boat` : `about ${Math.round(h/24)} days at sea`;
+    if(leg.landKm){ const w=leg.landKm/4.5; t=(w<7.5 ? hrsTxt(w) : `about ${Math.max(1,Math.round(w/7))} day${Math.round(w/7)>1?'s':''}`)+' on foot to or from the port, and '+t; }
+    return t;
+  }
   const hrs=leg.km/4.5 + (prof ? prof.up/600 : 0);
   if(hrs<1) return `about ${Math.max(5,Math.round(hrs*60/5)*5)} minutes on foot`;
   if(hrs<7.5) return `${hrsTxt(hrs)} on foot`;
@@ -1431,7 +1439,7 @@ float H(vec2 ll, out float st, out float wf){
     any=true; }
   return h;
 }
-bool inRift(vec2 ll){ return ll.y>35.3&&ll.y<35.8&&ll.x>29.6&&ll.x<33.3; }
+bool inRift(vec2 ll){ return (ll.y>35.3&&ll.y<35.8&&ll.x>29.6&&ll.x<33.3)||(ll.y>35.&&ll.y<35.8&&ll.x>29.6&&ll.x<31.5); }
 `;
 const GLSL_SHADE=`
 float hs(vec2 p){ uvec2 q=uvec2(ivec2(p)+ivec2(1<<20)); q=q*uvec2(1597334673u,3812015801u); uint n=(q.x^q.y)*1597334673u; return float(n>>8)*(1./16777216.); }
@@ -1622,7 +1630,7 @@ function cpuRelief(b,step){
   const mStep=step*111320, ex=2.5;
   for(let y=0;y<Hd;y++){ const lat=b.n-(y+.5)*step;
     for(let x=0;x<Wd;x++){ const lon=b.w+(x+.5)*dlo, i=y*Wd+x, v=h[i]; let r,g,bl;
-      const rift=lon>35.3&&lon<35.8&&lat>29.6&&lat<33.3;
+      const rift=inRiftLL(lat,lon);
       const lake=(lat>32.69&&lat<32.93&&lon>35.49&&lon<35.68&&v<-205)||(lat>30.9&&lat<31.8&&lon>35.33&&lon<35.62&&v<-394);
       if((v<=.5&&!rift)||lake){ [r,g,bl]=lake?[.651,.788,.875]:[.706,.82,.89]; }
       else {
@@ -1723,10 +1731,26 @@ function shortest(a,b){
 const legCache=new Map();
 function isBoatLeg(a,b,hid){ return LAKE_SET.has(a)&&LAKE_SET.has(b)&&(BOAT_SET.has(hid)||a==='sea'||b==='sea'||a==='kursi'||b==='kursi'); }
 function polyKm(pts){ let t=0; for(let i=1;i<pts.length;i++) t+=kmDist(pts[i-1],pts[i]); return t; }
+/* a leg as lines to draw: a voyage from an inland place walks to the port, sails, and walks up from the port */
+function legParts(leg, pts=leg.pts){   // pts: the leg's points, or the first part of them (while it is being walked)
+  if(!leg.sea) return [{pts, boat:!!leg.boat}];
+  const [i,j]=leg.sea;
+  return [{pts:pts.slice(0,i+1), boat:false}, {pts:pts.slice(i,j+1), boat:true}, {pts:pts.slice(j), boat:false}].filter(P=>P.pts.length>1);
+}
 /* path for one leg: along the roads (best guess), by boat, or straight */
 function getLeg(a,b,boat){
   const pa=PLACES[a], pb=PLACES[b], A=[pa[1],pa[2]], B=[pb[1],pb[2]];
-  if(boat) return {pts:[A,B], roads:[MAP.lakeBoatText], boat:true, km:kmDist(A,B)};
+  if(boat){
+    // sea lanes traced around the land (tools/route-fit.html); otherwise straight across the water
+    // ({p, a, b}: an inland place; the points before index a and after index b are the way overland to and from the port)
+    let pts=[A,B], sea=null;
+    const fw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[a+'>'+b], bw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[b+'>'+a];
+    if(fw){ pts=[A,...(fw.p||fw),B]; if(fw.p) sea=[fw.a,fw.b]; }
+    else if(bw){ pts=[A,...(bw.p||bw).slice().reverse(),B]; if(bw.p) sea=[pts.length-1-bw.b, pts.length-1-bw.a]; }
+    const leg={pts, roads:[MAP.lakeBoatText], boat:true, km:polyKm(pts)};
+    if(sea && (sea[0]>0 || sea[1]<pts.length-1)){ leg.sea=sea; leg.landKm=polyKm(pts.slice(0,sea[0]+1))+polyKm(pts.slice(sea[1])); }
+    return leg;
+  }
   if(!state.roads) return {pts:[A,B], roads:[], straight:true, km:kmDist(A,B)};
   const key=a+'>'+b; if(legCache.has(key)) return legCache.get(key);
   const d=kmDist(A,B); let res=null;
@@ -1742,7 +1766,11 @@ function getLeg(a,b,boat){
 /* the move made at step i (null if the traveler stays in the same place) */
 function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
-  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue; a=pl; break; }
+  // "All together" on a map of several people: the move is from that person's own last stop, not from whoever came before
+  const who=t=>t.refs.filter(r=>r.main).map(r=>r.src), me=PERSON && !single() ? who(s) : [];
+  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue;
+    if(me.length && !who(steps[j]).some(x=>me.includes(x))) continue;
+    a=pl; break; }
   if(!a || a===s.place) return null;
   if(typeof SEA_LEGS!=='undefined' && SEA_LEGS[s.hid] && LAKE_SET.has(a) && LAKE_SET.has(s.place)){
     // a special passage over the water (e.g. Jonah in the great fish): its own words, icon, note and time
@@ -1754,7 +1782,10 @@ function legFor(i){
     const base=getLeg(a,s.place,true);
     return {a, b:s.place, leg:{...base, boat:true, walk:true, roads:[WATER_WALK[s.hid]]}};
   }
-  return {a, b:s.place, leg:getLeg(a,s.place,isBoatLeg(a,s.place,s.hid))};
+  let leg=getLeg(a,s.place,isBoatLeg(a,s.place,s.hid));
+  // two ports with no road between them: the way was by sea
+  if(leg.straight && state.roads && leg.km>20 && LAKE_SET.has(a) && LAKE_SET.has(s.place)) leg=getLeg(a,s.place,true);
+  return {a, b:s.place, leg};
 }
 /* the last move that brought him to the current place (even if he has stayed there since) */
 function lastLegInto(i){
@@ -1872,10 +1903,11 @@ function collapsed(id){ const p=PLACES[id]; return view.k<2500 && MAP.city && id
 function currentLegSVG(color){
   // the last move into the current place (stays visible while the traveler remains somewhere)
   const L=lastLegInto(cur()); if(!L) return '';
-  const arr=polyScreen(L.leg.pts), d=pathD(arr);
-  return `<path d="${d}" stroke="${L.leg.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${L.leg.boat?9:7.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
-    `<path d="${d}" stroke="${color}" stroke-width="${L.leg.boat?3.6:4.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
-    midArrow(arr,color,1);
+  let o='';
+  for(const P of legParts(L.leg)){ const d=pathD(polyScreen(P.pts));
+    o+=`<path d="${d}" stroke="${P.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${P.boat?9:7.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`+
+      `<path d="${d}" stroke="${color}" stroke-width="${P.boat?3.6:4.2}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }
+  return o+midArrow(polyScreen(L.leg.pts),color,1);
 }
 function zoomRank(){ return view.k<230?1 : view.k<650?2 : 3; }
 
@@ -1916,8 +1948,8 @@ function draw(){
     for(const sg of segs.values()){
       if(state.soFar && !sg.past) continue;
       const arr=polyScreen(sg.leg.pts); if(offScreen(arr)) continue;
-      const d=pathD(arr), B=sg.leg.boat?'B':'';
-      if(sg.cur && !state.legOnly) acc['C'+B]+=d; else if(sg.past) acc['P'+B]+=d; else acc['F'+B]+=d;
+      for(const P of legParts(sg.leg)){ const d=pathD(polyScreen(P.pts)), B=P.boat?'B':'';
+        if(sg.cur && !state.legOnly) acc['C'+B]+=d; else if(sg.past) acc['P'+B]+=d; else acc['F'+B]+=d; }
       const aop = state.legOnly ? 0.2 : (sg.past||sg.cur)?1:0.45;
       if(screenLen(arr)>44) arrows+=midArrow(arr,color,aop);
     }
@@ -1986,9 +2018,11 @@ function draw(){
   // "play the journey": the leg drawn so far and the traveler
   if(PLAY.move){
     const m=PLAY.move, u=Math.max(0,Math.min(1,(performance.now()-m.t0)/m.dur)), e=u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
-    const col=modeColor(), part=polyScreen(partialPts(m.leg.pts,e)), [tx,ty]=part[part.length-1];
-    lyrRoute.insertAdjacentHTML('beforeend',`<path d="${pathD(part)}" stroke="${m.leg.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${m.leg.boat?9:8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${pathD(part)}" stroke="${col}" stroke-width="${m.leg.boat?3.6:4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`);
-    mk+=`<circle cx="${f1(tx)}" cy="${f1(ty)}" r="13" fill="#fffaf0" stroke="${col}" stroke-width="3"/><text x="${f1(tx)}" y="${f1(ty+5.5)}" text-anchor="middle" font-size="15">${m.leg.icon || (m.leg.boat&&!m.leg.walk?'⛵':'🚶')}</text>`;
+    const col=modeColor(), pp=partialPts(m.leg.pts,e), part=polyScreen(pp), [tx,ty]=part[part.length-1];
+    const parts=legParts(m.leg,pp), afloat=parts.length ? parts[parts.length-1].boat : m.leg.boat;
+    lyrRoute.insertAdjacentHTML('beforeend',parts.map(P=>{ const d=pathD(polyScreen(P.pts));
+      return `<path d="${d}" stroke="${P.boat?BOAT_WAKE:'#fffaf0'}" stroke-width="${P.boat?9:8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${P.boat?3.6:4.5}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`; }).join(''));
+    mk+=`<circle cx="${f1(tx)}" cy="${f1(ty)}" r="13" fill="#fffaf0" stroke="${col}" stroke-width="3"/><text x="${f1(tx)}" y="${f1(ty+5.5)}" text-anchor="middle" font-size="15">${m.leg.icon || (afloat&&!m.leg.walk?'⛵':'🚶')}</text>`;
   }
   if(profHover){ const [hx,hy]=toS(profHover[0],profHover[1]);
     mk+=`<circle cx="${f1(hx)}" cy="${f1(hy)}" r="7" fill="#1d150e" stroke="#fffaf0" stroke-width="2.5"/><text class="lbl cur" x="${f1(hx+11)}" y="${f1(hy-8)}" font-size="13">${fmtM(profHover[2])}</text>`; }
@@ -2285,6 +2319,24 @@ document.querySelectorAll('input[name=chron]').forEach(r=>{ r.checked = r.value=
 window.addEventListener('resize',()=>{ resize(); renderTimeline(); });
 if(window.ResizeObserver) new ResizeObserver(()=>{ resize(); renderTimeline(); }).observe($('mapwrap'));
 
+/* route check (console / tools): every leg drawn in every mode and route theory, with its path */
+window.__legs=function(){
+  const keep={mode:state.mode, theory:state.theory, idx:{...state.idx}}, out=[];
+  const theories=[...new Set([state.theory, ...[...document.querySelectorAll('input[name=theory]')].map(r=>r.value)])];
+  for(const th of theories) for(const mode of GOS.concat('all')){
+    state.theory=th; state.mode=mode; legCache.clear(); buildSteps();
+    steps.forEach((s,i)=>{ const L=legFor(i); if(L) out.push({mode, theory:th, hid:s.hid, ref:(s.refs[0]||{}).ref, a:L.a, b:L.b, boat:!!L.leg.boat, walk:!!L.leg.walk, special:!!(L.leg.walk||L.leg.icon), sea:L.leg.sea, straight:!!L.leg.straight, km:L.leg.km, roads:L.leg.roads, pts:L.leg.pts}); });
+  }
+  Object.assign(state, {mode:keep.mode, theory:keep.theory, idx:keep.idx}); legCache.clear(); buildSteps();
+  return out;
+};
+window.__roads=()=>ROADS.map(r=>({name:r.name, kind:r.kind, raw:r.pts, pts:r.pts.map(tokLL)}));
+window.__places=()=>PLACES;
+window.__elev=(lat,lon)=>elevAt(lat,lon);
+window.__water=(lat,lon)=>{ const v=elevAt(lat,lon); if(v===null) return null;   // same test as the relief colours
+  const rift=inRiftLL(lat,lon);
+  const lake=(lat>32.69&&lat<32.93&&lon>35.49&&lon<35.68&&v<-205)||(lat>30.9&&lat<31.8&&lon>35.33&&lon<35.62&&v<-394);
+  return (v<=.5&&!rift)||lake; };
 /* ---------------- start ---------------- */
 $('optLite').checked=!!state.lite;
 $('optLite').addEventListener('change',e=>{ state.lite=e.target.checked; save(); location.reload(); });

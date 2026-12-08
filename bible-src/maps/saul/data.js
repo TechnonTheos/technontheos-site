@@ -243,13 +243,13 @@ const ROADS = [
  {name:"Hebron to Ziph, Carmel and Maon",kind:"road",note:"South-east into the edge of the wilderness.",pts:["hebron","ziph","carmel","maon"]},
  {name:"Ziph to Horesh",kind:"track",note:"",pts:["ziph","horesh"]},
  {name:"Hebron to Keilah",kind:"road",note:"",pts:["hebron","keilah"]},
- {name:"Ascent to En-gedi",kind:"track",note:"Down through the wilderness to the spring.",pts:["ziph",[31.47,35.25],"engedi"]},
+ {name:"Ascent to En-gedi",kind:"track",note:"Down through the wilderness to the spring.",pts:["ziph",[31.47,35.25],[31.4684,35.258],[31.4677,35.343],[31.4656,35.3464],[31.4648,35.3515],[31.4663,35.3515],[31.4648,35.3523],[31.4663,35.3531],[31.4627,35.3574],[31.4634,35.3548],[31.4605,35.3574],[31.4562,35.3666],[31.4555,35.3734],[31.4562,35.3801],"engedi"]},
  {name:"Hebron to the Negev",kind:"road",note:"South to Beersheba and the land of Amalek.",pts:["beersheba","amalek"]},
- {name:"Shechem to the Jezreel Valley",kind:"road",note:"Over the Dothan pass.",pts:["shechem",[32.30,35.27],[32.41,35.24],[32.46,35.30],"jezreel"]},
- {name:"Shechem to Bezek",kind:"road",note:"North-east down the Wadi Far'ah side to Bezek.",pts:["shechem",[32.29,35.31],"bezek",[32.45,35.45],"bethshan"]},
- {name:"Bezek to Jabesh-gilead",kind:"track",note:"Saul's night march across the Jordan (11:9–11).",pts:["bezek",[32.40,35.555],"jabesh"]},
+ {name:"Shechem to the Jezreel Valley",kind:"road",note:"Over the Dothan pass.",pts:["shechem",[32.2198,35.2915],[32.2313,35.2983],[32.2451,35.2983],[32.2704,35.2764],[32.2841,35.2705],[32.3,35.27],[32.41,35.24],[32.46,35.3],"jezreel"]},
+ {name:"Shechem to Bezek",kind:"road",note:"North-east down the Wadi Far'ah side to Bezek.",pts:["shechem",[32.2196,35.2917],[32.2325,35.2993],[32.2571,35.2968],[32.2679,35.3044],[32.29,35.31],"bezek",[32.4135,35.4367],[32.4265,35.4384],[32.45,35.45],"bethshan"]},
+ {name:"Bezek to Jabesh-gilead",kind:"track",note:"Saul's night march across the Jordan (11:9–11).",pts:["bezek",[32.3795,35.418],[32.3737,35.4315],[32.3867,35.4595],[32.3925,35.5248],[32.4,35.555],[32.4022,35.6061],[32.3993,35.618],[32.4022,35.6197],[32.4001,35.6256],"jabesh"]},
  {name:"Jezreel Valley road",kind:"road",note:"Along the valley below Gilboa.",pts:["jezreel","shunem","endor"]},
- {name:"Jezreel to Gilboa and Beth-shan",kind:"road",note:"",pts:["jezreel","gilboa","bethshan"]},
+ {name:"Jezreel to Gilboa and Beth-shan",kind:"road",note:"",pts:["jezreel",[32.5219,35.3355],[32.4966,35.3551],[32.4612,35.3917],[32.4526,35.4054],[32.4439,35.4079],[32.4367,35.4037],"gilboa",[32.4316,35.4213],[32.4417,35.4239],[32.4439,35.4358],[32.4576,35.4536],"bethshan"]},
  {name:"Beth-shan to Jabesh-gilead",kind:"road",note:"Across the Jordan to the Wadi Yabis (31:12).",pts:["bethshan",[32.45,35.56],"jabesh"]},
  {name:"Gilgal up the Jordan Valley",kind:"road",note:"",pts:["gilgal",[31.95,35.50],[32.10,35.53],[32.33,35.56],[32.45,35.56]]}
 ];

@@ -39,7 +39,7 @@ public static class Rend {
         int xl=Math.Max(0,x-1), xr=Math.Min(Wd-1,x+1), yu=Math.Max(0,y-1), yd=Math.Min(Hd-1,y+1);
         double gx=(el[y*Wd+xr]-el[y*Wd+xl])/((xr-xl)*dxm), gy=(el[yu*Wd+x]-el[yd*Wd+x])/((yd-yu)*dym);
         double nx=-zf*gx, ny=-zf*gy, nz=1, nl=Math.Sqrt(nx*nx+ny*ny+1); double sh=(nx*Lx+ny*Ly+nz*Lz)/nl;
-        bool rift = lon>35.3 && lon<35.8 && lat>29.6 && lat<33.3;
+        bool rift = (lon>35.3 && lon<35.8 && lat>29.6 && lat<33.3) || (lon>35.0 && lon<35.8 && lat>29.6 && lat<31.5);   // the Jordan rift and the Arabah
         double R,G,B;
         bool isSea = ev<=0.5 && !rift;
         bool isLake = (gal!=null && InPoly(lat,lon,gal) && ev< -190) || (dead!=null && InPoly(lat,lon,dead) && ev< -385);

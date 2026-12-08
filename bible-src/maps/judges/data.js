@@ -305,25 +305,25 @@ const FEATURE_LABELS = [
    ROADS — ancient routes (best guesses); points are place ids or [lat, lon]
    ============================================================ */
 const ROADS = [
- {name:"Ridge route",kind:"road",note:"Along the watershed of the hill country.",pts:["beersheba",[31.30,34.92],[31.40,35.00],"hebron",[31.62,35.13],"bethlehem","jerusalem","ramah","deborahpalm","mizpah","bethel",[31.98,35.24],"shiloh",[32.12,35.27],"shechem"]},
+ {name:"Ridge route",kind:"road",note:"Along the watershed of the hill country.",pts:["beersheba",[31.3,34.92],[31.4,35],"hebron",[31.62,35.13],"bethlehem","jerusalem","ramah","deborahpalm","mizpah","bethel",[31.98,35.24],"shiloh",[32.0777,35.2702],[32.12,35.27],"shechem"]},
  {name:"Bethlehem to its fields",kind:"track",note:"",pts:["bethlehem","boazfield"]},
- {name:"Shechem over the Dothan pass to Jezreel",kind:"road",note:"North from the hill country into the Jezreel Valley.",pts:["shechem",[32.30,35.27],[32.41,35.24],[32.46,35.30],[32.53,35.33],"harod","bethshan"]},
+ {name:"Shechem over the Dothan pass to Jezreel",kind:"road",note:"North from the hill country into the Jezreel Valley.",pts:["shechem",[32.2198,35.2915],[32.2313,35.2983],[32.2451,35.2983],[32.2704,35.2764],[32.2841,35.2705],[32.3,35.27],[32.41,35.24],[32.46,35.3],[32.53,35.33],[32.5519,35.3418],"harod","bethshan"]},
  {name:"Jezreel Valley road",kind:"road",note:"Across the valley from Megiddo to Beth-shan.",pts:["megiddo","taanach",[32.56,35.28],"kishon","midiancamp","harod"]},
  {name:"Megiddo to the coast",kind:"road",note:"Through the pass where the Kishon leaves the valley.",pts:["megiddo","harosheth",[32.81,35.04]]},
- {name:"Valley to Mount Tabor and Ophrah",kind:"track",note:"",pts:["midiancamp","ophrah","tabor",[32.78,35.45],[32.87,35.52],"hazor"]},
- {name:"Kishon to Mount Tabor",kind:"track",note:"Barak's descent (4:14).",pts:["kishon",[32.65,35.32],"tabor"]},
+ {name:"Valley to Mount Tabor and Ophrah",kind:"track",note:"",pts:["midiancamp","ophrah",[32.6776,35.3949],[32.6826,35.4009],[32.6826,35.3958],[32.6884,35.3924],"tabor",[32.688,35.388],[32.6873,35.3854],[32.688,35.3837],[32.6865,35.3845],[32.6887,35.3811],[32.6901,35.382],[32.6887,35.3803],[32.6901,35.3794],[32.6909,35.3803],[32.6909,35.3794],[32.6937,35.3854],[32.7053,35.3922],[32.7082,35.3982],[32.714,35.4008],[32.7154,35.4025],[32.7486,35.423],[32.7667,35.4443],[32.7739,35.4452],[32.7782,35.4478],[32.78,35.45],[32.87,35.52],"hazor"]},
+ {name:"Kishon to Mount Tabor",kind:"track",note:"Barak's descent (4:14).",pts:["kishon",[32.65,35.32],[32.6634,35.3359],[32.6756,35.3546],[32.685,35.3767],[32.6828,35.3818],[32.6886,35.3792],[32.6872,35.3818],[32.6886,35.3809],[32.6893,35.3843],[32.6879,35.3835],"tabor"]},
  {name:"Hazor to Kedesh",kind:"road",note:"North into Upper Galilee.",pts:["hazor",[33.07,35.55],"kedesh"]},
  {name:"Jordan Valley road",kind:"road",note:"Down the valley from Beth-shan to Jericho.",pts:["bethshan","abelmeholah",[32.33,35.56],"jordanford",[32.10,35.53],[31.95,35.50],"jericho","gilgal"]},
- {name:"Jordan ford to Succoth and Penuel",kind:"road",note:"Across the Jordan and up the Jabbok.",pts:["jordanford","succoth","penuel",[32.17,35.80],[32.08,35.86],"jogbehah"]},
+ {name:"Jordan ford to Succoth and Penuel",kind:"road",note:"Across the Jordan and up the Jabbok.",pts:["jordanford","succoth",[32.1982,35.6412],[32.1946,35.6565],[32.1989,35.6641],[32.1917,35.6818],"penuel",[32.17,35.8],[32.08,35.86],"jogbehah"]},
  {name:"Jericho to Jerusalem",kind:"road",note:"The ascent through the wilderness.",pts:["jericho",[31.84,35.39],[31.80,35.30],"jerusalem"]},
  {name:"Gilgal to Bethel",kind:"road",note:"Up the wadis to the ridge.",pts:["gilgal",[31.88,35.35],[31.917,35.261],"bethel"]},
- {name:"Jericho fords to Moab",kind:"road",note:"Across the Jordan, through the plains of Moab and up past Heshbon onto the plateau.",pts:["jericho",[31.84,35.55],[31.84,35.64],[31.80,35.81],[31.72,35.79],"moab"]},
+ {name:"Jericho fords to Moab",kind:"road",note:"Across the Jordan, through the plains of Moab and up past Heshbon onto the plateau.",pts:["jericho",[31.84,35.55],[31.84,35.64],[31.8327,35.6874],[31.8204,35.7254],[31.8189,35.7694],[31.816,35.7795],[31.8066,35.7863],[31.8,35.81],[31.72,35.79],"moab"]},
  {name:"Jerusalem to Kiriath-jearim and the Sorek valley",kind:"road",note:"West down to the Shephelah.",pts:["jerusalem",[31.80,35.17],"kiriathjearim",[31.78,35.03],"bethshemesh","zorah"]},
  {name:"Sorek valley road",kind:"road",note:"Down the valley past Beth-shemesh, Timnah and Ekron.",pts:["bethshemesh","sorek","timnah","ekron","ashdod","ashkelon","gaza"]},
  {name:"Zorah to Eshtaol",kind:"track",note:"",pts:["zorah","eshtaol",[31.78,35.03]]},
  {name:"Judean hills to Etam and Lehi",kind:"track",note:"",pts:["bethshemesh","lehi","etam","bethlehem"]},
- {name:"Gaza up to Hebron",kind:"road",note:"Inland from Gaza to the hill country.",pts:["gaza",[31.50,34.70],"gath",[31.55,34.95],"hebron"]},
+ {name:"Gaza up to Hebron",kind:"road",note:"Inland from Gaza to the hill country.",pts:["gaza",[31.5,34.7],"gath",[31.55,34.95],[31.5493,35.0239],[31.5356,35.0634],[31.5349,35.0777],"hebron"]},
  {name:"Coastal road",kind:"road",note:"The Way of the Sea.",pts:["ashdod",[31.85,34.75],"aphek",[32.30,34.95],[32.45,35.05],"megiddo"]},
  {name:"Aphek up to Shiloh",kind:"track",note:"The road of the ark (1 Samuel 4).",pts:["aphek",[32.07,35.10],"shiloh"]},
- {name:"Jezreel to En-dor",kind:"track",note:"",pts:["harod",[32.60,35.40],"endor","tabor"]}
+ {name:"Jezreel to En-dor",kind:"track",note:"",pts:["harod",[32.6,35.4],"endor",[32.6373,35.4142],[32.6654,35.399],[32.6762,35.3982],[32.682,35.4024],[32.6841,35.4007],[32.6813,35.3982],[32.6827,35.399],[32.6827,35.3956],[32.6841,35.3965],[32.687,35.3939],"tabor"]}
 ];
