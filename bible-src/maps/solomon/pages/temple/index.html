@@ -90,7 +90,7 @@ body.locked #cross{display:block}
     <li>Ten golden lampstands and ten tables, five on each side; the golden altar and the golden table for the bread of the Presence (1 Kings 7:48–49; 2 Chronicles 4:7–8).</li>
     <li>Jachin and Boaz: bronze, 18 cubits high and 12 around, hollow, four fingers thick, with capitals of 5 cubits, network, chains, lily-work and 200 pomegranates in two rows (1 Kings 7:15–22; Jeremiah 52:21–23).</li>
     <li>The Sea: 10 cubits across, 5 high, 30 around, a handbreadth thick, a brim like a cup's, a lily blossom, two rows of gourds ten to the cubit, on twelve oxen (בָּקָר), three to each quarter, hindquarters inward (1 Kings 7:23–26), at the south-east (7:39).</li>
-    <li>Ten bronze stands 4 × 4 × 3 cubits: panels between ledges with lions, oxen and cherubim and wreaths of hanging work; four feet with shoulders under the laver; four wheels a cubit and a half high, cast like chariot wheels with axles, rims, spokes and hubs; a round band half a cubit high; each with a laver of forty baths, four cubits across (7:27–38). The bronze altar 20 × 20 × 10 cubits (2 Chronicles 4:1), without steps (Exodus 20:26). The inner court wall of three courses of cut stone and one of cedar beams (1 Kings 6:36).</li>
+    <li>Ten bronze stands 4 × 4 × 3 cubits: panels between ledges with lions, oxen and cherubim and wreaths of hanging work; four feet with shoulders under the laver; four wheels a cubit and a half high, cast like chariot wheels with axles, rims, spokes and hubs; a round band half a cubit high, engraved with cherubim, lions and palm trees and wreaths round about, as are the plates of its stays (7:36); each with a laver of forty baths, four cubits across (7:27–38). The bronze altar 20 × 20 × 10 cubits (2 Chronicles 4:1), without steps (Exodus 20:26). The inner court wall of three courses of cut stone and one of cedar beams (1 Kings 6:36).</li>
     <li>Solomon's own buildings: the House of the Forest of Lebanon, 100 cubits long, 50 wide and 30 high, on four rows of cedar pillars with windows in three rows; the Hall of Pillars, 50 by 30, with a porch; the Hall of the Throne; his own house and a house for Pharaoh's daughter; the great court of three courses of cut stone and a course of cedar (1 Kings 7:1–12). The king's house lay below the temple: people “went up” from it to the house of the LORD (Jeremiah 26:10).</li>
   </ul>
   <p class="k">RECONSTRUCTED</p>
@@ -142,7 +142,7 @@ const P = [], N = [], U = [], M = [], I = [];       // positions, normals, uv (i
 const COL = [];                                    // colliders: [x0,z0,x1,z1,y0,y1]
 const FLAMES = [], LAMPS = [], SPOTS = [];
 const MAT = {stone:0, paving:1, goldRelief:2, goldFloor:3, bronze:4, lattice:5, cedar:6, veil:7, platform:10, bread:13, coals:14, water:15,
-             ceiling:16, plaster:17, gold:18, feathers:19, chamber:20, ground:21, doorRelief:22, foliage:23, house:24, bark:25, roof:26, opening:27, ashlar:28};
+             ceiling:16, plaster:17, gold:18, feathers:19, chamber:20, ground:21, doorRelief:22, foliage:23, house:24, bark:25, roof:26, opening:27, ashlar:28, engraved:29};
 let TESS = 0;                                      // split big faces into cells of this size (for the baked shading)
 function vtx(x,y,z,nx,ny,nz,u,v,m){ P.push(x,y,z); N.push(nx,ny,nz); U.push(u,v); M.push(m); return P.length/3-1; }
 function quad(a,b,c,d){ I.push(a,b,c,a,c,d); }
@@ -214,13 +214,13 @@ function meshOf(name){
   const d=MODELS[name], bin=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u.buffer; };
   const q=new Uint16Array(bin(d.p)), n=new Int8Array(bin(d.q)), idx=d.w===2?new Uint16Array(bin(d.i)):new Uint32Array(bin(d.i));
   const pos=new Float32Array(d.n*3); for(let v=0;v<d.n;v++) for(let k=0;k<3;k++) pos[3*v+k]=d.lo[k]+q[3*v+k]/65535*d.sp[k];
-  return MESHES[name]={pos, nrm:Float32Array.from(n,x=>x/127), idx, n:d.n};
+  return MESHES[name]={pos, nrm:Float32Array.from(n,x=>x/127), idx, n:d.n, uv:d.u?new Float32Array(bin(d.u)):null};
 }
 function model(name,t,ry,s,mat){
   const m=meshOf(name), c=Math.cos(ry||0), sn=Math.sin(ry||0), base=P.length/3; s=s||1;
   for(let v=0;v<m.n;v++){ const x=m.pos[3*v]*s, y=m.pos[3*v+1]*s, z=m.pos[3*v+2]*s, nx=m.nrm[3*v], ny=m.nrm[3*v+1], nz=m.nrm[3*v+2];
     const X=x*c-z*sn+t[0], Y=y+t[1], Z=x*sn+z*c+t[2], l=Math.hypot(nx,ny,nz)||1;
-    vtx(X,Y,Z,(nx*c-nz*sn)/l,ny/l,(nx*sn+nz*c)/l,X+Z,Y,mat); }
+    vtx(X,Y,Z,(nx*c-nz*sn)/l,ny/l,(nx*sn+nz*c)/l,m.uv?m.uv[2*v]:X+Z,m.uv?m.uv[2*v+1]:Y,mat); }
   for(let i=0;i<m.idx.length;i++) I.push(base+m.idx[i]);
 }
 function spot(name,he,text,ref,x,y,z,r){ SPOTS.push({name,he,text,ref,p:[x,y,z],r:r===0?0:(r||8)}); }   // r = 0: a far landmark, named when looked at
@@ -330,7 +330,7 @@ function build(){
 
   /* --- the ten stands with basins, five on each side (7:27–39) --- */
   for(let k=0;k<5;k++){ stand(10+k*11,33); stand(10+k*11,-33); }
-  spot('The bronze stands','מְכֹנוֹת','Ten stands of bronze, each 4 cubits long, 4 wide and 3 high, on four bronze wheels, with panels of lions, oxen and cherubim; each carried a basin of forty baths. Five on the south side, five on the north.','1 Kings 7:27–39',32,3,33,9);
+  spot('The bronze stands','מְכֹנוֹת','Ten stands of bronze, each 4 cubits long, 4 wide and 3 high, on four bronze wheels, with panels of lions, oxen and cherubim; each carried a basin of forty baths. On the band at the top and on the plates of its stays are engraved cherubim, lions and palm trees, with wreaths round about. Five on the south side, five on the north.','1 Kings 7:27–39',32,3,33,9);
 
   /* --- the bronze altar, 20 × 20 × 10 (2 Chronicles 4:1), a ramp on the south, not steps (Exodus 20:26) --- */
   altar(112,0);
@@ -457,6 +457,8 @@ function stand(x,z){
   // hanging work; four feet; four cast wheels a cubit and a half high, like chariot wheels; shoulders under the
   // laver; a round band half a cubit high; the round mouth; the laver of forty baths, four cubits across (7:27–38)
   model('stand',[x,0,z],0,1,MAT.bronze); col(x-2.1,z-2.1,x+2.1,z+2.1,0,3);
+  // engraved on the band and on the plates of the stays: cherubim, lions and palm trees, with wreaths round about (7:36)
+  model('standband',[x,0,z],0,1,MAT.engraved);
 }
 function altar(x,z){
   const B=MAT.bronze;
@@ -727,6 +729,71 @@ float relief(vec2 q){
   else { float x=mod(q.x,1.25); h=rosette(vec2(x,q.y),vec2(0.625,10.4),0.5); }                                // open flowers
   return h; }
 void main(){ vec2 q=vUV*vec2(10.,11.); float h=relief(q); o=vec4(h,h,h,1.); }`;
+/* --- engraving (פִּתּוּחַ) on the stands, 1 Kings 7:36: one period of the frieze, drawn once into a texture ---
+   a cherub (a striding winged sphinx) and a lion turned toward a palm tree between them, as on the ivories of the
+   period, with a wreath of twisted garland above and below. Incised lines: 1 = the bronze surface, 0 = the groove. */
+const ENGRAVE_FS = `#version 300 es
+${COMMON}
+in vec2 vUV; out vec4 o;
+float sg(vec2 p, vec2 a, vec2 b){ vec2 pa=p-a, ba=b-a; float h=clamp(dot(pa,ba)/dot(ba,ba),0.,1.); return length(pa-ba*h); }
+float el(vec2 p, vec2 c, vec2 r){ vec2 q=p-c; float k0=length(q/r), k1=length(q/(r*r)); return k0*(k0-1.)/max(k1,1e-5); }   // near-true distance, even outlines
+float sm(float a, float b, float k){ float h=clamp(0.5+0.5*(b-a)/k,0.,1.); return mix(b,a,h)-k*h*(1.-h); }
+float ln(float d, float w){ return 1.-smoothstep(w, w+0.01, abs(d)); }       // a groove along an outline
+float st(float d, float w){ return 1.-smoothstep(w, w+0.01, d); }            // a groove along a stroke
+float beast(vec2 p, float dir, out float body){   // a striding beast in profile; dir = +1 faces right
+  vec2 q=vec2(dir*p.x*1.12, p.y);
+  float b=el(q,vec2(0.,0.5),vec2(0.58,0.14)); b=sm(b,el(q,vec2(0.42,0.52),vec2(0.21,0.18)),0.03);
+  b=sm(b,sg(q,vec2(0.47,0.44),vec2(0.55,0.21))-0.045,0.015); b=sm(b,sg(q,vec2(0.36,0.44),vec2(0.30,0.21))-0.045,0.015);
+  b=sm(b,sg(q,vec2(-0.40,0.44),vec2(-0.33,0.21))-0.05,0.015); b=sm(b,sg(q,vec2(-0.52,0.44),vec2(-0.62,0.21))-0.05,0.015);
+  for(int i=0;i<4;i++){ float x=i==0?0.57:i==1?0.32:i==2?-0.31:-0.64; b=sm(b,el(q,vec2(x,0.2),vec2(0.065,0.03)),0.012); }   // paws
+  b=sm(b,min(sg(q,vec2(-0.55,0.55),vec2(-0.76,0.63)),sg(q,vec2(-0.76,0.63),vec2(-0.72,0.8)))-0.016,0.02);    // the tail, raised
+  b=sm(b,el(q,vec2(-0.71,0.82),vec2(0.035,0.04)),0.01);
+  body=b; return ln(b,0.008); }
+float lion(vec2 p){ float body; float L=beast(p,-1.,body); vec2 q=vec2(-p.x,p.y);
+  float mane=el(q,vec2(0.6,0.6),vec2(0.2,0.2)), head=el(q,vec2(0.76,0.6),vec2(0.12,0.11));
+  L=max(L,ln(sm(mane,head,0.03),0.008)); L=max(L,ln(head,0.007)); L=max(L,ln(el(q,vec2(0.88,0.57),vec2(0.065,0.055)),0.006));
+  if(mane<0.&&head>0.){ vec2 m=q-vec2(0.6,0.6); float a=atan(m.y,m.x); L=max(L,st(abs(fract(a*14./6.2832)-0.5)*0.4,0.012)*smoothstep(0.03,0.1,length(m))); }   // locks of the mane
+  L=max(L,st(length(q-vec2(0.8,0.63)),0.014));    // the eye
+  L=max(L,st(sg(q,vec2(0.86,0.54),vec2(0.93,0.55)),0.006));   // the mouth
+  return L; }
+float sphinx(vec2 p){ float body; float L=beast(p,1.,body);
+  L=max(L,ln(sg(p,vec2(0.56,0.58),vec2(0.7,0.68))-0.06,0.007));                        // neck
+  // the face in profile: brow, straight nose, lips, chin
+  float face=min(min(el(p,vec2(0.8,0.74),vec2(0.075,0.09)),sg(p,vec2(0.86,0.76),vec2(0.895,0.72))-0.012),el(p,vec2(0.85,0.67),vec2(0.035,0.03)));
+  float cloth=sm(el(p,vec2(0.76,0.77),vec2(0.09,0.095)),sg(p,vec2(0.72,0.74),vec2(0.68,0.6))-0.04,0.015);   // headcloth and lappet
+  L=max(L,ln(min(face,cloth),0.007)); L=max(L,st(abs(sg(p,vec2(0.73,0.84),vec2(0.86,0.8))),0.005));   // the band of the headcloth
+  L=max(L,st(length(p-vec2(0.845,0.75)),0.011)); L=max(L,st(sg(p,vec2(0.865,0.695),vec2(0.88,0.695)),0.004));   // eye, mouth
+  // the wing, raised and swept back: a leading edge and feathers fanning from the shoulder
+  vec2 sh=vec2(0.3,0.6), e0=vec2(0.2,0.8), e1=vec2(-0.05,0.93), e2=vec2(-0.32,0.95);
+  L=max(L,st(min(min(sg(p,sh,e0),sg(p,e0,e1)),sg(p,e1,e2)),0.009));
+  for(int k=0;k<9;k++){ float t=float(k)/8.; vec2 e=t<0.5?mix(e0,e1,t*2.):mix(e1,e2,t*2.-1.); vec2 b=sh+vec2(-0.28*t,-0.05+0.02*t);
+    L=max(L,st(sg(p,b,e),0.006)); }
+  return L; }
+float palm(vec2 p){
+  float L=ln(sg(p,vec2(0.,0.14),vec2(0.,0.72))-0.04,0.007);
+  if(abs(p.x)<0.04&&p.y>0.14&&p.y<0.72) L=max(L,st(abs(fract((p.y+abs(p.x)*0.9)*16.)-0.5)*0.06,0.008));   // the scales of the trunk
+  vec2 top=vec2(0.,0.74);
+  for(int k=0;k<10;k++){ float a=radians(8.+164.*float(k)/9.); vec2 d=vec2(cos(a),sin(a));
+    vec2 m=top+d*vec2(0.2,0.13)+vec2(0.,0.04), e=top+d*vec2(0.46,0.2)-vec2(0.,0.16*abs(d.x)+0.02);
+    float f=min(sg(p,top,m),sg(p,m,e)); L=max(L,st(f,0.007));
+    vec2 tg=normalize(e-m), nn=vec2(-tg.y,tg.x);
+    for(int j=1;j<7;j++){ float t=float(j)/7.; vec2 c=mix(m,e,t); float w=0.05*(1.-0.6*t);
+      L=max(L,st(sg(p,c,c+nn*w-tg*0.02),0.0035)); L=max(L,st(sg(p,c,c-nn*w-tg*0.02),0.0035)); } }   // leaflets on both sides
+  for(int k=0;k<2;k++){ float sx=k==0?-1.:1.; vec2 c=vec2(sx*0.085,0.64);
+    L=max(L,st(sg(p,top-vec2(0.,0.02),c+vec2(0.,0.05)),0.004));
+    for(int j=0;j<5;j++){ vec2 dt=c+vec2(sx*0.02*float(j%2),-0.025*float(j)); L=max(L,ln(length(p-dt)-0.016,0.004)); } }   // dates hanging in clusters
+  return L; }
+float wreath(vec2 p, float c){   // a twisted garland: two strands crossing, with leaves between
+  float a=0.035*sin(p.x*6.2832*4.), b=-a;
+  float L=max(st(abs(p.y-c-a),0.006),st(abs(p.y-c-b),0.006));
+  vec2 q=vec2(fract(p.x*4.+0.25)-0.5,p.y-c); L=max(L,ln(el(q,vec2(0.),vec2(0.12,0.022)),0.004));
+  return L; }
+void main(){ vec2 p=vUV*vec2(6.,1.); float L=0.;
+  L=max(L,wreath(p,0.07)); L=max(L,wreath(p,0.93));
+  L=max(L,st(abs(p.y-0.14),0.006)); L=max(L,st(abs(p.y-0.86),0.006));                 // border lines
+  if(p.y>0.14&&p.y<0.86){ L=max(L,sphinx(vec2(p.x-1.25,p.y)));
+    L=max(L,palm(vec2(p.x-3.0,p.y))); L=max(L,lion(vec2(p.x-4.75,p.y))); }
+  float h=1.-0.85*L; o=vec4(h,h,h,1.); }`;
 const FULL_VS = `#version 300 es
 layout(location=0) in vec3 aP; out vec2 vUV; void main(){ vUV=aP.xy*0.5+0.5; gl_Position=vec4(aP.xy,0.,1.); }`;
 
@@ -747,7 +814,7 @@ in vec3 vP; in vec3 vN; in vec2 vU; flat in int vM; in float vAO; out vec4 oC;
 uniform vec3 uCam; uniform float uT; uniform vec3 uAltP, uAltC; uniform int uDbg;
 uniform vec3 uSunDir, uSunCol, uSkyZ, uSkyH, uAmbIn;
 uniform sampler2DShadow uShadow, uShadow2, uShadow0; uniform mat4 uSVP, uSVP2, uSVP0; uniform float uSunOn;
-uniform sampler2D uRelief;
+uniform sampler2D uRelief, uEngrave;
 uniform samplerCube uEnvIn, uEnvOut; uniform int uUseEnv; uniform float uEnvLod;
 uniform vec3 uLP[14]; uniform vec4 uLC[14]; uniform int uNL;
 uniform float uVol; uniform int uVolN; uniform float uExpo; uniform int uLDR;
@@ -818,6 +885,9 @@ void main(){
   else if(m==2||m==22){ // carved cedar overlaid with gold
     vec2 q=vU-vec2(0.,${FL}.); if(m==22) q=vec2(vU.x*1.0, vU.y-${FL}.); q=vec2(mod(q.x,10.),mod(q.y,11.));
     h=texture(uRelief,q/vec2(10.,11.)).r; alb=GOLD*(0.55+0.45*h); rough=0.24+0.2*(1.-h)+0.06*vn(vU*8.); metal=1.; N=bump(N,p,h,0.55); ao=0.55+0.45*h; }
+  else if(m==29){ // engraved bronze (1 Kings 7:36): the frieze runs round the band; the grooves hold a darker patina
+    h=texture(uEngrave,vec2(fract(vU.x),clamp(vU.y,0.01,0.99))).r; float pt=fbm(vU*vec2(9.,1.5)+vec2(4.,1.));
+    alb=BRONZE*(0.45+0.55*h)*(0.9+0.1*pt); rough=0.3+0.3*(1.-h); metal=1.-0.45*(1.-h); N=bump(N,p,h,0.12); ao=0.55+0.45*h; }
   else if(m==3){ float pl=fract(vU.y), seam=smoothstep(0.,0.04,pl)*smoothstep(1.,0.96,pl); float e=fract(vU.x/(5.+3.*h12(vec2(floor(vU.y),1.)))); seam*=smoothstep(0.,0.01,e);
     h=seam; alb=GOLD*(0.75+0.25*seam); rough=0.46+0.1*vn(vU*5.)+0.06*vn(vU*23.); metal=1.; N=bump(N,p,h,0.08); }
   else if(m==16){ vec2 c=fract(vU/vec2(3.,3.)); float b=max(smoothstep(0.82,0.86,c.x)*smoothstep(1.,0.97,c.x), smoothstep(0.82,0.86,c.y)*smoothstep(1.,0.97,c.y)); h=1.-b; alb=GOLD*(0.6+0.4*h); rough=0.35; metal=1.; N=bump(N,p,h,0.3); ao=0.6+0.4*h; }
@@ -942,7 +1012,7 @@ void main(){ vec3 s=texture(uC,vUV).rgb*0.227; s+=texture(uC,vUV+uDir*1.385).rgb
 let PR={}, DBG=0;
 function compile(){
   PR.main=prog(MAIN_VS,MAIN_FS); PR.shadow=prog(MAIN_VS,SHADOW_FS); PR.sky=prog(SKY_VS,SKY_FS); PR.flame=prog(FLAME_VS,FLAME_FS);
-  PR.relief=prog(FULL_VS,RELIEF_FS); PR.dust=prog(DUST_VS,DUST_FS); if(FLOAT) PR.vol=prog(FULL_VS,VOL_FS);
+  PR.relief=prog(FULL_VS,RELIEF_FS); PR.engrave=prog(FULL_VS,ENGRAVE_FS); PR.dust=prog(DUST_VS,DUST_FS); if(FLOAT) PR.vol=prog(FULL_VS,VOL_FS);
   if(FLOAT){ PR.post=prog(FULL_VS,POST_FS); PR.bright=prog(FULL_VS,BRIGHT_FS); PR.blur=prog(FULL_VS,BLUR_FS); }
 }
 
@@ -1000,7 +1070,10 @@ function shadowMap(n){ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_MODE,gl.COMPARE_REF_TO_TEXTURE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_COMPARE_FUNC,gl.LEQUAL);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
   const f=gl.createFramebuffer(); gl.bindFramebuffer(gl.FRAMEBUFFER,f); gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,t,0); return {t,f,n}; }
-let RELIEF, HORT;
+let RELIEF, HORT, ENGRAVE;
+function makeEngrave(){ const w=1536, h=256; ENGRAVE=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,ENGRAVE); gl.texStorage2D(gl.TEXTURE_2D,Math.floor(Math.log2(w))+1,gl.RGBA8,w,h);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  const f=fbo(ENGRAVE); gl.viewport(0,0,w,h); gl.useProgram(PR.engrave.p); gl.bindVertexArray(QUAD); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.TRIANGLES,0,3); gl.bindTexture(gl.TEXTURE_2D,ENGRAVE); gl.generateMipmap(gl.TEXTURE_2D); gl.deleteFramebuffer(f); }
 function makeRelief(){ const w=640, h=704; RELIEF=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,RELIEF); const lv=Math.floor(Math.log2(Math.max(w,h)))+1; gl.texStorage2D(gl.TEXTURE_2D,lv,gl.RGBA8,w,h);
   gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.REPEAT);
   const f=fbo(RELIEF); gl.viewport(0,0,w,h); gl.useProgram(PR.relief.p); gl.bindVertexArray(QUAD); gl.disable(gl.DEPTH_TEST); gl.drawArrays(gl.TRIANGLES,0,3); gl.bindTexture(gl.TEXTURE_2D,RELIEF); gl.generateMipmap(gl.TEXTURE_2D); gl.deleteFramebuffer(f); }
@@ -1052,6 +1125,7 @@ function drawScene(VP,cam,opt){
   gl.activeTexture(gl.TEXTURE5); gl.bindTexture(gl.TEXTURE_2D,SHADOW2.t); gl.uniform1i(u.uShadow2,5);
   gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D,SHADOW.t); gl.uniform1i(u.uShadow,0);
   gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,RELIEF); gl.uniform1i(u.uRelief,1);
+  gl.activeTexture(gl.TEXTURE7); gl.bindTexture(gl.TEXTURE_2D,ENGRAVE); gl.uniform1i(u.uEngrave,7);
   // while a probe is being drawn its cube map must not be bound for reading (a feedback loop)
   gl.activeTexture(gl.TEXTURE2); gl.bindTexture(gl.TEXTURE_CUBE_MAP,opt.env?(opt.cin||ENV.in):null); gl.uniform1i(u.uEnvIn,2);
   gl.activeTexture(gl.TEXTURE3); gl.bindTexture(gl.TEXTURE_CUBE_MAP,opt.env?(opt.cout||ENV.out):null); gl.uniform1i(u.uEnvOut,3);
@@ -1236,7 +1310,7 @@ const later=fn=>new Promise(r=>setTimeout(()=>{ try{ fn(); r(); }catch(e){ fail(
   await later(()=>{ build(); NEAR_I=I.length; NEAR_V=P.length/3; ld.textContent='Laying out the hills, the groves and the city…'; });
   await later(()=>{ buildWorld(); ld.textContent='Lighting the temple…'; });
   const ta=performance.now(); await later(()=>{ bakeAO(); }); const aoMs=performance.now()-ta;
-  await later(()=>{ compile(); upload(); shadowTarget(); makeRelief(); makeHorizon(); LIT=LIGHTS(); updateSun(); targets(); });
+  await later(()=>{ compile(); upload(); shadowTarget(); makeRelief(); makeEngrave(); makeHorizon(); LIT=LIGHTS(); updateSun(); targets(); });
   window.__temple={tris:I.length/3, verts:P.length/3, near:NEAR_I/3, float:FLOAT, places:PLACES.length, buildMs:Math.round(performance.now()-t0), aoMs:Math.round(aoMs), go:goPlace, dbg:n=>{ DBG=n; }, look:(x,y,z,yw,pt)=>{ fly=true; cam=[x,y,z]; yaw=yw; pitch=pt; }, setHour:h=>{hour=h;updateSun();}, state:()=>({cam:[...cam],yaw,pitch,expo,dyn,ftAvg}),
     // test hook: hold keys (or the joystick [x,y]) for some seconds of simulated walking (the same movement and collision code)
     sim:(ks,sec,turn,js)=>{ for(const k of ks) keys[k]=1; if(js){ moveX=js[0]; moveY=js[1]; } for(let t=0;t<sec;t+=1/60){ if(turn) lookDX+=turn; step(1/60); } for(const k of ks) keys[k]=0; moveX=0; moveY=0; return {cam:cam.map(v=>+v.toFixed(2)),where:$('where').textContent}; },

@@ -131,7 +131,10 @@ def build(name="Stand", figures=None):
                 parts.append(relief(src, sc, 0.5, p, n, flip=(key == "ox")))
     # the top: a plate over the panels, a round band half a cubit high, its stays, and the round mouth
     parts.append(box(name + "_top", (-E, -E, H1 + 0.2), (E, E, H1 + 0.3)))
-    parts.append(lathe(name + "_band", [(1.42, H1 + 0.3), (1.48, H1 + 0.38), (1.42, H1 + 0.72), (1.48, H1 + 0.8), (1.3, H1 + 0.8), (1.3, H1 + 0.3)], 28))
+    # the round band half a cubit high (7:35): lips above and below and its inner face; the engraved outer face is
+    # the separate model "standband" (band_and_plates below), which carries the frieze of 7:36
+    parts.append(lathe(name + "_bandlip", [(1.40, H1 + 0.3), (1.50, H1 + 0.34), (1.50, H1 + 0.40), (1.44, H1 + 0.40)], 28))
+    parts.append(lathe(name + "_bandlip", [(1.44, H1 + 0.70), (1.50, H1 + 0.70), (1.50, H1 + 0.76), (1.40, H1 + 0.80), (1.3, H1 + 0.8), (1.3, H1 + 0.3)], 28))
     for k in range(4):   # the stays: brackets from the band down to the top plate
         a = k * math.pi / 2 + math.pi / 4
         d = Vector((math.cos(a), math.sin(a), 0))
@@ -156,6 +159,59 @@ def build(name="Stand", figures=None):
         p.data.transform(p.matrix_world); p.matrix_world.identity()
     ob = S.join(name, parts)
     S.smooth_shade(ob)
+    return ob
+
+
+BAND_R, BAND_Z0, BAND_Z1, PERIODS = 1.455, 2.95 + 0.40, 2.95 + 0.70, 5   # 5 periods: each 1.83 × 0.3 cubits, the frieze's own 6 : 1
+
+
+def band_and_plates(name="StandBand"):
+    """the engraved surfaces of 7:36 — "on the plates of its stays and on its panels he engraved cherubim, lions and
+    palm trees, according to the space of each, with wreaths round about": the outer face of the round band, and a
+    plate on each of the four stays. Each vertex carries texture coordinates (attribute "uvp"): u counts frieze
+    periods round the band (one period = cherub, palm, lion), v runs 0 → 1 up the engraved face."""
+    S.clear(name)
+    bm = bmesh.new(); uv = {}
+    seg = 96
+    cols = []
+    for k in range(seg + 1):                       # one extra column, so the frieze does not jump at the seam
+        a = k / seg * 2 * math.pi
+        col = []
+        for j, z in enumerate((BAND_Z0, (BAND_Z0 + BAND_Z1) / 2, BAND_Z1)):
+            v = bm.verts.new((BAND_R * math.cos(a) * C, BAND_R * math.sin(a) * C, z * C))
+            uv[v] = (k / seg * PERIODS, j / 2)
+            col.append(v)
+        cols.append(col)
+    for k in range(seg):
+        for j in range(2):
+            bm.faces.new((cols[k][j], cols[k + 1][j], cols[k + 1][j + 1], cols[k][j + 1]))
+    # the plates of the four stays: small upright plates facing out, each with room for one palm in its wreath
+    for k in range(4):
+        a = k * math.pi / 2 + math.pi / 4
+        d = Vector((math.cos(a), math.sin(a), 0)); t = Vector((-math.sin(a), math.cos(a), 0))
+        c = d * 1.78 + Vector((0, 0, 2.95 + 0.46))
+        w, hgt = 0.24, 0.17                            # half width and half height in cubits
+        quad = []
+        for (su, sv) in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+            p = (c + t * (su * w) + Vector((0, 0, sv * hgt))) * C
+            vv = bm.verts.new(p)
+            uv[vv] = (0.5 + su * 0.11, (sv + 1) / 2)    # the middle of a period: the palm
+            quad.append(vv)
+        bm.faces.new(quad)
+        back = [bm.verts.new(q.co - d * 0.04 * C) for q in quad]       # the plate's thickness
+        for q in back:
+            uv[q] = (0.0, 0.5)
+        bm.faces.new(list(reversed(back)))
+        for i in range(4):
+            bm.faces.new((back[i], back[(i + 1) % 4], quad[(i + 1) % 4], quad[i]))
+    bm.verts.index_update()
+    order = list(bm.verts)
+    me = bpy.data.meshes.new(name); bm.to_mesh(me)
+    at = me.attributes.new("uvp", "FLOAT2", "POINT")
+    for i, v in enumerate(order):
+        at.data[i].vector = uv[v]
+    bm.free()
+    ob = bpy.data.objects.new(name, me); S.scene().collection.objects.link(ob)
     return ob
 
 

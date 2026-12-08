@@ -20,6 +20,7 @@ OUT = os.path.join(HERE, "..", "models.js")
 MODELS = {
     "ox": ("ox", {}),
     "stand": ("stand", {"fn": "build_full"}),
+    "standband": ("stand", {"fn": "band_and_plates"}),
     "capital": ("capital", {"fn": "capital"}),
     "pomegranate": ("capital", {"fn": "pomegranate"}),
     "gourd": ("capital", {"fn": "gourd"}),

@@ -25,8 +25,12 @@ def pack(ob):
     qn = np.round(np.clip(nrm, -1, 1) * 127).astype(np.int8)
     idx = tri.astype(np.uint16 if n < 65536 else np.uint32)
     b64 = lambda a: base64.b64encode(np.ascontiguousarray(a).tobytes()).decode()
-    return {"n": n, "t": len(tri) // 3, "lo": [round(float(x), 5) for x in lo], "sp": [round(float(x), 5) for x in span],
-            "p": b64(q), "q": b64(qn), "i": b64(idx), "w": 2 if n < 65536 else 4}
+    out = {"n": n, "t": len(tri) // 3, "lo": [round(float(x), 5) for x in lo], "sp": [round(float(x), 5) for x in span],
+           "p": b64(q), "q": b64(qn), "i": b64(idx), "w": 2 if n < 65536 else 4}
+    if "uvp" in me.attributes:          # texture coordinates of an engraved or painted surface (float32 pairs)
+        uv = np.empty(n * 2, np.float32); me.attributes["uvp"].data.foreach_get("vector", uv)
+        out["u"] = b64(uv)
+    return out
 
 
 def write(path, models):

@@ -79,7 +79,7 @@ this pass.
 | 1 Kgs 7:30, 34 | אוֹפַנֵּי נְחֹשֶׁת; פַעֲמֹתָיו כְּתֵפֹת | Four feet, with cast shoulders rising under the laver | Redone |
 | 1 Kgs 7:31, 35 | פִיהָ עָגֹל; חֲצִי הָאַמָּה … עָגֹל | The round mouth; a round band half a cubit high, with stays | Redone |
 | 1 Kgs 7:32–33 | אַמָּה וַחֲצִי; יְדוֹתָם וְגַבֵּיהֶם וְחִשֻּׁקֵיהֶם וְחִשֻּׁרֵיהֶם | Wheels 1½ cubits high, like chariot wheels: axles, rims, six spokes, hubs | Redone |
-| 1 Kgs 7:36 | כְּרוּבִים אֲרָיוֹת וְתִמֹרֹת | Engraving on the plates: not yet shown | Open |
+| 1 Kgs 7:36 | כְּרוּבִים אֲרָיוֹת וְתִמֹרֹת | Now engraved (incised lines) round the band: a cherub (winged sphinx) and a lion facing a palm tree, five times round, between wreaths of twisted garland. A palm in a wreath on the plate of each of the four stays, "according to the space of each" | Done |
 | 1 Kgs 7:38 | אַרְבָּעִים בַּת … אַרְבַּע בָּאַמָּה | A laver 4 cubits across | Matches |
 | 1 Kgs 7:39 | חָמֵשׁ … מִיָּמִין … חָמֵשׁ … מִשְּׂמֹאלוֹ | 5 on the south, 5 on the north | Matches |
 
