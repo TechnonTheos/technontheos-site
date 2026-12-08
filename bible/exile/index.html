@@ -1724,8 +1724,10 @@ function getLeg(a,b,boat){
   if(boat){
     // sea lanes traced around the land (tools/route-fit.html); otherwise straight across the water
     // ({p, a, b}: an inland place; the points before index a and after index b are the way overland to and from the port)
+    // SEA_ROUTES_FIXED: drawn by hand (e.g. the Red Sea crossing, shore to shore), ahead of the traced lanes
+    const lane=k=>(typeof SEA_ROUTES_FIXED!=='undefined' && SEA_ROUTES_FIXED[k]) || (typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[k]);
     let pts=[A,B], sea=null;
-    const fw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[a+'>'+b], bw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[b+'>'+a];
+    const fw=lane(a+'>'+b), bw=!fw && lane(b+'>'+a);
     if(fw){ pts=[A,...(fw.p||fw),B]; if(fw.p) sea=[fw.a,fw.b]; }
     else if(bw){ pts=[A,...(bw.p||bw).slice().reverse(),B]; if(bw.p) sea=[pts.length-1-bw.b, pts.length-1-bw.a]; }
     const leg={pts, roads:[MAP.lakeBoatText], boat:true, km:polyKm(pts)};

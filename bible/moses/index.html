@@ -495,11 +495,11 @@ const PLACES = {
   succoth:["Succoth (Tjeku)",30.553,32.098,"town",2,"Tell el-Maskhuta in the Wadi Tumilat, the usual identification (12:37)."],
   etham:["Etham",30.58,32.27,"site",2,"“On the edge of the wilderness” (13:20); location unknown, perhaps near Lake Timsah."],
   pihahiroth:["Pi-hahiroth (trad.)",29.965,32.50,"site",2,"Location unknown: “between Migdol and the sea, in front of Baal-zephon” (14:2). The traditional southern route places the camp at the head of the Gulf of Suez, below Jebel Ataqa; others place it by the Bitter Lakes or Lake Timsah."],
-  crossing:["The sea crossing (trad.)",29.915,32.615,"water",1,"Yam Suph, “the Red Sea” or “Sea of Reeds”. The marker is the far shore at the head of the Gulf of Suez; others place the crossing at the Bitter Lakes, Lake Timsah or Lake Sirbonis."],
+  crossing:["The sea crossing (trad.)",29.885,32.625,"water",1,"Yam Suph, “the Red Sea” or “Sea of Reeds”. The traditional crossing is the head of the Gulf of Suez, from below Jebel Ataqa to the Sinai shore near 'Ayun Musa (the Springs of Moses); the marker is the far shore. Others place the crossing at the Bitter Lakes, Lake Timsah or Lake Sirbonis."],
   shur:["Wilderness of Shur (Etham)",30.15,33.10,"area",2,"Northern Sinai east of Egypt (15:22); Numbers 33:8 calls it the wilderness of Etham."],
   marah:["Marah (trad.)",29.34,32.93,"site",2,"Bitter water, three days into the wilderness (15:23). Traditionally 'Ain Hawarah on the west coast of Sinai."],
   elim:["Elim (trad.)",29.25,33.00,"site",2,"Twelve springs and seventy palm trees (15:27). Traditionally the Wadi Gharandel."],
-  redseacamp:["Camp by the Red Sea (trad.)",29.04,33.10,"site",3,"Numbers 33:10; traditionally on the coast near Abu Zenima."],
+  redseacamp:["Camp by the Red Sea (trad.)",29.046,33.112,"site",3,"Numbers 33:10; traditionally on the coast near Abu Zenima."],
   sin:["Wilderness of Sin",28.92,33.22,"area",2,"Between Elim and Sinai (16:1); traditionally the coastal plain of el-Markha."],
   dophkah:["Dophkah (trad.)",29.037,33.459,"site",3,"Numbers 33:12. Often linked with the Egyptian turquoise mines of Serabit el-Khadim (Egyptian mfkꜣt, “turquoise”)."],
   alush:["Alush","","","unk",3,"Numbers 33:13; location unknown."],
@@ -542,7 +542,7 @@ const PLACES = {
   gaza:["Gaza",31.5040,34.4640,"ctx",3,""],
   // the Arabian view
   pihahiroth_a:["Pi-hahiroth (Arabian view: Nuweiba)",28.975,34.655,"site",2,"The Arabian view places the camp on the wide beach of Nuweiba, at the mouth of the Wadi Watir, after a long march across Sinai."],
-  crossing_a:["The sea crossing (Arabian view)",28.88,34.80,"water",1,"Across the Gulf of Aqaba from Nuweiba to the Arabian shore, about 15–20 km. Proposed because Galatians 4:25 places Mount Sinai “in Arabia” and Midian lay east of the gulf."],
+  crossing_a:["The sea crossing (Arabian view)",28.88,34.845,"water",1,"Across the Gulf of Aqaba from Nuweiba to the Arabian shore, about 15–20 km; the marker is the far shore. Proposed because Galatians 4:25 places Mount Sinai “in Arabia” and Midian lay east of the gulf."],
   sinai_a:["Mount Sinai (Arabian view: Jebel al-Lawz)",28.6545,35.3053,"mtn",1,"Jebel al-Lawz (about 2,580 m) in north-west Saudi Arabia, proposed since the 1980s; most archaeologists do not accept it."],
   unk_a:["Not located in the Arabian view","","","unk",3,"Proponents of the Arabian route place these camps in Midian, but no sites are agreed."]
 };
@@ -879,7 +879,7 @@ const ROADS = [
  {name:"Wadi Tumilat (Rameses to Succoth and Etham)",kind:"road",note:"East from the Delta through Goshen to the edge of the wilderness.",pts:["rameses",[30.70,31.90],"pithom","succoth","etham"]},
  {name:"Way of the Philistines",kind:"road",note:"The coastal highway to Canaan, which God did not let Israel take (13:17).",pts:["rameses",[30.85,32.1],[30.8489,32.109],[30.8431,32.1233],[30.8417,32.1434],[30.8388,32.15],[30.8388,32.2053],[30.8316,32.2237],[30.8316,32.2597],[30.828,32.2697],[30.828,32.3525],[30.8309,32.3592],"sile",[31.07,33.1],[31.047,33.1715],[31.0769,33.241],[31.0769,33.3419],[31.1068,33.4145],[31.1068,33.7253],[31.1299,33.779],[31.13,33.8],[31.29,34.25],"gaza"]},
  {name:"West of the Bitter Lakes to the Gulf of Suez",kind:"track",note:"South along the line of the lakes.",pts:["etham",[30.5481,32.2833],[30.4418,32.2833],[30.4273,32.2917],[30.3521,32.2942],[30.3,32.33],[30.1,32.45],"pihahiroth"]},
- {name:"West Sinai coast road",kind:"road",note:"Down the Gulf of Suez coast past the springs.",pts:["crossing",[29.88,32.65],[29.8551,32.6609],[29.8233,32.6609],[29.735,32.6981],[29.59,32.7],"marah","elim",[29.2089,33.0221],[29.2053,33.0221],[29.1092,33.0763],[29.102,33.0763],[29.0551,33.1001],[29.0442,33.1018],"redseacamp",[29.0431,33.1014],[29.046,33.112],[29.046,33.1186],[29.0439,33.1243],[29.0309,33.1325],[29.0143,33.1571],[28.9984,33.176],"sin"]},
+ {name:"West Sinai coast road",kind:"road",note:"Down the Gulf of Suez coast past the springs.",pts:["crossing",[29.88,32.65],[29.8551,32.6609],[29.8233,32.6609],[29.735,32.6981],[29.59,32.7],"marah","elim",[29.2089,33.0221],[29.2053,33.0221],[29.1092,33.0763],[29.102,33.0763],[29.0551,33.1001],[29.0442,33.1018],"redseacamp",[29.046,33.1186],[29.0439,33.1243],[29.0309,33.1325],[29.0143,33.1571],[28.9984,33.176],"sin"]},
  {name:"Wadi Feiran to Mount Sinai",kind:"road",note:"Up the Wadi Feiran oasis and over the Watiya pass to the plain below Jebel Musa.",pts:["sin",[28.82,33.42],[28.8178,33.4415],[28.8069,33.466],[28.7831,33.4972],[28.7622,33.5422],[28.7506,33.5496],[28.7275,33.5831],[28.7196,33.6077],[28.7102,33.6143],[28.7102,33.62],[28.7022,33.6233],"rephidim",[28.7005,33.6352],[28.6918,33.645],[28.673,33.6589],[28.6629,33.6909],[28.6629,33.7064],[28.6455,33.7432],[28.6325,33.7621],[28.62,33.8],[28.618,33.8073],[28.6237,33.8204],[28.6237,33.8352],[28.6281,33.845],[28.6281,33.8711],[28.6252,33.8777],[28.6151,33.8908],[28.6093,33.8949],[28.6064,33.903],[28.5949,33.9178],[28.5927,33.9259],[28.5739,33.9456],[28.5667,33.9497],[28.5566,33.9505],[28.5573,33.9529],[28.5559,33.9521],[28.5566,33.9538],[28.5544,33.9562],[28.5458,33.9619],[28.5472,33.9628],[28.5414,33.9701],[28.5414,33.975],[28.54,33.9734],[28.5407,33.975],[28.5378,33.9742],"sinai"]},
  {name:"Mine road (Serabit el-Khadim)",kind:"track",note:"The Egyptian road to the turquoise mines.",pts:["redseacamp",[29.0433,33.1014],[29.0527,33.1285],[29.0606,33.168],[29.1003,33.2731],[29.1,33.3],[29.096,33.3348],[29.0772,33.3791],[29.0642,33.4004],[29.062,33.4242],[29.0454,33.4463],[29.036,33.4513],"dophkah",[28.85,33.55],[28.8433,33.5642],[28.8267,33.5732],[28.8057,33.5634],[28.7819,33.5634],[28.7645,33.5806],[28.7335,33.5871],"rephidim"]},
  {name:"Mount Sinai to Hazeroth and the Gulf of Aqaba",kind:"track",note:"North-east through the granite mountains to 'Ain Hudra and down to the coast at Nuweiba.",pts:["sinai",[28.5394,33.9734],[28.5409,33.9742],[28.538,33.9718],[28.5351,33.9751],[28.5373,33.98],[28.5431,33.98],[28.5409,33.9824],[28.5496,33.9865],[28.5496,33.9898],[28.5524,33.9881],[28.5763,34.0004],[28.5792,33.9988],[28.5842,34.0004],[28.5857,34.0012],[28.5849,34.0037],[28.5943,34.0086],[28.5943,34.0118],[28.5994,34.0159],[28.6088,34.0331],[28.6102,34.047],[28.6124,34.0519],[28.6203,34.0633],[28.6355,34.1001],[28.6413,34.1066],[28.6442,34.1132],[28.6449,34.1205],[28.65,34.132],[28.65,34.15],"hazeroth",[28.901,34.4113],[28.9025,34.4187],[28.9292,34.4433],[28.9697,34.4696],[28.9871,34.4967],[29.0124,34.5221],[29.0218,34.5386],[29.0377,34.5492],[29.05,34.55],[29.0446,34.552],[29.041,34.5668],[29.0186,34.6004],[29.015,34.63],[29.01,34.6398],"pihahiroth_a"]},
@@ -898,7 +898,15 @@ const ROADS = [
  {name:"Way of the wilderness of Moab",kind:"track",note:"East of Edom and Moab along the desert edge (Deuteronomy 2:8).",pts:[[30,35.5],[30.19,35.73],[30.6,35.95],"iyeabarim",[31.25,35.9],[31.2882,35.9018],[31.3178,35.8976],[31.3475,35.9043],[31.3634,35.8967],[31.4075,35.8967],[31.4176,35.8875],[31.45,35.88],"dibon"]},
  {name:"Heshbon down to the plains of Moab",kind:"road",note:"Past Mount Nebo down to the Jordan Valley.",pts:["heshbon",[31.79,35.76],[31.7812,35.7499],[31.7733,35.7474],[31.7675,35.7348],"nebo",[31.7732,35.7247],[31.7768,35.7179],[31.7747,35.7045],[31.8,35.68],"plainsmoab",[31.84,35.55],"jericho"]}
 ];
-/* the sea crossing is drawn straight across the water and marked as a crossing on foot */
+/* the sea crossing is marked as a crossing on foot. It is drawn by hand from shore to shore, straight through the
+   middle of the water ("the waters being a wall to them on their right hand and on their left", Exodus 14:22):
+   from the camp to the water's edge, across, and up from the far shore to the marker (points 1 to 2 are in the sea).
+   Traditional: the head of the Gulf of Suez, from the west shore below Jebel Ataqa to the Sinai shore near 'Ayun Musa.
+   Arabian view: from the beach at Nuweiba across the Gulf of Aqaba to the Arabian shore. */
+const SEA_ROUTES_FIXED = {
+  "pihahiroth>crossing":{p:[[29.925,32.47],[29.894,32.611]],a:1,b:2},
+  "pihahiroth_a>crossing_a":{p:[[28.972,34.661],[28.884,34.829]],a:1,b:2}
+};
 const LAKESIDE = ["pihahiroth","crossing","pihahiroth_a","crossing_a"], BOAT_ARRIVALS = [];
 const WATER_WALK = {crossing:"On dry ground through the midst of the sea (Exodus 14:21–22, 29)"};
 const WALK_NOTE = "The LORD drove the sea back by a strong east wind all night and made it dry land; the waters were a wall to them on their right and on their left (Exodus 14:21–22).";
@@ -1916,8 +1924,10 @@ function getLeg(a,b,boat){
   if(boat){
     // sea lanes traced around the land (tools/route-fit.html); otherwise straight across the water
     // ({p, a, b}: an inland place; the points before index a and after index b are the way overland to and from the port)
+    // SEA_ROUTES_FIXED: drawn by hand (e.g. the Red Sea crossing, shore to shore), ahead of the traced lanes
+    const lane=k=>(typeof SEA_ROUTES_FIXED!=='undefined' && SEA_ROUTES_FIXED[k]) || (typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[k]);
     let pts=[A,B], sea=null;
-    const fw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[a+'>'+b], bw=typeof SEA_ROUTES!=='undefined' && SEA_ROUTES[b+'>'+a];
+    const fw=lane(a+'>'+b), bw=!fw && lane(b+'>'+a);
     if(fw){ pts=[A,...(fw.p||fw),B]; if(fw.p) sea=[fw.a,fw.b]; }
     else if(bw){ pts=[A,...(bw.p||bw).slice().reverse(),B]; if(bw.p) sea=[pts.length-1-bw.b, pts.length-1-bw.a]; }
     const leg={pts, roads:[MAP.lakeBoatText], boat:true, km:polyKm(pts)};

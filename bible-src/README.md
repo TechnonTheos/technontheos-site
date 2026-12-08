@@ -45,7 +45,8 @@ down a cliff, so after adding or changing roads, build and serve the site root l
    `/bible-src/tools/route-fit.html?maps=...`, then `python -I tools/apply-route-fit.py <folder>`.
    Segments that fail are re-traced along the easiest ground (valleys, passes, grades under about 25%, away
    from the water's edge); voyages are traced around the land into `SEA_ROUTES`, with the walk to and from an
-   inland city's port drawn on foot. Segments that pass are left exactly as written.
+   inland city's port drawn on foot. Segments that pass are left exactly as written. A crossing drawn by hand
+   in `SEA_ROUTES_FIXED` (the Red Sea crossing in `maps/moses`, shore to shore) is used first and never re-traced.
 3. Build again and re-run the audit.
 
 ## Build and publish

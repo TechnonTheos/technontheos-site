@@ -126,7 +126,7 @@ async function run(id){
   const p0=roads.length?roads[0].pts[0]:legs[0].pts[0];
   for(let t=0;t<300 && w.__elev(p0[0],p0[1])===null;t++) await new Promise(r=>setTimeout(r,100));
   const E=w.__elev, W=w.__water, out={roads:{}, sea:{}}, rep=[];
-  for(const rd0 of roads){
+  for(const rd0 of (Q.get('roads')==='0' ? [] : roads)){   // ?roads=0: voyages and crossings only
     // a written waypoint that lies in the water (not a place) is dropped; the road is traced around it
     const keep=rd0.raw.map((t,i)=>typeof t==='string' || i===0 || i===rd0.raw.length-1 || !W(t[0],t[1]));
     const rd={name:rd0.name, raw:rd0.raw.filter((t,i)=>keep[i]), pts:rd0.pts.filter((t,i)=>keep[i])};
@@ -145,11 +145,13 @@ async function run(id){
     }
     if(changed) out.roads[rd.name]=nr;
   }
-  const seen=new Set();
-  for(const L of legs){ if(!L.boat || L.special) continue;
+  const seen=new Set(), FIX=w.eval('typeof SEA_ROUTES_FIXED!=="undefined" ? SEA_ROUTES_FIXED : {}');
+  // voyages, and walks through the sea (the Red Sea crossing): not visions or other wonders with their own icon
+  for(const L of legs){ if(!L.boat || (L.special && !L.walk)) continue;
     const key=[L.a,L.b].sort().join('|'); if(seen.has(key)) continue; seen.add(key);
+    if(FIX[L.a+'>'+L.b] || FIX[L.b+'>'+L.a]) continue;   // drawn by hand in data.js (SEA_ROUTES_FIXED)
     const A=L.pts[0], B=L.pts[L.pts.length-1], seg=[A,B], land=waterKm(seg,W,false,1.5);
-    if(land>0.4){ const ft=fitSeg(A,B,E,W,true);
+    if(land>0.4 || L.walk){ const ft=fitSeg(A,B,E,W,true);
       if(ft){ const split=ft.a>0||ft.b<ft.full.length-1;
         out.sea[L.a+'>'+L.b]= split ? {p:ft.pts, a:ft.a, b:ft.b} : ft.pts;
         const sail=ft.full.slice(ft.a,ft.b+1);
