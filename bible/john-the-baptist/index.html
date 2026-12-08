@@ -1647,10 +1647,13 @@ function getLeg(a,b,boat){
 function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
   // an appearance or vision (H entry appear:1, e.g. the risen Jesus to Paul, or Revelation): no journey is drawn into it
-  if(HIDX[s.hid] && HIDX[s.hid].appear) return null;
+  // start:1, a traveler setting out from a new place (e.g. Ezra from Babylon): no journey is drawn into it either
+  // aside:1, an event elsewhere that nobody on the map travels to (e.g. the archive search at Ecbatana): no journey into or out of it
+  const H_=id=>HIDX[id]||{};
+  if(H_(s.hid).appear || H_(s.hid).start || H_(s.hid).aside) return null;
   // "All together" on a map of several people: the move is from that person's own last stop, not from whoever came before
   const who=t=>t.refs.filter(r=>r.main).map(r=>r.src), me=PERSON && !single() ? who(s) : [];
-  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue;
+  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off' || H_(steps[j].hid).aside) continue;
     if(me.length && !who(steps[j]).some(x=>me.includes(x))) continue;
     a=pl; break; }
   if(!a || a===s.place) return null;
@@ -2208,6 +2211,21 @@ window.__legs=function(){
   for(const th of theories) for(const mode of GOS.concat('all')){
     state.theory=th; state.mode=mode; legCache.clear(); buildSteps();
     steps.forEach((s,i)=>{ const L=legFor(i); if(L) out.push({mode, theory:th, hid:s.hid, ref:(s.refs[0]||{}).ref, a:L.a, b:L.b, boat:!!L.leg.boat, walk:!!L.leg.walk, special:!!(L.leg.walk||L.leg.icon), sea:L.leg.sea, straight:!!L.leg.straight, km:L.leg.km, roads:L.leg.roads, pts:L.leg.pts}); });
+  }
+  Object.assign(state, {mode:keep.mode, theory:keep.theory, idx:keep.idx}); legCache.clear(); buildSteps();
+  return out;
+};
+/* text check (tools/text-check.py): every step in every mode with its verses, its date and the move into it */
+window.__steps=function(){
+  const keep={mode:state.mode, theory:state.theory, idx:{...state.idx}}, out=[];
+  const theories=[...new Set([state.theory, ...[...document.querySelectorAll('input[name=theory]')].map(r=>r.value)])];
+  for(const th of theories) for(const mode of GOS.concat('all')){
+    state.theory=th; state.mode=mode; legCache.clear(); buildSteps();
+    steps.forEach((s,i)=>{ const L=legFor(i), pr=L&&!L.leg.boat ? legProfile(L.leg) : null;
+      out.push({mode, theory:th, i, hid:s.hid, place:s.place, title:s.title, date:s.date?{y:s.date.y, w:s.date.w}:null,
+        refs:s.refs.map(r=>{ const p=r.src==='ot'?null:parseRef(r.ref,SRC_BOOK[r.src]); return {src:r.src, main:!!r.main, ref:r.ref, book:p?bookName(p.bk):null, c1:p&&p.c1, v1:p&&p.v1, c2:p&&p.c2, v2:p&&p.v2}; }),
+        leg:L ? {a:L.a, boat:!!L.leg.boat, walk:!!L.leg.walk, special:!!(L.leg.walk||L.leg.icon), straight:!!L.leg.straight, km:L.leg.km, landKm:L.leg.landKm||0,
+          prof:pr?{start:pr.start, end:pr.end, up:pr.up, down:pr.down, max:pr.max, min:pr.min}:null} : null}); });
   }
   Object.assign(state, {mode:keep.mode, theory:keep.theory, idx:keep.idx}); legCache.clear(); buildSteps();
   return out;

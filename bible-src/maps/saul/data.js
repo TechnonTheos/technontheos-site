@@ -115,6 +115,7 @@ const H = [
  {id:"horesh",p:"horesh",t:"Jonathan goes to David at Horesh in the wilderness of Ziph and strengthens his hand in God: “You shall be king over Israel, and I shall be next to you.” They make a covenant"},
  {id:"maon",p:"maon",t:"The Ziphites betray David. Saul surrounds him in the wilderness of Maon, but a messenger comes: the Philistines have raided. The place is called the Rock of Escape",m:["ziph","keilah"]},
  {id:"engedi",p:"engedi",t:"With 3,000 men Saul seeks David among the Wildgoats' Rocks of En-gedi and goes into a cave to relieve himself; David cuts off a corner of his robe and spares him. Saul weeps: “You are more righteous than I”"},
+ {id:"home24",p:"gibeah",t:"Saul goes home, but David and his men go up to the stronghold. There at Gibeah the Ziphites come to him again: “Is not David hiding himself on the hill of Hachilah?”",at:"24:22; 26:1"},
  {id:"hachilah",p:"ziph",t:"Again the Ziphites; Saul camps on the hill of Hachilah. By night David takes the spear and the water jar from beside the sleeping king. “Blessed be you, my son David!” They part for the last time"},
  /* ---- Gilboa ---- */
  {id:"gilboa",p:"gilboa",t:"The Philistines gather at Shunem; Saul camps on Gilboa. He sees their army and trembles; the LORD does not answer him by dreams, by Urim or by prophets",m:["shunem","jezreel"]},
@@ -132,7 +133,7 @@ const TRACKS = {
   ["11:9-11","jabesh"],["11:12-15","gilgal"],["13:1-2","michmash"],["13:3-4","gilgal2"],["13:5-15","sacrifice"],["13:16-23","gebacamp"],
   ["14:16-23","victory"],["14:24-46","oath"],["14:47-52","wars"],["15:1-9","amalek"],["15:10-12","carmel"],["15:13-33","rejected"],
   ["15:34-35","gibeahhome"],["16:14-23","harp"],["17:1-58","goliath"],["18:6-16","jealous"],["18:17-30","michal"],["19:1-7","intercede"],
-  ["19:8-17","window"],["19:18-24","naioth"],["20:24-42","arrows"],["22:6-19","nob"],["23:19-28","maon"],["24:1-22","engedi"],
+  ["19:8-17","window"],["19:18-24","naioth"],["20:24-42","arrows"],["22:6-19","nob"],["23:19-28","maon"],["24:1-21","engedi"],["24:22","home24"],
   ["26:1-25","hachilah"],["28:4-6","gilboa"],["28:7-25","endor"],["31:1-7","death"],["31:8-10","bethshan"],["31:11-13","jabesh2"]
  ],
  jonathan:[
@@ -171,7 +172,7 @@ const DATES = {
  amalek:[BC(1030),""], carmel:[BC(1030)+0.1,""], rejected:[BC(1030)+0.2,""], gibeahhome:[BC(1030)+0.3,""],
  harp:[BC(1025),""], goliath:[BC(1024),"forty days of challenge (17:16)"], covenant:[BC(1024)+0.1,""], jealous:[BC(1023),""], michal:[BC(1022),""],
  intercede:[BC(1020),""], window:[BC(1020)+0.1,""], naioth:[BC(1020)+0.2,""], arrows:[BC(1020)+0.3,"the new moon"], nob:[BC(1019),""],
- horesh:[BC(1017),""], maon:[BC(1017)+0.2,""], engedi:[BC(1016),""], hachilah:[BC(1015),""],
+ horesh:[BC(1017),""], maon:[BC(1017)+0.2,""], engedi:[BC(1016),""], home24:[BC(1016)+0.3,""], hachilah:[BC(1015),""],
  gilboa:[BC(1010)-0.3,""], endor:[BC(1010)-0.29,"the night before the battle"], death:[BC(1010)-0.28,"after about forty years (Acts 13:21)"],
  bethshan:[BC(1010)-0.27,""], jabesh2:[BC(1010)-0.25,""], reburial:[BC(995),"in David's reign"]
 };

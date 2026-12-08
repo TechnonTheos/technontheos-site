@@ -17,7 +17,7 @@ const PLACES = {
   // Gideon
   ophrah:["Ophrah (location uncertain)",32.6097,35.4339,"town",1,"Ophrah of the Abiezrites, Gideon's home (6:11). Location unknown; et-Taiyibeh above the Jezreel Valley is one proposal."],
   harod:["Spring of Harod",32.5506,35.3561,"site",1,"'Ein Harod at the foot of Mount Gilboa, where the 300 lapped the water (7:1–7)."],
-  midiancamp:["Midian's camp, below the hill of Moreh",32.59,35.36,"site",2,"“North of them, by the hill of Moreh, in the valley” (7:1); the camp lay across the Jezreel Valley."],
+  midiancamp:["Midian's camp, below the hill of Moreh",32.561,35.367,"site",2,"“North of them, by the hill of Moreh, in the valley” (7:1); the camp lay across the Jezreel Valley."],
   moreh:["Hill of Moreh",32.6167,35.3333,"mtnctx",3,"Giv'at HaMoreh."],
   bethshan:["Beth-shan",32.5039,35.5031,"ctx",3,""],
   abelmeholah:["Abel-meholah (location uncertain)",32.40,35.54,"ctx",3,"The Midianites fled toward it (7:22)."],
@@ -308,7 +308,7 @@ const ROADS = [
  {name:"Ridge route",kind:"road",note:"Along the watershed of the hill country.",pts:["beersheba",[31.3,34.92],[31.4,35],"hebron",[31.62,35.13],"bethlehem","jerusalem","ramah","deborahpalm","mizpah","bethel",[31.98,35.24],"shiloh",[32.0777,35.2702],[32.12,35.27],"shechem"]},
  {name:"Bethlehem to its fields",kind:"track",note:"",pts:["bethlehem","boazfield"]},
  {name:"Shechem over the Dothan pass to Jezreel",kind:"road",note:"North from the hill country into the Jezreel Valley.",pts:["shechem",[32.2198,35.2915],[32.2313,35.2983],[32.2451,35.2983],[32.2704,35.2764],[32.2841,35.2705],[32.3,35.27],[32.41,35.24],[32.46,35.3],[32.53,35.33],[32.5519,35.3418],"harod","bethshan"]},
- {name:"Jezreel Valley road",kind:"road",note:"Across the valley from Megiddo to Beth-shan.",pts:["megiddo","taanach",[32.56,35.28],"kishon","midiancamp","harod"]},
+ {name:"Jezreel Valley road",kind:"road",note:"Across the valley from Megiddo to Beth-shan.",pts:["megiddo","taanach",[32.56,35.28],"kishon","harod","midiancamp","bethshan"]},
  {name:"Megiddo to the coast",kind:"road",note:"Through the pass where the Kishon leaves the valley.",pts:["megiddo","harosheth",[32.81,35.04]]},
  {name:"Valley to Mount Tabor and Ophrah",kind:"track",note:"",pts:["midiancamp","ophrah",[32.6776,35.3949],[32.6826,35.4009],[32.6826,35.3958],[32.6884,35.3924],"tabor",[32.688,35.388],[32.6873,35.3854],[32.688,35.3837],[32.6865,35.3845],[32.6887,35.3811],[32.6901,35.382],[32.6887,35.3803],[32.6901,35.3794],[32.6909,35.3803],[32.6909,35.3794],[32.6937,35.3854],[32.7053,35.3922],[32.7082,35.3982],[32.714,35.4008],[32.7154,35.4025],[32.7486,35.423],[32.7667,35.4443],[32.7739,35.4452],[32.7782,35.4478],[32.78,35.45],[32.87,35.52],"hazor"]},
  {name:"Kishon to Mount Tabor",kind:"track",note:"Barak's descent (4:14).",pts:["kishon",[32.65,35.32],[32.6634,35.3359],[32.6756,35.3546],[32.685,35.3767],[32.6828,35.3818],[32.6886,35.3792],[32.6872,35.3818],[32.6886,35.3809],[32.6893,35.3843],[32.6879,35.3835],"tabor"]},

@@ -576,7 +576,7 @@ function TIMELINE(minY, maxY){
 
 /* the sea: legs between ports are sailed */
 const LAKESIDE = ["seleucia","salamis","paphos","perga","attalia","antioch","jerusalem"];
-const BOAT_ARRIVALS = ["salamis","paphos","perga","report1","cyprus","markleaves"];
+const BOAT_ARRIVALS = ["salamis","perga","report1","cyprus","markleaves"];
 const BOAT_NOTE = "Under sail on the Mediterranean.";
 
 /* ============================================================
@@ -612,12 +612,12 @@ const ROADS = [
  {name:"Coast road north",kind:"road",note:"From Jerusalem down to the coast and north by Caesarea, Tyre, Sidon and Laodicea to Antioch.",pts:["jerusalem",[31.85,35.17],[31.97,34.97],[32.1924,34.9815],[32.2599,35.0013],[32.3948,35.0127],[32.5538,35.0496],[32.6622,35.1091],[32.9103,35.1006],[33.103,35.1148],[33.1295,35.1545],[33.1897,35.1998],[33.2331,35.2169],[33.2548,35.2169],[33.27,35.2],[33.2909,35.2208],[33.3083,35.2346],[33.3415,35.2544],[33.3673,35.2544],[33.3789,35.2613],[33.4005,35.2613],[33.4179,35.2702],[33.4478,35.288],[33.4536,35.2949],[33.4636,35.3008],[33.4893,35.3295],[33.5234,35.3601],[33.5475,35.3719],[33.56,35.37],[33.6004,35.3945],[33.609,35.3945],[33.621,35.4017],[33.6425,35.4017],[33.6545,35.4088],[33.6691,35.4242],[33.6923,35.4242],[33.7018,35.4335],[33.7052,35.4406],[33.7173,35.4488],[33.7499,35.453],[33.7895,35.4765],[33.8006,35.4806],[33.8101,35.4806],[33.8393,35.493],[33.8599,35.494],[33.89,35.5],[33.899,35.5666],[33.9177,35.5872],[33.974,35.6172],[33.9834,35.636],[34.0037,35.6472],[34.0412,35.636],[34.1006,35.6603],[34.1959,35.6603],[34.2569,35.6847],[34.2897,35.7034],[34.3116,35.7353],[34.3663,35.7596],[34.4007,35.8083],[34.43,35.83],[34.4707,35.9196],[34.5351,35.9927],[34.5684,36.0028],[34.6246,36.0053],[34.6412,35.9952],[34.6641,35.9927],[34.7369,35.9549],[34.7826,35.9473],[34.8575,35.902],[34.8783,35.902],[34.9032,35.8919],[34.9906,35.8919],[35.0114,35.9045],[35.1008,35.902],[35.2048,35.9574],[35.2651,35.9574],[35.2984,35.9398],[35.3338,35.9398],[35.3566,35.9297],[35.3941,35.9297],[35.4481,35.902],[35.496,35.834],[35.52,35.78],[35.5862,35.813],[35.7843,35.9355],[35.7964,35.9355],[35.8348,35.9528],[35.8752,35.9813],[35.9,35.95],[35.9444,36.0112],[35.9743,36.0278],[35.9833,36.04],[36.0438,36.0666],[36.1287,36.1199],[36.145,36.1199],"antioch"]},
  {name:"Antioch to Seleucia",kind:"road",note:"Down the Orontes to the port.",pts:["antioch",[36.1771,36.1007],[36.1569,36.0758],[36.1316,36.0189],[36.1309,36.0029],[36.1158,35.9754],[36.115,35.9381],"seleucia"]},
  {name:"Antioch to Tarsus",kind:"road",note:"Over the Amanus by the Syrian Gates and along the coast of Cilicia.",pts:["antioch",[36.45,36.2],[36.5365,36.1911],[36.572,36.2079],[36.7649,36.2163],[36.8885,36.1219],[36.9324,36.0359],[36.9308,35.8932],[36.98,35.75],[37,35.32],"tarsus"]},
- {name:"Across Cyprus",kind:"road",note:"From Salamis along the south of the island to Paphos.",pts:["salamis",[35.1308,33.8566],[34.962,33.654],[34.92,33.62],[34.7,33.05],"paphos"]},
+ {name:"Across Cyprus",kind:"road",note:"Through the whole island (Acts 13:6): from Salamis by Kition, Amathus and Kourion to Paphos.",pts:["salamis",[35.1308,33.8566],[35.0987,33.8186],[35.0911,33.8122],[34.9627,33.6564],[34.9319,33.6382],[34.9206,33.6328],[34.917,33.633],[34.711,33.142],[34.664,32.888],"paphos"]},
  {name:"Perga up to Antioch in Pisidia",kind:"road",note:"North over the Taurus.",pts:["attalia","perga",[37.35,30.8],[37.368,30.821],[37.4132,30.8449],[37.5048,30.9358],[37.5905,30.9849],[37.6583,30.9879],[37.6821,31.0028],[37.7308,31.0028],[37.7546,31.0222],[37.8,31],[37.8185,30.9709],[37.8676,30.9481],[38.0369,30.9513],[38.064,30.9692],[38.1765,31.0897],"pisidia"]},
  {name:"The Via Sebaste and the Lycaonian road",kind:"road",note:"Antioch in Pisidia, Iconium, Lystra and Derbe.",pts:["pisidia",[38.2956,31.1963],[38.2807,31.2151],[38.279,31.236],[38.2575,31.2883],[38.2575,31.2946],[38.2426,31.3322],[38.2575,31.3741],[38.2575,31.4263],[38.2525,31.4452],[38.2525,31.4849],[38.2426,31.4995],[38.231,31.5309],[38.2145,31.5539],[38.1946,31.602],[38.1896,31.6083],[38.1433,31.7254],[38.1317,31.7568],[38.1301,31.7693],[38.1135,31.8112],[38.1135,31.8446],[38.0953,31.8906],[38.0837,31.9011],[38.0705,31.9178],[38.0672,31.9262],[38.0556,31.9387],[38.05,31.95],"iconium","lystra",[37.47,32.9],[37.469,32.9899],[37.46,33.02],[37.459,33.2025],[37.433,33.2488],[37.403,33.2888],"derbe"]}
 ];
 // sea lanes traced around the land by tools/route-fit.html (between the two places, both directions)
-const SEA_ROUTES = {"salamis>paphos":[[35.1844,33.9089],[35.1622,33.9358],[35.1178,33.9627],[35.103,33.9762],[35.0882,33.9941],[35.0808,33.9986],[35.0328,34.057],[34.9958,34.0794],[34.9736,34.0884],[34.9626,34.0839],[34.9626,33.9941],[34.5633,33.0248],[34.567,33.0158],[34.567,32.9934],[34.5707,32.9844],[34.5707,32.9485],[34.6373,32.787],[34.6373,32.6882],[34.6594,32.6299],[34.6594,32.6164],[34.7075,32.4998],[34.7112,32.4863],[34.726,32.4639],[34.7371,32.4369],[34.7519,32.41]],"paphos>perga":{p:[[34.9309,32.2898],[35.1265,32.0502],[36.6687,31.1011],[36.8568,30.8799]],a:0,b:4},"attalia>antioch":{p:[[36.8771,30.6983],[36.8532,30.7278],[36.2091,32.3198],[36.1614,32.3788],[36.1375,32.423],[36.1137,32.482],[36.1017,32.4967],[36.0182,32.7031],[36.0182,32.7916],[36.054,32.88],[36.054,35.784],[36.0898,35.8725],[36.0898,35.9462]],a:0,b:13},"antioch>salamis":{p:[[36.1037,35.9422],[35.4139,34.2564]],a:1,b:3},"perga>jerusalem":{p:[[36.8457,30.8756],[36.4093,31.4002],[33.1458,33.3621],[32.0073,34.7308]],a:1,b:4}};
+const SEA_ROUTES = {"paphos>perga":{p:[[34.9309,32.2898],[35.1265,32.0502],[36.6687,31.1011],[36.8568,30.8799]],a:0,b:4},"attalia>antioch":{p:[[36.8771,30.6983],[36.8532,30.7278],[36.2091,32.3198],[36.1614,32.3788],[36.1375,32.423],[36.1137,32.482],[36.1017,32.4967],[36.0182,32.7031],[36.0182,32.7916],[36.054,32.88],[36.054,35.784],[36.0898,35.8725],[36.0898,35.9462]],a:0,b:13},"antioch>salamis":{p:[[36.1037,35.9422],[35.4139,34.2564]],a:1,b:3},"perga>jerusalem":{p:[[36.8457,30.8756],[36.4093,31.4002],[33.1458,33.3621],[32.0073,34.7308]],a:1,b:4}};
 
 </script>
 <script>
@@ -1658,10 +1658,13 @@ function getLeg(a,b,boat){
 function legFor(i){
   const s=steps[i]; if(!s || PLACES[s.place][3]==='off') return null;
   // an appearance or vision (H entry appear:1, e.g. the risen Jesus to Paul, or Revelation): no journey is drawn into it
-  if(HIDX[s.hid] && HIDX[s.hid].appear) return null;
+  // start:1, a traveler setting out from a new place (e.g. Ezra from Babylon): no journey is drawn into it either
+  // aside:1, an event elsewhere that nobody on the map travels to (e.g. the archive search at Ecbatana): no journey into or out of it
+  const H_=id=>HIDX[id]||{};
+  if(H_(s.hid).appear || H_(s.hid).start || H_(s.hid).aside) return null;
   // "All together" on a map of several people: the move is from that person's own last stop, not from whoever came before
   const who=t=>t.refs.filter(r=>r.main).map(r=>r.src), me=PERSON && !single() ? who(s) : [];
-  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off') continue;
+  let a=null; for(let j=i-1;j>=0;j--){ const pl=steps[j].place; if(PLACES[pl][3]==='off' || H_(steps[j].hid).aside) continue;
     if(me.length && !who(steps[j]).some(x=>me.includes(x))) continue;
     a=pl; break; }
   if(!a || a===s.place) return null;
@@ -2219,6 +2222,21 @@ window.__legs=function(){
   for(const th of theories) for(const mode of GOS.concat('all')){
     state.theory=th; state.mode=mode; legCache.clear(); buildSteps();
     steps.forEach((s,i)=>{ const L=legFor(i); if(L) out.push({mode, theory:th, hid:s.hid, ref:(s.refs[0]||{}).ref, a:L.a, b:L.b, boat:!!L.leg.boat, walk:!!L.leg.walk, special:!!(L.leg.walk||L.leg.icon), sea:L.leg.sea, straight:!!L.leg.straight, km:L.leg.km, roads:L.leg.roads, pts:L.leg.pts}); });
+  }
+  Object.assign(state, {mode:keep.mode, theory:keep.theory, idx:keep.idx}); legCache.clear(); buildSteps();
+  return out;
+};
+/* text check (tools/text-check.py): every step in every mode with its verses, its date and the move into it */
+window.__steps=function(){
+  const keep={mode:state.mode, theory:state.theory, idx:{...state.idx}}, out=[];
+  const theories=[...new Set([state.theory, ...[...document.querySelectorAll('input[name=theory]')].map(r=>r.value)])];
+  for(const th of theories) for(const mode of GOS.concat('all')){
+    state.theory=th; state.mode=mode; legCache.clear(); buildSteps();
+    steps.forEach((s,i)=>{ const L=legFor(i), pr=L&&!L.leg.boat ? legProfile(L.leg) : null;
+      out.push({mode, theory:th, i, hid:s.hid, place:s.place, title:s.title, date:s.date?{y:s.date.y, w:s.date.w}:null,
+        refs:s.refs.map(r=>{ const p=r.src==='ot'?null:parseRef(r.ref,SRC_BOOK[r.src]); return {src:r.src, main:!!r.main, ref:r.ref, book:p?bookName(p.bk):null, c1:p&&p.c1, v1:p&&p.v1, c2:p&&p.c2, v2:p&&p.v2}; }),
+        leg:L ? {a:L.a, boat:!!L.leg.boat, walk:!!L.leg.walk, special:!!(L.leg.walk||L.leg.icon), straight:!!L.leg.straight, km:L.leg.km, landKm:L.leg.landKm||0,
+          prof:pr?{start:pr.start, end:pr.end, up:pr.up, down:pr.down, max:pr.max, min:pr.min}:null} : null}); });
   }
   Object.assign(state, {mode:keep.mode, theory:keep.theory, idx:keep.idx}); legCache.clear(); buildSteps();
   return out;

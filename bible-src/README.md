@@ -10,7 +10,8 @@ bible-src/
   engine/          shared by all maps: template.html (page) and app.js (map, routes, terrain, Play, search, 3D, mobile)
   tools/           make-dem.ps1 (elevation data), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py (Jesus map),
                    check-map.py (Hebrew/Greek check for every other map, set up by the map's check.json),
-                   route-audit.html, route-fit.html, apply-route-fit.py (roads and voyages against water and cliffs; below)
+                   route-audit.html, route-fit.html, apply-route-fit.py (roads and voyages against water and cliffs; below),
+                   text-check.py (each move against the Hebrew and Greek of its passage)
   maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/<slug>/
   out/             single offline files (not committed)
 ```
@@ -48,6 +49,15 @@ down a cliff, so after adding or changing roads, build and serve the site root l
    inland city's port drawn on foot. Segments that pass are left exactly as written. A crossing drawn by hand
    in `SEA_ROUTES_FIXED` (the Red Sea crossing in `maps/moses`, shore to shore) is used first and never re-traced.
 3. Build again and re-run the audit.
+4. Check the moves against the words: `tools/text-check.py` (see its header) compares each step's Hebrew or
+   Greek with the drawn leg: "went up/down" against the climb, boats and ships, "the other side", sea,
+   mountain and wilderness settings, and long moves with no verb of travel. Most of what it lists are idioms
+   or other people's moves; read each one.
+
+An `H` entry can stop a line being drawn: `appear:1` (a vision or appearance, no journey into it), `start:1`
+(a traveler setting out from a new place, e.g. Ezra from Babylon) and `aside:1` (an event elsewhere that nobody
+on the map travels to, e.g. the archive search at Ecbatana: no journey into it, and the next move starts from
+the place before it).
 
 ## Build and publish
 

@@ -43,7 +43,7 @@ const PLACES = {
   magdala:["Magdala (Dalmanutha / Magadan)",32.8247,35.5145,"town",2,"Home of Mary Magdalene. 'Dalmanutha' (Mark 8:10) and 'Magadan' (Matt 15:39) are usually placed here."],
   tyre:["Tyre",33.2710,35.1960,"town",1,"Phoenician port city."],
   sidon:["Sidon",33.5630,35.3710,"town",1,"Phoenician port city, about 35 km north of Tyre."],
-  decapolis:["Decapolis (east shore)",32.7750,35.6480,"area",2,"Region of the 'Ten Cities'. Mark 7:31 places the healing of the deaf man here, and by context the feeding of the 4,000."],
+  decapolis:["Decapolis (east shore)",32.7750,35.6570,"area",2,"Region of the 'Ten Cities'. Mark 7:31 places the healing of the deaf man here, and by context the feeding of the 4,000: Jesus “went up on the mountain and sat down there” (Matthew 15:29). The marker is on the slope below Hippos, above the lake."],
   caesarea:["Caesarea Philippi",33.2480,35.6940,"town",1,"At the springs of the Jordan below Mount Hermon (Banias)."],
   transfig:["Mount Tabor (trad. Transfiguration)",32.6870,35.3900,"mtn",2,"The gospels say only 'a high mountain'. Tabor is the traditional site; many scholars favor Mount Hermon near Caesarea Philippi."],
   perea:["Judea beyond the Jordan (Perea)",31.9800,35.6600,"area",2,"East of the Jordan, ruled by Herod Antipas. The towns are not named."],
@@ -238,6 +238,8 @@ const BOAT_ARRIVALS = ["storm","gerasenes","jairus","paralytic","feed5000","walk
 /* Jesus himself crosses the water on foot here (περιπατῶν ἐπὶ τῆς θαλάσσης — Mark 6:48; Matt 14:25; John 6:19);
    the disciples were in the boat, and he joins them in it afterwards (Mark 6:51; John 6:21) */
 const WATER_WALK = {walkwater:"Walking on the sea to the disciples' boat, in the fourth watch of the night (Mark 6:48; Matt 14:25), when they had rowed 25–30 stadia, about 5 km (John 6:19)"};
+/* by hand, used ahead of traced lanes: from the hillside of the feeding of the 4,000 (Matthew 15:29) down to the shore, then by boat (Mark 8:10) */
+const SEA_ROUTES_FIXED = {"decapolis>magdala":{p:[[32.7750,35.6405]],a:1,b:2}};
 const LAKESIDE = ["capernaum","shore","sea","kursi","bethsaida","feed5000","gennesaret","magdala","tiberias","decapolis","hippos"];
 
 /* ============================================================
