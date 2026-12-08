@@ -1481,6 +1481,8 @@ function setLayout(L){
 $('zlayout').addEventListener('click',()=>setLayout(isMobile()?'desktop':'mobile'));
 $('zmenu').addEventListener('click',()=>{ const mb=document.querySelector('.mapbtns'); mb.classList.toggle('open'); $('zmenu').classList.toggle('on',mb.classList.contains('open')); });
 document.querySelectorAll('.mapbtns .pl').forEach(b=>b.addEventListener('click',()=>{ if(isMobile()){ document.querySelector('.mapbtns').classList.remove('open'); $('zmenu').classList.remove('on'); } }));
+// touching the map closes the open Places menu (it covers part of the map)
+$('map').addEventListener('pointerdown',()=>{ const mb=document.querySelector('.mapbtns'); if(mb.classList.contains('open')){ mb.classList.remove('open'); $('zmenu').classList.remove('on'); } });
 $('mGospel').addEventListener('change',e=>setMode(e.target.value));
 $('mPrev').addEventListener('click',()=>setStep(cur()-1));
 $('mNext').addEventListener('click',()=>setStep(cur()+1));

@@ -219,6 +219,10 @@ body.mobile #zmenu{display:block}
 body.mobile .mapbtns .pl{display:none}
 body.mobile .mapbtns.open .pl{display:block;width:auto;padding:0 12px;font-size:14px;text-align:left}
 body.mobile .mapbtns.open .pl::before{content:none}
+/* menu open: the icons step aside so ☰ and the place list start at the top of the map; if the list is still
+   taller than the map (short screens, landscape) it scrolls instead of running under the card at the bottom */
+body.mobile .mapbtns.open>:not(.pl):not(#zmenu){display:none}
+body.mobile .mapbtns.open{z-index:7;max-height:calc(100% - 74px);overflow-y:auto;overscroll-behavior:contain;padding-right:2px}
 body.mobile #zlayout::before{font-size:17px}
 #zhomeic{display:none}
 body.mobile #zhomeic{display:block}
