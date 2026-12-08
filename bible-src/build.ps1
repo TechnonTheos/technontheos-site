@@ -79,7 +79,7 @@ foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
     background_color='#f8f2e4'; theme_color='#3f3224'
     icons=@(@{src='../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
   Write-Text "$Site\$id\manifest.webmanifest" ($manifest | ConvertTo-Json -Depth 4)
-  # extra pages of a map (maps\<id>\pages\<slug>\index.html -> bible\<id>\<slug>\), e.g. the walk-through of Solomon's temple.
+  # extra pages of a map (maps\<id>\pages\<slug>\index.html -> bible\<id>\<slug>\), e.g. the walk-through of Beth Yahweh, the house of the LORD.
   # Each .js file beside the page fills its placeholder /*__NAME__*/ (horizon.js -> /*__HORIZON__*/).
   if(Test-Path "$d\pages"){
     foreach($pg in Get-ChildItem "$d\pages" -Directory){

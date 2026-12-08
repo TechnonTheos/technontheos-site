@@ -891,7 +891,7 @@ function renderCurrent(){
   renderTimeline();
 }
 
-/* extra pages tied to events, e.g. the 3D walk-through of Solomon's temple (map.json "links"); web only */
+/* extra pages tied to events, e.g. the 3D walk-through of Beth Yahweh (the house of the LORD) (map.json "links"); web only */
 function linksHTML(s){
   if(!MAP.links || !/^https?:/.test(location.protocol)) return '';
   return MAP.links.filter(l=>l.hids.includes(s.hid)).map(l=>`<a class="walk" href="${esc(l.href)}">${esc(l.label)}</a>`).join('');

@@ -433,7 +433,7 @@ const MAP = {
     {"id": "kg", "name": "Kings", "book": "1 Kings", "abbr": "1 Kgs", "chapters": [1, 11], "color": "#1f5fa8", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
     {"id": "ch", "name": "Chronicles", "book": "2 Chronicles", "abbr": "2 Chr", "chapters": [1, 9], "color": "#c0392b", "match": "2 chronicles|2chronicles|2 chron|2chron|2 chr|2chr|2 ch|2ch"}
   ],
-  "links": [{"hids": ["temple", "dedication", "second", "castings", "palace", "sheba"], "label": "Walk through Solomon's temple in 3D", "href": "temple/"}],
+  "links": [{"hids": ["temple", "dedication", "second", "castings", "palace", "sheba"], "label": "Walk through Beth Yahweh, the house of the LORD, in 3D", "href": "temple/"}],
   "defaultMode": "kg",
   "allName": "All together",
   "sourceKind": "account",
@@ -937,7 +937,7 @@ function renderCurrent(){
   renderTimeline();
 }
 
-/* extra pages tied to events, e.g. the 3D walk-through of Solomon's temple (map.json "links"); web only */
+/* extra pages tied to events, e.g. the 3D walk-through of Beth Yahweh (the house of the LORD) (map.json "links"); web only */
 function linksHTML(s){
   if(!MAP.links || !/^https?:/.test(location.protocol)) return '';
   return MAP.links.filter(l=>l.hids.includes(s.hid)).map(l=>`<a class="walk" href="${esc(l.href)}">${esc(l.label)}</a>`).join('');

@@ -287,7 +287,7 @@ const OTHER = [
 
 /* ============================================================
    DATES — [year, "when" phrase]. BC(n) = a value inside the year n BC; fractions = months.
-   Default (early date): the Exodus in 1446 BC, the 480th year before Solomon's temple (1 Kings 6:1).
+   Default (early date): the Exodus in 1446 BC, the 480th year before the house of the LORD was begun (1 Kings 6:1).
    Moses was 80 at the Exodus (Exodus 7:7) and 120 at his death (Deuteronomy 34:7).
    ============================================================ */
 const BC = n => 1.5 - n;

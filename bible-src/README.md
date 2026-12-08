@@ -25,7 +25,7 @@ bible-src/
 | `terrain.js` | Optional small relief pictures shown while the terrain loads |
 | `check.json` | For tools/check-map.py: the Strong's numbers of each place name and the key word of each other reference |
 | `Verification-Report.md` | Results of the Greek/Hebrew checks |
-| `pages/<slug>/index.html` | Optional extra pages built to bible/<map>/<slug>/ (e.g. the 3D walk-through of Solomon's temple); each .js file beside it fills its `/*__NAME__*/` placeholder. map.json `links` puts a button on the steps it belongs to. |
+| `pages/<slug>/index.html` | Optional extra pages built to bible/<map>/<slug>/ (e.g. the 3D walk-through of Beth Yahweh, the house of the LORD); each .js file beside it fills its `/*__NAME__*/` placeholder. map.json `links` puts a button on the steps it belongs to. |
 
 `maps/jesus/` is the complete example. In combined maps (Patriarchs, Judges, Exile and Return) the sources are
 the people instead of books, so each person gets a colour and their own route, and "All" shows them together.

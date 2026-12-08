@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Solomon's Temple — Walk Through</title>
+<title>Beth Yahweh, the House of the LORD — Walk Through</title>
 <!--__PWA_HEAD__-->
 <style>
 *{box-sizing:border-box}
@@ -59,7 +59,7 @@ body.locked #cross{display:block}
 <canvas id="c"></canvas>
 <div id="top">
   <a class="btn" href="../" title="Back to the Solomon map">&#8592; Map</a>
-  <div class="ttl">Solomon's Temple</div>
+  <div class="ttl">Beth Yahweh <span lang="he" dir="rtl">בֵּית יְהוָה</span></div>
   <button id="bPlaces" title="Go to a place">&#9776; Places</button>
   <button id="bTime" title="Time of day">&#9728; Time</button>
   <button id="bInfo" title="About this reconstruction">&#9432;</button>
@@ -89,14 +89,16 @@ body.locked #cross{display:block}
     <li>Two cherubim of olivewood overlaid with gold, 10 cubits high, wings 5 cubits each, touching the walls and each other, facing the house (1 Kings 6:23–28; 2 Chronicles 3:10–13). The ark beneath, its poles seen from the Holy Place (1 Kings 8:6–8).</li>
     <li>Ten golden lampstands and ten tables, five on each side; the golden altar and the golden table for the bread of the Presence (1 Kings 7:48–49; 2 Chronicles 4:7–8).</li>
     <li>Jachin and Boaz: bronze, 18 cubits high and 12 around, hollow, four fingers thick, with capitals of 5 cubits, network, chains, lily-work and 200 pomegranates in two rows (1 Kings 7:15–22; Jeremiah 52:21–23).</li>
-    <li>The Sea: 10 cubits across, 5 high, 30 around, a handbreadth thick, a brim like a lily, two rows of gourds, on twelve oxen facing out (1 Kings 7:23–26), at the south-east (7:39).</li>
-    <li>Ten bronze stands 4 × 4 × 3 cubits on wheels, with lions, oxen and cherubim, each with a basin (7:27–39); the bronze altar 20 × 20 × 10 cubits (2 Chronicles 4:1); the inner court wall of three courses of cut stone and one of cedar beams (1 Kings 6:36).</li>
+    <li>The Sea: 10 cubits across, 5 high, 30 around, a handbreadth thick, a brim like a cup's, a lily blossom, two rows of gourds ten to the cubit, on twelve oxen (בָּקָר), three to each quarter, hindquarters inward (1 Kings 7:23–26), at the south-east (7:39).</li>
+    <li>Ten bronze stands 4 × 4 × 3 cubits: panels between ledges with lions, oxen and cherubim and wreaths of hanging work; four feet with shoulders under the laver; four wheels a cubit and a half high, cast like chariot wheels with axles, rims, spokes and hubs; a round band half a cubit high; each with a laver of forty baths, four cubits across (7:27–38). The bronze altar 20 × 20 × 10 cubits (2 Chronicles 4:1), without steps (Exodus 20:26). The inner court wall of three courses of cut stone and one of cedar beams (1 Kings 6:36).</li>
     <li>Solomon's own buildings: the House of the Forest of Lebanon, 100 cubits long, 50 wide and 30 high, on four rows of cedar pillars with windows in three rows; the Hall of Pillars, 50 by 30, with a porch; the Hall of the Throne; his own house and a house for Pharaoh's daughter; the great court of three courses of cut stone and a course of cedar (1 Kings 7:1–12). The king's house lay below the temple: people “went up” from it to the house of the LORD (Jeremiah 26:10).</li>
   </ul>
   <p class="k">RECONSTRUCTED</p>
   <ul>
     <li>Wall thickness (6 cubits), the platform and steps, door sizes and the window design (after Ezekiel 40–41 and ancient temples of the same plan).</li>
     <li>The porch height: 2 Chronicles 3:4 has 120 cubits in the Hebrew, probably a copying error; it is shown at the house's 30.</li>
+    <li>The sculpture is modelled in Blender as founders of the time would have shaped it: the oxen as bulls of the humpless Near Eastern breed with chased forelock curls; the lions striding with heavy manes; the cherubim on the stands as winged sphinxes, as on the Phoenician and Israelite ivories of the period; the capitals' lily-work as an open lily over the netted bowl.</li>
+    <li>The bronze altar's ramp on the south follows Exodus 20:26 and later Jewish memory (Mishnah Middot 3:3); its size is not given in Scripture.</li>
     <li>The appearance of the cherubim, the lampstands (shown like the tabernacle lampstand, Exodus 25), the tables, the ark (Exodus 25), the carving patterns and the layout of the court.</li>
     <li>The pillars are shown standing free in front of the porch, Jachin on the south (right) and Boaz on the north (7:21).</li>
     <li>The site: the hilltop of the Temple Mount with the real ground around it from elevation data (SRTM): the Kidron valley, the Mount of Olives, the City of David on the ridge to the south. The later platform of Herod is left out and the hill is shown falling away naturally. No remains of Solomon's temple have been excavated.</li>
@@ -105,8 +107,9 @@ body.locked #cross{display:block}
   <p class="k">Walk: W A S D or arrow keys, mouse to look (click first), Shift to run, 1–9 for places, T for time. Phone: the joystick (left) walks, push it to the edge to go faster; drag on the right to look.</p>
 </div>
 <div id="start"><div class="box">
-  <h1>Solomon's Temple</h1>
-  <p>Walk through the house Solomon built for the LORD on Mount Moriah, measured from 1 Kings 6–7 and 2 Chronicles 3–4.</p>
+  <h1>Beth Yahweh</h1>
+  <p lang="he" dir="rtl" style="font-size:22px;color:#e8cf8c;margin:0 0 4px">בֵּית יְהוָה</p>
+  <p>The house of the LORD on Mount Moriah. Solomon built it, but it was never his: “the house that I have built for your name” (1 Kings 8:44). Measured from 1 Kings 6–7 and 2 Chronicles 3–4.</p>
   <p class="k" id="howTo"></p>
   <button class="go" id="go">Enter the court</button>
   <p class="k" id="ld">Building the temple…</p>
@@ -114,6 +117,9 @@ body.locked #cross{display:block}
 <div id="msg"></div>
 <script>
 /*__HORIZON__*/
+</script>
+<script>
+/*__MODELS__*/
 </script>
 <script>
 (function(){
@@ -200,6 +206,23 @@ function xf(fn,t,ry,s){
   for(let v=v0; v<P.length/3; v++){ const x=P[3*v]*s, z=P[3*v+2]*s; P[3*v]=x*c-z*sn+t[0]; P[3*v+1]=P[3*v+1]*s+t[1]; P[3*v+2]=x*sn+z*c+t[2];
     const nx=N[3*v], nz=N[3*v+2]; N[3*v]=nx*c-nz*sn; N[3*v+2]=nx*sn+nz*c; }
 }
+/* a piece modelled in Blender (models.js): decoded once, then placed — scaled, turned about the vertical, moved.
+   UVs are taken from the placed position, so patina and carving patterns run on across copies. */
+const MESHES={};
+function meshOf(name){
+  if(MESHES[name]) return MESHES[name];
+  const d=MODELS[name], bin=s=>{ const b=atob(s), u=new Uint8Array(b.length); for(let i=0;i<b.length;i++) u[i]=b.charCodeAt(i); return u.buffer; };
+  const q=new Uint16Array(bin(d.p)), n=new Int8Array(bin(d.q)), idx=d.w===2?new Uint16Array(bin(d.i)):new Uint32Array(bin(d.i));
+  const pos=new Float32Array(d.n*3); for(let v=0;v<d.n;v++) for(let k=0;k<3;k++) pos[3*v+k]=d.lo[k]+q[3*v+k]/65535*d.sp[k];
+  return MESHES[name]={pos, nrm:Float32Array.from(n,x=>x/127), idx, n:d.n};
+}
+function model(name,t,ry,s,mat){
+  const m=meshOf(name), c=Math.cos(ry||0), sn=Math.sin(ry||0), base=P.length/3; s=s||1;
+  for(let v=0;v<m.n;v++){ const x=m.pos[3*v]*s, y=m.pos[3*v+1]*s, z=m.pos[3*v+2]*s, nx=m.nrm[3*v], ny=m.nrm[3*v+1], nz=m.nrm[3*v+2];
+    const X=x*c-z*sn+t[0], Y=y+t[1], Z=x*sn+z*c+t[2], l=Math.hypot(nx,ny,nz)||1;
+    vtx(X,Y,Z,(nx*c-nz*sn)/l,ny/l,(nx*sn+nz*c)/l,X+Z,Y,mat); }
+  for(let i=0;i<m.idx.length;i++) I.push(base+m.idx[i]);
+}
 function spot(name,he,text,ref,x,y,z,r){ SPOTS.push({name,he,text,ref,p:[x,y,z],r:r===0?0:(r||8)}); }   // r = 0: a far landmark, named when looked at
 
 function build(){
@@ -267,7 +290,7 @@ function build(){
 
   /* --- the Holy Place: lampstands, tables, golden altar (1 Kings 7:48–49; 2 Chronicles 4:7–8) --- */
   for(let k=0;k<5;k++){ const x=24.5+k*7.4;                       // five on the north and five on the south of each
-    lampstand(x,-7.6); lampstand(x+3.7,7.6);
+    lampstand(x,-7.6,1); lampstand(x+3.7,7.6,-1);
     table(x+3.7,-8.0,k===2); table(x,8.0,false);
   }
   incenseAltar(23.6,0);
@@ -287,7 +310,7 @@ function build(){
   box(74,FL+22,-7,76,FL+31,7,{all:S,ny:GR,nx:GR,py:MAT.plaster});
   box(64,FL-0.2,-10,74,FL+0.04,10,{all:S,py:MAT.goldFloor},{solid:false});
   box(64,FL+30,-10,74,FL+31,10,{all:S,ny:MAT.ceiling},{solid:false}); box(64,FL+31,-14,76,FL+32.2,14,MAT.plaster,{solid:false,skip:'ny'});
-  spot('The porch','אוּלָם','The vestibule in front of the house, 20 cubits wide and 10 deep, overlaid inside with pure gold. 2 Chronicles gives its height as 120 cubits (probably a copying error); shown at 30.','1 Kings 6:3; 2 Chronicles 3:4',70,FL+5,0,7);
+  spot('The porch','אוּלָם','The vestibule in front of the house: 20 cubits long, across the width of the house, and 10 deep, overlaid inside with pure gold. 2 Chronicles gives its height as 120 cubits (probably a copying error); shown at 30.','1 Kings 6:3; 2 Chronicles 3:4',70,FL+5,0,7);
 
   /* --- the side rooms: three stories around the house (6:5–10), entered from the south --- */
   box(-18,FL,-26,64,FL+17.5,-16,{all:MAT.chamber,py:MAT.plaster}); box(-18,FL,16,64,FL+17.5,26,{all:MAT.chamber,py:MAT.plaster});
@@ -298,22 +321,32 @@ function build(){
 
   /* --- Jachin and Boaz (7:15–22; Jeremiah 52:21–23) --- */
   pillar(79,7.6); pillar(79,-7.6);
-  spot('Jachin','יָכִין','“He establishes” — the pillar on the south. Bronze, 18 cubits high and 12 around, hollow, four fingers thick; its capital 5 cubits, with a network of checker-work, wreaths of chain-work, lily-work, and 200 pomegranates in two rows.','1 Kings 7:15–22; Jeremiah 52:21–23',81,FL+3,7.6,6);
-  spot('Boaz','בֹּעַז','“In him is strength” — the pillar on the north. Bronze, 18 cubits high and 12 around, with a capital of 5 cubits like its twin.','1 Kings 7:15–22; 2 Chronicles 3:15–17',81,FL+3,-7.6,6);
+  spot('Jachin','יָכִין','“He establishes” — the pillar on the right (the south). Bronze, 18 cubits high and 12 around, hollow, four fingers thick (2 Chronicles 3:15 gives 35 cubits, perhaps the two together); its capital 5 cubits: the bowl with a network of checker-work and seven wreaths of chain-work, 200 pomegranates in two rows, and lily-work of four cubits on top.','1 Kings 7:15–22, 41–42; Jeremiah 52:21–23',81,FL+3,7.6,6);
+  spot('Boaz','בֹּעַז','“In him is strength” — the pillar on the left (the north). Bronze, 18 cubits high and 12 around, with a capital of 5 cubits like its twin.','1 Kings 7:15–22; 2 Chronicles 3:15–17',81,FL+3,-7.6,6);
 
   /* --- the Sea on twelve oxen, at the south-east (7:23–26, 39) --- */
   sea(92,30);
-  spot('The Sea','הַיָּם','Cast bronze, 10 cubits from brim to brim, 5 high, 30 around, a handbreadth thick, its brim like the flower of a lily, with two rows of gourds under it; it stood on twelve oxen, three facing each direction. The priests washed in it.','1 Kings 7:23–26, 39; 2 Chronicles 4:2–6',92,4,30,12);
+  spot('The Sea','הַיָּם','Cast bronze, 10 cubits from brim to brim, 5 high, 30 around, a handbreadth thick, its brim like the brim of a cup, the flower of a lily; under the brim two rows of gourds, ten to the cubit, cast with it (2 Chronicles 4:3 has “the likeness of oxen” there). It stood on twelve oxen, three facing north, three west, three south, three east, all their hinder parts inward. It held 2,000 baths (3,000 in 2 Chronicles 4:5). The priests washed in it.','1 Kings 7:23–26, 39; 2 Chronicles 4:2–6',92,4,30,12);
 
   /* --- the ten stands with basins, five on each side (7:27–39) --- */
   for(let k=0;k<5;k++){ stand(10+k*11,33); stand(10+k*11,-33); }
   spot('The bronze stands','מְכֹנוֹת','Ten stands of bronze, each 4 cubits long, 4 wide and 3 high, on four bronze wheels, with panels of lions, oxen and cherubim; each carried a basin of forty baths. Five on the south side, five on the north.','1 Kings 7:27–39',32,3,33,9);
 
-  /* --- the bronze altar, 20 × 20 × 10 (2 Chronicles 4:1), steps on the east (reconstruction, after Ezekiel 43:17) --- */
+  /* --- the bronze altar, 20 × 20 × 10 (2 Chronicles 4:1), a ramp on the south, not steps (Exodus 20:26) --- */
   altar(112,0);
-  spot('The bronze altar','מִזְבַּח הַנְּחֹשֶׁת','20 cubits long, 20 wide and 10 high, before the house. At the dedication fire came down from heaven and consumed the burnt offering.','2 Chronicles 4:1; 7:1–3; 1 Kings 8:64',112,6,0,16);
+  spot('The bronze altar','מִזְבַּח הַנְּחֹשֶׁת','20 cubits long, 20 wide and 10 high, before the house. No steps: “you shall not go up by steps to my altar”; a ramp on the south is shown. At the dedication fire came down from heaven and consumed the burnt offering.','2 Chronicles 4:1; 7:1–3; 1 Kings 8:64; Exodus 20:26',112,6,0,16);
 }
 
+/* a ramp up to the south side of the altar: its top slopes from the ground (far end) to yTop at z0; walkable */
+function ramp(x0,x1,z0,z1,yTop,mat){
+  const L=z1-z0, n=Math.max(2,Math.ceil(L/1.5)), u=(x,z)=>[x,z];
+  const top=[[x0,yTop,z0],[x1,yTop,z0],[x1,0,z1],[x0,0,z1]], ny=L/Math.hypot(L,yTop), nz=yTop/Math.hypot(L,yTop);
+  // the sloping top, cut in rows so the baked shading has points to work with
+  for(let i=0;i<n;i++){ const ta=i/n, tb=(i+1)/n, za=z0+L*ta, zb=z0+L*tb, ya=yTop*(1-ta), yb=yTop*(1-tb), b=P.length/3;
+    vtx(x0,ya,za,0,ny,nz,x0,za,mat); vtx(x1,ya,za,0,ny,nz,x1,za,mat); vtx(x1,yb,zb,0,ny,nz,x1,zb,mat); vtx(x0,yb,zb,0,ny,nz,x0,zb,mat); quad(b+3,b+2,b+1,b);
+    for(const [x,nx] of [[x0,-1],[x1,1]]){ const c=P.length/3; vtx(x,0,za,nx,0,0,za,0,MAT.ashlar); vtx(x,ya,za,nx,0,0,za,ya,MAT.ashlar); vtx(x,yb,zb,nx,0,0,zb,yb,MAT.ashlar); vtx(x,0,zb,nx,0,0,zb,0,MAT.ashlar); if(nx>0) quad(c,c+1,c+2,c+3); else quad(c+3,c+2,c+1,c); }
+    col(x0,za,x1,zb,0,Math.max(ya,yb)-(ya-yb)*0.5); }   // colliders in gentle steps, so it can be walked up
+}
 /* the veil, hanging in folds (animated gently in the shader) */
 function veil(x,z0,z1){
   const nz=16, ny=14, base=P.length/3;
@@ -324,29 +357,9 @@ function veil(x,z0,z1){
 /* a cherub 10 cubits high facing east, outer wing to the wall and inner wing to the middle (reconstructed form) */
 function cherub(cx,cz){
   const y0=FL, G=MAT.gold, fx=cx;                                     // the figure faces east (+x), toward the house (2 Chronicles 3:13)
-  // a long robe falling in folds to the feet, girded at the waist
-  const folds=(a,y)=>y>6.6?1:1+(0.035+0.03*(6.6-y)/6.6)*Math.sin(a*11)+0.018*Math.sin(a*23+1.3);
-  lathe(cx,y0,cz,[[0,0.25],[1.28,0.25],[1.3,0.55],[1.18,2.5],[1.0,4.6],[0.9,5.6],[0.86,6.3],[0.98,6.9],[1.02,7.25],[0.82,7.7],[0.36,7.98],[0.3,8.25]],40,G,{rmod:folds});
-  lathe(cx,y0+5.55,cz,[[0.93,0],[0.97,0.12],[0.97,0.32],[0.93,0.44]],32,G);                       // girdle
-  for(const s of [-1,1]){ ellip(fx+0.95,y0+0.2,cz+s*0.42,0.5,0.2,0.24,G,12,6); }                  // “they stood on their feet”
-  // the head: face, brow, nose, lips, ears and curled hair
-  ellip(cx,y0+8.95,cz,0.58,0.74,0.56,G,20,14);
-  ellip(fx+0.42,y0+8.56,cz,0.2,0.24,0.34,G,10,7);                                                 // chin and jaw
-  ellip(fx+0.55,y0+9.0,cz,0.12,0.24,0.09,G,8,6);                                                  // nose
-  ellip(fx+0.53,y0+8.68,cz,0.06,0.05,0.17,G,8,5);                                                 // lips
-  for(const s of [-1,1]){
-    tube([[fx+0.44,y0+9.25,cz+s*0.06],[fx+0.5,y0+9.3,cz+s*0.22],[fx+0.43,y0+9.27,cz+s*0.4]],0.06,G,5);   // brow
-    ellip(fx+0.5,y0+9.12,cz+s*0.22,0.05,0.07,0.1,G,8,5);                                          // eyes
-    ellip(fx+0.48,y0+8.86,cz+s*0.26,0.1,0.12,0.12,G,8,5);                                         // cheeks
-    ellip(cx-0.02,y0+9.0,cz+s*0.56,0.1,0.2,0.08,G,8,5); }                                         // ears
-  for(let i=0;i<26;i++){ const a=Math.PI*0.42+i/25*Math.PI*1.16;                                  // curls around the back of the head
-    for(const yy of [9.55,9.25,8.95,8.65]){ if(yy<8.8 && Math.cos(a)>-0.2) continue; ellip(cx+Math.cos(a)*0.6,y0+yy,cz+Math.sin(a)*0.59,0.14,0.15,0.14,G,6,4); } }
-  ellip(cx-0.02,y0+9.42,cz,0.6,0.42,0.58,G,16,8);                                                 // hair over the crown
-  lathe(cx-0.03,y0+9.48,cz,[[0.62,0],[0.64,0.07],[0.62,0.14]],24,G);                              // a band about the head
-  // arms: from the shoulders, the hands brought together before the breast
-  for(const s of [-1,1]){
-    tube([[cx-0.05,y0+7.55,cz+s*0.95],[cx+0.25,y0+6.7,cz+s*1.0],[cx+0.6,y0+6.05,cz+s*0.65],[cx+1.0,y0+6.5,cz+s*0.2]],0.22,G,10);
-    ellip(cx+1.08,y0+6.62,cz+s*0.1,0.16,0.26,0.1,G,8,6); }
+  // the figure (Blender model): a long fringed robe and a shawl wound across it, girded; the hands joined before the
+  // breast; the hair in a full mass ending in curls; a calm face; standing on its feet (2 Chronicles 3:13)
+  model('cherub',[cx,y0,cz],0,1,G);
   // wings: each 5 cubits, spread level from the shoulders (1 Kings 6:24, 27)
   // standing at z = ±5, each wing reaches 4.45 cubits from the shoulder: to the wall, or to the other cherub's wing at the middle
   for(const dir of [-1,1]) wing(cx-0.35,y0+7.35,cz+dir*0.55,dir,4.45);
@@ -394,20 +407,19 @@ function ark(cx,cz){
     for(const wz of [-1,1]) tube([[cx+sx*1.0,y+2.7,cz+wz*0.18],[cx+sx*0.6,y+3.25,cz+wz*0.55],[cx+sx*0.05,y+3.05,cz+wz*0.35]],0.07,G,5);
   }
 }
-function lampstand(x,z){
-  const y=FL, G=MAT.gold;
-  lathe(x,y,z,[[0,0],[0.42,0],[0.4,0.1],[0.2,0.25],[0.09,0.4],[0.09,2.6],[0.0,2.62]],14,G);
-  for(const h of [0.9,1.5,2.0,2.45]) ellip(x,y+h,z,0.15,0.11,0.15,G,10,6);   // the knops and flowers (Exodus 25:33–35)
-  const tops=[[x,y+2.75,z]];
-  for(const r of [0.32,0.64,0.96]) for(const s of [-1,1]){ const arm=[]; for(let i=0;i<=12;i++){ const a=Math.PI/2*i/12; arm.push([x+s*r*Math.sin(a), y+2.62-r*Math.cos(a), z]); } arm.push([x+s*r,y+2.75,z]); tube(arm,0.05,G,5); tops.push([x+s*r,y+2.75,z]); }
-  for(const t of tops){ lathe(t[0],t[1],t[2],[[0,0],[0.12,0.05],[0.14,0.11],[0.0,0.12]],10,G); FLAMES.push([t[0],t[1]+0.22,t[2]]); }
+function lampstand(x,z,face){
+  // (Blender model) after the tabernacle's (Exodus 25:31–37): six branches and the shaft, cups like almond blossoms
+  // each with a knob and a flower, a knob under each pair of branches; seven oil lamps set to give light in front of it,
+  // toward the middle of the house (face = +1: toward +z, -1: toward -z)
+  const y=FL, ry=face>0?0:Math.PI; model('lampstand',[x,y,z],ry,1,MAT.gold);
+  for(const r of [0,0.32,0.64,0.96]) for(const s of r?[-1,1]:[1]) FLAMES.push([x+s*r*(face>0?1:-1),y+2.75+0.1,z+face*0.13]);   // at the spouts
   LAMPS.push([x,y+3.1,z]);
 }
 function table(x,z,bread){
-  const y=FL, G=MAT.gold;
-  box(x-1.0,y+1.38,z-0.5,x+1.0,y+1.5,z+0.5,G); box(x-0.96,y+1.2,z-0.46,x+0.96,y+1.38,z+0.46,G,{solid:false});   // 2 × 1 × 1½ (Exodus 25:23–25)
-  for(const [dx,dz] of [[-0.88,-0.38],[0.88,-0.38],[-0.88,0.38],[0.88,0.38]]) box(x+dx-0.06,y,z+dz-0.06,x+dx+0.06,y+1.38,z+dz+0.06,G,{solid:false});
-  if(bread) for(const dx of [-0.45,0.45]) for(let k=0;k<6;k++) ellip(x+dx,y+1.6+k*0.17,z,0.38,0.09,0.3,MAT.bread,10,5);   // twelve loaves in two rows
+  // (Blender model) after the tabernacle's (Exodus 25:23–27): 2 × 1 × 1½ cubits, a crown of gold round about, a rim a
+  // handbreadth wide with its crown, four rings at the four feet, turned legs
+  const y=FL; model('table',[x,y,z],0,1,MAT.gold); col(x-1,z-0.5,x+1,z+0.5,y,y+1.5);
+  if(bread) for(const dx of [-0.45,0.45]) for(let k=0;k<6;k++) ellip(x+dx,y+1.62+k*0.17,z,0.38,0.09,0.3,MAT.bread,10,5);   // twelve loaves in two rows
 }
 function incenseAltar(x,z){
   const y=FL, G=MAT.gold;
@@ -419,49 +431,32 @@ function incenseAltar(x,z){
 function pillar(x,z){
   const y=FL, B=MAT.bronze, R=12/(2*Math.PI);                                // 12 cubits around → radius 1.91
   lathe(x,y,z,[[R+0.35,0],[R+0.35,0.5],[R,0.7],[R,18]],28,B);              // 18 cubits high
-  // the capital, 5 cubits: a rounded bowl with network and chains, crowned with lily-work (7:16–20)
-  lathe(x,y+18,z,[[R,0],[R+0.25,0.25],[R+0.55,1.0],[R+0.6,1.8],[R+0.45,2.6],[R+0.15,3.0]],28,MAT.lattice);
-  lathe(x,y+21,z,[[R+0.15,0],[R+0.55,0.6],[R+1.05,1.4],[R+1.25,1.85],[R+0.8,2.0],[0,2.0]],28,B);
-  for(const [h,rr] of [[18.55,R+0.45],[20.4,R+0.62]]){ const n=100;                 // two rows of a hundred pomegranates (7:20; Jeremiah 52:23)
-    for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; ellip(x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr,0.13,0.15,0.13,B,6,4); } }
-  for(let k=0;k<7;k++){ const pts=[]; const hh=19.0+k*0.25; for(let i=0;i<=40;i++){ const a=i/40*Math.PI*2; pts.push([x+Math.cos(a)*(R+0.62),y+hh+0.08*Math.sin(a*12),z+Math.sin(a)*(R+0.62)]); } tube(pts,0.045,B,4); }   // seven wreaths of chain-work (7:17)
+  // the capital, 5 cubits (Blender model): the bowl with its network of checker-work and seven wreaths of chain-work,
+  // crowned with lily-work of four cubits (7:16–19, 22, 41)
+  model('capital',[x,y+18,z],0,1,B);
+  for(const [h,rr,o] of [[18.33,R+0.32,0],[19.12,R+0.36,0.5]]){ const n=100;         // two rows of a hundred pomegranates upon the network (7:18, 20, 42; Jeremiah 52:23)
+    for(let i=0;i<n;i++){ const a=(i+o)/n*Math.PI*2; model('pomegranate',[x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr],a,1,B); } }
   colC(x,z,R+0.1,0,30);
 }
 function sea(x,z){
   const B=MAT.bronze;
   // twelve oxen: three facing north, three west, three south, three east, their hindquarters inward under the Sea (7:25)
+  // the oxen are cast a little over life size (about 3 cubits at the back), three abreast; the Sea rests on their backs
   for(let d=0;d<4;d++){ const a=d*Math.PI/2, ca=Math.cos(a), sa=Math.sin(a);
-    for(const k of [-1.85,0,1.85]) ox(x+ca*3.7-sa*k, z+sa*3.7+ca*k, a); }
+    for(const k of [-1.95,0,1.95]){ const ox_=x+ca*4.75-sa*k, oz=z+sa*4.75+ca*k; model('ox',[ox_,0,oz],a,1.1,MAT.bronze); colC(ox_,oz,0.9,0,3); } }
   // the bowl: 10 cubits across, 5 high, a handbreadth thick, its brim like the flower of a lily (7:23–26)
-  const y=3.55, th=1/6;
+  const y=3.02, th=1/6;
   lathe(x,y,z,[[0.0,-0.05],[3.0,0.0],[3.95,0.75],[4.6,2.3],[4.85,3.9],[5.0,4.7],[5.35,5.0]],48,B);
   lathe(x,y,z,[[5.35,5.0],[5.0-th,4.78],[4.85-th,3.9],[4.6-th,2.3],[3.95-th,0.9],[3.0,0.2],[0,0.2]],48,B);
   lathe(x,y+4.35,z,[[4.7-th,0],[0,0]],48,MAT.water);                                     // water within
-  for(const [h,rr] of [[3.85,4.92],[3.45,4.82]]){ const n=300; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; ellip(x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr,0.1,0.13,0.1,B,5,3); } }   // ten gourds to a cubit
+  for(const [h,rr] of [[3.85,4.9],[3.45,4.8]]){ const n=300; for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; model('gourd',[x+Math.cos(a)*rr,y+h,z+Math.sin(a)*rr],a,1,B); } }   // two rows of gourds, ten to a cubit, cast with it (7:24)
   colC(x,z,6.0,0,9);
 }
-function ox(x,z,a){
-  xf(()=>{ const B=MAT.bronze;
-    ellip(0,1.95,0,1.3,0.72,0.62,B,14,9);            // barrel
-    ellip(0.6,2.2,0,0.7,0.62,0.6,B,12,8);            // shoulders
-    ellip(-0.85,2.0,0,0.6,0.62,0.58,B,12,8);         // hindquarters
-    ellip(1.2,2.15,0,0.5,0.46,0.4,B,10,7);           // neck
-    ellip(1.2,1.65,0,0.32,0.4,0.16,B,8,6);           // dewlap
-    ellip(1.62,1.98,0,0.42,0.3,0.27,B,10,7);         // head
-    ellip(1.98,1.78,0,0.2,0.18,0.2,B,8,6);           // muzzle
-    for(const s of [-1,1]){
-      ellip(1.42,2.27,s*0.33,0.1,0.06,0.2,B,6,4);    // ears
-      tube([[1.5,2.28,s*0.15],[1.52,2.45,s*0.42],[1.66,2.55,s*0.55],[1.8,2.5,s*0.5]],0.065,B,5);   // horns
-      for(const lx of [0.75,-0.95]) lathe(lx,0,s*0.34,[[0.2,0],[0.17,0.14],[0.13,0.55],[0.17,0.72],[0.14,0.95],[0.24,1.5]],8,B);   // legs with knees
-    }
-    tube([[-1.4,2.25,0],[-1.5,1.8,0],[-1.48,1.1,0]],0.06,B,5);   // tail
-  },[x,0,z],a,1.25);
-}function stand(x,z){
-  const B=MAT.bronze, y=1.5;
-  box(x-2,y,z-2,x+2,y+3,z+2,{all:B,pz:MAT.lattice,nz:MAT.lattice,px:MAT.lattice,nx:MAT.lattice});   // 4 × 4 × 3 with panels (7:27–29)
-  // (the wheels are added by wheels(), standing upright)
-  lathe(x,y+3,z,[[0.6,0],[1.3,0.3],[1.9,0.9],[2.0,1.2]],20,B);                  // the basin of forty baths (7:38)
-  lathe(x,y+3,z,[[2.0,1.2],[1.85,1.1],[1.2,0.35],[0,0.3]],20,B);
+function stand(x,z){
+  // (Blender model) 4 × 4 × 3 cubits: panels between ledges with lions, cherubim and oxen in relief and wreaths of
+  // hanging work; four feet; four cast wheels a cubit and a half high, like chariot wheels; shoulders under the
+  // laver; a round band half a cubit high; the round mouth; the laver of forty baths, four cubits across (7:27–38)
+  model('stand',[x,0,z],0,1,MAT.bronze); col(x-2.1,z-2.1,x+2.1,z+2.1,0,3);
 }
 function altar(x,z){
   const B=MAT.bronze;
@@ -471,17 +466,11 @@ function altar(x,z){
   box(x-9,2,z-9,x+9,6,z+9,net); box(x-9.3,5.8,z-9.3,x+9.3,6.3,z+9.3,B,{solid:false}); box(x-9.15,3.6,z-9.15,x+9.15,3.9,z+9.15,B,{solid:false});
   box(x-8,6,z-8,x+8,10,z+8,{all:B,py:MAT.coals}); box(x-8.3,9.7,z-8.3,x+8.3,10.15,z+8.3,{all:B,py:MAT.coals},{solid:false});
   for(const [dx,dz] of [[-7.5,-7.5],[7.5,-7.5],[-7.5,7.5],[7.5,7.5]]) box(x+dx-0.5,10,z+dz-0.5,x+dx+0.5,11,z+dz+0.5,B);   // the horns
-  for(let k=0;k<12;k++){ const xs=x+10+k*0.75; box(xs,0,z-3,xs+0.75,10-k*0.83,z+3,MAT.platform); }   // steps facing east (Ezekiel 43:17)
+  // no steps: “you shall not go up by steps to my altar” (Exodus 20:26). A ramp of earth and stone on the south,
+  // 32 cubits long (Mishnah Middot 3:3; reconstruction), rising to the ledge round the top
+  ramp(x-6,x+6,z+8.3,z+40.3,9.8,MAT.platform);
   for(let i=0;i<10;i++) FLAMES.push([x-6+Math.random()*12,10.4,z-6+Math.random()*12,0.9]);
   LAMPS.push([x,14,z,4]);
-}
-
-/* the wheels of the stands: build after, standing upright beside each stand */
-function wheels(){
-  for(let k=0;k<5;k++) for(const zs of [33,-33]){ const x=10+k*11;
-    for(const [dx,dz] of [[-1.5,-2.15],[1.5,-2.15],[-1.5,2.15],[1.5,2.15]]){
-      const b=P.length/3; lathe(0,0,0,[[0,-0.08],[0.75,-0.08],[0.75,0.08],[0,0.08]],16,MAT.bronze);
-      for(let v=b; v<P.length/3; v++){ const px=P[3*v], py=P[3*v+1], pz=P[3*v+2]; P[3*v]=px+x+dx; P[3*v+1]=pz+0.75; P[3*v+2]=py+zs+dz; const nx=N[3*v], ny=N[3*v+1], nz=N[3*v+2]; N[3*v+1]=nz; N[3*v+2]=ny; } } }
 }
 
 /* ============================================================
@@ -1244,7 +1233,7 @@ const go=$('go'); go.disabled=true; go.style.opacity=0.5;
 const later=fn=>new Promise(r=>setTimeout(()=>{ try{ fn(); r(); }catch(e){ fail(e); } },30));
 (async()=>{
   const t0=performance.now(), ld=$('ld');
-  await later(()=>{ build(); wheels(); NEAR_I=I.length; NEAR_V=P.length/3; ld.textContent='Laying out the hills, the groves and the city…'; });
+  await later(()=>{ build(); NEAR_I=I.length; NEAR_V=P.length/3; ld.textContent='Laying out the hills, the groves and the city…'; });
   await later(()=>{ buildWorld(); ld.textContent='Lighting the temple…'; });
   const ta=performance.now(); await later(()=>{ bakeAO(); }); const aoMs=performance.now()-ta;
   await later(()=>{ compile(); upload(); shadowTarget(); makeRelief(); makeHorizon(); LIT=LIGHTS(); updateSun(); targets(); });
