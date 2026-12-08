@@ -494,8 +494,8 @@ const PLACES = {
   sile:["Sile (Tjaru)",30.85,32.38,"ctx",3,"Egypt's frontier fortress on the Way of the Philistines."],
   succoth:["Succoth (Tjeku)",30.553,32.098,"town",2,"Tell el-Maskhuta in the Wadi Tumilat, the usual identification (12:37)."],
   etham:["Etham",30.58,32.27,"site",2,"“On the edge of the wilderness” (13:20); location unknown, perhaps near Lake Timsah."],
-  pihahiroth:["Pi-hahiroth (trad.)",29.965,32.50,"site",2,"Location unknown: “between Migdol and the sea, in front of Baal-zephon” (14:2). The traditional southern route places the camp at the head of the Gulf of Suez, below Jebel Ataqa; others place it by the Bitter Lakes or Lake Timsah."],
-  crossing:["The sea crossing (trad.)",29.885,32.625,"water",1,"Yam Suph, “the Red Sea” or “Sea of Reeds”. The traditional crossing is the head of the Gulf of Suez, from below Jebel Ataqa to the Sinai shore near 'Ayun Musa (the Springs of Moses); the marker is the far shore. Others place the crossing at the Bitter Lakes, Lake Timsah or Lake Sirbonis."],
+  pihahiroth:["Pi-hahiroth (trad.)",29.90,32.465,"site",2,"Location unknown: “between Migdol and the sea, in front of Baal-zephon” (14:2). Placed on the west shore of the head of the Gulf of Suez, at the foot of Jebel Ataqa: the ground chariots could drive to from the Delta (14:9), shut in by the mountain and the sea with the only open way back north toward Egypt (14:3, 10), and facing the shortest crossing with water on both sides. Others place it by the Bitter Lakes or Lake Timsah."],
+  crossing:["The sea crossing (trad.)",29.889,32.612,"water",1,"Yam Suph, “the Red Sea” or “Sea of Reeds”. The traditional crossing is the head of the Gulf of Suez, from below Jebel Ataqa to the Sinai shore near 'Ayun Musa (the Springs of Moses); the marker is the far shore. Others place the crossing at the Bitter Lakes, Lake Timsah or Lake Sirbonis."],
   shur:["Wilderness of Shur (Etham)",30.15,33.10,"area",2,"Northern Sinai east of Egypt (15:22); Numbers 33:8 calls it the wilderness of Etham."],
   marah:["Marah (trad.)",29.34,32.93,"site",2,"Bitter water, three days into the wilderness (15:23). Traditionally 'Ain Hawarah on the west coast of Sinai."],
   elim:["Elim (trad.)",29.25,33.00,"site",2,"Twelve springs and seventy palm trees (15:27). Traditionally the Wadi Gharandel."],
@@ -901,10 +901,11 @@ const ROADS = [
 /* the sea crossing is marked as a crossing on foot. It is drawn by hand from shore to shore, straight through the
    middle of the water ("the waters being a wall to them on their right hand and on their left", Exodus 14:22):
    from the camp to the water's edge, across, and up from the far shore to the marker (points 1 to 2 are in the sea).
-   Traditional: the head of the Gulf of Suez, from the west shore below Jebel Ataqa to the Sinai shore near 'Ayun Musa.
+   Traditional: the head of the Gulf of Suez, due east from the camp below Jebel Ataqa to the Sinai shore near 'Ayun Musa:
+   13 km across, up to about 30 m deep, with water at least 1.5 km to either side the whole way.
    Arabian view: from the beach at Nuweiba across the Gulf of Aqaba to the Arabian shore. */
 const SEA_ROUTES_FIXED = {
-  "pihahiroth>crossing":{p:[[29.925,32.47],[29.894,32.611]],a:1,b:2},
+  "pihahiroth>crossing":{p:[[29.8995,32.4712],[29.8893,32.6054]],a:1,b:2},
   "pihahiroth_a>crossing_a":{p:[[28.972,34.661],[28.884,34.829]],a:1,b:2}
 };
 const LAKESIDE = ["pihahiroth","crossing","pihahiroth_a","crossing_a"], BOAT_ARRIVALS = [];
