@@ -68,3 +68,16 @@ the place before it).
 Then check at phone and desktop sizes, commit `bible/` and `bible-src/`, and push to `main`.
 Cloudflare redeploys bible.technontheos.com (Worker `technontheos-bible`) about a minute later.
 A map listed in `catalog.json` shows "coming soon" on the landing page until its folder exists.
+
+## Patristics (early church history)
+
+`patristics/` builds the guide at **bible.technontheos.com/patristics/** (Pentecost to Chalcedon). It is separate
+from the maps and has its own small builder:
+
+```
+python -I bible-src/patristics/build.py
+```
+
+`site.json` lists every planned page in menu order; `pages/index.html` is the hub and `pages/<section>/<slug>.html`
+each page. A page without a source file shows "soon" in the menu. In page sources, `[[Acts 2:1-4]]` links the
+passage in the Legacy Standard Bible (read.lsbible.org) and `{{n: ...}}` makes a numbered footnote.
