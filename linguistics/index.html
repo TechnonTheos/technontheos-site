@@ -45,7 +45,7 @@ a{color:var(--c-gmc)}
 <header class="band hd">
   <h1>Word lineages</h1>
   <p class="lede">Pick a word, then travel through six thousand years. Watch it branch into daughter languages, hear how each form probably sounded, and see what speakers meant by it at each moment.</p>
-  <nav class="jump" aria-label="Sections"><a href="#families">Language families of the world</a><a href="#first">The earliest language, imagined</a></nav>
+  <nav class="jump" aria-label="More pages"><a href="/families/">Language families of the world</a><a href="/first/">The earliest language, imagined</a></nav>
   <nav class="chips" id="chips" aria-label="Choose a word"></nav>
   <p class="blurb" id="blurb"></p>
 </header>
@@ -168,128 +168,6 @@ a{color:var(--c-gmc)}
     <div class="card"><h2 id="alivet">Spoken at this moment</h2><ul id="alive"></ul></div>
   </aside>
 </main>
-
-<style>
-:root{--f-ie:light-dark(#1d5fd0,#79a8ff);--f-st:light-dark(#d0342c,#ff7d73);--f-ac:light-dark(#e07b00,#ffad4d);--f-aa:light-dark(#a87a00,#e8c15a);--f-an:light-dark(#0a8f86,#3fd6c8);--f-dr:light-dark(#7b3fc4,#b892ff);--f-tu:light-dark(#2f7d32,#73cf6f);--f-ja:light-dark(#c2185b,#ff7fb0);--f-aus:light-dark(#5d7f00,#b5d94a);--f-kd:light-dark(#00838f,#4dd0e1);--f-ko:light-dark(#3949ab,#8f9bff);--f-ur:light-dark(#6d4c41,#c9a28f);--f-qu:light-dark(#9c27b0,#e08ff0);--f-mo:light-dark(#455a64,#a7bcc6);--f-my:light-dark(#00695c,#5fd3bd);--f-tp:light-dark(#558b2f,#9ccc65);--f-ka:light-dark(#bf360c,#ff8a65);--f-tng:light-dark(#4e342e,#bfa094);--f-ua:light-dark(#a66a00,#ffcc66);--f-om:light-dark(#283593,#7986cb);--f-nd:light-dark(#6a1b9a,#ce93d8);--f-ea:light-dark(#0277bd,#81d4fa);--f-pn:light-dark(#8d6e63,#d7b19d)}
-.fam{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
-.sh{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(30px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
-.lede2{margin:0 0 18px;max-width:76ch;color:var(--mut)}
-.fhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.fhead h3{margin:0;font-size:18px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.seg button{border:0;background:var(--bg);min-height:44px;padding:0 14px;cursor:pointer;font-weight:500}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.fbars{display:grid;gap:3px;margin-bottom:28px}
-.fb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;border:0;background:none;padding:3px 0;text-align:left;cursor:pointer;border-radius:4px}
-.fb:hover{background:var(--soft)}
-.fb .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fb .tr2{height:16px;background:var(--soft);border-radius:3px;overflow:hidden}
-.fb .tr2 i{display:block;height:100%;background:var(--c);min-width:2px;border-radius:3px}
-.fb .vl{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
-.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.fc{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px 20px;position:relative;overflow:hidden;background:var(--bg)}
-.fc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c)}
-.fc.ie::before{background:linear-gradient(var(--c-gmc) 0 20%,var(--c-ita) 20% 40%,var(--c-grk) 40% 60%,var(--c-iir) 60% 80%,var(--c-sla) 80%)}
-.fc h4{margin:0;font-family:"Gentium Book Plus",Georgia,serif;font-size:22px;line-height:1.15;color:var(--c)}
-.fc .st{font-size:14px;color:var(--mut);margin:2px 0 10px;font-variant-numeric:tabular-nums}
-.fc dl{margin:0;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 10px;font-size:14px}
-.fc dt{color:var(--mut)}
-.fc dd{margin:0}
-.fc .wat{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
-.fc .wat b{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:19px}
-.fc .flag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;color:var(--mut)}
-.fnote{font-size:14px;color:var(--mut);max-width:90ch;margin:18px 0 0}
-@media(max-width:600px){.fb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 6em}}
-</style>
-<section class="band fam" id="families" aria-labelledby="famt">
-  <h2 class="sh" id="famt">Language families of the world</h2>
-  <p class="lede2">Every word in the tree above lives inside one family, Indo-European. Linguists sort the world's roughly 7,000 languages into somewhere between 140 and 400 families, depending on how cautiously they count. Ethnologue recognises 142, Glottolog about 240 top-level families, and Lyle Campbell (2019) 406 independent families.</p>
-  <div class="fhead"><h3 id="fbt">Speakers by family</h3><div class="seg" role="group" aria-label="Measure"><button id="fm-sp" aria-pressed="true">Speakers</button><button id="fm-l" aria-pressed="false">Languages</button></div></div>
-  <div class="fbars" id="fbars"></div>
-  <div class="fgrid" id="fcards"></div>
-  <p class="fnote">Speaker and language counts are Ethnologue figures as compiled in Wikipedia's List of language families, rounded; other catalogues count differently. Ancestor dates come from the studies named on each card, and most are still debated. Not shown: Nilo-Saharan, a grouping many specialists doubt is one family; isolates such as Basque (water: ur); and sign languages, which arise independently of spoken families, as Nicaraguan Sign Language did in the 1970s.</p>
-</section>
-
-<style>
-.pw{background:#14151a;color:#ece9e3;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);color-scheme:dark}
-.pw a{color:#f0c35a}
-.pw .lede2{color:#b5b8c0}
-.pwg{display:grid;gap:22px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
-@media(max-width:900px){.pwg{grid-template-columns:minmax(0,1fr)}}
-.pin{display:grid;gap:10px}
-.pin label{font-size:14px;color:#b5b8c0}
-#pt{width:100%;min-height:96px;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;color:#ece9e3;background:#1d1f26;border:1px solid #3a3d47;border-radius:10px;padding:12px 14px;resize:vertical}
-#pt:focus{outline:2px solid #f0c35a;outline-offset:1px}
-.pex{display:flex;flex-wrap:wrap;gap:6px}
-.pex button{background:#1d1f26;border:1px solid #3a3d47;color:#ece9e3;border-radius:999px;padding:0 12px;min-height:40px;cursor:pointer;font-size:14px}
-.pex button:hover{border-color:#f0c35a}
-.pout{background:#1d1f26;border:1px solid #3a3d47;border-radius:12px;padding:18px;margin-top:6px}
-.pbig{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.15;font-weight:700;color:#f0c35a;overflow-wrap:anywhere;min-height:1.2em}
-.presp{color:#b5b8c0;font-size:15px;margin:6px 0 12px;overflow-wrap:anywhere}
-.pgl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
-.pgl li{border-radius:8px;padding:6px 10px;background:#262933;border-bottom:3px solid var(--k);display:grid;line-height:1.25}
-.pgl b{font-family:"Gentium Book Plus",Georgia,serif;font-size:18px}
-.pgl span{font-size:12.5px;color:#b5b8c0}
-.pgl li.inv{border-bottom-style:dashed}
-.pbtn{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.pbtn .sbtn{background:#f0c35a;color:#14151a;border-color:#f0c35a}
-.pbtn .sbtn.alt{background:transparent;color:#ece9e3;border-color:#ece9e3}
-.pkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#b5b8c0;margin-top:12px}
-.pkey span{display:inline-flex;align-items:center;gap:6px}
-.pkey i{width:18px;height:0;border-bottom:3px solid var(--k);display:inline-block}
-.pkey i.d{border-bottom-style:dashed}
-.pnote{font-size:13px;color:#b5b8c0;min-height:1.3em;margin:10px 0 0}
-.prules{background:#1d1f26;border:1px solid #3a3d47;border-radius:12px;padding:18px}
-.prules h3{font-size:15px;margin:0 0 8px;color:#ece9e3}
-.prules ol{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;font-size:15px}
-.prules p{font-size:14px;color:#b5b8c0;margin:0 0 8px}
-.roots{margin-top:28px}
-.roots h3{font-size:18px;margin:0 0 4px}
-.roots>p{color:#b5b8c0;margin:0 0 12px;font-size:14px;max-width:80ch}
-.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
-.rc{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;background:#1d1f26;border:1px solid #3a3d47;border-radius:10px;padding:6px 4px 6px 12px}
-.rc b{font-family:"Gentium Book Plus",Georgia,serif;font-size:19px;color:#f0c35a}
-.rc small{display:block;font-size:11.5px;color:#8f939c}
-.rc span{display:block;font-size:13px;color:#ece9e3;line-height:1.3}
-.rc .ib{color:#ece9e3}
-.rc .ib:hover{background:#3a3d47}
-</style>
-<section class="band pw" id="first" aria-labelledby="pwt">
-  <h2 class="sh" id="pwt">The earliest language, imagined</h2>
-  <p class="lede2">The oldest family above, Afroasiatic, may reach back 10,000 to 20,000 years. People have been talking for far longer: published estimates for the earliest language run from about 50,000 to as much as 350,000 years ago. Most historical linguists think the comparative method cannot see that far, since words are replaced and worn down until no trace survives. What follows is a thought experiment built from the boldest published proposals, not a reconstruction.</p>
-  <div class="pwg">
-    <div class="pin">
-      <label for="pt">Type a short English sentence</label>
-      <textarea id="pt" spellcheck="false">The mother holds the child and thinks.</textarea>
-      <div class="pex" id="pex" aria-label="Examples"></div>
-      <div class="pout" aria-live="polite">
-        <div class="pbig w" id="pbig"></div>
-        <div class="presp" id="presp"></div>
-        <ul class="pgl" id="pgl"></ul>
-        <div class="pbtn"><button class="sbtn" id="psay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Listen</button><button class="sbtn alt" id="pslow">Slowly</button></div>
-        <p class="pnote" id="pnote"></p>
-        <div class="pkey"><span><i style="--k:#f0c35a"></i>proposed global root (Bengtson and Ruhlen 1994)</span><span><i style="--k:#b893ff"></i>pronoun pattern seen in some families</span><span><i class="d" style="--k:#8f939c"></i>invented to fill the gap</span></div>
-      </div>
-    </div>
-    <div class="prules">
-      <h3>How a sentence is built</h3>
-      <ol>
-        <li>Articles, forms of "be", and tense endings are dropped to keep things simple. Many living languages manage without some or all of them.</li>
-        <li>Words that match one of the 27 "global etymologies" proposed by John Bengtson and Merritt Ruhlen become that root: mother is <b class="w">aja</b>, water is <b class="w">aq'wa</b>, two is <b class="w">pal</b>.</li>
-        <li>"I" and "you" become <b class="w">mi</b> and <b class="w">ti</b>, echoing the m-/t- pronoun pattern Joseph Greenberg found across northern Eurasia. That pattern was never proposed for the earliest language itself.</li>
-        <li>Every other word is invented, the same way each time, from open consonant-vowel syllables, a shape every known language uses, and five vowels, the most common vowel system worldwide.</li>
-        <li>The verb moves to the end: subject, object, verb. Murray Gell-Mann and Ruhlen argued in 2011 that the ancestral order was SOV, as it still is in Japanese, Turkish and Hindi.</li>
-      </ol>
-      <p>How seriously to take this: Bengtson and Ruhlen themselves say their roots are resemblances, not reconstructed words. Lyle Campbell and most historical linguists reject global etymologies, arguing that chance resemblances, imitative words and nursery words like mama can explain the matches. Typologists such as Matthew Dryer and Johanna Nichols criticised the word-order paper, though Dryer allowed that if forced to guess, SOV is the only sensible answer.</p>
-    </div>
-  </div>
-  <div class="roots">
-    <h3>The 27 proposed global roots</h3>
-    <p>Each was proposed because similar-sounding words with similar meanings turn up in many families. Capitals and brackets follow the original paper: BU(N)KA means the n may or may not appear. Press a root to hear it.</p>
-    <div class="rgrid" id="rgrid"></div>
-  </div>
-</section>
-
 <style>
 .ft{padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 36px}
 .ft h2{font-size:15px;color:var(--ink);margin:0 0 4px}
@@ -305,11 +183,11 @@ a{color:var(--c-gmc)}
 <script>
 window.CLIP=(()=>{
   let man=null,ctx=null,cur=null,srcs=[];const bufs={};
-  const ready=fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(j=>{man=j&&j.files?j:null;return man}).catch(()=>null);
+  const ready=fetch('/audio/manifest.json').then(r=>r.ok?r.json():null).then(j=>{man=j&&j.files?j:null;return man}).catch(()=>null);
   const has=k=>!!(man&&man.files[k]);
   const stop=()=>{try{cur&&cur.pause()}catch(e){}cur=null;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
-  const play=(k,slow,done)=>{if(!has(k))return false;stop();const a=new Audio('audio/'+man.files[k]);a.preservesPitch=true;a.playbackRate=slow?.65:1;a.onended=a.onerror=()=>done&&done();cur=a;a.play().catch(()=>done&&done());return true};
-  const buf=async k=>{if(bufs[k])return bufs[k];const r=await fetch('audio/'+man.files[k]);const ab=await r.arrayBuffer();bufs[k]=await ctx.decodeAudioData(ab);return bufs[k]};
+  const play=(k,slow,done)=>{if(!has(k))return false;stop();const a=new Audio('/audio/'+man.files[k]);a.preservesPitch=true;a.playbackRate=slow?.65:1;a.onended=a.onerror=()=>done&&done();cur=a;a.play().catch(()=>done&&done());return true};
+  const buf=async k=>{if(bufs[k])return bufs[k];const r=await fetch('/audio/'+man.files[k]);const ab=await r.arrayBuffer();bufs[k]=await ctx.decodeAudioData(ab);return bufs[k]};
   const chain=(keys,slow,done)=>{const need=keys.filter(k=>k!=='|');if(!need.length||!need.every(has))return false;stop();
     try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
     (async()=>{try{if(ctx.resume)await ctx.resume();const bs=await Promise.all(keys.map(k=>k==='|'?null:buf(k)));const rate=slow?.72:1;let t=ctx.currentTime+.05,last=null;
@@ -669,162 +547,6 @@ const ro=new ResizeObserver(()=>draw());ro.observe($('#wrap'));
 
 window.WORDLIST=WORDS.map(w=>({key:w.key,nodes:w.nodes.map(n=>({id:n.id,say:n.say,v:n.v||null,l:n.l,f:n.f,tr:n.tr||null}))}));
 setWord(isW(location.hash.slice(1))?location.hash.slice(1):'father',false);
-}
-</script>
-<script>
-{
-const $=s=>document.querySelector(s);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
-const synth=window.speechSynthesis;let voices=[];
-const loadV=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};
-if(synth){loadV();synth.addEventListener&&synth.addEventListener('voiceschanged',loadV)}
-const pick=pre=>{if(!voices.length)loadV();const p=pre.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace('_','-')===p)||voices.find(v=>v.lang.toLowerCase().startsWith(p))};
-function tts(parts,slow,done){
-  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){done&&done('none');return}
-  try{synth.cancel()}catch(e){}
-  for(const [lang,text,resp] of parts){const v=pick(lang);if(v){const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=slow?.5:.8;u.onend=u.onerror=()=>done&&done(v.name);try{synth.speak(u)}catch(e){}return v.name}}
-  const v=pick('en-gb')||pick('en'),r=parts[parts.length-1][2];const u=new SpeechSynthesisUtterance(r);if(v){u.voice=v;u.lang=v.lang}u.rate=slow?.5:.8;u.onend=u.onerror=()=>done&&done('en');try{synth.speak(u)}catch(e){}return v?v.name:'default voice';
-}
-
-/* ---------- language families ---------- */
-const FAM=[
-{k:'ie',n:'Indo-European',sp:3238e6,l:586,where:'Europe, Iran and South Asia; carried worldwide by colonial expansion',ex:'English, Spanish, Hindi-Urdu, Bengali, Russian, Persian',age:'Common ancestor about 4400 to 4000 BCE among Caucasus–Lower Volga people, by ancient-DNA evidence (Lazaridis et al., Nature 2025). Some scholars still favour a homeland south of the Caucasus.',w:['water','English','en','water','WAW-ter'],tree:1},
-{k:'st',n:'Sino-Tibetan',sp:1386e6,l:514,where:'China, the Himalayas, Myanmar',ex:'Mandarin, Cantonese, Burmese, Tibetan',age:'Split about 5,900 years ago in the Yellow River basin of northern China (Zhang et al., Nature 2019). A rival view puts it 9,000+ years ago in southwest China or northeast India.',w:['水','shuǐ (Mandarin)','zh','水','shway']},
-{k:'ac',n:'Atlantic-Congo',sp:500e6,l:1410,where:'West, Central, East and Southern Africa',ex:'Swahili, Yoruba, Igbo, Zulu',age:'Its Bantu branch, which covers most speakers, spread from the Cameroon–Nigeria highlands starting about 5,000 years ago (Grollemund et al., PNAS 2015). The wider family is much older.',w:['maji','Swahili','sw','maji','MAH-jee']},
-{k:'aa',n:'Afroasiatic',sp:499e6,l:381,where:'North Africa, the Horn of Africa, the Middle East',ex:'Arabic, Hausa, Amharic, Hebrew, Somali',age:'No consensus. Estimates range from about 18,000 to 8,000 BCE, which would make it the oldest family most linguists accept. Most place the homeland in northeastern Africa; a minority favour the Levant.',w:['ماء','māʾ (Arabic)','ar','ماء','mah']},
-{k:'an',n:'Austronesian',sp:326e6,l:1274,where:'From Taiwan and Madagascar across the Pacific to Hawaiʻi, Rapa Nui and Aotearoa',ex:'Indonesian/Malay, Tagalog, Javanese, Malagasy, Māori',age:'Began in Taiwan about 5,200 years ago, then spread in pulses and pauses across the Pacific (Gray, Drummond and Greenhill, Science 2009).',w:['air','Indonesian','id','air','AH-eer']},
-{k:'dr',n:'Dravidian',sp:253e6,l:84,where:'Southern and central India, Sri Lanka',ex:'Telugu, Tamil, Kannada, Malayalam',age:'About 4,000 to 4,500 years old (Kolipakam et al., Royal Society Open Science 2018). The homeland is unknown.',w:['தண்ணீர்','taṇṇīr (Tamil)','ta','தண்ணீர்','TUN-neer']},
-{k:'tu',n:'Turkic',sp:180e6,l:35,where:'From Turkey across Central Asia to Siberia',ex:'Turkish, Uzbek, Kazakh, Azerbaijani, Uyghur',w:['su','Turkish','tr','su','soo']},
-{k:'ja',n:'Japonic',sp:129e6,l:13,where:'Japan and the Ryukyu Islands',ex:'Japanese, Okinawan',w:['水','mizu (Japanese)','ja','みず','MEE-zoo']},
-{k:'aus',n:'Austroasiatic',sp:116e6,l:158,where:'Mainland Southeast Asia and eastern India',ex:'Vietnamese, Khmer, Santali',w:['nước','Vietnamese','vi','nước','nuh-uk']},
-{k:'kd',n:'Kra-Dai',sp:82e6,l:95,where:'Thailand, Laos, southern China',ex:'Thai, Lao, Zhuang',w:['น้ำ','náam (Thai)','th','น้ำ','nahm']},
-{k:'ko',n:'Koreanic',sp:77e6,l:2,where:'Korea',ex:'Korean, Jeju',w:['물','mul (Korean)','ko','물','mool']},
-{k:'ur',n:'Uralic',sp:21e6,l:49,where:'Northern Europe, Hungary, northern Russia',ex:'Hungarian, Finnish, Estonian, Sámi',age:'Spread across northern Eurasia around 4,000 years ago. The homeland is debated: west Siberia east of the Urals (Grünthal et al., Diachronica 2022) or the Volga–Kama region west of them.',w:['vesi','Finnish','fi','vesi','VEH-see']},
-{k:'qu',n:'Quechuan',sp:7.8e6,l:45,where:'The Andes, from Ecuador to Argentina',ex:'Southern Quechua, Kichwa',w:['yaku','Quechua','qu','yaku','YAH-koo']},
-{k:'mo',n:'Mongolic',sp:7.3e6,l:16,where:'Mongolia, Inner Mongolia, Kalmykia',ex:'Mongolian, Buryat, Kalmyk',w:['ус','us (Mongolian)','mn','ус','ooss']},
-{k:'my',n:'Mayan',sp:6.5e6,l:31,where:'Southern Mexico, Guatemala, Belize',ex:'Yucatec, Kʼicheʼ, Qʼeqchiʼ',w:["ja'",'Yucatec Maya','yua',"ja'",'hah']},
-{k:'tp',n:'Tupian',sp:5e6,l:70,where:'Brazil and Paraguay',ex:'Guaraní, Tupinambá (extinct)',w:['y','Guaraní, a vowel like a tense "uh"','gn','y','uh']},
-{k:'ka',n:'Kartvelian',sp:4.9e6,l:4,where:'Georgia, in the Caucasus',ex:'Georgian, Mingrelian, Svan, Laz',w:['წყალი','tsʼqʼali (Georgian)','ka','წყალი','TSKAH-lee']},
-{k:'tng',n:'Trans-New Guinea',sp:3.7e6,l:376,where:'The New Guinea highlands',ex:'Enga, Melpa',note:'Hundreds of languages, few speakers each: diversity and size do not go together.'},
-{k:'ua',n:'Uto-Aztecan',sp:1.9e6,l:58,where:'Western United States to Central America',ex:'Nahuatl, Hopi, Comanche, Shoshone',w:['ātl','Nahuatl','nah','atl','AHT-l']},
-{k:'om',n:'Oto-Manguean',sp:1.7e6,l:176,where:'Mexico',ex:'Zapotec, Mixtec, Otomi',note:'Nearly all its languages are tonal: pitch changes meaning, as in Chinese.'},
-{k:'nd',n:'Na-Dene',sp:209e3,l:46,where:'Alaska, western Canada, the US Southwest',ex:'Navajo, Apache, Dene',w:['tó','Navajo','nv','tó','toe']},
-{k:'ea',n:'Eskimo-Aleut',sp:109e3,l:10,where:'The Arctic, from Siberia to Greenland',ex:'Inuktitut, Kalaallisut, Yupik, Aleut',w:['imiq','Inuktitut','iu','imiq','EE-mik']},
-{k:'pn',n:'Pama-Nyungan',sp:23.5e3,l:250,where:'Most of Australia',ex:'Warlpiri, Pitjantjatjara, Arrernte',w:['ngapa','Warlpiri','wbp','ngapa','NGAH-pah']}
-];
-const fmtN=n=>n>=1e9?(n/1e9).toFixed(2).replace(/0$/,'')+' billion':n>=1e6?(n>=1e8?Math.round(n/1e6):(n/1e6).toFixed(1).replace(/\.0$/,''))+' million':Math.round(n/1e3)+',000';
-let fmode='sp';
-function bars(){
-  const max=Math.max(...FAM.map(f=>f[fmode])),list=[...FAM].sort((a,b)=>b[fmode]-a[fmode]);
-  $('#fbt').textContent=fmode==='sp'?'Speakers by family':'Number of languages by family';
-  $('#fbars').innerHTML=list.map(f=>`<button class="fb" data-f="${f.k}" style="--c:var(--f-${f.k})"><span class="nm">${esc(f.n)}</span><span class="tr2"><i style="width:${(f[fmode]/max*100).toFixed(2)}%"></i></span><span class="vl">${fmode==='sp'?fmtN(f.sp):f.l.toLocaleString('en-US')}</span></button>`).join('');
-}
-$('#fcards').innerHTML=FAM.map(f=>`<article class="fc${f.tree?' ie':''}" id="fam-${f.k}" style="--c:var(--f-${f.k})"><h4>${esc(f.n)}</h4><div class="st">${fmtN(f.sp)} speakers · ${f.l.toLocaleString('en-US')} languages</div><dl><dt>Where</dt><dd>${esc(f.where)}</dd><dt>Examples</dt><dd>${esc(f.ex)}</dd>${f.age?`<dt>Ancestor</dt><dd>${esc(f.age)}</dd>`:''}${f.note?`<dt>Note</dt><dd>${esc(f.note)}</dd>`:''}${f.tree?`<dt>Above</dt><dd>Every form in the word tree belongs to this family; its stripe repeats the tree's branch colours.</dd>`:''}</dl>${f.w?`<div class="wat"><span>water:</span><b>${esc(f.w[0])}</b><span>${esc(f.w[1])}</span><button class="ib" data-fsay="${f.k}" aria-label="Listen to the ${esc(f.n)} word for water" style="margin-left:auto">${SPK}</button></div>`:''}</article>`).join('');
-bars();
-$('#fm-sp').addEventListener('click',()=>{fmode='sp';$('#fm-sp').setAttribute('aria-pressed','true');$('#fm-l').setAttribute('aria-pressed','false');bars()});
-$('#fm-l').addEventListener('click',()=>{fmode='l';$('#fm-l').setAttribute('aria-pressed','true');$('#fm-sp').setAttribute('aria-pressed','false');bars()});
-$('#fbars').addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;const c=document.getElementById('fam-'+b.dataset.f);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.animate&&c.animate([{outline:'3px solid var(--c)'},{outline:'3px solid transparent'}],{duration:1400})}});
-
-/* ---------- first language ---------- */
-const ROOTS=[
-['aja','AJA','mother, older female relative',['mother','mom','mum','mama','grandmother']],
-['bunka','BU(N)KA','knee; to bend',['knee','bend','kneel']],
-['bur','BUR','ashes, dust',['ash','ashes','dust']],
-['chunga','CHUN(G)A','nose; to smell',['nose','smell','sniff']],
-['kama','KAMA','to hold (in the hand)',['hold','grab','grasp','held']],
-['kano','KANO','arm',['arm']],
-['kati','KATI','bone',['bone']],
-["k'olo","K'OLO",'hole',['hole','cave','pit']],
-['kuan','KUAN','dog',['dog','hound']],
-['kun','KU(N)','who?',['who','whom']],
-['kuna','KUNA','woman',['woman','women','wife']],
-['mako','MAKO','child',['child','children','kid','baby']],
-["maliq'a","MALIQ'A",'to suck(le), nurse; breast',['breast','suckle','nurse']],
-['mana','MANA','to stay (in a place)',['stay','remain']],
-['mano','MANO','man',['man','men']],
-['mena','MENA','to think (about)',['think','thought','ponder']],
-['min','MI(N)','what?',['what']],
-['pal','PAL','two',['two','pair']],
-['par','PAR','to fly',['fly','flew']],
-['poko','POKO','arm',['forearm']],
-['puti','PUTI','vulva',['vulva']],
-['teku','TEKU','leg, foot',['leg','foot','feet']],
-['tik','TIK','finger; one',['finger','one']],
-['tika','TIKA','earth',['earth','ground','land','soil']],
-['tsaku','TSAKU','leg, foot',[]],
-['tsuma','TSUMA','hair',['hair']],
-["aq'wa","ʔAQ'WA",'water',['water']]];
-const LEX={};ROOTS.forEach(r=>r[3].forEach(w=>LEX[w]={f:r[0],g:r[2].split(/[;,]/)[0].replace('?','').trim(),s:'root'}));
-const PRO={i:'mi',me:'mi',my:'mi',mine:'mi',myself:'mi',you:'ti',your:'ti',yours:'ti',yourself:'ti'};
-const IRR={men:'man',women:'woman',children:'child',feet:'foot',flew:'fly',held:'hold',thought:'think',went:'go',saw:'see',ate:'eat',ran:'run',gave:'give',took:'take',made:'make',had:'have',said:'say',knew:'know',came:'come',slept:'sleep',sang:'sing',found:'find',heard:'hear',told:'tell',sat:'sit',stood:'stand',swam:'swim',hit:'hit',fought:'fight',caught:'catch',brought:'bring',left:'leave',died:'die',dogs:'dog',mice:'mouse',teeth:'tooth'};
-const DROP=new Set(['the','a','an','is','are','am','was','were','be','been','being','to','of','do','does','did','will','shall','would','could','should','can','may','might','must','has','have','had','and']);
-const VERBS=new Set(['bend','kneel','smell','sniff','hold','grab','grasp','stay','remain','think','ponder','fly','suckle','nurse','see','go','come','eat','drink','love','give','take','make','run','walk','sleep','speak','say','know','want','need','find','hear','sing','live','die','kill','hunt','carry','sit','stand','swim','hit','play','help','like','call','follow','fight','catch','bring','leave','tell','look','watch','throw','cook','burn','dance','cry','laugh','build','cut','wash','dig','climb','fall','fear','feel','hide','keep','learn','open','pull','push','rain','rest','ride','seek','sew','shine','show','sleep','smile','teach','touch','wait','wake','work','write','read']);
-const C=['p','t','k','m','n','s','l','w','y'],V=['a','i','u','a','e','o','i','u'];
-const hash=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.charCodeAt(0))>>>0;return h};
-const RES=new Set(['mi','ti','mimi',...ROOTS.map(r=>r[0])]);
-function invent(stem,salt=0){if(salt>5)return 'na'+stem.length;let h=hash(stem+(salt?'#'+salt:''))||1;const rnd=()=>{h=(h*16807)%2147483647;return h};const n=Math.max(1,Math.min(3,(stem.match(/[aeiouy]+/g)||['a']).length));let w='';
-  for(let i=0;i<n;i++){w+=C[rnd()%C.length]+V[rnd()%V.length]}return RES.has(w)?invent(stem,salt+1):w}
-function stems(w){const c=[w];if(IRR[w])c.unshift(IRR[w]);w=w.replace(/'s$/,'');c.push(w);
-  if(/ies$/.test(w))c.push(w.slice(0,-3)+'y');if(/ves$/.test(w))c.push(w.slice(0,-3)+'f');if(/es$/.test(w))c.push(w.slice(0,-2));if(/s$/.test(w)&&!/ss$/.test(w))c.push(w.slice(0,-1));
-  if(/ing$/.test(w)){c.push(w.slice(0,-3));c.push(w.slice(0,-3)+'e');if(/(.)\1ing$/.test(w))c.push(w.slice(0,-4))}
-  if(/ed$/.test(w)){c.push(w.slice(0,-2));c.push(w.slice(0,-1));if(/(.)\1ed$/.test(w))c.push(w.slice(0,-3))}
-  return c}
-function translate(text){
-  const out=[];
-  for(const cl of text.split(/[.!?;,]+/)){
-    const ws=(cl.toLowerCase().match(/[a-z']+/g)||[]).filter(w=>!DROP.has(w));if(!ws.length)continue;
-    const toks=ws.map(w=>{
-      if(PRO[w])return {f:PRO[w],g:w==='i'?'I':w,s:'pro',en:w};
-      if(w==='we'||w==='us'||w==='our')return {f:'mimi',g:'we (I + I)',s:'inv',en:w};
-      const cs=stems(w);const hit=cs.find(c=>LEX[c]);
-      const st=hit||cs[cs.length-1];
-      const verb=VERBS.has(st)||cs.some(c=>VERBS.has(c))||(/(ed|ing)$/.test(w)&&w.length>4);
-      if(hit)return {...LEX[hit],en:w,verb};
-      return {f:invent(cs.find(c=>VERBS.has(c))||st),g:st,s:'inv',en:w,verb};
-    });
-    const nv=toks.filter(t=>!t.verb),vb=toks.filter(t=>t.verb);
-    out.push([...nv,...vb]);
-  }
-  return out;
-}
-/* sound: Italian-style spelling for voices with clean vowels; syllable keys for Chatterbox clips */
-const itl=w=>w.replace(/'/g,'').replace(/ch/g,'C').replace(/q/g,'k').replace(/ts/g,'z').replace(/[jy]/g,'i').replace(/w/g,'u').replace(/k(?=[ei])/g,'ch').replace(/k/g,'c').replace(/C(?=[ei])/g,'c').replace(/C/g,'ci');
-const esp=w=>w.replace(/'/g,'').replace(/q/g,'k').replace(/j/g,'y').replace(/w/g,'u').replace(/k(?=[ei])/g,'qu').replace(/k/g,'c');
-const resp=w=>{const s=w.replace(/'/g,'').replace(/q/g,'k').replace(/ch/g,'C');return (s.match(/[^aeiou]*[aeiou]+(?:[^aeiou](?![aeiou]))?/g)||[s]).map(x=>x.replace(/u(?=[aeio])/g,'w').replace(/a/g,'ah').replace(/e/g,'eh').replace(/i/g,'ee').replace(/o/g,'oh').replace(/u/g,'oo').replace(/j/g,'y').replace(/C/g,'ch')).join('-')};
-const syl=w=>{const s=w.replace(/'/g,'').replace(/q/g,'k').replace(/ch/g,'C').replace(/ts/g,'Z');return (s.match(/[^aeiou]*[aeiou]+(?:[^aeiou](?![aeiou]))?/g)||[s]).map(x=>'syl/'+x.replace(/C/g,'ch').replace(/Z/g,'ts'))};
-let cur=[];
-function render(){
-  cur=translate($('#pt').value);const words=cur.flat();
-  if(!words.length){$('#pbig').textContent='';$('#presp').textContent='Type something to translate.';$('#pgl').innerHTML='';return}
-  $('#pbig').textContent=cur.map(c=>c.map(t=>t.f).join(' ')).join('. ')+'.';
-  $('#presp').textContent='Say it like: '+cur.map(c=>c.map(t=>resp(t.f)).join(' ')).join(' · ');
-  const K={root:'#f0c35a',pro:'#b893ff',inv:'#8f939c'};
-  $('#pgl').innerHTML=words.map(t=>`<li class="${t.s==='inv'?'inv':''}" style="--k:${K[t.s]}"><b>${esc(t.f)}</b><span>${esc(t.s==='root'?t.g:t.s==='pro'?t.g+' (pattern)':t.g+' (invented)')}${t.verb?' · verb':''}</span></li>`).join('');
-}
-function speakProto(slow,btn){
-  const words=cur.flat();if(!words.length)return;const note=$('#pnote');btn&&btn.classList.add('go');const done=()=>btn&&btn.classList.remove('go');
-  if(window.CLIP){const keys=[];cur.forEach((c,ci)=>{c.forEach((t,i)=>{if(i||ci)keys.push('|');const rk='root/'+t.f;if(CLIP.has(rk))keys.push(rk);else keys.push(...syl(t.f))})});
-    if(CLIP.chain(keys,slow,done)){note.textContent=`Playing: ${CLIP.voice()} recordings, joined syllable by syllable in your browser.`;return}}
-  const it=cur.map(c=>c.map(t=>itl(t.f)).join(' ')).join(', '),es=cur.map(c=>c.map(t=>esp(t.f)).join(' ')).join(', '),en=cur.map(c=>c.map(t=>resp(t.f).replace(/-/g,' ')).join(', ')).join('. ');
-  const v=tts([['it',it,en],['es',es,en]],slow,done);
-  note.textContent=v?`Playing: your device's ${v} voice, because the Chatterbox recordings did not load.`:'This browser cannot speak; use the respelling above.';
-}
-const EX=['The mother holds the child and thinks.','Who smells the dog?','Two men stay on the earth.','I see water.','The woman flies over the hole.','What do you think?'];
-$('#pex').innerHTML=EX.map(e=>`<button data-ex="${esc(e)}">${esc(e)}</button>`).join('');
-$('#pex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){$('#pt').value=b.dataset.ex;render()}});
-$('#pt').addEventListener('input',render);
-$('#psay').addEventListener('click',e=>speakProto(false,e.currentTarget));
-$('#pslow').addEventListener('click',e=>speakProto(true,e.currentTarget));
-$('#rgrid').innerHTML=ROOTS.map(r=>`<div class="rc"><div><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span>${esc(r[2])}</span></div><button class="ib" data-rsay="${esc(r[0])}" aria-label="Listen to ${esc(r[0])}">${SPK}</button></div>`).join('');
-document.addEventListener('click',e=>{
-  const f=e.target.closest('[data-fsay]');
-  if(f){const fam=FAM.find(x=>x.k===f.dataset.fsay);if(!fam)return;f.classList.add('go');const d=()=>f.classList.remove('go');if(window.CLIP&&CLIP.play('fam/'+fam.k,false,d))return;tts([[fam.w[2],fam.w[3],fam.w[4]]],false,d);return}
-  const r=e.target.closest('[data-rsay]');
-  if(r){const w=r.dataset.rsay;r.classList.add('go');const d=()=>r.classList.remove('go');if(window.CLIP&&(CLIP.play('root/'+w,false,d)||CLIP.chain(syl(w),false,d)))return;tts([['it',itl(w),resp(w).replace(/-/g,' ')],['es',esp(w),resp(w).replace(/-/g,' ')]],false,d)}
-});
-render();
-window.PROTO={translate,syl,itl,resp,ROOTS,FAM,invent,C,V};
 }
 </script>
 </body>
