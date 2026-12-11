@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word lineages</title>
+<meta name="claude:search" content="An interactive etymology explorer that draws the family tree of a word across six thousand years, from Proto-Indo-European to modern languages. Drag a time cursor or step forward and backward to watch forms branch, sounds shift and meanings drift, and press a speaker button to hear a best-guess pronunciation of each form. Like a historical linguistics chart or language family tree with a timeline scrubber. Also includes a colour-coded guide to the world's major language families with sample words to hear, and a speculative earliest-language speaker that turns typed English into an imagined ancestral tongue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, scholarly but warm
+   IDEA a philologist's printed genealogy plate laid along a time ruler
+   PICTURE the branching tree itself, x = time, growing as the cursor moves
+   COLOUR white / near-black ground, ink, one hue per language family, ink cursor
+   TYPE Gentium Book Plus for word forms and titles (IPA, Greek, Cyrillic) + Instrument Sans for interface
+   LAYOUT laptop: tree left, sticky reading panel right; phone: title, tree, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17191e,#ece9e3);--mut:light-dark(#61656f,#9da1aa);--line:light-dark(#e3e4e8,#2a2c32);--soft:light-dark(#f4f4f6,#1b1d21);--c-pie:light-dark(#17191e,#f1eee8);--c-gmc:light-dark(#1d5fd0,#79a8ff);--c-ita:light-dark(#cc2f2a,#ff8077);--c-grk:light-dark(#0b8577,#44d2bf);--c-iir:light-dark(#c06f00,#ffb547);--c-cel:light-dark(#2d8530,#74d26f);--c-sla:light-dark(#7a3fd0,#b893ff);--c-ana:light-dark(#8a6337,#d4aa74);--c-toc:light-dark(#bb3a83,#ff8bcb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.w{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+button{font:inherit;color:inherit}
+a{color:var(--c-gmc)}
+:focus-visible{outline:2px solid var(--c-gmc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{padding-top:clamp(20px,3vw,36px);padding-bottom:10px}
+.hd h1{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+.lede{margin:0;color:var(--mut);max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-family:"Gentium Book Plus",Georgia,serif;font-size:18px}
+.chip:hover{background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.blurb{margin:0;max-width:72ch;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:15px}
+.jump a{font-weight:500;padding:8px 0}
+</style>
+<header class="band hd">
+  <h1>Word lineages</h1>
+  <p class="lede">Pick a word, then travel through six thousand years. Watch it branch into daughter languages, hear how each form probably sounded, and see what speakers meant by it at each moment.</p>
+  <nav class="jump" aria-label="Sections"><a href="#families">Language families of the world</a><a href="#first">The earliest language, imagined</a></nav>
+  <nav class="chips" id="chips" aria-label="Choose a word"></nav>
+  <p class="blurb" id="blurb"></p>
+</header>
+
+<style>
+.main{padding-top:14px;padding-bottom:28px}
+.timebar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;padding:14px 0 10px;border-top:1px solid var(--line)}
+.yr{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:6.4em}
+.era{grid-column:1/-1;color:var(--mut);font-size:14px;min-height:1.4em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:84px}
+.tog{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);min-height:44px;padding-left:6px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--ink)}
+#slide{grid-column:1/-1;width:100%;-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer;margin:0}
+#slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
+#slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+#slide::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);margin-top:-9px}
+#slide::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#tree{display:block;overflow:visible;touch-action:pan-x pan-y}
+#tree text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ruler{fill:var(--soft);cursor:ew-resize}
+.grid{stroke:var(--line);stroke-width:1}
+.tick{font-size:12px;fill:var(--mut);pointer-events:none}
+.e{fill:none;stroke-width:2;opacity:.75}
+.e.on{stroke-width:3.5;opacity:1}
+.e.bor{stroke-dasharray:6 5}
+.e.fut{opacity:.16;stroke-dasharray:2 4}
+.life{stroke-width:6;stroke-linecap:round;opacity:.16}
+.dead{stroke:var(--mut);stroke-width:2}
+.nd{cursor:pointer;outline:none}
+.nd .hit{fill:transparent}
+.nd .dot{fill:var(--c);stroke:var(--bg);stroke-width:2}
+.nd.rec .dot{fill:var(--bg);stroke:var(--c);stroke-dasharray:3 2;stroke-width:2.2}
+.nd .fm{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:15px;fill:var(--ink)}
+.nd .lg{font-size:11.5px;fill:var(--mut)}
+.nd.past .fm{fill:var(--mut)}
+.nd.cur .fm{font-weight:700}
+.nd.on .fm{fill:var(--ink)}
+.nd.fut{opacity:.24}
+.nd .ring{fill:none;stroke:var(--ink);stroke-width:2}
+.nd:focus-visible .ring2{stroke:var(--c-gmc);stroke-width:2;fill:none}
+.curl{stroke:var(--ink);stroke-width:1.5}
+.curf{fill:var(--ink)}
+.curt{fill:var(--bg);font-size:12px;font-weight:600;stroke:none!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);padding:10px 2px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block}
+.legend i.r{background:transparent;border:2px dashed var(--ink);width:12px;height:12px}
+.legend i.b{border-radius:0;height:0;width:22px;border-top:2px dashed var(--ink);background:none}
+@media(min-width:1100px){.main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+@media(max-width:600px){.timebar{grid-template-columns:minmax(0,1fr)}.ctl{justify-content:flex-start}.yr{min-width:0}}
+</style>
+<main class="band main">
+  <section aria-label="Time explorer">
+    <div class="timebar">
+      <div class="yr" id="yr" aria-live="polite">c. 1150 CE</div>
+      <div class="ctl">
+        <button class="btn" id="prev" title="Previous change (left arrow)">‹ Earlier</button>
+        <button class="btn pri" id="play">Play</button>
+        <button class="btn" id="next" title="Next change (right arrow)">Later ›</button>
+        <label class="tog"><input type="checkbox" id="fut" checked> Show forms still to come</label>
+      </div>
+      <input type="range" id="slide" min="0" max="1000" step="1" value="500" aria-label="Move through time">
+      <div class="era" id="era"></div>
+    </div>
+    <div class="wrap" id="wrap"><svg id="tree" role="img" aria-label="Family tree of the word over time"></svg></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <style>
+  .side{display:grid;gap:16px;margin-top:18px}
+  @media(min-width:1100px){.side{margin-top:0}}
+  .card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+  .card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:14px}
+  .cr{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 8px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.2;min-height:36px;justify-content:center}
+  .cr b{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:15px;color:var(--c)}
+  .cr span{font-size:11px;color:var(--mut)}
+  .cr.me{border-color:var(--ink);background:var(--soft)}
+  .arr{color:var(--mut);font-size:13px}
+  .dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .big{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:clamp(34px,4vw,44px);line-height:1.05;font-weight:700;overflow-wrap:anywhere}
+  .tr{font-family:"Gentium Book Plus",Georgia,serif;font-size:19px;color:var(--mut);font-style:italic}
+  .meta{font-size:14px;color:var(--mut);margin-top:4px}
+  .meta b{color:var(--c);font-weight:600}
+  .say{display:flex;gap:6px}
+  .sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:500}
+  .sbtn.alt{background:var(--bg);color:var(--ink)}
+  .sbtn svg{width:18px;height:18px}
+  .sbtn.go{opacity:.65}
+  .ipa{font-family:"Gentium Book Plus",Georgia,serif;font-size:18px;margin:12px 0 0}
+  .ipa small{font-family:"Instrument Sans",system-ui,sans-serif;font-size:13px;color:var(--mut)}
+  .stat{font-size:14px;margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--soft)}
+  .card h3{font-size:13px;color:var(--mut);font-weight:600;margin:16px 0 4px}
+  .card p{margin:0}
+  .senses{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .senses li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:4px 8px;border-radius:6px;color:var(--mut)}
+  .senses li.now{background:var(--soft);color:var(--ink);font-weight:500}
+  .senses time{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+  .vnote{font-size:13px;color:var(--mut);margin-top:12px!important;min-height:1.3em}
+  .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:14px}
+  #alive{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  #alive li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-radius:8px}
+  #alive li:hover{background:var(--soft)}
+  .ar{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 10px;align-items:baseline;text-align:left;background:none;border:0;padding:6px 8px;cursor:pointer}
+  .ar i{width:10px;height:10px;border-radius:50%;background:var(--c);display:block}
+  .ar b{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:17px}
+  .ar span{grid-column:2;font-size:13px;color:var(--mut);line-height:1.35}
+  .ib{width:44px;height:44px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+  .ib:hover{background:var(--line)}
+  .ib svg{width:18px;height:18px}
+  .empty{color:var(--mut);font-size:14px}
+  </style>
+  <aside class="side" aria-label="Details">
+    <div class="card" id="detail"></div>
+    <div class="card"><h2 id="alivet">Spoken at this moment</h2><ul id="alive"></ul></div>
+  </aside>
+</main>
+
+<style>
+:root{--f-ie:light-dark(#1d5fd0,#79a8ff);--f-st:light-dark(#d0342c,#ff7d73);--f-ac:light-dark(#e07b00,#ffad4d);--f-aa:light-dark(#a87a00,#e8c15a);--f-an:light-dark(#0a8f86,#3fd6c8);--f-dr:light-dark(#7b3fc4,#b892ff);--f-tu:light-dark(#2f7d32,#73cf6f);--f-ja:light-dark(#c2185b,#ff7fb0);--f-aus:light-dark(#5d7f00,#b5d94a);--f-kd:light-dark(#00838f,#4dd0e1);--f-ko:light-dark(#3949ab,#8f9bff);--f-ur:light-dark(#6d4c41,#c9a28f);--f-qu:light-dark(#9c27b0,#e08ff0);--f-mo:light-dark(#455a64,#a7bcc6);--f-my:light-dark(#00695c,#5fd3bd);--f-tp:light-dark(#558b2f,#9ccc65);--f-ka:light-dark(#bf360c,#ff8a65);--f-tng:light-dark(#4e342e,#bfa094);--f-ua:light-dark(#a66a00,#ffcc66);--f-om:light-dark(#283593,#7986cb);--f-nd:light-dark(#6a1b9a,#ce93d8);--f-ea:light-dark(#0277bd,#81d4fa);--f-pn:light-dark(#8d6e63,#d7b19d)}
+.fam{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);border-top:1px solid var(--line)}
+.sh{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(30px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lede2{margin:0 0 18px;max-width:76ch;color:var(--mut)}
+.fhead{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.fhead h3{margin:0;font-size:18px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:var(--bg);min-height:44px;padding:0 14px;cursor:pointer;font-weight:500}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.fbars{display:grid;gap:3px;margin-bottom:28px}
+.fb{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) 7.5em;gap:12px;align-items:center;border:0;background:none;padding:3px 0;text-align:left;cursor:pointer;border-radius:4px}
+.fb:hover{background:var(--soft)}
+.fb .nm{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fb .tr2{height:16px;background:var(--soft);border-radius:3px;overflow:hidden}
+.fb .tr2 i{display:block;height:100%;background:var(--c);min-width:2px;border-radius:3px}
+.fb .vl{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mut)}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.fc{border:1px solid var(--line);border-radius:12px;padding:16px 16px 14px 20px;position:relative;overflow:hidden;background:var(--bg)}
+.fc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--c)}
+.fc.ie::before{background:linear-gradient(var(--c-gmc) 0 20%,var(--c-ita) 20% 40%,var(--c-grk) 40% 60%,var(--c-iir) 60% 80%,var(--c-sla) 80%)}
+.fc h4{margin:0;font-family:"Gentium Book Plus",Georgia,serif;font-size:22px;line-height:1.15;color:var(--c)}
+.fc .st{font-size:14px;color:var(--mut);margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.fc dl{margin:0;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:4px 10px;font-size:14px}
+.fc dt{color:var(--mut)}
+.fc dd{margin:0}
+.fc .wat{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14px}
+.fc .wat b{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:19px}
+.fc .flag{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:4px;color:var(--mut)}
+.fnote{font-size:14px;color:var(--mut);max-width:90ch;margin:18px 0 0}
+@media(max-width:600px){.fb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 6em}}
+</style>
+<section class="band fam" id="families" aria-labelledby="famt">
+  <h2 class="sh" id="famt">Language families of the world</h2>
+  <p class="lede2">Every word in the tree above lives inside one family, Indo-European. Linguists sort the world's roughly 7,000 languages into somewhere between 140 and 400 families, depending on how cautiously they count. Ethnologue recognises 142, Glottolog about 240 top-level families, and Lyle Campbell (2019) 406 independent families.</p>
+  <div class="fhead"><h3 id="fbt">Speakers by family</h3><div class="seg" role="group" aria-label="Measure"><button id="fm-sp" aria-pressed="true">Speakers</button><button id="fm-l" aria-pressed="false">Languages</button></div></div>
+  <div class="fbars" id="fbars"></div>
+  <div class="fgrid" id="fcards"></div>
+  <p class="fnote">Speaker and language counts are Ethnologue figures as compiled in Wikipedia's List of language families, rounded; other catalogues count differently. Ancestor dates come from the studies named on each card, and most are still debated. Not shown: Nilo-Saharan, a grouping many specialists doubt is one family; isolates such as Basque (water: ur); and sign languages, which arise independently of spoken families, as Nicaraguan Sign Language did in the 1970s.</p>
+</section>
+
+<style>
+.pw{background:#14151a;color:#ece9e3;padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);color-scheme:dark}
+.pw a{color:#f0c35a}
+.pw .lede2{color:#b5b8c0}
+.pwg{display:grid;gap:22px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.pwg{grid-template-columns:minmax(0,1fr)}}
+.pin{display:grid;gap:10px}
+.pin label{font-size:14px;color:#b5b8c0}
+#pt{width:100%;min-height:96px;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;color:#ece9e3;background:#1d1f26;border:1px solid #3a3d47;border-radius:10px;padding:12px 14px;resize:vertical}
+#pt:focus{outline:2px solid #f0c35a;outline-offset:1px}
+.pex{display:flex;flex-wrap:wrap;gap:6px}
+.pex button{background:#1d1f26;border:1px solid #3a3d47;color:#ece9e3;border-radius:999px;padding:0 12px;min-height:40px;cursor:pointer;font-size:14px}
+.pex button:hover{border-color:#f0c35a}
+.pout{background:#1d1f26;border:1px solid #3a3d47;border-radius:12px;padding:18px;margin-top:6px}
+.pbig{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1.15;font-weight:700;color:#f0c35a;overflow-wrap:anywhere;min-height:1.2em}
+.presp{color:#b5b8c0;font-size:15px;margin:6px 0 12px;overflow-wrap:anywhere}
+.pgl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.pgl li{border-radius:8px;padding:6px 10px;background:#262933;border-bottom:3px solid var(--k);display:grid;line-height:1.25}
+.pgl b{font-family:"Gentium Book Plus",Georgia,serif;font-size:18px}
+.pgl span{font-size:12.5px;color:#b5b8c0}
+.pgl li.inv{border-bottom-style:dashed}
+.pbtn{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.pbtn .sbtn{background:#f0c35a;color:#14151a;border-color:#f0c35a}
+.pbtn .sbtn.alt{background:transparent;color:#ece9e3;border-color:#ece9e3}
+.pkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:#b5b8c0;margin-top:12px}
+.pkey span{display:inline-flex;align-items:center;gap:6px}
+.pkey i{width:18px;height:0;border-bottom:3px solid var(--k);display:inline-block}
+.pkey i.d{border-bottom-style:dashed}
+.pnote{font-size:13px;color:#b5b8c0;min-height:1.3em;margin:10px 0 0}
+.prules{background:#1d1f26;border:1px solid #3a3d47;border-radius:12px;padding:18px}
+.prules h3{font-size:15px;margin:0 0 8px;color:#ece9e3}
+.prules ol{margin:0 0 12px;padding-left:20px;display:grid;gap:6px;font-size:15px}
+.prules p{font-size:14px;color:#b5b8c0;margin:0 0 8px}
+.roots{margin-top:28px}
+.roots h3{font-size:18px;margin:0 0 4px}
+.roots>p{color:#b5b8c0;margin:0 0 12px;font-size:14px;max-width:80ch}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.rc{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;background:#1d1f26;border:1px solid #3a3d47;border-radius:10px;padding:6px 4px 6px 12px}
+.rc b{font-family:"Gentium Book Plus",Georgia,serif;font-size:19px;color:#f0c35a}
+.rc small{display:block;font-size:11.5px;color:#8f939c}
+.rc span{display:block;font-size:13px;color:#ece9e3;line-height:1.3}
+.rc .ib{color:#ece9e3}
+.rc .ib:hover{background:#3a3d47}
+</style>
+<section class="band pw" id="first" aria-labelledby="pwt">
+  <h2 class="sh" id="pwt">The earliest language, imagined</h2>
+  <p class="lede2">The oldest family above, Afroasiatic, may reach back 10,000 to 20,000 years. People have been talking for far longer: published estimates for the earliest language run from about 50,000 to as much as 350,000 years ago. Most historical linguists think the comparative method cannot see that far, since words are replaced and worn down until no trace survives. What follows is a thought experiment built from the boldest published proposals, not a reconstruction.</p>
+  <div class="pwg">
+    <div class="pin">
+      <label for="pt">Type a short English sentence</label>
+      <textarea id="pt" spellcheck="false">The mother holds the child and thinks.</textarea>
+      <div class="pex" id="pex" aria-label="Examples"></div>
+      <div class="pout" aria-live="polite">
+        <div class="pbig w" id="pbig"></div>
+        <div class="presp" id="presp"></div>
+        <ul class="pgl" id="pgl"></ul>
+        <div class="pbtn"><button class="sbtn" id="psay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Listen</button><button class="sbtn alt" id="pslow">Slowly</button></div>
+        <p class="pnote" id="pnote"></p>
+        <div class="pkey"><span><i style="--k:#f0c35a"></i>proposed global root (Bengtson and Ruhlen 1994)</span><span><i style="--k:#b893ff"></i>pronoun pattern seen in some families</span><span><i class="d" style="--k:#8f939c"></i>invented to fill the gap</span></div>
+      </div>
+    </div>
+    <div class="prules">
+      <h3>How a sentence is built</h3>
+      <ol>
+        <li>Articles, forms of "be", and tense endings are dropped to keep things simple. Many living languages manage without some or all of them.</li>
+        <li>Words that match one of the 27 "global etymologies" proposed by John Bengtson and Merritt Ruhlen become that root: mother is <b class="w">aja</b>, water is <b class="w">aq'wa</b>, two is <b class="w">pal</b>.</li>
+        <li>"I" and "you" become <b class="w">mi</b> and <b class="w">ti</b>, echoing the m-/t- pronoun pattern Joseph Greenberg found across northern Eurasia. That pattern was never proposed for the earliest language itself.</li>
+        <li>Every other word is invented, the same way each time, from open consonant-vowel syllables, a shape every known language uses, and five vowels, the most common vowel system worldwide.</li>
+        <li>The verb moves to the end: subject, object, verb. Murray Gell-Mann and Ruhlen argued in 2011 that the ancestral order was SOV, as it still is in Japanese, Turkish and Hindi.</li>
+      </ol>
+      <p>How seriously to take this: Bengtson and Ruhlen themselves say their roots are resemblances, not reconstructed words. Lyle Campbell and most historical linguists reject global etymologies, arguing that chance resemblances, imitative words and nursery words like mama can explain the matches. Typologists such as Matthew Dryer and Johanna Nichols criticised the word-order paper, though Dryer allowed that if forced to guess, SOV is the only sensible answer.</p>
+    </div>
+  </div>
+  <div class="roots">
+    <h3>The 27 proposed global roots</h3>
+    <p>Each was proposed because similar-sounding words with similar meanings turn up in many families. Capitals and brackets follow the original paper: BU(N)KA means the n may or may not appear. Press a root to hear it.</p>
+    <div class="rgrid" id="rgrid"></div>
+  </div>
+</section>
+
+<style>
+.ft{padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 36px}
+.ft h2{font-size:15px;color:var(--ink);margin:0 0 4px}
+.ft p{margin:0;max-width:62ch}
+</style>
+<footer class="band ft">
+  <div><h2>How the sounds are made</h2><p>The recordings were generated with Chatterbox, Resemble AI's open-source speech model. Its multilingual voice reads living-language forms in their own language (German, Hindi, Greek, Swahili, Russian and others). An Italian voice, with its clean five vowels, reads Latin, some Greek and the proposed earliest-language roots. Reconstructed forms and languages Chatterbox does not support are read from the English respelling shown under each form. The earliest-language speaker joins recorded syllables together in your browser. If a recording fails to load, your device's own voice fills in. Chatterbox marks its audio with an inaudible watermark. Treat older forms as scholarly best guesses, not recordings of the past.</p></div>
+  <div><h2>How sure is this?</h2><p>Forms with an asterisk are reconstructions: no one wrote them down, and they are inferred by comparing the daughter languages. Dates are approximate and mark roughly when a form or meaning is first in use. Use the links in the side panel to dig into each form at Wiktionary and the Online Etymology Dictionary.</p></div>
+  <div><h2>Reading the tree</h2><p>Left to right is time, on a stretched scale so that recent centuries get more room. Solid lines are words handed down from parent to child language; dashed lines are borrowings, where one language took a word from another. Drag along the grey ruler at the top of the tree to scrub through time.</p></div>
+  <div><h2>Published sources for the lower sections</h2><p>Counts: <a href="https://ethnologue.com/insights/largest-families/" target="_blank" rel="noopener">Ethnologue</a>, <a href="https://en.wikipedia.org/wiki/List_of_language_families" target="_blank" rel="noopener">List of language families</a>. Ages: <a href="https://doi.org/10.1038/s41586-024-08531-5" target="_blank" rel="noopener">Lazaridis et al. 2025</a>, <a href="https://doi.org/10.1038/s41586-019-1153-z" target="_blank" rel="noopener">Zhang et al. 2019</a>, <a href="https://doi.org/10.1073/pnas.1503793112" target="_blank" rel="noopener">Grollemund et al. 2015</a>, <a href="https://openresearch-repository.anu.edu.au/handle/1885/79771" target="_blank" rel="noopener">Gray et al. 2009</a>, <a href="https://doi.org/10.1098/rsos.171504" target="_blank" rel="noopener">Kolipakam et al. 2018</a>, <a href="https://doi.org/10.1075/dia.20038.gru" target="_blank" rel="noopener">Grünthal et al. 2022</a>, <a href="https://en.wikipedia.org/wiki/Proto-Afroasiatic_language" target="_blank" rel="noopener">Proto-Afroasiatic</a>. Earliest language: <a href="https://concepticon.clld.org/sources/Bengtson1994" target="_blank" rel="noopener">Bengtson and Ruhlen 1994</a>, <a href="https://doi.org/10.1073/pnas.1113716108" target="_blank" rel="noopener">Gell-Mann and Ruhlen 2011</a>, <a href="https://en.wikipedia.org/wiki/Proto-Human_language" target="_blank" rel="noopener">Proto-Human language</a> (summary of the debate).</p></div>
+</footer>
+
+<script>
+window.CLIP=(()=>{
+  let man=null,ctx=null,cur=null,srcs=[];const bufs={};
+  const ready=fetch('audio/manifest.json').then(r=>r.ok?r.json():null).then(j=>{man=j&&j.files?j:null;return man}).catch(()=>null);
+  const has=k=>!!(man&&man.files[k]);
+  const stop=()=>{try{cur&&cur.pause()}catch(e){}cur=null;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+  const play=(k,slow,done)=>{if(!has(k))return false;stop();const a=new Audio('audio/'+man.files[k]);a.preservesPitch=true;a.playbackRate=slow?.65:1;a.onended=a.onerror=()=>done&&done();cur=a;a.play().catch(()=>done&&done());return true};
+  const buf=async k=>{if(bufs[k])return bufs[k];const r=await fetch('audio/'+man.files[k]);const ab=await r.arrayBuffer();bufs[k]=await ctx.decodeAudioData(ab);return bufs[k]};
+  const chain=(keys,slow,done)=>{const need=keys.filter(k=>k!=='|');if(!need.length||!need.every(has))return false;stop();
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
+    (async()=>{try{if(ctx.resume)await ctx.resume();const bs=await Promise.all(keys.map(k=>k==='|'?null:buf(k)));const rate=slow?.72:1;let t=ctx.currentTime+.05,last=null;
+      for(const b of bs){if(!b){t+=.16/rate;continue}const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.012);const d=b.duration/rate;g.gain.setValueAtTime(1,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);s.connect(g).connect(ctx.destination);s.start(t);srcs.push(s);last=s;t+=d-.035}
+      if(last)last.onended=()=>done&&done();else done&&done()}catch(e){done&&done()}})();
+    return true};
+  const voice=()=>man&&man.voice||'Chatterbox';
+  return {ready,has,play,chain,stop,voice};
+})();
+</script>
+<script>
+{
+const N=(id,p,l,b,f,s,o={})=>({id,p,l,b,f,s,...o});
+const WORDS=[
+{key:'father',t:1150,focus:'me',blurb:'One word for the head of a household. Its meaning has barely moved in six thousand years, but its sounds split along regular laws: p stayed p in Latin, became f in Germanic and vanished in Irish.',nodes:[
+N('pie',null,'Proto-Indo-European','pie','*ph₂tḗr',-4000,{ipa:'pəˈteːr',say:'puh-TAIR',m:'father; head of the household',ctx:'More a social role than a biological one: the man who governed and protected the household. The word also sits inside the name of the sky god, *Dyḗws ph₂tḗr, "Sky Father", who survives as Greek Zeus Patēr, Latin Jupiter and Sanskrit Dyaúṣ Pitā. Slavic and Hittite later replaced the word with others (Russian otéts, Hittite atta).'}),
+N('pgm','pie','Proto-Germanic','gmc','*fadēr',-500,{ipa:'ˈɸaðɛːr',say:'FAH-thair',m:'father',ch:"Grimm's Law turned p into f. Verner's Law then softened t to a th-like sound, because the PIE stress fell after it."}),
+N('got','pgm','Gothic','gmc','fadar',350,{end:700,ipa:'ˈfaðar',say:'FAH-thar',m:'father (rare)',ctx:'The 4th-century Gothic Bible nearly always says atta, a family word, for "father"; fadar appears only once. Atta is often thought to live on in the name Attila, "little father".'}),
+N('oe','pgm','Old English','gmc','fæder',750,{ipa:'ˈfæder',say:'FAD-der',m:'father; forefather; God the Father',ctx:'The Lord\'s Prayer opened "Fæder ūre, þū þe eart on heofonum": Our Father, who art in heaven.',ch:'The th-like sound hardened to d across West Germanic.'}),
+N('me','oe','Middle English','gmc','fader',1150,{ipa:'ˈfaːdər',say:'FAH-der',m:'father; also a title of respect for priests and elders',ch:'The short æ became a and lengthened in the open first syllable; the unstressed ending weakened to "-er".'}),
+N('emo','me','Early Modern English','gmc','father',1500,{ipa:'ˈfaːðər',say:'FAH-ther',m:'father; priest; founder',ch:'d softened to th before -er, the same change that turned mōdor into mother and gaderian into gather.',ctx:'This th is not ancient; it is a late, regular change, which is why German Vater and Dutch vader have no th.'}),
+N('en','emo','English','gmc','father',1800,{ipa:'ˈfɑːðə(r)',say:'FAH-ther',v:['en','father'],m:'male parent; a priest (Father); a founder or originator',ctx:'The household-ruler sense has faded, but the authority sense survives in religious and political language: the Founding Fathers, the father of geometry.'}),
+N('ohg','pgm','Old High German','gmc','fater',800,{ipa:'ˈfatər',say:'FAH-ter',m:'father',ch:'The High German consonant shift turned d into t.'}),
+N('de','ohg','German','gmc','Vater',1600,{ipa:'ˈfaːtɐ',say:'FAH-tuh',v:['de','Vater'],m:'father'}),
+N('nl','pgm','Dutch','gmc','vader',1300,{ipa:'ˈvaːdər',say:'VAH-der',v:['nl','vader'],m:'father',ch:'Initial f was voiced to v.'}),
+N('on','pgm','Old Norse','gmc','faðir',900,{ipa:'ˈfaðir',say:'FAH-thir',m:'father',ctx:'In the Eddic poems Odin is Alfǫðr, "All-father".'}),
+N('is','on','Icelandic','gmc','faðir',1600,{ipa:'ˈfaːðɪr',say:'FAH-thir',v:['is','faðir'],m:'father',ctx:'Icelandic has changed so little that modern readers can still read the medieval sagas.'}),
+N('sv','on','Swedish','gmc','far',1600,{ipa:'fɑːr',say:'far',v:['sv','far'],m:'father (formal: fader)',ch:'Everyday speech dropped the middle consonant: fader → far.'}),
+N('lat','pie','Latin','ita','pater',-300,{ipa:'ˈpa.ter',say:'PAH-ter',v:['it','pàter'],m:'father; head of the family; (plural) senators',ctx:'The pater familias held legal power over everyone in his household, even grown sons. Senators were addressed as patres, "fathers", which gives patrician.',ch:'Italic kept PIE p and t; the laryngeal h₂ coloured a vowel to a.'}),
+N('ofr','lat','Old French','ita','pere',1000,{ipa:'ˈpɛrə',say:'PAIR-uh',m:'father; also a title for a priest',ch:'Romance words come from the Latin accusative patrem. Between vowels t softened to d, then to a th-sound, then vanished.'}),
+N('fr','ofr','French','ita','père',1600,{ipa:'pɛʁ',say:'pair',v:['fr','père'],m:'father; priest'}),
+N('es','lat','Spanish','ita','padre',1200,{ipa:'ˈpa.ðɾe',say:'PAH-dreh',v:['es','padre'],m:'father; priest',ch:'From patrem: t between a vowel and r voiced to d.'}),
+N('it','lat','Italian','ita','padre',1300,{ipa:'ˈpaː.dre',say:'PAH-dreh',v:['it','padre'],m:'father; priest'}),
+N('pt','lat','Portuguese','ita','pai',1300,{ipa:'paj',say:'pie',v:['pt','pai'],m:'father',ch:'Over the Middle Ages the consonants wore away: padre → pae → pai.'}),
+N('grc','pie','Ancient Greek','grk','πατήρ',-750,{tr:'patḗr',ipa:'pa.tɛ̌ːr',say:'pah-TAIR',v:['it','patèr'],m:'father',ctx:'Homer calls Zeus "father of men and gods". Greek, like PIE, still stressed the final syllable.'}),
+N('el','grc','Modern Greek','grk','πατέρας',1800,{tr:'patéras',ipa:'paˈte.ɾas',say:'pah-TEH-rahs',v:['el','πατέρας'],m:'father',ch:'The noun was rebuilt from its accusative patéra, with a new -s ending.'}),
+N('pii','pie','Proto-Indo-Iranian','iir','*pHtā́',-2000,{ipa:'pəˈtaː',say:'puh-TAH',m:'father',ch:'The final r dropped in the naming form and the long vowel moved to the end.'}),
+N('sa','pii','Sanskrit','iir','पिता',-1500,{tr:'pitā́',ipa:'pi.tǎː',say:'pih-TAH',v:['hi','पिता'],m:'father',ctx:'The Rigveda invokes Dyaúṣ Pitā, "Father Sky": the same phrase as Greek Zeus Patēr and Latin Jupiter, a fossil of shared myth.',ch:'The laryngeal between consonants became i, a hallmark of Indic.'}),
+N('hi','sa','Hindi','iir','पिता',1700,{tr:'pitā',ipa:'pɪˈt̪aː',say:'pih-TAH',v:['hi','पिता'],m:'father (formal, respectful)',ctx:'Everyday speech prefers pāpā or bāp; pitā is respectful and literary.'}),
+N('peo','pii','Old Persian','iir','pitā',-520,{ipa:'piˈtaː',say:'pih-TAH',m:'father',ctx:'King Darius lists his ancestry on the Behistun inscription: "my father was Vishtaspa".'}),
+N('pal','peo','Middle Persian','iir','pid',300,{ipa:'pid',say:'peed',m:'father',ch:'Endings wore away and t after a vowel became d.'}),
+N('fa','pal','Persian','iir','پدر',900,{tr:'pedar',ipa:'peˈdar',say:'peh-DAR',v:['fa','پدر'],m:'father'}),
+N('pcl','pie','Proto-Celtic','cel','*ɸatīr',-800,{ipa:'ˈɸatiːr',say:'FAH-teer',m:'father',ch:'Celtic weakened PIE p to a breathy f-like sound, on its way to losing it.'}),
+N('sga','pcl','Old Irish','cel','athair',600,{ipa:'ˈaθərʲ',say:'AH-thir',m:'father',ch:'The p vanished completely, a Celtic trademark: *ɸatīr → athair.'}),
+N('ga','sga','Irish','cel','athair',1600,{ipa:'ˈahəɾʲ',say:'AH-her',v:['ga','athair'],m:'father'})]},
+
+{key:'night',t:1500,focus:'emo',blurb:'English spelling froze while its sounds kept moving. The gh in night records a throat sound English speakers stopped making five hundred years ago, which German Nacht still keeps.',nodes:[
+N('pie',null,'Proto-Indo-European','pie','*nókʷts',-4000,{ipa:'ˈnokʷts',say:'NOKWTS',m:'night',ctx:'Early Indo-European speakers seem to have counted time in nights rather than days. The Roman historian Tacitus noted that the Germans still did, and English keeps the habit in fortnight, "fourteen nights".'}),
+N('hit','pie','Hittite','ana','nekuz',-1600,{end:-1100,ipa:'ˈnekʷts',say:'NEH-koots',m:'of evening (nekuz meḫur, "evening time")',ctx:'Hittite, the earliest written Indo-European language, used the word for dusk.'}),
+N('pgm','pie','Proto-Germanic','gmc','*nahts',-500,{ipa:'ˈnaxts',say:'NAHKHTS',m:'night',ch:"Grimm's Law turned kʷ into a rasping h, like the ch in Scottish loch; short o became a."}),
+N('got','pgm','Gothic','gmc','nahts',350,{end:700,ipa:'naxts',say:'nahkhts',m:'night'}),
+N('oe','pgm','Old English','gmc','niht',750,{ipa:'niçt',say:'nikht',m:'night; a full day counted from sunset',ctx:'Days began at dusk, so the evening before a feast already belongs to it: Christmas Eve, Twelfth Night.',ch:'The vowel moved forward (a → ea → ie → i) before the ch-sound.'}),
+N('me','oe','Middle English','gmc','night',1150,{ipa:'niçt',say:'nikht',m:'night',ctx:'Scribes trained in French spelling wrote the throat sound French lacked as gh, so niht became night.'}),
+N('emo','me','Early Modern English','gmc','night',1500,{ipa:'nəit',say:'nuh-eet',m:'night',ch:'The Great Vowel Shift turned long i into a diphthong and the gh fell silent. The spelling stayed put, which is why English spelling no longer matches its sounds.'}),
+N('en','emo','English','gmc','night',1800,{ipa:'naɪt',say:'nite',v:['en','night'],m:'night'}),
+N('ohg','pgm','Old High German','gmc','naht',800,{ipa:'naxt',say:'nahkht',m:'night'}),
+N('de','ohg','German','gmc','Nacht',1600,{ipa:'naxt',say:'nahkht',v:['de','Nacht'],m:'night',ctx:'German kept the ch sound English lost; say Nacht and night side by side.'}),
+N('nl','pgm','Dutch','gmc','nacht',1300,{ipa:'nɑxt',say:'nahkht',v:['nl','nacht'],m:'night'}),
+N('on','pgm','Old Norse','gmc','nótt',900,{ipa:'noːtː',say:'note',m:'night',ch:'The ht cluster assimilated into a long tt.'}),
+N('is','on','Icelandic','gmc','nótt',1600,{ipa:'nouʰt',say:'note',v:['is','nótt'],m:'night'}),
+N('sv','on','Swedish','gmc','natt',1600,{ipa:'natː',say:'naht',v:['sv','natt'],m:'night'}),
+N('lat','pie','Latin','ita','nox',-300,{ipa:'noks',say:'noks',v:['it','nox'],m:'night (genitive noctis); Nox, the goddess Night',ch:'kʷ before t lost its lip-rounding, and the ending -ts became -x (ks).'}),
+N('ofr','lat','Old French','ita','nuit',1000,{ipa:'nɥit',say:'nweet',m:'night',ch:'From Latin noctem: ct became it.'}),
+N('fr','ofr','French','ita','nuit',1600,{ipa:'nɥi',say:'nwee',v:['fr','nuit'],m:'night'}),
+N('es','lat','Spanish','ita','noche',1200,{ipa:'ˈno.tʃe',say:'NO-cheh',v:['es','noche'],m:'night',ch:'Latin ct became ch, as in lactem → leche and octo → ocho.'}),
+N('it','lat','Italian','ita','notte',1300,{ipa:'ˈnɔt.te',say:'NOT-teh',v:['it','notte'],m:'night',ch:'ct assimilated to tt, as in octo → otto and lactem → latte.'}),
+N('pt','lat','Portuguese','ita','noite',1300,{ipa:'ˈnoj.tɨ',say:'NOY-teh',v:['pt','noite'],m:'night',ch:'ct became it, as in lactem → leite and octo → oito.'}),
+N('grc','pie','Ancient Greek','grk','νύξ',-750,{tr:'nýx',ipa:'nýks',say:'nooks',m:'night; Nyx, primordial goddess of Night',ctx:'In the Iliad even Zeus holds back rather than anger Nyx.'}),
+N('el','grc','Modern Greek','grk','νύχτα',1800,{tr:'níchta',ipa:'ˈnix.ta',say:'NEEKH-tah',v:['el','νύχτα'],m:'night',ch:'kt shifted to xt, and the noun was rebuilt from its accusative nýkta.'}),
+N('sa','pie','Sanskrit','iir','नक्तम्',-1500,{tr:'náktam',ipa:'nɐk.tɐm',say:'NUK-tum',v:['hi','नक्तम्'],m:'by night',ctx:'The old noun survives mostly as this adverb; the everyday Sanskrit word for night became rā́tri.'}),
+N('psl','pie','Proto-Slavic','sla','*noťь',500,{ipa:'ˈnɔtʲɪ',say:'NOT-yih',m:'night',ch:'The kt cluster melted into a soft palatal sound, later č in Russian and c in Polish.'}),
+N('ru','psl','Russian','sla','ночь',1600,{tr:'noch',ipa:'not͡ɕ',say:'noch',v:['ru','ночь'],m:'night'}),
+N('pl','psl','Polish','sla','noc',1500,{ipa:'nɔt͡s',say:'nots',v:['pl','noc'],m:'night'}),
+N('sga','pie','Old Irish','cel','innocht',700,{ipa:'ɪˈnoxt',say:'in-NOKHT',m:'tonight ("in night")',ctx:'Irish replaced the plain noun with a new word, oíche, but kept the old root frozen in this word for "tonight".'}),
+N('ga','sga','Irish','cel','anocht',1600,{ipa:'əˈnˠɔxt̪',say:'uh-NOKHT',v:['ga','anocht'],m:'tonight'})]},
+
+{key:'heart',t:1000,focus:'oe',blurb:'The clearest view of the great split in the family: western languages kept a hard k (Latin cor, Greek kardía), while eastern ones softened it (Russian sérdtse). English borrowed both sides back as cordial, courage and cardiac.',nodes:[
+N('pie',null,'Proto-Indo-European','pie','*ḱḗr',-4000,{ipa:'ˈḱeːr',say:'KYAIR',m:'heart',ctx:'The heart was the seat of thought, will and courage, not only of feeling. A phrase meaning "to place one\'s heart" gave Latin crēdō, "I believe", and Sanskrit śraddhā, "faith".'}),
+N('pgm','pie','Proto-Germanic','gmc','*hertō',-500,{ipa:'ˈxer.tɔː',say:'HAIR-toh',m:'heart',ch:"Grimm's Law turned ḱ into h and d into t."}),
+N('got','pgm','Gothic','gmc','hairtō',350,{end:700,ipa:'ˈhɛr.toː',say:'HAIR-toh',m:'heart'}),
+N('oe','pgm','Old English','gmc','heorte',750,{ipa:'ˈhe͜or.te',say:'HAY-or-teh',m:'heart; mind, spirit, courage',ctx:'Old English poets used heorte for the whole inner life: grief, resolve, memory and courage alike.'}),
+N('me','oe','Middle English','gmc','herte',1150,{ipa:'ˈhɛr.tə',say:'HAIR-tuh',m:'heart; feelings; courage'}),
+N('en','me','English','gmc','heart',1600,{ipa:'hɑːt',say:'hart',v:['en','heart'],m:'the organ; feelings; the centre of anything',ch:'The vowel lowered before r, while the spelling kept the old ea.'}),
+N('ohg','pgm','Old High German','gmc','herza',800,{ipa:'ˈhɛr.tsa',say:'HAIR-tsah',m:'heart',ch:'The High German shift turned t after r into ts.'}),
+N('de','ohg','German','gmc','Herz',1600,{ipa:'hɛʁt͡s',say:'hairts',v:['de','Herz'],m:'heart'}),
+N('nl','pgm','Dutch','gmc','hart',1300,{ipa:'ɦɑrt',say:'hart',v:['nl','hart'],m:'heart'}),
+N('on','pgm','Old Norse','gmc','hjarta',900,{ipa:'ˈhjar.ta',say:'HYAR-tah',m:'heart',ch:'The vowel broke into ja, a Norse trademark.'}),
+N('sv','on','Swedish','gmc','hjärta',1600,{ipa:'ˈjæ̂ʈːa',say:'YAIR-tah',v:['sv','hjärta'],m:'heart'}),
+N('lat','pie','Latin','ita','cor',-300,{ipa:'kor',say:'kor',v:['it','cor'],m:'heart (genitive cordis); mind, judgement',ctx:'Romans thought with the heart: recordārī, "to remember", is literally "to bring back to the heart".',ch:'A centum language: PIE ḱ stayed a hard k.'}),
+N('cordial','lat','English','gmc','cordial',1400,{k:'b',via:'Borrowed from Medieval Latin cordiālis',ipa:'ˈkɔː.di.əl',say:'KOR-dee-ul',v:['en','cordial'],m:[[1400,'of the heart; reviving the heart (a cordial was a heart medicine)'],[1600,'warm, friendly, sincere']]}),
+N('ofr','lat','Old French','ita','cuer',1000,{ipa:'kwɛr',say:'kwair',m:'heart; courage'}),
+N('courage','ofr','English','gmc','courage',1300,{k:'b',via:'Borrowed from Old French corage, built on cuer',ipa:'ˈkʌr.ɪdʒ',say:'KUR-ij',v:['en','courage'],m:[[1300,'the heart as the seat of feeling; spirit, temperament'],[1400,'bravery, boldness']],ctx:'It once meant whatever was in your heart; only bravery survived.'}),
+N('fr','ofr','French','ita','cœur',1600,{ipa:'kœʁ',say:'kur',v:['fr','cœur'],m:'heart'}),
+N('es','lat','Spanish','ita','corazón',1200,{ipa:'ko.ɾaˈθon',say:'ko-rah-THON',v:['es','corazón'],m:'heart',ch:'Built on an enlarged Latin form, roughly "big heart".'}),
+N('it','lat','Italian','ita','cuore',1300,{ipa:'ˈkwɔː.re',say:'KWOR-eh',v:['it','cuore'],m:'heart'}),
+N('grc','pie','Ancient Greek','grk','καρδία',-750,{tr:'kardía',ipa:'kar.dí.aː',say:'kar-DEE-ah',v:['it','kardìa'],m:'heart',ctx:'For Greeks the heart and the midriff were where one thought and felt.'}),
+N('cardiac','grc','English','gmc','cardiac',1600,{k:'b',via:'Borrowed via Latin cardiacus',ipa:'ˈkɑː.di.æk',say:'KAR-dee-ak',v:['en','cardiac'],m:'relating to the heart (medical)'}),
+N('el','grc','Modern Greek','grk','καρδιά',1800,{tr:'kardiá',ipa:'karˈðʝa',say:'kar-THYAH',v:['el','καρδιά'],m:'heart'}),
+N('psl','pie','Proto-Slavic','sla','*sьrdьce',500,{ipa:'ˈsɪr.dɪ.t͡sɛ',say:'SIR-dih-tseh',m:'heart (literally "little heart")',ch:'A satem language: PIE ḱ became s. A diminutive ending was added.'}),
+N('ru','psl','Russian','sla','сердце',1600,{tr:'sérdtse',ipa:'ˈsʲert͡sə',say:'SYAIR-tseh',v:['ru','сердце'],m:'heart',ctx:'The d is still written but no longer spoken.'}),
+N('sa','pie','Sanskrit','iir','हृदय',-1500,{tr:'hṛ́daya',ipa:'ɦr̩.dɐ.jɐ',say:'HRIH-duh-yuh',v:['hi','हृदय'],m:'heart; the core of anything',ch:'Indo-Iranian shows a breathy voiced sound here (Sanskrit h, Persian d) rather than the expected s. Scholars still debate why.'}),
+N('hi','sa','Hindi','iir','हृदय',1700,{tr:'hr̥day',ipa:'ɦɾɪ.dəj',say:'HRIH-dye',v:['hi','हृदय'],m:'heart (literary)'}),
+N('pal','pie','Middle Persian','iir','dil',300,{ipa:'dil',say:'deel',m:'heart'}),
+N('fa','pal','Persian','iir','دل',900,{tr:'del',ipa:'del',say:'del',v:['fa','دل'],m:'heart; courage; stomach'}),
+N('hidil','fa','Hindi','iir','दिल',1600,{k:'b',tr:'dil',via:'Borrowed from Persian',ipa:'d̪ɪl',say:'dill',v:['hi','दिल'],m:'heart (everyday word)',ctx:'Hindi uses two cousins from the same root: literary hṛday, inherited, and everyday dil, borrowed from Persian.'}),
+N('sga','pie','Old Irish','cel','cride',600,{ipa:'ˈkʲrʲiðʲe',say:'KRITH-eh',m:'heart',ch:'Centum: the hard k survives.'}),
+N('ga','sga','Irish','cel','croí',1600,{ipa:'kɾˠiː',say:'kree',v:['ga','croí'],m:'heart'})]},
+
+{key:'wheel',t:-1500,focus:'sa',blurb:'One of the words that dates the ancestor language. English has received this root three times: inherited as wheel, borrowed from Greek through Latin as cycle, and from Sanskrit as chakra.',nodes:[
+N('pie',null,'Proto-Indo-European','pie','*kʷékʷlos',-3500,{ipa:'ˈkʷe.kʷlos',say:'KWEH-kwlos',m:'wheel',ctx:'Built by doubling the verb *kʷel-, "to turn": roughly "the turner". Because so many daughter languages share this and other wagon words, PIE speakers must have known wheeled vehicles, invented around 3500 BCE. That is a key clue for dating the language.'}),
+N('toc','pie','Tocharian B','toc','kokale',600,{end:900,ipa:'ˈko.kə.le',say:'KO-kuh-leh',m:'wagon, chariot',ctx:'Spoken in oases of what is now western China, the easternmost Indo-European language of antiquity.'}),
+N('pgm','pie','Proto-Germanic','gmc','*hwehwlą',-500,{ipa:'ˈxʷe.xʷlɑ̃',say:'HWEH-khwlahn',m:'wheel',ch:"Grimm's Law turned kʷ into hw."}),
+N('oe','pgm','Old English','gmc','hwēol',750,{ipa:'ˈhweː.ol',say:'HWAY-ol',m:'wheel'}),
+N('me','oe','Middle English','gmc','whele',1150,{ipa:'ˈhweː.lə',say:'HWAY-luh',m:'wheel; the wheel of Fortune',ch:'Scribes flipped hw to wh, but the h was still breathed.'}),
+N('en','me','English','gmc','wheel',1600,{ipa:'wiːl',say:'weel',v:['en','wheel'],m:'wheel; steering wheel; a big wheel (important person)',ch:'The Great Vowel Shift raised ē to ee, and most speakers stopped breathing the h.'}),
+N('on','pgm','Old Norse','gmc','hjól',900,{ipa:'hjoːl',say:'hyole',m:'wheel'}),
+N('sv','on','Swedish','gmc','hjul',1600,{ipa:'jʉːl',say:'yool',v:['sv','hjul'],m:'wheel'}),
+N('grc','pie','Ancient Greek','grk','κύκλος',-750,{tr:'kýklos',ipa:'ký.klos',say:'KOO-klos',m:'circle, ring, wheel',ch:'The lip-rounding of kʷ coloured the vowel into ü.'}),
+N('el','grc','Modern Greek','grk','κύκλος',1800,{tr:'kíklos',ipa:'ˈci.klos',say:'KEE-klos',v:['el','κύκλος'],m:'circle, cycle'}),
+N('lat','grc','Latin','ita','cyclus',100,{k:'b',end:1500,via:'Borrowed from Greek kýklos',ipa:'ˈky.klus',say:'KEW-kloos',m:'cycle, circuit (a learned word)'}),
+N('cycle','lat','English','gmc','cycle',1380,{k:'b',via:'Borrowed from Late Latin cyclus',ipa:'ˈsaɪ.kəl',say:'SY-kul',v:['en','cycle'],m:[[1380,'a recurring period of time'],[1870,'a bicycle; to ride one']]}),
+N('sa','pie','Sanskrit','iir','चक्र',-1500,{tr:'cakrá',ipa:'t͡ɕɐˈkrɐ',say:'chuh-KRUH',v:['hi','चक्र'],m:'wheel; disc; the wheel of the sun; the wheel of law (dharma)',ch:'The first kʷ, before e, became ch; the second stayed k.'}),
+N('hi','sa','Hindi','iir','चक्र',1700,{tr:'chakra',ipa:'t͡ʃək.rə',say:'CHUK-ruh',v:['hi','चक्र'],m:'wheel, circle; discus'}),
+N('chakra','sa','English','gmc','chakra',1888,{k:'b',via:'Borrowed from Sanskrit cakra',ipa:'ˈtʃʌ.krə',say:'CHUK-ruh',v:['en','chakra'],m:'a centre of spiritual energy in the body',ctx:'Arrived through yoga and Theosophy in the late 1800s.'}),
+N('psl','pie','Proto-Slavic','sla','*kolo',500,{ipa:'ˈko.lo',say:'KO-lo',m:'wheel, circle',ch:'Not the doubled form: built straight from the verb *kʷel-, "to turn".'}),
+N('ru','psl','Russian','sla','колесо',1600,{tr:'kolesó',ipa:'kəlʲɪˈso',say:'kuh-lyeh-SO',v:['ru','колесо'],m:'wheel'})]},
+
+{key:'guest',t:-100,focus:'lat',blurb:'Hospitality as a sacred two-way contract. One ancient word named both sides of the bond, so its descendants scattered into guest, host, hostile and hospital.',nodes:[
+N('pie',null,'Proto-Indo-European','pie','*gʰóstis',-4000,{ipa:'ˈgʱos.tis',say:'GHOS-tis',m:'stranger; guest; host: anyone bound to you by mutual hospitality',ctx:'You took in a stranger, and one day his people would take in yours. Because the bond ran both ways, one word could mean guest, host or stranger.'}),
+N('pgm','pie','Proto-Germanic','gmc','*gastiz',-500,{ipa:'ˈɣas.tiz',say:'GAHS-tiz',m:'guest, stranger',ch:"Grimm's Law turned gʰ into g; o became a."}),
+N('got','pgm','Gothic','gmc','gasts',350,{end:700,ipa:'gasts',say:'gahsts',m:'stranger, guest'}),
+N('oe','pgm','Old English','gmc','giest',750,{ipa:'ˈji.est',say:'YEE-est',m:'guest; stranger; sometimes enemy',ch:'Before front vowels Old English g sounded like y. The native word would have become "yest".'}),
+N('me','oe','Middle English','gmc','gest',1200,{ipa:'gɛst',say:'gest',m:'guest',ch:'Norse settlers\' gestr, with its hard g, displaced the native y-sound.'}),
+N('en','me','English','gmc','guest',1600,{ipa:'gɛst',say:'gest',v:['en','guest'],m:'person received and entertained; a hotel customer',ch:'The u was added in the 1500s purely to show the g is hard, as in guess and guild.'}),
+N('on','pgm','Old Norse','gmc','gestr',900,{ipa:'ˈges.tr̩',say:'GES-tr',m:'guest',ctx:'The Hávamál, a Norse wisdom poem, devotes many verses to how a guest should behave and be treated.'}),
+N('ohg','pgm','Old High German','gmc','gast',800,{ipa:'gast',say:'gahst',m:'guest, stranger'}),
+N('de','ohg','German','gmc','Gast',1600,{ipa:'ɡast',say:'gahst',v:['de','Gast'],m:'guest; visitor',ctx:'As in Gastarbeiter, "guest worker".'}),
+N('lat','pie','Latin','ita','hostis',-450,{end:600,ipa:'ˈhos.tis',say:'HOS-tis',v:['it','hostis'],m:[[-450,'stranger; a foreigner with equal rights'],[-100,'enemy, especially a public enemy']],ctx:'In the early law of the Twelve Tables hostis meant a foreigner. Cicero himself remarked that the old word for stranger had come to mean enemy: the dangerous side of the stranger won.',ch:'Italic turned gʰ into h.'}),
+N('hostile','lat','English','gmc','hostile',1590,{k:'b',via:'Borrowed from Latin hostīlis',ipa:'ˈhɒs.taɪl',say:'HOS-tile',v:['en','hostile'],m:'of an enemy; unfriendly'}),
+N('host2','lat','English','gmc','host',1300,{k:'b',via:'Borrowed via Old French ost, "army"',ipa:'həʊst',say:'hohst',v:['en','host'],m:'an army; a great multitude ("a host of angels")',ctx:'Medieval Latin hostis came to mean an army on campaign: a crowd of hostile strangers.'}),
+N('hosp','pie','Latin','ita','hospes',-300,{end:600,ipa:'ˈhos.pes',say:'HOS-pes',v:['it','hospes'],m:'host; guest; stranger (genitive hospitis)',ctx:'From *hosti-potis, "master of strangers". Like its ancestor it pointed both ways: the one who receives and the one received.'}),
+N('ofr','hosp','Old French','ita','hoste',1100,{ipa:'ˈos.tə',say:'OS-tuh',m:'host; guest'}),
+N('fr','ofr','French','ita','hôte',1600,{ipa:'ot',say:'oht',v:['fr','hôte'],m:'host AND guest',ctx:'French still uses one word for both sides of the bond, the ancient way.'}),
+N('host','ofr','English','gmc','host',1290,{k:'b',via:'Borrowed from Old French hoste',ipa:'həʊst',say:'hohst',v:['en','host'],m:'one who receives and entertains guests',ctx:'So English has guest (inherited) and host (borrowed) from the same root, now used as opposites.'}),
+N('hospital','hosp','English','gmc','hospital',1300,{k:'b',via:'Borrowed via Old French from Medieval Latin hospitāle',ipa:'ˈhɒs.pɪ.təl',say:'HOS-pit-ul',v:['en','hospital'],m:[[1300,'a shelter for travellers, pilgrims and the needy'],[1540,'an institution for treating the sick and wounded']]}),
+N('psl','pie','Proto-Slavic','sla','*gostь',500,{ipa:'ˈgɔs.tɪ',say:'GOS-tih',m:'guest; travelling merchant'}),
+N('ru','psl','Russian','sla','гость',1600,{tr:'gostʹ',ipa:'ɡosʲtʲ',say:'gost',v:['ru','гость'],m:'guest, visitor',ctx:'Old Russian gostĭ also meant a merchant from afar, since traders were the strangers who came and went. Gostínitsa, "hotel", comes from it.'})]},
+
+{key:'nice',t:1400,focus:'me',blurb:'The champion of meaning drift. It began as Latin for "ignorant", arrived in English as an insult, and took four hundred years to become a compliment.',nodes:[
+N('pie',null,'Proto-Indo-European','pie','*skey-',-4000,{ipa:'skei̯',say:'skay',m:'to cut, to split',ctx:'The usual explanation: to know something is to tell it apart from other things, the cutting image behind Latin scīre, "to know". The link is probable rather than certain.'}),
+N('pgm','pie','Proto-Germanic','gmc','*skaiþaną',-500,{ipa:'ˈskɑi.θɑ.nɑ̃',say:'SKY-tha-nahn',m:'to separate, to divide'}),
+N('oe','pgm','Old English','gmc','scēadan',750,{ipa:'ˈʃæːɑ.dɑn',say:'SHAY-ah-dahn',m:'to divide, separate; to scatter',ch:'Old English turned sk into sh. Compare native shirt with Norse-borrowed skirt.'}),
+N('shed','oe','English','gmc','shed',1600,{ipa:'ʃɛd',say:'shed',v:['en','shed'],m:'to cast off (shed skin, shed tears)',ctx:'The "dividing" sense survives in watershed, the ridge that divides two river basins.'}),
+N('de','pgm','German','gmc','scheiden',1600,{ipa:'ˈʃaɪ̯.dn̩',say:'SHY-den',v:['de','scheiden'],m:'to separate; to divorce'}),
+N('scire','pie','Latin','ita','scīre',-300,{end:600,ipa:'ˈskiː.re',say:'SKEE-reh',v:['it','schìre'],m:'to know',ch:'Probably: to cut, to separate, to distinguish, to know.'}),
+N('nescius','scire','Latin','ita','nescius',-200,{k:'d',ipa:'ˈneːs.ki.us',say:'NES-kee-oos',v:['it','nèskius'],m:'not knowing, ignorant',ch:'ne- "not" + scīre "to know".'}),
+N('ofr','nescius','Old French','ita','nice',1100,{ipa:'ˈnit.sə',say:'NEET-suh',m:'simple, silly, foolish',ctx:'Ignorance shaded into simple-mindedness.'}),
+N('me','ofr','Middle English','gmc','nice',1300,{k:'b',via:'Borrowed from Old French nice',ipa:'niːs',say:'neess',m:[[1300,'foolish, stupid, senseless'],[1380,'timid; fussy, fastidious'],[1400,'dainty, delicate, over-refined']],ctx:'It arrived as a criticism. To be nice was to be foolish, then fussy, then too delicate.'}),
+N('emo','me','Early Modern English','gmc','nice',1550,{ipa:'nəis',say:'nuh-eess',m:'precise, exact; needing care or tact',ctx:'This sense survives in "a nice distinction" and in nicety.'}),
+N('en','emo','English','gmc','nice',1760,{ipa:'naɪs',say:'nice',v:['en','nice'],m:[[1769,'agreeable, pleasant, delightful'],[1830,'kind, thoughtful']],ctx:'Purists objected. In Jane Austen\'s Northanger Abbey, Henry Tilney teases that the word "does for every thing".'}),
+N('es','nescius','Spanish','ita','necio',1200,{ipa:'ˈne.θjo',say:'NETH-yo',v:['es','necio'],m:'foolish, stubborn',ctx:'Spanish never rehabilitated the word: a necio is still a fool.'}),
+N('pt','nescius','Portuguese','ita','néscio',1500,{ipa:'ˈnɛʃ.sju',say:'NESH-syoo',v:['pt','néscio'],m:'ignorant, foolish'}),
+N('scientia','scire','Latin','ita','scientia',-100,{k:'d',end:600,ipa:'skiˈen.ti.a',say:'skee-EN-tee-ah',v:['it','schièntia'],m:'knowledge'}),
+N('ofr2','scientia','Old French','ita','science',1100,{ipa:'siˈjɛn.tsə',say:'see-YEN-tsuh',m:'knowledge, learning'}),
+N('science','ofr2','English','gmc','science',1340,{k:'b',via:'Borrowed from Old French science',ipa:'ˈsaɪ.əns',say:'SY-ence',v:['en','science'],m:[[1340,'knowledge of any kind; learning'],[1725,'a branch of systematic study'],[1850,'the natural and physical sciences specifically']],ctx:'The word scientist was coined only in 1834, by William Whewell.'})]},
+
+{key:'silly',t:1300,focus:'me',blurb:'From blessed to foolish in English, while its German twin selig still means blessed. Innocent people are easy to pity, and pitiable people are easy to dismiss.',nodes:[
+N('pie',null,'Proto-Indo-European','pie','*sel-',-4000,{ipa:'sel',say:'sel',m:'to be of good mood; to favour',ctx:'A root of goodwill and good fortune. Some of its English descendants have travelled far from it.'}),
+N('pgm','pie','Proto-Germanic','gmc','*sēliz',-500,{ipa:'ˈseː.liz',say:'SAY-liz',m:'good, happy, fortunate'}),
+N('got','pgm','Gothic','gmc','sēls',350,{end:700,ipa:'seːls',say:'sayls',m:'good, kind'}),
+N('oe','pgm','Old English','gmc','gesǣlig',800,{ipa:'jeˈsæː.lij',say:'yeh-SAY-lee',m:'happy, blessed, prosperous',ctx:'Said of someone favoured by fortune or by God.'}),
+N('me','oe','Middle English','gmc','sely',1150,{ipa:'ˈseː.li',say:'SAY-lee',m:[[1150,'blessed, holy; innocent'],[1300,'harmless; deserving pity'],[1400,'helpless, weak, poor']],ctx:'The innocent are easily hurt, so "innocent" slid into "pitiable" and then "helpless".'}),
+N('emo','me','Early Modern English','gmc','silly',1550,{ipa:'ˈsɪ.li',say:'SIL-lee',m:'simple, unlearned; lacking good sense',ch:'The long vowel shortened and the spelling switched to i.'}),
+N('en','emo','English','gmc','silly',1800,{ipa:'ˈsɪ.li',say:'silly',v:['en','silly'],m:[[1800,'foolish, absurd; light-hearted'],[1886,'dazed, as in "knocked silly"']]}),
+N('ohg','pgm','Old High German','gmc','sālīg',800,{ipa:'ˈsaː.liːg',say:'SAH-leeg',m:'blessed, happy'}),
+N('de','ohg','German','gmc','selig',1600,{ipa:'ˈzeː.lɪç',say:'ZAY-lish',v:['de','selig'],m:'blessed, blissful; late (of the dead)',ctx:'German kept the holy sense: "mein Vater selig" means "my late father", the departed being blessed. No German hears foolishness in it.'}),
+N('nl','pgm','Dutch','gmc','zalig',1300,{ipa:'ˈzaː.ləx',say:'ZAH-lukh',v:['nl','zalig'],m:'blessed; (colloquially) heavenly, delicious'}),
+N('on','pgm','Old Norse','gmc','sæll',900,{ipa:'sæːlː',say:'sale',m:'happy, blessed'}),
+N('sv','on','Swedish','gmc','säll',1600,{ipa:'sɛlː',say:'sell',v:['sv','säll'],m:'blissful, blessed (poetic)'}),
+N('lat','pie','Latin','ita','sōlārī',-300,{end:600,ipa:'soːˈlaː.riː',say:'so-LAH-ree',v:['it','solàri'],m:'to comfort, console'}),
+N('console','lat','English','gmc','console',1690,{k:'b',via:'Borrowed via French consoler',ipa:'kənˈsəʊl',say:'kun-SOLE',v:['en','console'],m:'to comfort in grief'}),
+N('grc','pie','Ancient Greek','grk','ἱλαρός',-500,{tr:'hilarós',ipa:'hi.la.rós',say:'hih-lah-ROS',m:'cheerful, glad',ctx:'Some etymologists connect it to this root. If they are right, hilarious and silly are distant cousins.'}),
+N('hil','grc','English','gmc','hilarious',1823,{k:'b',via:'Borrowed via Latin hilaris',ipa:'hɪˈlɛə.ri.əs',say:'hih-LAIR-ee-us',v:['en','hilarious'],m:'cheerful and merry at first; later, extremely funny'})]}
+];
+
+const BR={pie:'Proto-Indo-European',gmc:'Germanic',ita:'Italic & Romance',grk:'Greek',iir:'Indo-Iranian',cel:'Celtic',sla:'Slavic',ana:'Anatolian',toc:'Tocharian'};
+const AB={'Proto-Indo-European':'PIE','Proto-Germanic':'Proto-Gmc','Old English':'Old Eng.','Middle English':'Mid. Eng.','Early Modern English':'E. Mod. Eng.','Old High German':'OHG','Old Norse':'Old Norse','Old French':'Old Fr.','Ancient Greek':'Greek','Proto-Indo-Iranian':'Proto-IIr','Sanskrit':'Sanskrit','Old Persian':'Old Pers.','Middle Persian':'Mid. Pers.','Proto-Celtic':'Proto-Celt.','Old Irish':'Old Irish','Proto-Slavic':'Proto-Slav.'};
+const NOW=2026,T0=-4200,K=2300,L0=Math.log(K-T0),L1=Math.log(K-NOW);
+const pos=y=>(L0-Math.log(K-Math.min(NOW,Math.max(T0,y))))/(L0-L1);
+const yearAt=p=>K-Math.exp(L0-p*(L0-L1));
+const rY=y=>y<-1000?Math.round(y/50)*50:Math.round(y/10)*10;
+const fmt=y=>{if(y>=NOW-.5)return'Today';y=rY(y);return y<0?`c. ${-y} BCE`:y===0?'c. 1 CE':`c. ${y} CE`};
+const fmtS=y=>y<0?`${-y} BCE`:y===0?'1 CE':`${y}`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+for(const w of WORDS){
+  const m={};w.nodes.forEach(n=>{m[n.id]=n;n.kids=[];n.rec=n.f.startsWith('*')});
+  w.nodes.forEach(n=>{if(n.p)m[n.p].kids.push(n)});
+  w.nodes.forEach(n=>{const inh=n.kids.filter(c=>!c.k).map(c=>c.s);n.e=n.end??(inh.length?Math.min(...inh):Infinity)});
+  let row=0;const lay=n=>{if(!n.kids.length)n.row=row++;else{n.kids.forEach(lay);n.row=(n.kids[0].row+n.kids[n.kids.length-1].row)/2}};
+  w.map=m;w.root=w.nodes.find(n=>!n.p);lay(w.root);w.rows=row;
+  const ev=new Set([NOW]);w.nodes.forEach(n=>{ev.add(n.s);if(Array.isArray(n.m))n.m.forEach(s=>ev.add(s[0]))});
+  w.ev=[...ev].sort((a,b)=>a-b);
+}
+const anc=n=>{const a=[];let x=n;while(x){a.unshift(x);x=x.p?S.w.map[x.p]:null}return a};
+const senses=n=>Array.isArray(n.m)?n.m:[[n.s,n.m]];
+const senseAt=(n,t)=>{const ss=senses(n);let i=0;ss.forEach((s,j)=>{if(s[0]<=t)i=j});return i};
+const isCur=(n,t)=>n.s<=t&&t<n.e;
+const isLeaf=n=>!n.kids.length;
+const shortL=n=>isLeaf(n)?(n.k==='b'?`${n.l} · borrowed`:n.l):(AB[n.l]||n.l);
+
+const S={w:WORDS[0],t:WORDS[0].t,sel:null,fut:true};
+
+const chips=$('#chips');
+chips.innerHTML=WORDS.map(w=>`<button class="chip" data-k="${w.key}" aria-pressed="false">${w.key}</button>`).join('');
+
+function setWord(key,push){
+  const w=WORDS.find(x=>x.key===key)||WORDS[0];
+  stop();S.w=w;S.t=w.t;S.sel=w.map[w.focus]||w.root;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===w.key)));
+  $('#blurb').textContent=w.blurb;
+  const used=[...new Set(w.nodes.map(n=>n.b))];
+  $('#legend').innerHTML=used.map(b=>`<span><i style="--c:var(--c-${b})"></i>${BR[b]}</span>`).join('')+'<span><i class="r"></i>reconstructed form</span><span><i class="b"></i>borrowed</span>';
+  if(push&&location.hash!=='#'+w.key){try{history.replaceState(null,'','#'+w.key)}catch(e){}}
+  render();
+  const wr=$('#wrap');wr.scrollLeft=0;
+}
+
+function draw(){
+  const w=S.w,svg=$('#tree'),wrap=$('#wrap');
+  const Wd=Math.max(wrap.clientWidth-2,720),top=50,rh=56,H=top+w.rows*rh+8;
+  const pl=16,pr=44,X=y=>pl+pos(y)*(Wd-pl-pr),Y=n=>top+(n.row+.5)*rh;
+  S.Wd=Wd;S.pl=pl;S.pr=pr;
+  svg.setAttribute('width',Wd);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);
+  const t=S.t,path=new Set(anc(S.sel).map(n=>n.id));
+  let g=`<rect class="ruler" x="0" y="0" width="${Wd}" height="30"/>`;
+  let lx=-99;
+  for(const y of [-4000,-3000,-2000,-1000,1,500,1000,1500,1800,2000]){const x=X(y);if(x-lx<62)continue;lx=x;
+    g+=`<line class="grid" x1="${x}" x2="${x}" y1="30" y2="${H}"/><text class="tick" x="${x}" y="20" text-anchor="${x<40?'start':'middle'}">${fmtS(y)}</text>`}
+  for(const n of w.nodes){
+    const fut=n.s>t;if(fut&&!S.fut)continue;
+    const x=X(n.s),y=Y(n);
+    if(!fut&&(isLeaf(n)||n.end!=null)){const x2=X(Math.min(n.e,t,NOW));if(x2>x+1)g+=`<line class="life" x1="${x}" x2="${x2}" y1="${y}" y2="${y}" style="stroke:var(--c-${n.b})"/>`;
+      if(n.e<=t&&n.e!==Infinity)g+=`<line class="dead" x1="${X(n.e)}" x2="${X(n.e)}" y1="${y-6}" y2="${y+6}"/>`}
+    if(!n.p)continue;const p=w.map[n.p];
+    const x1=X(p.s),y1=Y(p),mx=(x1+x)/2;
+    g+=`<path class="e${fut?' fut':''}${n.k==='b'?' bor':''}${path.has(n.id)?' on':''}" style="stroke:var(--c-${n.b})" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y} ${x} ${y}"/>`;
+  }
+  for(const n of w.nodes){
+    const fut=n.s>t;if(fut&&!S.fut)continue;
+    const x=X(n.s),y=Y(n),cur=isCur(n,t),sel=n===S.sel;
+    const cls='nd'+(fut?' fut':cur?' cur':' past')+(path.has(n.id)?' on':'')+(n.rec?' rec':'');
+    g+=`<g class="${cls}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc((n.tr||n.f)+', '+n.l+', '+fmt(n.s))}" style="--c:var(--c-${n.b})"><circle class="hit" cx="${x}" cy="${y}" r="18"/>${sel?`<circle class="ring" cx="${x}" cy="${y}" r="12"/>`:''}<circle class="dot" cx="${x}" cy="${y}" r="${cur?7.5:5.5}"/><text class="fm" x="${x-5}" y="${y-11}">${esc(n.tr||n.f)}</text><text class="lg" x="${x-5}" y="${y+21}">${esc(shortL(n))}</text></g>`;
+  }
+  const cx=X(t),fl=fmt(t),fw=fl.length*7+18,fx=Math.min(Math.max(cx-fw/2,2),Wd-fw-2);
+  g+=`<line class="curl" x1="${cx}" x2="${cx}" y1="24" y2="${H}"/><rect class="curf" x="${fx}" y="4" width="${fw}" height="22" rx="11"/><text class="curt" x="${fx+fw/2}" y="19.5" text-anchor="middle">${esc(fl)}</text>`;
+  svg.innerHTML=g;
+}
+
+function bar(){
+  const p=pos(S.t);$('#yr').textContent=fmt(S.t);
+  const sl=$('#slide');sl.value=Math.round(p*1000);sl.style.setProperty('--p',(p*100).toFixed(1)+'%');
+  const line=anc(S.sel).filter(n=>n.s<=S.t),here=line[line.length-1];
+  $('#era').innerHTML=here?`On the line to <b class="w">${esc(S.sel.tr||S.sel.f)}</b> (${esc(S.sel.l)}), speakers at this date said <b class="w">${esc(here.tr||here.f)}</b> in ${esc(here.l)}.`:`<b class="w">${esc(S.sel.tr||S.sel.f)}</b> has no ancestor in use yet. Move later in time.`;
+}
+
+function detail(){
+  const n=S.sel,t=S.t,a=anc(n),ss=senses(n),si=senseAt(n,t);
+  const crumbs=a.map(x=>`<button class="cr${x===n?' me':''}" data-id="${x.id}" style="--c:var(--c-${x.b})"><b>${esc(x.tr||x.f)}</b><span>${esc(AB[x.l]||x.l)}</span></button>`).join('<span class="arr" aria-hidden="true">→</span>');
+  let st;
+  if(t<n.s)st=`Not yet in use at this date. It appears ${fmt(n.s).replace('c. ','around ')}.`;
+  else if(t>=n.e)st=isLeaf(n)?`No longer spoken: the language had died out by ${fmt(n.e).replace('c. ','about ')}.`:`By this date this form had given way to its descendants.`;
+  else st=`In use at this date.`;
+  const mean=ss.length>1?`<ul class="senses">${ss.map((s,i)=>`<li class="${i===si&&t>=n.s?'now':''}"><time>${esc(fmtS(s[0]))}${s[0]>0?'':''}</time><span>${esc(s[1])}</span></li>`).join('')}</ul>`:`<p>${esc(ss[0][1])}</p>`;
+  const q=n.rec?`Reconstruction:${n.l}/${n.f.slice(1)}`:n.f;
+  const ety=S.w.key;
+  $('#detail').innerHTML=`<div class="crumbs" aria-label="Lineage">${crumbs}</div>
+  <div class="dh"><div><div class="big" style="color:var(--c-${n.b})">${esc(n.f)}</div>${n.tr?`<div class="tr">${esc(n.tr)}</div>`:''}<div class="meta" style="--c:var(--c-${n.b})"><b>${esc(n.l)}</b> · ${esc(fmt(n.s))} · ${n.rec?'reconstructed':'written record'}${n.via?` · ${esc(n.via)}`:''}</div></div>
+  <div class="say"><button class="sbtn" data-say="${n.id}">${SPK}Listen</button><button class="sbtn alt" data-say="${n.id}" data-slow="1">Slowly</button></div></div>
+  <p class="ipa">${n.ipa?`/${esc(n.ipa)}/ `:''}<small>say it like</small> ${esc(n.say)}</p>
+  <p class="stat">${esc(st)}</p>
+  <h3>${ss.length>1?'Meaning over time':'Meaning'}</h3>${mean}
+  ${n.ctx?`<h3>Context and intent</h3><p>${esc(n.ctx)}</p>`:''}
+  ${n.ch?`<h3>What changed</h3><p>${esc(n.ch)}</p>`:''}
+  <p class="vnote" id="vnote"></p>
+  <div class="links"><a href="https://en.wiktionary.org/w/index.php?search=${encodeURIComponent(q)}" target="_blank" rel="noopener">Wiktionary entry ↗</a><a href="https://www.etymonline.com/word/${encodeURIComponent(n.l==='English'?n.f:ety)}" target="_blank" rel="noopener">Online Etymology Dictionary ↗</a></div>`;
+}
+
+function alive(){
+  const t=S.t,list=S.w.nodes.filter(n=>isCur(n,t)).sort((a,b)=>a.row-b.row);
+  $('#alivet').textContent=`Spoken ${t>=NOW-.5?'today':'at '+fmt(t).replace('c. ','about ')}`;
+  $('#alive').innerHTML=list.length?list.map(n=>{const ss=senses(n),s=ss[senseAt(n,t)][1];
+    return `<li><button class="ar" data-id="${n.id}" style="--c:var(--c-${n.b})"><i></i><b>${esc(n.tr||n.f)}</b><span>${esc(n.l)}: ${esc(s)}</span></button><button class="ib" data-say="${n.id}" aria-label="Listen to ${esc(n.tr||n.f)}">${SPK}</button></li>`}).join(''):'<li class="empty">Nothing yet. Move later in time.</li>';
+}
+
+function render(){draw();bar();detail();alive()}
+
+/* speech */
+const synth=window.speechSynthesis;let voices=[];
+const loadV=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};
+if(synth){loadV();synth.onvoiceschanged=loadV}
+const pick=pre=>{if(!voices.length)loadV();const p=pre.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace('_','-')===p)||voices.find(v=>v.lang.toLowerCase().startsWith(p))};
+const LN={en:'English',de:'German',nl:'Dutch',sv:'Swedish',is:'Icelandic',fr:'French',es:'Spanish',it:'Italian',pt:'Portuguese',el:'Greek',hi:'Hindi',fa:'Persian',ga:'Irish',ru:'Russian',pl:'Polish'};
+function speak(id,slow,btn){
+  const n=S.w.map[id],note=$('#vnote');
+  if(btn)btn.classList.add('go');
+  if(window.CLIP&&CLIP.play(S.w.key+'/'+id,slow,()=>btn&&btn.classList.remove('go'))){if(note&&S.sel===n)note.textContent=`Playing: ${CLIP.voice()} recording.`;return}
+  if(btn)btn.classList.remove('go');
+  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){if(note)note.textContent=`This browser can't speak. Say it like: ${n.say}`;return}
+  try{synth.cancel()}catch(e){}
+  let v=null,text,how;
+  if(n.v){v=pick(n.v[0]);if(v){text=n.v[1];how=`${LN[n.v[0]]||n.v[0]} voice reading ${n.v[1]}`+(n.v[0]==='it'&&n.l!=='Italian'?' (Italian vowels stand in for older ones)':'')}}
+  if(!v){v=pick('en-gb')||pick('en');text=n.say.replace(/-/g,' ').toLowerCase();how=`English voice reading the respelling "${n.say}"`+(n.v&&n.v[0]!=='en'?` (no ${LN[n.v[0]]||''} voice on this device)`:'')}
+  const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}u.rate=slow?.55:.85;
+  if(btn){btn.classList.add('go');u.onend=u.onerror=()=>btn.classList.remove('go')}
+  try{synth.speak(u)}catch(e){}
+  if(note&&S.sel===n)note.textContent=`Playing: ${how}.`;
+}
+
+/* time controls */
+let raf=null,last=0;
+function stop(){if(raf)cancelAnimationFrame(raf);raf=null;$('#play').textContent='Play'}
+function play(){
+  if(raf){stop();return}
+  if(S.t>=NOW-.5)S.t=T0;$('#play').textContent='Pause';last=performance.now();
+  const step=now=>{const dt=Math.min(now-last,100);last=now;const p=pos(S.t)+dt/32000;
+    if(p>=1){S.t=NOW;stop();render();return}S.t=yearAt(p);render();raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+const go=d=>{stop();const ev=S.w.ev;S.t=d>0?(ev.find(e=>e>S.t+.5)??NOW):([...ev].reverse().find(e=>e<S.t-.5)??T0);render()};
+const select=(id,jump)=>{const n=S.w.map[id];if(!n)return;stop();S.sel=n;if(jump)S.t=n.s;render()};
+
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setWord(b.dataset.k,true)});
+$('#prev').addEventListener('click',()=>go(-1));
+$('#next').addEventListener('click',()=>go(1));
+$('#play').addEventListener('click',play);
+$('#fut').addEventListener('change',e=>{S.fut=e.target.checked;draw()});
+$('#slide').addEventListener('input',e=>{stop();const v=+e.target.value;S.t=v>=1000?NOW:rY(yearAt(v/1000));render()});
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say,!!s.dataset.slow,s);return}
+  const c=e.target.closest('.cr,.ar');if(c)select(c.dataset.id,true);
+});
+const tree=$('#tree');
+tree.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)select(g.dataset.id,true)});
+tree.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=g.dataset.id;select(id,true);const ng=tree.querySelector(`.nd[data-id="${id}"]`);if(ng)ng.focus()}});
+let drag=false;
+const scrub=e=>{const r=tree.getBoundingClientRect(),x=e.clientX-r.left,p=Math.min(1,Math.max(0,(x-S.pl)/(S.Wd-S.pl-S.pr)));S.t=p>=.999?NOW:rY(yearAt(p));render()};
+tree.addEventListener('pointerdown',e=>{const r=tree.getBoundingClientRect();if(e.clientY-r.top<=30){drag=true;stop();try{tree.setPointerCapture(e.pointerId)}catch(_){}scrub(e)}});
+tree.addEventListener('pointermove',e=>{if(drag)scrub(e)});
+const end=()=>{drag=false};tree.addEventListener('pointerup',end);tree.addEventListener('pointercancel',end);
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+const isW=k=>WORDS.some(w=>w.key===k);
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(isW(k)&&k!==S.w.key)setWord(k,false)});
+const ro=new ResizeObserver(()=>draw());ro.observe($('#wrap'));
+
+window.WORDLIST=WORDS.map(w=>({key:w.key,nodes:w.nodes.map(n=>({id:n.id,say:n.say,v:n.v||null,l:n.l,f:n.f,tr:n.tr||null}))}));
+setWord(isW(location.hash.slice(1))?location.hash.slice(1):'father',false);
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const synth=window.speechSynthesis;let voices=[];
+const loadV=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};
+if(synth){loadV();synth.addEventListener&&synth.addEventListener('voiceschanged',loadV)}
+const pick=pre=>{if(!voices.length)loadV();const p=pre.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace('_','-')===p)||voices.find(v=>v.lang.toLowerCase().startsWith(p))};
+function tts(parts,slow,done){
+  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){done&&done('none');return}
+  try{synth.cancel()}catch(e){}
+  for(const [lang,text,resp] of parts){const v=pick(lang);if(v){const u=new SpeechSynthesisUtterance(text);u.voice=v;u.lang=v.lang;u.rate=slow?.5:.8;u.onend=u.onerror=()=>done&&done(v.name);try{synth.speak(u)}catch(e){}return v.name}}
+  const v=pick('en-gb')||pick('en'),r=parts[parts.length-1][2];const u=new SpeechSynthesisUtterance(r);if(v){u.voice=v;u.lang=v.lang}u.rate=slow?.5:.8;u.onend=u.onerror=()=>done&&done('en');try{synth.speak(u)}catch(e){}return v?v.name:'default voice';
+}
+
+/* ---------- language families ---------- */
+const FAM=[
+{k:'ie',n:'Indo-European',sp:3238e6,l:586,where:'Europe, Iran and South Asia; carried worldwide by colonial expansion',ex:'English, Spanish, Hindi-Urdu, Bengali, Russian, Persian',age:'Common ancestor about 4400 to 4000 BCE among Caucasus–Lower Volga people, by ancient-DNA evidence (Lazaridis et al., Nature 2025). Some scholars still favour a homeland south of the Caucasus.',w:['water','English','en','water','WAW-ter'],tree:1},
+{k:'st',n:'Sino-Tibetan',sp:1386e6,l:514,where:'China, the Himalayas, Myanmar',ex:'Mandarin, Cantonese, Burmese, Tibetan',age:'Split about 5,900 years ago in the Yellow River basin of northern China (Zhang et al., Nature 2019). A rival view puts it 9,000+ years ago in southwest China or northeast India.',w:['水','shuǐ (Mandarin)','zh','水','shway']},
+{k:'ac',n:'Atlantic-Congo',sp:500e6,l:1410,where:'West, Central, East and Southern Africa',ex:'Swahili, Yoruba, Igbo, Zulu',age:'Its Bantu branch, which covers most speakers, spread from the Cameroon–Nigeria highlands starting about 5,000 years ago (Grollemund et al., PNAS 2015). The wider family is much older.',w:['maji','Swahili','sw','maji','MAH-jee']},
+{k:'aa',n:'Afroasiatic',sp:499e6,l:381,where:'North Africa, the Horn of Africa, the Middle East',ex:'Arabic, Hausa, Amharic, Hebrew, Somali',age:'No consensus. Estimates range from about 18,000 to 8,000 BCE, which would make it the oldest family most linguists accept. Most place the homeland in northeastern Africa; a minority favour the Levant.',w:['ماء','māʾ (Arabic)','ar','ماء','mah']},
+{k:'an',n:'Austronesian',sp:326e6,l:1274,where:'From Taiwan and Madagascar across the Pacific to Hawaiʻi, Rapa Nui and Aotearoa',ex:'Indonesian/Malay, Tagalog, Javanese, Malagasy, Māori',age:'Began in Taiwan about 5,200 years ago, then spread in pulses and pauses across the Pacific (Gray, Drummond and Greenhill, Science 2009).',w:['air','Indonesian','id','air','AH-eer']},
+{k:'dr',n:'Dravidian',sp:253e6,l:84,where:'Southern and central India, Sri Lanka',ex:'Telugu, Tamil, Kannada, Malayalam',age:'About 4,000 to 4,500 years old (Kolipakam et al., Royal Society Open Science 2018). The homeland is unknown.',w:['தண்ணீர்','taṇṇīr (Tamil)','ta','தண்ணீர்','TUN-neer']},
+{k:'tu',n:'Turkic',sp:180e6,l:35,where:'From Turkey across Central Asia to Siberia',ex:'Turkish, Uzbek, Kazakh, Azerbaijani, Uyghur',w:['su','Turkish','tr','su','soo']},
+{k:'ja',n:'Japonic',sp:129e6,l:13,where:'Japan and the Ryukyu Islands',ex:'Japanese, Okinawan',w:['水','mizu (Japanese)','ja','みず','MEE-zoo']},
+{k:'aus',n:'Austroasiatic',sp:116e6,l:158,where:'Mainland Southeast Asia and eastern India',ex:'Vietnamese, Khmer, Santali',w:['nước','Vietnamese','vi','nước','nuh-uk']},
+{k:'kd',n:'Kra-Dai',sp:82e6,l:95,where:'Thailand, Laos, southern China',ex:'Thai, Lao, Zhuang',w:['น้ำ','náam (Thai)','th','น้ำ','nahm']},
+{k:'ko',n:'Koreanic',sp:77e6,l:2,where:'Korea',ex:'Korean, Jeju',w:['물','mul (Korean)','ko','물','mool']},
+{k:'ur',n:'Uralic',sp:21e6,l:49,where:'Northern Europe, Hungary, northern Russia',ex:'Hungarian, Finnish, Estonian, Sámi',age:'Spread across northern Eurasia around 4,000 years ago. The homeland is debated: west Siberia east of the Urals (Grünthal et al., Diachronica 2022) or the Volga–Kama region west of them.',w:['vesi','Finnish','fi','vesi','VEH-see']},
+{k:'qu',n:'Quechuan',sp:7.8e6,l:45,where:'The Andes, from Ecuador to Argentina',ex:'Southern Quechua, Kichwa',w:['yaku','Quechua','qu','yaku','YAH-koo']},
+{k:'mo',n:'Mongolic',sp:7.3e6,l:16,where:'Mongolia, Inner Mongolia, Kalmykia',ex:'Mongolian, Buryat, Kalmyk',w:['ус','us (Mongolian)','mn','ус','ooss']},
+{k:'my',n:'Mayan',sp:6.5e6,l:31,where:'Southern Mexico, Guatemala, Belize',ex:'Yucatec, Kʼicheʼ, Qʼeqchiʼ',w:["ja'",'Yucatec Maya','yua',"ja'",'hah']},
+{k:'tp',n:'Tupian',sp:5e6,l:70,where:'Brazil and Paraguay',ex:'Guaraní, Tupinambá (extinct)',w:['y','Guaraní, a vowel like a tense "uh"','gn','y','uh']},
+{k:'ka',n:'Kartvelian',sp:4.9e6,l:4,where:'Georgia, in the Caucasus',ex:'Georgian, Mingrelian, Svan, Laz',w:['წყალი','tsʼqʼali (Georgian)','ka','წყალი','TSKAH-lee']},
+{k:'tng',n:'Trans-New Guinea',sp:3.7e6,l:376,where:'The New Guinea highlands',ex:'Enga, Melpa',note:'Hundreds of languages, few speakers each: diversity and size do not go together.'},
+{k:'ua',n:'Uto-Aztecan',sp:1.9e6,l:58,where:'Western United States to Central America',ex:'Nahuatl, Hopi, Comanche, Shoshone',w:['ātl','Nahuatl','nah','atl','AHT-l']},
+{k:'om',n:'Oto-Manguean',sp:1.7e6,l:176,where:'Mexico',ex:'Zapotec, Mixtec, Otomi',note:'Nearly all its languages are tonal: pitch changes meaning, as in Chinese.'},
+{k:'nd',n:'Na-Dene',sp:209e3,l:46,where:'Alaska, western Canada, the US Southwest',ex:'Navajo, Apache, Dene',w:['tó','Navajo','nv','tó','toe']},
+{k:'ea',n:'Eskimo-Aleut',sp:109e3,l:10,where:'The Arctic, from Siberia to Greenland',ex:'Inuktitut, Kalaallisut, Yupik, Aleut',w:['imiq','Inuktitut','iu','imiq','EE-mik']},
+{k:'pn',n:'Pama-Nyungan',sp:23.5e3,l:250,where:'Most of Australia',ex:'Warlpiri, Pitjantjatjara, Arrernte',w:['ngapa','Warlpiri','wbp','ngapa','NGAH-pah']}
+];
+const fmtN=n=>n>=1e9?(n/1e9).toFixed(2).replace(/0$/,'')+' billion':n>=1e6?(n>=1e8?Math.round(n/1e6):(n/1e6).toFixed(1).replace(/\.0$/,''))+' million':Math.round(n/1e3)+',000';
+let fmode='sp';
+function bars(){
+  const max=Math.max(...FAM.map(f=>f[fmode])),list=[...FAM].sort((a,b)=>b[fmode]-a[fmode]);
+  $('#fbt').textContent=fmode==='sp'?'Speakers by family':'Number of languages by family';
+  $('#fbars').innerHTML=list.map(f=>`<button class="fb" data-f="${f.k}" style="--c:var(--f-${f.k})"><span class="nm">${esc(f.n)}</span><span class="tr2"><i style="width:${(f[fmode]/max*100).toFixed(2)}%"></i></span><span class="vl">${fmode==='sp'?fmtN(f.sp):f.l.toLocaleString('en-US')}</span></button>`).join('');
+}
+$('#fcards').innerHTML=FAM.map(f=>`<article class="fc${f.tree?' ie':''}" id="fam-${f.k}" style="--c:var(--f-${f.k})"><h4>${esc(f.n)}</h4><div class="st">${fmtN(f.sp)} speakers · ${f.l.toLocaleString('en-US')} languages</div><dl><dt>Where</dt><dd>${esc(f.where)}</dd><dt>Examples</dt><dd>${esc(f.ex)}</dd>${f.age?`<dt>Ancestor</dt><dd>${esc(f.age)}</dd>`:''}${f.note?`<dt>Note</dt><dd>${esc(f.note)}</dd>`:''}${f.tree?`<dt>Above</dt><dd>Every form in the word tree belongs to this family; its stripe repeats the tree's branch colours.</dd>`:''}</dl>${f.w?`<div class="wat"><span>water:</span><b>${esc(f.w[0])}</b><span>${esc(f.w[1])}</span><button class="ib" data-fsay="${f.k}" aria-label="Listen to the ${esc(f.n)} word for water" style="margin-left:auto">${SPK}</button></div>`:''}</article>`).join('');
+bars();
+$('#fm-sp').addEventListener('click',()=>{fmode='sp';$('#fm-sp').setAttribute('aria-pressed','true');$('#fm-l').setAttribute('aria-pressed','false');bars()});
+$('#fm-l').addEventListener('click',()=>{fmode='l';$('#fm-l').setAttribute('aria-pressed','true');$('#fm-sp').setAttribute('aria-pressed','false');bars()});
+$('#fbars').addEventListener('click',e=>{const b=e.target.closest('.fb');if(!b)return;const c=document.getElementById('fam-'+b.dataset.f);if(c){c.scrollIntoView({behavior:'smooth',block:'center'});c.animate&&c.animate([{outline:'3px solid var(--c)'},{outline:'3px solid transparent'}],{duration:1400})}});
+
+/* ---------- first language ---------- */
+const ROOTS=[
+['aja','AJA','mother, older female relative',['mother','mom','mum','mama','grandmother']],
+['bunka','BU(N)KA','knee; to bend',['knee','bend','kneel']],
+['bur','BUR','ashes, dust',['ash','ashes','dust']],
+['chunga','CHUN(G)A','nose; to smell',['nose','smell','sniff']],
+['kama','KAMA','to hold (in the hand)',['hold','grab','grasp','held']],
+['kano','KANO','arm',['arm']],
+['kati','KATI','bone',['bone']],
+["k'olo","K'OLO",'hole',['hole','cave','pit']],
+['kuan','KUAN','dog',['dog','hound']],
+['kun','KU(N)','who?',['who','whom']],
+['kuna','KUNA','woman',['woman','women','wife']],
+['mako','MAKO','child',['child','children','kid','baby']],
+["maliq'a","MALIQ'A",'to suck(le), nurse; breast',['breast','suckle','nurse']],
+['mana','MANA','to stay (in a place)',['stay','remain']],
+['mano','MANO','man',['man','men']],
+['mena','MENA','to think (about)',['think','thought','ponder']],
+['min','MI(N)','what?',['what']],
+['pal','PAL','two',['two','pair']],
+['par','PAR','to fly',['fly','flew']],
+['poko','POKO','arm',['forearm']],
+['puti','PUTI','vulva',['vulva']],
+['teku','TEKU','leg, foot',['leg','foot','feet']],
+['tik','TIK','finger; one',['finger','one']],
+['tika','TIKA','earth',['earth','ground','land','soil']],
+['tsaku','TSAKU','leg, foot',[]],
+['tsuma','TSUMA','hair',['hair']],
+["aq'wa","ʔAQ'WA",'water',['water']]];
+const LEX={};ROOTS.forEach(r=>r[3].forEach(w=>LEX[w]={f:r[0],g:r[2].split(/[;,]/)[0].replace('?','').trim(),s:'root'}));
+const PRO={i:'mi',me:'mi',my:'mi',mine:'mi',myself:'mi',you:'ti',your:'ti',yours:'ti',yourself:'ti'};
+const IRR={men:'man',women:'woman',children:'child',feet:'foot',flew:'fly',held:'hold',thought:'think',went:'go',saw:'see',ate:'eat',ran:'run',gave:'give',took:'take',made:'make',had:'have',said:'say',knew:'know',came:'come',slept:'sleep',sang:'sing',found:'find',heard:'hear',told:'tell',sat:'sit',stood:'stand',swam:'swim',hit:'hit',fought:'fight',caught:'catch',brought:'bring',left:'leave',died:'die',dogs:'dog',mice:'mouse',teeth:'tooth'};
+const DROP=new Set(['the','a','an','is','are','am','was','were','be','been','being','to','of','do','does','did','will','shall','would','could','should','can','may','might','must','has','have','had','and']);
+const VERBS=new Set(['bend','kneel','smell','sniff','hold','grab','grasp','stay','remain','think','ponder','fly','suckle','nurse','see','go','come','eat','drink','love','give','take','make','run','walk','sleep','speak','say','know','want','need','find','hear','sing','live','die','kill','hunt','carry','sit','stand','swim','hit','play','help','like','call','follow','fight','catch','bring','leave','tell','look','watch','throw','cook','burn','dance','cry','laugh','build','cut','wash','dig','climb','fall','fear','feel','hide','keep','learn','open','pull','push','rain','rest','ride','seek','sew','shine','show','sleep','smile','teach','touch','wait','wake','work','write','read']);
+const C=['p','t','k','m','n','s','l','w','y'],V=['a','i','u','a','e','o','i','u'];
+const hash=s=>{let h=5381;for(const ch of s)h=((h*33)^ch.charCodeAt(0))>>>0;return h};
+const RES=new Set(['mi','ti','mimi',...ROOTS.map(r=>r[0])]);
+function invent(stem,salt=0){if(salt>5)return 'na'+stem.length;let h=hash(stem+(salt?'#'+salt:''))||1;const rnd=()=>{h=(h*16807)%2147483647;return h};const n=Math.max(1,Math.min(3,(stem.match(/[aeiouy]+/g)||['a']).length));let w='';
+  for(let i=0;i<n;i++){w+=C[rnd()%C.length]+V[rnd()%V.length]}return RES.has(w)?invent(stem,salt+1):w}
+function stems(w){const c=[w];if(IRR[w])c.unshift(IRR[w]);w=w.replace(/'s$/,'');c.push(w);
+  if(/ies$/.test(w))c.push(w.slice(0,-3)+'y');if(/ves$/.test(w))c.push(w.slice(0,-3)+'f');if(/es$/.test(w))c.push(w.slice(0,-2));if(/s$/.test(w)&&!/ss$/.test(w))c.push(w.slice(0,-1));
+  if(/ing$/.test(w)){c.push(w.slice(0,-3));c.push(w.slice(0,-3)+'e');if(/(.)\1ing$/.test(w))c.push(w.slice(0,-4))}
+  if(/ed$/.test(w)){c.push(w.slice(0,-2));c.push(w.slice(0,-1));if(/(.)\1ed$/.test(w))c.push(w.slice(0,-3))}
+  return c}
+function translate(text){
+  const out=[];
+  for(const cl of text.split(/[.!?;,]+/)){
+    const ws=(cl.toLowerCase().match(/[a-z']+/g)||[]).filter(w=>!DROP.has(w));if(!ws.length)continue;
+    const toks=ws.map(w=>{
+      if(PRO[w])return {f:PRO[w],g:w==='i'?'I':w,s:'pro',en:w};
+      if(w==='we'||w==='us'||w==='our')return {f:'mimi',g:'we (I + I)',s:'inv',en:w};
+      const cs=stems(w);const hit=cs.find(c=>LEX[c]);
+      const st=hit||cs[cs.length-1];
+      const verb=VERBS.has(st)||cs.some(c=>VERBS.has(c))||(/(ed|ing)$/.test(w)&&w.length>4);
+      if(hit)return {...LEX[hit],en:w,verb};
+      return {f:invent(cs.find(c=>VERBS.has(c))||st),g:st,s:'inv',en:w,verb};
+    });
+    const nv=toks.filter(t=>!t.verb),vb=toks.filter(t=>t.verb);
+    out.push([...nv,...vb]);
+  }
+  return out;
+}
+/* sound: Italian-style spelling for voices with clean vowels; syllable keys for Chatterbox clips */
+const itl=w=>w.replace(/'/g,'').replace(/ch/g,'C').replace(/q/g,'k').replace(/ts/g,'z').replace(/[jy]/g,'i').replace(/w/g,'u').replace(/k(?=[ei])/g,'ch').replace(/k/g,'c').replace(/C(?=[ei])/g,'c').replace(/C/g,'ci');
+const esp=w=>w.replace(/'/g,'').replace(/q/g,'k').replace(/j/g,'y').replace(/w/g,'u').replace(/k(?=[ei])/g,'qu').replace(/k/g,'c');
+const resp=w=>{const s=w.replace(/'/g,'').replace(/q/g,'k').replace(/ch/g,'C');return (s.match(/[^aeiou]*[aeiou]+(?:[^aeiou](?![aeiou]))?/g)||[s]).map(x=>x.replace(/u(?=[aeio])/g,'w').replace(/a/g,'ah').replace(/e/g,'eh').replace(/i/g,'ee').replace(/o/g,'oh').replace(/u/g,'oo').replace(/j/g,'y').replace(/C/g,'ch')).join('-')};
+const syl=w=>{const s=w.replace(/'/g,'').replace(/q/g,'k').replace(/ch/g,'C').replace(/ts/g,'Z');return (s.match(/[^aeiou]*[aeiou]+(?:[^aeiou](?![aeiou]))?/g)||[s]).map(x=>'syl/'+x.replace(/C/g,'ch').replace(/Z/g,'ts'))};
+let cur=[];
+function render(){
+  cur=translate($('#pt').value);const words=cur.flat();
+  if(!words.length){$('#pbig').textContent='';$('#presp').textContent='Type something to translate.';$('#pgl').innerHTML='';return}
+  $('#pbig').textContent=cur.map(c=>c.map(t=>t.f).join(' ')).join('. ')+'.';
+  $('#presp').textContent='Say it like: '+cur.map(c=>c.map(t=>resp(t.f)).join(' ')).join(' · ');
+  const K={root:'#f0c35a',pro:'#b893ff',inv:'#8f939c'};
+  $('#pgl').innerHTML=words.map(t=>`<li class="${t.s==='inv'?'inv':''}" style="--k:${K[t.s]}"><b>${esc(t.f)}</b><span>${esc(t.s==='root'?t.g:t.s==='pro'?t.g+' (pattern)':t.g+' (invented)')}${t.verb?' · verb':''}</span></li>`).join('');
+}
+function speakProto(slow,btn){
+  const words=cur.flat();if(!words.length)return;const note=$('#pnote');btn&&btn.classList.add('go');const done=()=>btn&&btn.classList.remove('go');
+  if(window.CLIP){const keys=[];cur.forEach((c,ci)=>{c.forEach((t,i)=>{if(i||ci)keys.push('|');const rk='root/'+t.f;if(CLIP.has(rk))keys.push(rk);else keys.push(...syl(t.f))})});
+    if(CLIP.chain(keys,slow,done)){note.textContent=`Playing: ${CLIP.voice()} recordings, joined syllable by syllable in your browser.`;return}}
+  const it=cur.map(c=>c.map(t=>itl(t.f)).join(' ')).join(', '),es=cur.map(c=>c.map(t=>esp(t.f)).join(' ')).join(', '),en=cur.map(c=>c.map(t=>resp(t.f).replace(/-/g,' ')).join(', ')).join('. ');
+  const v=tts([['it',it,en],['es',es,en]],slow,done);
+  note.textContent=v?`Playing: your device's ${v} voice, because the Chatterbox recordings did not load.`:'This browser cannot speak; use the respelling above.';
+}
+const EX=['The mother holds the child and thinks.','Who smells the dog?','Two men stay on the earth.','I see water.','The woman flies over the hole.','What do you think?'];
+$('#pex').innerHTML=EX.map(e=>`<button data-ex="${esc(e)}">${esc(e)}</button>`).join('');
+$('#pex').addEventListener('click',e=>{const b=e.target.closest('[data-ex]');if(b){$('#pt').value=b.dataset.ex;render()}});
+$('#pt').addEventListener('input',render);
+$('#psay').addEventListener('click',e=>speakProto(false,e.currentTarget));
+$('#pslow').addEventListener('click',e=>speakProto(true,e.currentTarget));
+$('#rgrid').innerHTML=ROOTS.map(r=>`<div class="rc"><div><b>${esc(r[0])}</b><small>${esc(r[1])}</small><span>${esc(r[2])}</span></div><button class="ib" data-rsay="${esc(r[0])}" aria-label="Listen to ${esc(r[0])}">${SPK}</button></div>`).join('');
+document.addEventListener('click',e=>{
+  const f=e.target.closest('[data-fsay]');
+  if(f){const fam=FAM.find(x=>x.k===f.dataset.fsay);if(!fam)return;f.classList.add('go');const d=()=>f.classList.remove('go');if(window.CLIP&&CLIP.play('fam/'+fam.k,false,d))return;tts([[fam.w[2],fam.w[3],fam.w[4]]],false,d);return}
+  const r=e.target.closest('[data-rsay]');
+  if(r){const w=r.dataset.rsay;r.classList.add('go');const d=()=>r.classList.remove('go');if(window.CLIP&&(CLIP.play('root/'+w,false,d)||CLIP.chain(syl(w),false,d)))return;tts([['it',itl(w),resp(w).replace(/-/g,' ')],['es',esp(w),resp(w).replace(/-/g,' ')]],false,d)}
+});
+render();
+window.PROTO={translate,syl,itl,resp,ROOTS,FAM,invent,C,V};
+}
+</script>
+</body>
+</html>

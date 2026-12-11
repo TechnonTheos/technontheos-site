@@ -1,0 +1,7 @@
+// Cloudflare Worker that serves linguistics.technontheos.com (static files only, no code).
+// Workers Builds: root directory = linguistics, deploy command = npx wrangler deploy
+{
+  "name": "technontheos-linguistics",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}
