@@ -6,40 +6,218 @@
 <title>Footsteps Through Scripture</title>
 <meta name="description" content="Bible maps, a guide to the early church, and apologetics: study the Scriptures and the history of the faith.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#3f3224">
-<!-- The site hub (bible.technontheos.com/). Written by hand: bible-src/build.ps1 copies it to bible/index.html. -->
+<meta name="theme-color" content="#2a1f15">
+<!-- The site hub (bible.technontheos.com/). Written by hand: bible-src/build.ps1 copies it to bible/index.html.
+     Three doors, each made of its own section's material: the terrain of the maps, the papyrus of the early church
+     guide, the limestone cornerstone of apologetics. To open Apologetics once it is live, turn its <a class="door stone" href="apologetics/">
+     into <a class="door stone" href="apologetics/"> and drop the badge. -->
 <style>
+@font-face{font-family:'Merriweather';font-style:normal;font-weight:300 900;font-display:swap;src:url(patristics/fonts/merriweather-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Merriweather';font-style:italic;font-weight:300 900;font-display:swap;src:url(patristics/fonts/merriweather-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}
-body{margin:0;background:#f8f2e4;color:#2b2118;font:16px/1.5 Georgia,'Times New Roman',serif}
-header{background:#3f3224;color:#f8f2e4;padding:36px 20px 30px;text-align:center}
-header h1{margin:0;font-size:34px;letter-spacing:.02em}
-header p{margin:8px auto 0;max-width:640px;color:#e8dcc0}
-main{max-width:1040px;margin:0 auto;padding:28px 16px 40px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;background:#fffaf0;border:3px solid #d8c8a6;border-radius:12px;padding:20px 22px;color:inherit;text-decoration:none}
-.card h2{margin:0 0 4px;font-size:24px}
-.card .sub{font:13px system-ui,sans-serif;color:#7a6548}
-.card p{margin:10px 0 0;font-size:15px;color:#5b4a36;flex:1}
-.card.live{border-color:#a8895a;box-shadow:0 1px 3px rgba(60,40,20,.15)}
-.card.live:hover{background:#fff4dc;border-color:#7a5b2e}
-.card .go{display:inline-block;margin-top:12px;font:600 14px system-ui,sans-serif;color:#9b3a1f}
-.card.soon{opacity:.72}
-.badge{font:600 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#e8dcc0;color:#6b5a45;border-radius:10px;padding:2px 8px;vertical-align:4px}
-footer{max-width:1040px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#7a6548}
-footer a{color:#7a5b2e}
-@media (max-width:520px){ header h1{font-size:26px} }
+html{background:#2a1f15}
+body{margin:0;min-height:100vh;color:#2b2118;font:16px/1.6 Merriweather,Georgia,'Times New Roman',serif;
+  background:#2a1f15 radial-gradient(ellipse 120% 70% at 50% 0,#4a3524,#2a1f15 70%) no-repeat}
+a{color:inherit}
+
+/* the heading: a lamp to the feet (Ps. 119:105), in Hebrew, over the site's name */
+header{text-align:center;color:#f3e8cf;padding:54px 20px 34px}
+.verse{margin:0 auto 18px;max-width:640px}
+.verse .he{display:block;font:400 26px/1.4 'SBL Hebrew','Ezra SIL','Taamey Frank CLM','Times New Roman',serif;color:#e9c97a;direction:rtl;letter-spacing:.01em}
+.verse .en{display:block;margin-top:4px;font:italic 300 14px/1.5 Merriweather,Georgia,serif;color:#cdbb98}
+.verse .en a{color:inherit;text-decoration:none;border-bottom:1px dotted #8d7a5a}
+.verse .en a:hover{color:#f3e8cf}
+header h1{margin:0;font-size:40px;font-weight:700;letter-spacing:.03em;line-height:1.2}
+header .tag{margin:12px auto 0;max-width:620px;color:#d9caa7;font-size:16.5px;font-weight:300}
+.rule{display:block;width:180px;height:14px;margin:22px auto 0;opacity:.85}
+
+main{max-width:1180px;margin:0 auto;padding:10px 20px 30px}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+
+/* a door: a tall panel with a picture of its section on top and a short text below */
+.door{position:relative;display:flex;flex-direction:column;min-height:470px;border-radius:14px;overflow:hidden;text-decoration:none;
+  box-shadow:0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease}
+a.door:hover,a.door:focus-visible{transform:translateY(-4px);box-shadow:0 2px 0 rgba(0,0,0,.35),0 26px 50px rgba(0,0,0,.55)}
+a.door:focus-visible{outline:3px solid #e9c97a;outline-offset:4px}
+.door .art{position:relative;height:230px;flex:none}
+.door .art svg{position:absolute;inset:0;width:100%;height:100%}
+.door .txt{position:relative;flex:1;display:flex;flex-direction:column;padding:20px 24px 22px}
+.door .kicker{font:600 11.5px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.12em;margin:0 0 6px}
+.door h2{margin:0;font-size:26px;line-height:1.2}
+.door .sub{margin:4px 0 0;font:13.5px system-ui,sans-serif}
+.door p{margin:12px 0 0;font-size:14.5px;line-height:1.6;flex:1}
+.door .go{margin-top:16px;font:600 14.5px system-ui,sans-serif}
+.door .go::after{content:" \2192";display:inline-block;transition:transform .2s}
+a.door:hover .go::after{transform:translateX(4px)}
+.badge{display:inline-block;font:600 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;border-radius:10px;padding:3px 9px;vertical-align:5px;margin-left:4px}
+
+/* 1. the maps: the relief of the land (the maps' own landing picture) with a road and stops across it */
+.maps{background:#f8f2e4;color:#2b2118}
+.maps .art{background:#d9cba9 url(maps/landing-map.jpg) 80% 40%/300% auto no-repeat;border-bottom:3px solid #a8895a}
+.maps .art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,242,228,0) 55%,rgba(248,242,228,.55))}
+.maps .kicker{color:#8a6a3c}
+.maps .sub{color:#7a6548}
+.maps p{color:#5b4a36}
+.maps .go{color:#9b3a1f}
+
+/* 2. the early church: a sheet of papyrus between two rollers */
+.papyrus{color:#2b1a0c;background-color:#e6d3a3;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.004 .35' numOctaves='3' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .14 0 0 0 -2.2 1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.55'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.35 .004' numOctaves='3' seed='9' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .14 0 0 0 -2.4 1.25'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='.35'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 30% 20%,#efdfb4,#e2cb94 60%,#cfb276)}
+.papyrus .art{margin:0 46px;border-bottom:1px solid rgba(110,75,35,.35)}
+.papyrus .txt{padding-left:58px;padding-right:58px}
+.papyrus .kicker{color:#7a5a2c}
+.papyrus .sub{color:#6d5636}
+.papyrus p{color:#4a3520}
+.papyrus .go{color:#8a3418}
+.roller{position:absolute;top:10px;bottom:10px;width:24px;z-index:2;border-radius:12px;
+  background:linear-gradient(90deg,#3a2414,#7a5232 30%,#a8784a 48%,#6b4528 70%,#2e1c0f);box-shadow:0 4px 10px rgba(0,0,0,.4)}
+.roller.l{left:10px}
+.roller.r{right:10px}
+a.papyrus:hover .roller.l{transform:translateX(-3px)}
+a.papyrus:hover .roller.r{transform:translateX(3px)}
+.roller{transition:transform .3s ease}
+
+/* 3. apologetics: a dressed limestone cornerstone, drafted margin round a raised face, lettering cut into it */
+.stone{color:#2e2a25;background-color:#d8d0bf;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .29 0 0 0 0 .24 0 0 0 -1.5 .82'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 40% 25%,#e7e0d0,#d3cab7 60%,#c4baa5);
+  box-shadow:inset 3px 3px 0 rgba(255,255,255,.45),inset -4px -5px 0 rgba(60,50,38,.28),0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)}
+.stone::before{content:"";position:absolute;inset:0;padding:16px;border-radius:inherit;pointer-events:none;
+  background:repeating-linear-gradient(98deg,rgba(70,60,45,.16) 0 1px,transparent 1px 3px,rgba(255,255,255,.12) 3px 4px,transparent 4px 6px);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.stone::after{content:"";position:absolute;inset:16px;border-radius:4px;pointer-events:none;
+  box-shadow:-1px -1px 0 rgba(70,60,45,.35),1px 1px 0 rgba(255,255,255,.5),inset 2px 2px 0 rgba(255,255,255,.35),inset -2px -2px 0 rgba(70,60,45,.15)}
+.stone .art,.stone .txt{z-index:1}
+.stone .txt{padding:16px 36px 34px}
+.stone .carve{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}
+.stone .carve b{font:400 25px/1.35 'Times New Roman',Georgia,serif;letter-spacing:.22em;color:#3a342c;
+  text-shadow:0 1px 0 rgba(255,255,255,.7),0 -1px 0 rgba(40,32,22,.45)}
+.stone .carve small{display:block;margin-top:10px;font:italic 300 13px Merriweather,Georgia,serif;color:#5f564a;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.stone h2{font-variant:small-caps;letter-spacing:.05em;color:#2d2822;text-shadow:0 1px 0 rgba(255,255,255,.6),0 -1px 0 rgba(40,32,22,.35)}
+.stone .kicker{color:#6d6457}
+.stone .sub{color:#5f564a}
+.stone p{color:#463e33}
+.stone .go{color:#7c2a16}
+.stone .badge{background:rgba(70,60,45,.16);color:#4a433a}
+.door.soon .go{color:#6d6457}
+.door.soon .go::after{content:""}
+
+/* a few roads to start on */
+.start{margin:44px auto 0;max-width:1180px;text-align:center;color:#d9caa7}
+.start h3{margin:0 0 14px;font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#b8a47e}
+.start ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.start a{display:inline-block;text-decoration:none;font:14px system-ui,sans-serif;color:#f3e8cf;border:1px solid rgba(233,201,122,.4);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.03)}
+.start a:hover{background:rgba(233,201,122,.14);border-color:#e9c97a}
+
+footer{max-width:1180px;margin:0 auto;padding:46px 20px 36px;text-align:center;font-size:13px;color:#a8977a}
+footer a{color:#d9caa7}
+
+@media (max-width:980px){
+  .doors{grid-template-columns:1fr;max-width:560px;margin:0 auto}
+  .door{min-height:0}
+  .door .art{height:190px}
+}
+@media (max-width:520px){
+  header{padding:38px 16px 24px}
+  header h1{font-size:29px}
+  .verse .he{font-size:22px}
+  main{padding:6px 14px 20px}
+  .door .art{height:160px}
+  .door .txt{padding:18px 20px 20px}
+  .papyrus .art{margin:0 34px}
+  .papyrus .txt{padding-left:44px;padding-right:44px}
+  .roller{width:18px}
+  .stone .txt{padding:14px 30px 30px}
+  .stone .carve b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){ .door,.roller,.door .go::after{transition:none} }
 </style>
 </head>
 <body>
-<header><h1>Footsteps Through Scripture</h1><p>Walk the roads of the Bible, meet the early church, and weigh the case for the faith.</p></header>
+<header>
+  <p class="verse"><span class="he" lang="he">נֵר־לְרַגְלִי דְבָרֶךָ וְאוֹר לִנְתִיבָתִי</span>
+  <span class="en">&ldquo;Your word is a lamp to my feet and a light to my path.&rdquo; &mdash; <a href="https://read.lsbible.org/?q=Psalm+119:105">Psalm 119:105</a></span></p>
+  <h1>Footsteps Through Scripture</h1>
+  <p class="tag">Walk the roads of the Bible, meet the church that came after it, and weigh the case for the faith.</p>
+  <svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7H74M106 7H180" stroke="#8d7a5a" stroke-width="1"/><path d="M90 1l6 6-6 6-6-6z" fill="#e9c97a"/><circle cx="80" cy="7" r="1.6" fill="#8d7a5a"/><circle cx="100" cy="7" r="1.6" fill="#8d7a5a"/></svg>
+</header>
 <main>
-<div class="grid">
-<a class="card live" href="maps/"><h2>Bible Maps</h2><div class="sub">Patriarchs to Paul, on terrain maps</div><p>Follow the people of the Bible passage by passage: Abraham, Moses, David, Jesus, Peter, Paul and more. Each map works offline once opened.</p><span class="go">Open the maps &rarr;</span></a>
-<a class="card live" href="patristics/"><h2>The Early Church</h2><div class="sub">Pentecost to Chalcedon, AD 30&ndash;451</div><p>A study guide to early church history: eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page.</p><span class="go">Open the guide &rarr;</span></a>
-<div class="card soon"><h2>Apologetics <span class="badge">coming soon</span></h2><div class="sub">Reasons for the hope within</div><p>The case for the Christian faith: the reliability of Scripture, the resurrection, and answers to common objections.</p></div>
+<div class="doors">
+
+<a class="door maps" href="maps/">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 400 230" preserveAspectRatio="xMidYMid slice">
+      <path d="M50 185C95 160 80 125 135 115S210 140 240 100 300 55 350 48" fill="none" stroke="#7a5a2e" stroke-width="9" stroke-linecap="round" opacity=".35"/>
+      <path d="M50 185C95 160 80 125 135 115S210 140 240 100 300 55 350 48" fill="none" stroke="#f3e2b4" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 9"/>
+      <g fill="#c0392b" stroke="#fffaf0" stroke-width="3"><circle cx="50" cy="185" r="8"/><circle cx="135" cy="115" r="7"/><circle cx="240" cy="100" r="7"/><circle cx="350" cy="48" r="9"/></g>
+    </svg>
+  </div>
+  <div class="txt">
+    <p class="kicker">20 terrain maps</p>
+    <h2>Bible Maps</h2>
+    <p class="sub">From Noah and Abraham to Paul and John</p>
+    <p>Follow the people of the Bible on a relief map of the land, passage by passage: Moses through the wilderness, David fleeing Saul, every place Jesus went, Paul&rsquo;s journeys. Each map works offline once opened.</p>
+    <span class="go">Open the maps</span>
+  </div>
+</a>
+
+<a class="door papyrus" href="patristics/">
+  <span class="roller l" aria-hidden="true"></span><span class="roller r" aria-hidden="true"></span>
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 300 230" preserveAspectRatio="xMidYMid meet">
+      <g fill="none" stroke="#5a3a1a" stroke-linecap="round" opacity=".75">
+        <path d="M150 62v86M118 92h64" stroke-width="5"/>
+      </g>
+      <g font-family="'Times New Roman',Georgia,serif" fill="#4a2e14" text-anchor="middle" opacity=".8">
+        <text x="150" y="40" font-size="17" letter-spacing="4">ΙΧΘΥΣ</text>
+        <text x="150" y="186" font-size="14" letter-spacing="2" font-style="italic">AD 30 &#8211; 451</text>
+      </g>
+      <path d="M82 206c20-6 40 6 68 0s48-6 68 0" fill="none" stroke="#5a3a1a" stroke-width="1.4" opacity=".55"/>
+    </svg>
+  </div>
+  <div class="txt">
+    <p class="kicker">A study guide</p>
+    <h2>The Early Church</h2>
+    <p class="sub">Pentecost to Chalcedon, AD 30&ndash;451</p>
+    <p>Eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page and a full bibliography.</p>
+    <span class="go">Open the guide</span>
+  </div>
+</a>
+
+<a class="door stone" href="apologetics/">
+  <div class="art" aria-hidden="true">
+    <div class="carve"><b>ΚΕΦΑΛΗ<br>ΓΩΝΙΑΣ</b><small>the chief corner stone &middot; Matt. 21:42</small></div>
+  </div>
+  <div class="txt">
+    <p class="kicker">A study guide</p>
+    <h2>Apologetics</h2>
+    <p class="sub">From the apostles to today</p>
+    <p>The defense of the faith: methods, arguments for God, the resurrection of Jesus, the reliability of Scripture, objections and the great apologists, with sources on every page.</p>
+    <span class="go">Open the guide</span>
+  </div>
+</a>
+
 </div>
+
+<nav class="start" aria-label="Popular maps">
+  <h3>Or start on a road</h3>
+  <ul>
+    <li><a href="maps/jesus/">Jesus</a></li>
+    <li><a href="maps/patriarchs/">The Patriarchs</a></li>
+    <li><a href="maps/moses/">Moses</a></li>
+    <li><a href="maps/david/">David</a></li>
+    <li><a href="maps/paul/">Paul</a></li>
+    <li><a href="patristics/councils/nicaea/">The Council of Nicaea</a></li>
+    <li><a href="apologetics/jesus/resurrection/">The Resurrection</a></li>
+  </ul>
+</nav>
 </main>
-<footer>Part of <a href="https://technontheos.com/">technontheos.com</a>.</footer>
+<footer>Part of <a href="https://technontheos.com/">technontheos.com</a>. The maps keep working offline once opened. Scripture links go to the Legacy Standard Bible.</footer>
 <script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
 </body>
 </html>

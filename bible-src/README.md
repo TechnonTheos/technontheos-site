@@ -2,7 +2,7 @@
 
 Built pages go to `../bible/` and are served at **bible.technontheos.com** (and technontheos.com/bible/).
 The site root is a hub with three sections: the maps at **/maps/**, the early church guide at **/patristics/**, and
-Apologetics (coming soon). The icons, `favicon.ico` and the offline cache `sw.js` stay at the root so they cover every section.
+the apologetics guide at **/apologetics/**. The icons, `favicon.ico` and the offline cache `sw.js` stay at the root so they cover every section.
 
 ```
 bible/
@@ -10,6 +10,7 @@ bible/
   _redirects                          old map addresses (/<map>/) -> /maps/<map>/ (from hub/_redirects; Cloudflare reads it)
   maps/                               the maps landing page and every map (built by build.ps1)
   patristics/                         the early church guide (built by patristics/build.py)
+  apologetics/                        the apologetics guide (built by apologetics/build.py)
 ```
 This folder is kept off the public site by the root `.assetsignore`.
 
