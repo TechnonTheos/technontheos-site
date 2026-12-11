@@ -1,8 +1,9 @@
 # Builds every Bible map in maps\<id>\ with the shared engine (engine\template.html + engine\app.js):
 #   1. out\<offlineFile>   - one single offline file per map (open it in any browser)
-#   2. ..\bible\<id>\      - each map as a page of the web app (bible.technontheos.com/<id>/)
-#   3. ..\bible\index.html - the landing page listing every map (catalog.json); maps not built yet show "coming soon"
-#      ..\bible\sw.js      - one offline cache for the whole site
+#   2. ..\bible\maps\<id>\      - each map as a page of the web app (bible.technontheos.com/maps/<id>/)
+#   3. ..\bible\maps\index.html - the maps landing page listing every map (catalog.json); maps not built yet show "coming soon"
+#      ..\bible\index.html      - the site hub (copied from hub\index.html): Maps, the Early Church, Apologetics
+#      ..\bible\sw.js           - one offline cache for the whole site (kept at the root so its scope covers every section)
 # A map folder holds: map.json (titles, books/people, colours, views), data.js, page.html (footer text),
 # and optionally terrain.js (small relief pictures) and terrain-dem.js (elevation data for the GPU terrain).
 # Note: Windows PowerShell 5.1 reads this file as ANSI, so keep it plain ASCII (use HTML entities / JSON escapes).
@@ -16,7 +17,8 @@ function HE($s){ [Net.WebUtility]::HtmlEncode([string]$s) }
 $template = Read-Text "$src\engine\template.html"
 $app      = Read-Text "$src\engine\app.js"
 $ver      = Get-Date -Format 'yyyyMMddHHmm'
-New-Item -ItemType Directory -Force $Site, "$src\out" | Out-Null
+$Maps     = "$Site\maps"
+New-Item -ItemType Directory -Force $Site, $Maps, "$src\out" | Out-Null
 
 $built = @(); $keys = @{}
 foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
@@ -63,40 +65,40 @@ foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
   if($off -match '\{\{[A-Z_]+\}\}'){ throw "maps\${id}: unfilled placeholder $($Matches[0])" }
   Write-Text "$src\out\$($m.offlineFile)" $off
 
-  # 2. web page: bible/<id>/
-  New-Item -ItemType Directory -Force "$Site\$id" | Out-Null
-  $head = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" href="../icon-192.png">' +
+  # 2. web page: bible/maps/<id>/ (icons and sw.js stay at the site root, two levels up)
+  New-Item -ItemType Directory -Force "$Maps\$id" | Out-Null
+  $head = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="icon" href="../../icon-192.png">' +
           '<meta name="theme-color" content="#3f3224"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
           "<meta name=""apple-mobile-web-app-title"" content=""$(HE $m.shortName)"">"
   # one service worker for the whole site (scope = the site root); ask it to keep this map for offline use
-  $sw = "<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ if(r.active) r.active.postMessage({keep: location.href.split('#')[0].split('?')[0]}); }).catch(function(e){ console.warn('offline cache not available', e); }); }</script>"
+  $sw = "<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../../sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ if(r.active) r.active.postMessage({keep: location.href.split('#')[0].split('?')[0]}); }).catch(function(e){ console.warn('offline cache not available', e); }); }</script>"
   $web = $t.Replace('{{HOME_LINK}}','<a class="home" href="../" title="All Bible maps">&#8962;</a> ').Replace('<!--__PWA_HEAD__-->',$head).Replace('<!--__PWA_SW__-->',$sw)
   $web = $web.Replace('<button id="zfit"', '<button id="zhome" class="pl" title="All Bible maps" onclick="location.href=''../''">&#8962; All Bible maps</button>' + "`n      " + '<button id="zfit"')
   # phone layout: a home button always at the top of the map buttons (desktop has the house in the title)
   $web = $web.Replace('<div class="mapbtns">', '<div class="mapbtns">' + "`n      " + '<button id="zhomeic" title="All Bible maps" aria-label="All Bible maps" data-ic="&#8962;" onclick="location.href=''../''">&#8962;</button>')
-  Write-Text "$Site\$id\index.html" $web
+  Write-Text "$Maps\$id\index.html" $web
   $manifest = [ordered]@{ name=$m.pageTitle; short_name=$m.shortName; description=$m.description; start_url='./'; scope='./'; display='standalone'
     background_color='#f8f2e4'; theme_color='#3f3224'
-    icons=@(@{src='../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
-  Write-Text "$Site\$id\manifest.webmanifest" ($manifest | ConvertTo-Json -Depth 4)
-  # extra pages of a map (maps\<id>\pages\<slug>\index.html -> bible\<id>\<slug>\), e.g. the walk-through of Beth Yahweh, the house of the LORD.
+    icons=@(@{src='../../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
+  Write-Text "$Maps\$id\manifest.webmanifest" ($manifest | ConvertTo-Json -Depth 4)
+  # extra pages of a map (maps\<id>\pages\<slug>\index.html -> bible\maps\<id>\<slug>\), e.g. the walk-through of Beth Yahweh, the house of the LORD.
   # Each .js file beside the page fills its placeholder /*__NAME__*/ (horizon.js -> /*__HORIZON__*/).
   if(Test-Path "$d\pages"){
     foreach($pg in Get-ChildItem "$d\pages" -Directory){
       $ph = Read-Text "$($pg.FullName)\index.html"
       foreach($js in Get-ChildItem $pg.FullName -Filter *.js){ $ph = $ph.Replace("/*__$($js.BaseName.ToUpper())__*/", (Read-Text $js.FullName)) }
-      $phead = '<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="icon" href="../../icon-192.png"><meta name="theme-color" content="#1d150e">'
-      $psw = "<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../../sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ if(r.active) r.active.postMessage({keep: location.href.split('#')[0].split('?')[0]}); }).catch(function(e){ console.warn('offline cache not available', e); }); }</script>"
-      New-Item -ItemType Directory -Force "$Site\$id\$($pg.Name)" | Out-Null
-      Write-Text "$Site\$id\$($pg.Name)\index.html" $ph.Replace('<!--__PWA_HEAD__-->',$phead).Replace('<!--__PWA_SW__-->',$psw)
+      $phead = '<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../../../apple-touch-icon.png"><link rel="icon" href="../../../icon-192.png"><meta name="theme-color" content="#1d150e">'
+      $psw = "<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../../../sw.js').then(function(){ return navigator.serviceWorker.ready; }).then(function(r){ if(r.active) r.active.postMessage({keep: location.href.split('#')[0].split('?')[0]}); }).catch(function(e){ console.warn('offline cache not available', e); }); }</script>"
+      New-Item -ItemType Directory -Force "$Maps\$id\$($pg.Name)" | Out-Null
+      Write-Text "$Maps\$id\$($pg.Name)\index.html" $ph.Replace('<!--__PWA_HEAD__-->',$phead).Replace('<!--__PWA_SW__-->',$psw)
       Write-Host "  page $id/$($pg.Name)/"
     }
   }
   $built += $id
-  Write-Host "Built $id -> out\$($m.offlineFile) and bible\$id\"
+  Write-Host "Built $id -> out\$($m.offlineFile) and bible\maps\$id\"
 }
 
-# 3. landing page from catalog.json
+# 3. maps landing page (bible/maps/) from catalog.json
 $cat = (Read-Text "$src\catalog.json") | ConvertFrom-Json
 function Card($mp, $cls){
   $people = if($mp.people){ "<div class=""people"">$(HE $mp.people)</div>" } else { '' }
@@ -111,8 +113,8 @@ foreach($tst in @('Old Testament','New Testament')){
   }
   $body += "</section>"
 }
-# the early church guide (bible/patristics, built by bible-src/patristics/build.py) follows the New Testament
-$body += '<section><h2><span>After the New Testament</span></h2><div class="grid"><a class="card live " href="patristics/"><h3>The Early Church</h3><div class="people">Pentecost to Chalcedon, AD 30&ndash;451</div><p>A study guide to early church history: eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page.</p><span class="go">Open guide &rarr;</span></a><a class="card live " href="apologetics/"><h3>Apologetics</h3><div class="people">From the apostles to today</div><p>A study guide to the defense of the faith: methods, arguments for God, the resurrection, the reliability of Scripture, objections and the great apologists, with sources on every page.</p><span class="go">Open guide &rarr;</span></a></div></section>'
+# the early church and apologetics guides (bible/patristics and bible/apologetics, built by their own build.py) follow the New Testament
+$body += '<section><h2><span>After the New Testament</span></h2><div class="grid"><a class="card live " href="../patristics/"><h3>The Early Church</h3><div class="people">Pentecost to Chalcedon, AD 30&ndash;451</div><p>A study guide to early church history: eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page.</p><span class="go">Open guide &rarr;</span></a><a class="card live " href="../apologetics/"><h3>Apologetics</h3><div class="people">From the apostles to today</div><p>A study guide to the defense of the faith: methods, arguments for God, the resurrection, the reliability of Scripture, objections and the great apologists, with sources on every page.</p><span class="go">Open guide &rarr;</span></a></div></section>'
 $f = $cat.featured
 $featured = Card ([pscustomobject]@{slug=$f.slug; title=$f.title; summary=$f.summary}) 'featured'
 $landMap = (Read-Text "$src\landing-map.json").Trim()
@@ -124,13 +126,16 @@ $landing = @"
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>$(HE $cat.title) &mdash; Bible Maps</title>
 <meta name="description" content="$(HE $cat.subtitle)">
-<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" href="../icon-192.png">
 <meta name="theme-color" content="#3f3224">
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#f8f2e4;color:#2b2118;font:16px/1.5 Georgia,'Times New Roman',serif}
 header{background:#3f3224;color:#f8f2e4;padding:28px 20px 24px;text-align:center}
 header h1{margin:0;font-size:30px;letter-spacing:.02em}
+header .up{margin:0 0 10px;font:600 13px system-ui,sans-serif;text-align:left;max-width:1040px;margin-left:auto;margin-right:auto}
+header .up a{color:#e8dcc0;text-decoration:none}
+header .up a:hover{color:#fff;text-decoration:underline}
 header p{margin:8px auto 0;max-width:640px;color:#e8dcc0}
 main{max-width:1040px;margin:0 auto;padding:12px 16px 40px}
 h2{font-size:22px;margin:30px 0 4px;border-bottom:2px solid #c8b68f;padding-bottom:4px}
@@ -171,7 +176,7 @@ main.trail .card.featured{width:62%;margin:20px auto 0}
 </head>
 <body>
 <div id="bgmap" aria-hidden="true"></div>
-<header><h1>$(HE $cat.title)</h1><p>$(HE $cat.subtitle)</p></header>
+<header><p class="up"><a href="../">&larr; Home: maps, the early church, apologetics</a></p><h1>$(HE $cat.title)</h1><p>$(HE $cat.subtitle)</p></header>
 <main>
 $featured
 $body
@@ -241,22 +246,27 @@ $body
   if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
 })();</script>
 <footer>Each map opens with a mobile or desktop layout and keeps working offline once opened. Places, roads and dates are best estimates; each map explains its sources.</footer>
-<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
 </body>
 </html>
 "@
-Write-Text "$Site\index.html" $landing
-Copy-Item "$src\landing-map.jpg" "$Site\landing-map.jpg" -Force
+Write-Text "$Maps\index.html" $landing
+Copy-Item "$src\landing-map.jpg" "$Maps\landing-map.jpg" -Force
 $rootManifest = [ordered]@{ name='Footsteps Through Scripture'; short_name='Bible Maps'; description=$cat.subtitle; start_url='./'; scope='./'; display='standalone'
   background_color='#f8f2e4'; theme_color='#3f3224'
-  icons=@(@{src='icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
-Write-Text "$Site\manifest.webmanifest" ($rootManifest | ConvertTo-Json -Depth 4)
+  icons=@(@{src='../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
+Write-Text "$Maps\manifest.webmanifest" ($rootManifest | ConvertTo-Json -Depth 4)
+# the site hub at the root (Maps, the Early Church, Apologetics) is written by hand in hub\ and copied as it is
+Copy-Item "$src\hub\index.html" "$Site\index.html" -Force
+Copy-Item "$src\hub\manifest.webmanifest" "$Site\manifest.webmanifest" -Force
+# old addresses (bible.technontheos.com/<map>/) redirect to /maps/<map>/
+Copy-Item "$src\hub\_redirects" "$Site\_redirects" -Force
 
-# 4. one offline cache for the site: the landing page and icons up front; each map page is kept when it is opened
+# 4. one offline cache for the site: the hub, the maps landing page and icons up front; each map page is kept when it is opened
 $swjs = @"
 // Offline cache for the Bible maps. The build stamps a new version so phones fetch the new pages.
 const CACHE='footsteps-$ver';
-const CORE=['./','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.ico','landing-map.jpg'];
+const CORE=['./','manifest.webmanifest','maps/','maps/manifest.webmanifest','maps/landing-map.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.ico'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{
   // carry over map pages saved by the previous version (still readable offline; refreshed on the next online visit)

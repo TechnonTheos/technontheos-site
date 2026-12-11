@@ -1,7 +1,7 @@
 {
     "name":  "Footsteps Through Scripture",
-    "short_name":  "Bible Maps",
-    "description":  "Follow the people of the Bible on a terrain map, passage by passage. Works offline.",
+    "short_name":  "Footsteps",
+    "description":  "Bible maps, a guide to the early church, and apologetics. Works offline.",
     "start_url":  "./",
     "scope":  "./",
     "display":  "standalone",
