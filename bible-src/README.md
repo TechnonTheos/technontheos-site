@@ -1,14 +1,14 @@
 # Bible maps: sources
 
 Built pages go to `../bible/` and are served at **bible.technontheos.com** (and technontheos.com/bible/).
-The site root is a hub with three sections: the maps at **/maps/**, the early church guide at **/patristics/**, and
+The site root is a hub with three sections: the maps at **/steps/**, the early church guide at **/patristics/**, and
 the apologetics guide at **/apologetics/**. The icons, `favicon.ico` and the offline cache `sw.js` stay at the root so they cover every section.
 
 ```
 bible/
   index.html, manifest.webmanifest   the hub (written by hand in hub/, copied by build.ps1)
-  _redirects                          old map addresses (/<map>/) -> /maps/<map>/ (from hub/_redirects; Cloudflare reads it)
-  maps/                               the maps landing page and every map (built by build.ps1)
+  _redirects                          old map addresses (/<map>/ and /maps/<map>/) -> /steps/<map>/ (from hub/_redirects; Cloudflare reads it)
+  steps/                              the maps landing page and every map (built by build.ps1)
   patristics/                         the early church guide (built by patristics/build.py)
   apologetics/                        the apologetics guide (built by apologetics/build.py)
 ```
@@ -24,7 +24,7 @@ bible-src/
                    route-audit.html, route-fit.html, apply-route-fit.py (roads and voyages against water and cliffs; below),
                    text-check.py (each move against the Hebrew and Greek of its passage)
   hub/             the site hub page (index.html, manifest.webmanifest) and _redirects, copied as they are to ../bible/
-  maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/maps/<slug>/
+  maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/steps/<slug>/
   out/             single offline files (not committed)
 ```
 
@@ -39,7 +39,7 @@ bible-src/
 | `terrain.js` | Optional small relief pictures shown while the terrain loads |
 | `check.json` | For tools/check-map.py: the Strong's numbers of each place name and the key word of each other reference |
 | `Verification-Report.md` | Results of the Greek/Hebrew checks |
-| `pages/<slug>/index.html` | Optional extra pages built to bible/maps/<map>/<slug>/ (e.g. the 3D walk-through of Beth Yahweh, the house of the LORD); each .js file beside it fills its `/*__NAME__*/` placeholder. map.json `links` puts a button on the steps it belongs to. |
+| `pages/<slug>/index.html` | Optional extra pages built to bible/steps/<map>/<slug>/ (e.g. the 3D walk-through of Beth Yahweh, the house of the LORD); each .js file beside it fills its `/*__NAME__*/` placeholder. map.json `links` puts a button on the steps it belongs to. |
 
 `maps/jesus/` is the complete example. In combined maps (Patriarchs, Judges, Exile and Return) the sources are
 the people instead of books, so each person gets a colour and their own route, and "All" shows them together.

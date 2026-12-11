@@ -1,7 +1,7 @@
 # Builds every Bible map in maps\<id>\ with the shared engine (engine\template.html + engine\app.js):
 #   1. out\<offlineFile>   - one single offline file per map (open it in any browser)
-#   2. ..\bible\maps\<id>\      - each map as a page of the web app (bible.technontheos.com/maps/<id>/)
-#   3. ..\bible\maps\index.html - the maps landing page listing every map (catalog.json); maps not built yet show "coming soon"
+#   2. ..\bible\steps\<id>\     - each map as a page of the web app (bible.technontheos.com/steps/<id>/)
+#   3. ..\bible\steps\index.html - the maps landing page listing every map (catalog.json); maps not built yet show "coming soon"
 #      ..\bible\index.html      - the site hub (copied from hub\index.html): Maps, the Early Church, Apologetics
 #      ..\bible\sw.js           - one offline cache for the whole site (kept at the root so its scope covers every section)
 # A map folder holds: map.json (titles, books/people, colours, views), data.js, page.html (footer text),
@@ -17,7 +17,7 @@ function HE($s){ [Net.WebUtility]::HtmlEncode([string]$s) }
 $template = Read-Text "$src\engine\template.html"
 $app      = Read-Text "$src\engine\app.js"
 $ver      = Get-Date -Format 'yyyyMMddHHmm'
-$Maps     = "$Site\maps"
+$Maps     = "$Site\steps"
 New-Item -ItemType Directory -Force $Site, $Maps, "$src\out" | Out-Null
 
 $built = @(); $keys = @{}
@@ -65,7 +65,7 @@ foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
   if($off -match '\{\{[A-Z_]+\}\}'){ throw "maps\${id}: unfilled placeholder $($Matches[0])" }
   Write-Text "$src\out\$($m.offlineFile)" $off
 
-  # 2. web page: bible/maps/<id>/ (icons and sw.js stay at the site root, two levels up)
+  # 2. web page: bible/steps/<id>/ (icons and sw.js stay at the site root, two levels up)
   New-Item -ItemType Directory -Force "$Maps\$id" | Out-Null
   $head = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="icon" href="../../icon-192.png">' +
           '<meta name="theme-color" content="#3f3224"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">' +
@@ -81,7 +81,7 @@ foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
     background_color='#f8f2e4'; theme_color='#3f3224'
     icons=@(@{src='../../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
   Write-Text "$Maps\$id\manifest.webmanifest" ($manifest | ConvertTo-Json -Depth 4)
-  # extra pages of a map (maps\<id>\pages\<slug>\index.html -> bible\maps\<id>\<slug>\), e.g. the walk-through of Beth Yahweh, the house of the LORD.
+  # extra pages of a map (maps\<id>\pages\<slug>\index.html -> bible\steps\<id>\<slug>\), e.g. the walk-through of Beth Yahweh, the house of the LORD.
   # Each .js file beside the page fills its placeholder /*__NAME__*/ (horizon.js -> /*__HORIZON__*/).
   if(Test-Path "$d\pages"){
     foreach($pg in Get-ChildItem "$d\pages" -Directory){
@@ -95,10 +95,10 @@ foreach($dir in Get-ChildItem "$src\maps" -Directory | Sort-Object Name){
     }
   }
   $built += $id
-  Write-Host "Built $id -> out\$($m.offlineFile) and bible\maps\$id\"
+  Write-Host "Built $id -> out\$($m.offlineFile) and bible\steps\$id\"
 }
 
-# 3. maps landing page (bible/maps/) from catalog.json
+# 3. maps landing page (bible/steps/) from catalog.json
 $cat = (Read-Text "$src\catalog.json") | ConvertFrom-Json
 function Card($mp, $cls){
   $people = if($mp.people){ "<div class=""people"">$(HE $mp.people)</div>" } else { '' }
@@ -259,14 +259,14 @@ Write-Text "$Maps\manifest.webmanifest" ($rootManifest | ConvertTo-Json -Depth 4
 # the site hub at the root (Maps, the Early Church, Apologetics) is written by hand in hub\ and copied as it is
 Copy-Item "$src\hub\index.html" "$Site\index.html" -Force
 Copy-Item "$src\hub\manifest.webmanifest" "$Site\manifest.webmanifest" -Force
-# old addresses (bible.technontheos.com/<map>/) redirect to /maps/<map>/
+# old addresses (bible.technontheos.com/<map>/ and /maps/<map>/) redirect to /steps/<map>/
 Copy-Item "$src\hub\_redirects" "$Site\_redirects" -Force
 
 # 4. one offline cache for the site: the hub, the maps landing page and icons up front; each map page is kept when it is opened
 $swjs = @"
 // Offline cache for the Bible maps. The build stamps a new version so phones fetch the new pages.
 const CACHE='footsteps-$ver';
-const CORE=['./','manifest.webmanifest','maps/','maps/manifest.webmanifest','maps/landing-map.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.ico'];
+const CORE=['./','manifest.webmanifest','steps/','steps/manifest.webmanifest','steps/landing-map.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.ico'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{
   // carry over map pages saved by the previous version (still readable offline; refreshed on the next online visit)
@@ -280,7 +280,7 @@ self.addEventListener('activate',e=>{ e.waitUntil((async()=>{
 self.addEventListener('message',e=>{ const u=e.data&&e.data.keep; if(u) e.waitUntil(caches.open(CACHE).then(c=>c.add(u)).catch(()=>{})); });
 self.addEventListener('fetch',e=>{
   if(e.request.method!=='GET' || new URL(e.request.url).origin!==location.origin) return;
-  // an old address (/<map>/ -> /maps/<map>/, see _redirects) comes back already redirected; a page may not be answered
+  // an old address (/<map>/ or /maps/<map>/ -> /steps/<map>/, see _redirects) comes back already redirected; a page may not be answered
   // with such a response, so send the browser a redirect of its own to the new address.
   // network first (so updates arrive), fall back to the saved copy when offline.
   // cache:'no-cache' makes the browser ask the server every time (a quick "not modified" when nothing changed),
