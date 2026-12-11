@@ -126,6 +126,7 @@ def page(meta, body, section=None, slug=None):
 <body>
 <header class="bar"><a class="home" href="{hub}">Patristics</a><span class="sub">{SITE['subtitle']}</span>
 <button class="mbtn" aria-expanded="false" aria-controls="menu">Menu</button></header>
+<div class="scroll"><div class="roller top" aria-hidden="true"></div><div class="sheet">
 <div class="wrap{' has-toc' if toc else ''}">
 <nav id="menu" class="menu" aria-label="Sections"><a class="hublink" href="{hub}">Overview &amp; timeline</a>{menu(depth, (section, slug) if section else None)}</nav>
 <main>
@@ -138,6 +139,20 @@ def page(meta, body, section=None, slug=None):
 </main>
 {toc}
 </div>
+</div><div class="roller bottom" aria-hidden="true"></div></div>
+<script>
+// unroll the scroll once per visit (the first page opened); later pages, and readers who ask for less motion, see it open
+(function(){{var s=document.querySelector('.scroll'),sh=s.querySelector('.sheet'),rb=s.querySelector('.roller.bottom');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+try{{ if(sessionStorage.getItem('patristics-unrolled')) return; sessionStorage.setItem('patristics-unrolled','1'); }}catch(e){{}}
+var H=sh.offsetHeight, end=Math.min(H, innerHeight*1.15), dur=1500, t0=0;
+function set(y){{ sh.style.clipPath='inset(0 0 '+(H-y)+'px 0)'; rb.style.transform='translateY('+(y-H)+'px)'; rb.style.setProperty('--turn', (y/3)+'px'); }}
+set(0); s.classList.add('rolling');
+function step(t){{ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); set(e*end);
+  if(k<1) requestAnimationFrame(step); else {{ sh.style.clipPath=''; rb.style.transform=''; s.classList.remove('rolling'); }} }}
+requestAnimationFrame(step);
+}})();
+</script>
 <footer>Scripture references link to the Legacy Standard Bible at <a href="https://read.lsbible.org/" target="_blank" rel="noopener">read.lsbible.org</a>.
 Dates marked c. are approximate; where scholars disagree, each page says so and names who holds which view.
 &middot; <a href="{up}../">Bible maps</a> &middot; <a href="https://technontheos.com/">technontheos.com</a></footer>
