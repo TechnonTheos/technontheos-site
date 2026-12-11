@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The latest language, imagined · Word lineages</title>
+<meta name="claude:search" content="An interactive etymology explorer that draws the family tree of a word across six thousand years, from Proto-Indo-European to modern languages. Drag a time cursor or step forward and backward to watch forms branch, sounds shift and meanings drift, and press a speaker button to hear a best-guess pronunciation of each form. Like a historical linguistics chart or language family tree with a timeline scrubber. Also includes a colour-coded guide to the world's major language families with sample words to hear, and a speculative earliest-language speaker that turns typed English into an imagined ancestral tongue. The timeline also runs forward to 3000 CE with projected forms, and a latest-language tool sends typed English forward a thousand years using changes already under way.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, scholarly but warm
+   IDEA a philologist's printed genealogy plate laid along a time ruler
+   PICTURE the branching tree itself, x = time, growing as the cursor moves
+   COLOUR white / near-black ground, ink, one hue per language family, ink cursor
+   TYPE Gentium Book Plus for word forms and titles (IPA, Greek, Cyrillic) + Instrument Sans for interface
+   LAYOUT laptop: tree left, sticky reading panel right; phone: title, tree, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17191e,#ece9e3);--mut:light-dark(#61656f,#9da1aa);--line:light-dark(#e3e4e8,#2a2c32);--soft:light-dark(#f4f4f6,#1b1d21);--c-pie:light-dark(#17191e,#f1eee8);--c-gmc:light-dark(#1d5fd0,#79a8ff);--c-ita:light-dark(#cc2f2a,#ff8077);--c-grk:light-dark(#0b8577,#44d2bf);--c-iir:light-dark(#c06f00,#ffb547);--c-cel:light-dark(#2d8530,#74d26f);--c-sla:light-dark(#7a3fd0,#b893ff);--c-ana:light-dark(#8a6337,#d4aa74);--c-toc:light-dark(#bb3a83,#ff8bcb)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.w{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+button{font:inherit;color:inherit}
+a{color:var(--c-gmc)}
+:focus-visible{outline:2px solid var(--c-gmc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.thm{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.thm:hover{background:var(--soft)}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('wl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
+</head>
+<body>
+
+<style>
+.hd{padding-top:clamp(20px,3vw,36px);padding-bottom:10px}
+.hd h1{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+.lede{margin:0;color:var(--mut);max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-family:"Gentium Book Plus",Georgia,serif;font-size:18px}
+.chip:hover{background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.blurb{margin:0;max-width:72ch;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:15px}
+.jump a{font-weight:500;padding:8px 0}
+</style>
+<header class="band hd">
+  <div class="topbar"><h1>The latest language, imagined</h1><button type="button" class="thm" id="thm" aria-pressed="false">Dark mode</button></div>
+  <p class="lede">Changes already spreading through English today, run forward a thousand years. Type a sentence and hear how it might sound in 3000 CE.</p>
+  <nav class="jump" aria-label="Pages"><a href="/">Word lineages</a><a href="/families/">Language families of the world</a><a href="/first/">The earliest language, imagined</a><a href="/latest/">The latest language, imagined</a></nav>
+</header>
+<style>
+.sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:500}
+.sbtn.alt{background:var(--bg);color:var(--ink)}
+.sbtn svg{width:18px;height:18px}
+.sbtn.go{opacity:.65}
+.ib{width:44px;height:44px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+.ib svg{width:18px;height:18px}
+.sh{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(30px,3.6vw,42px);line-height:1.05;letter-spacing:-.02em;margin:0 0 8px}
+.lede2{margin:0 0 18px;max-width:76ch;color:var(--mut)}
+</style>
+<style>
+.fw{background:light-dark(#f3f0ff,#17162a);padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px)}
+.fw .lede2{color:var(--ink);opacity:.82}
+.fwg{display:grid;gap:22px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);align-items:start}
+@media(max-width:900px){.fwg{grid-template-columns:minmax(0,1fr)}}
+#ft{width:100%;min-height:96px;font:17px/1.5 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--bg);border:1px solid light-dark(#cfc8f0,#3b3860);border-radius:10px;padding:12px 14px;resize:vertical}
+#ft:focus{outline:2px solid #5b3fd6;outline-offset:1px}
+.fex{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.fex button{background:var(--bg);border:1px solid light-dark(#cfc8f0,#3b3860);color:var(--ink);border-radius:999px;padding:0 12px;min-height:40px;cursor:pointer;font-size:14px}
+.fex button:hover{border-color:#5b3fd6}
+.fout{background:var(--bg);border:1px solid light-dark(#cfc8f0,#3b3860);border-radius:12px;padding:18px}
+.fbig{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(26px,3.4vw,38px);line-height:1.2;font-weight:700;color:light-dark(#4a2fc4,#b9a8ff);overflow-wrap:anywhere;min-height:1.2em}
+.forig{color:var(--mut);font-size:15px;margin:6px 0 12px}
+.fgl{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.fgl li{border-radius:8px;padding:6px 10px;background:var(--soft);display:grid;line-height:1.25;border-bottom:3px solid var(--k)}
+.fgl b{font-family:"Gentium Book Plus",Georgia,serif;font-size:18px}
+.fgl span{font-size:12.5px;color:var(--mut)}
+.fbtns{display:flex;gap:8px;flex-wrap:wrap}
+.fbtns .sbtn{background:#4a2fc4;border-color:#4a2fc4;color:#fff}
+.fbtns .sbtn.alt{background:var(--bg);color:var(--ink);border-color:var(--ink)}
+.fnote2{font-size:13px;color:var(--mut);min-height:1.3em;margin:10px 0 0}
+.frules{background:var(--bg);border:1px solid light-dark(#cfc8f0,#3b3860);border-radius:12px;padding:18px}
+.frules h3{font-size:15px;margin:0 0 8px}
+.frules ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:8px}
+.frules li{display:grid;grid-template-columns:14px minmax(0,1fr);gap:10px;font-size:15px}
+.frules li i{width:14px;height:4px;border-radius:2px;background:var(--k);margin-top:.65em}
+.frules li span{color:var(--mut);font-size:14px;display:block}
+.frules p{font-size:14px;color:var(--mut);margin:0 0 8px}
+</style>
+<section class="band fw" id="latest" aria-label="The latest language, imagined">
+  <p class="lede2">Old English is about as far behind us as 3000 CE is ahead, and today's readers need a course to understand Beowulf. The English of 3000 will probably be just as foreign. Nobody can predict it, but linguists can watch which changes are already spreading, usually led by teenagers and young adults. This tool runs those changes forward together.</p>
+  <div class="fwg">
+    <div>
+      <label for="ft" style="font-size:14px;color:var(--mut)">Type a sentence in today's English</label>
+      <textarea id="ft" spellcheck="false">My father is going to think about the water tonight.</textarea>
+      <div class="fex" id="fex" aria-label="Examples"></div>
+      <div class="fout" aria-live="polite">
+        <div class="fbig" id="fbig"></div>
+        <div class="forig" id="forig"></div>
+        <ul class="fgl" id="fgl"></ul>
+        <div class="fbtns"><button class="sbtn" id="fsay"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>Listen</button><button class="sbtn alt" id="fslow">Slowly</button></div>
+        <p class="fnote2" id="fnote"></p>
+      </div>
+    </div>
+    <div class="frules">
+      <h3>Changes already under way, run forward</h3>
+      <ul id="frules"></ul>
+      <p>What this cannot foresee: new words from future contact, sounds nobody uses yet, which city's speech becomes the model, or whether print and recordings slow change down. Changes also stall and reverse; younger Andalusians, for example, are moving back toward the standard Spanish ch. John McWhorter's Words on the Move makes the case that this kind of change is normal, not decay.</p>
+    </div>
+  </div>
+</section>
+<style>
+.ft{padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 36px}
+.ft h2{font-size:15px;color:var(--ink);margin:0 0 4px}
+.ft p{margin:0;max-width:62ch}
+</style>
+<footer class="band ft">
+  <div><h2>How the sounds are made</h2><p>The recordings were generated with Chatterbox, Resemble AI's open-source speech model. Its multilingual voice reads living-language forms in their own language (German, Hindi, Greek, Swahili, Russian and others). An Italian voice, with its clean five vowels, reads Latin, some Greek and the proposed earliest-language roots. Reconstructed forms and languages Chatterbox does not support are read from the English respelling shown under each form. The earliest-language speaker joins recorded syllables together in your browser. If a recording fails to load, your device's own voice fills in. Chatterbox marks its audio with an inaudible watermark. Treat older forms as scholarly best guesses, not recordings of the past.</p></div>
+  <div><h2>How sure is this?</h2><p>Forms with an asterisk are reconstructions: no one wrote them down, and they are inferred by comparing the daughter languages. Dates are approximate and mark roughly when a form or meaning is first in use. Use the links in the side panel to dig into each form at Wiktionary and the Online Etymology Dictionary.</p></div>
+  <div><h2>Reading the tree</h2><p>Left to right is time, on a stretched scale so that recent centuries get more room. Solid lines are words handed down from parent to child language; dashed lines are borrowings, where one language took a word from another. Drag along the grey ruler at the top of the tree to scrub through time.</p></div>
+  <div><h2>Published sources for the lower sections</h2><p>Counts: <a href="https://ethnologue.com/insights/largest-families/" target="_blank" rel="noopener">Ethnologue</a>, <a href="https://en.wikipedia.org/wiki/List_of_language_families" target="_blank" rel="noopener">List of language families</a>. Ages: <a href="https://doi.org/10.1038/s41586-024-08531-5" target="_blank" rel="noopener">Lazaridis et al. 2025</a>, <a href="https://doi.org/10.1038/s41586-019-1153-z" target="_blank" rel="noopener">Zhang et al. 2019</a>, <a href="https://doi.org/10.1073/pnas.1503793112" target="_blank" rel="noopener">Grollemund et al. 2015</a>, <a href="https://openresearch-repository.anu.edu.au/handle/1885/79771" target="_blank" rel="noopener">Gray et al. 2009</a>, <a href="https://doi.org/10.1098/rsos.171504" target="_blank" rel="noopener">Kolipakam et al. 2018</a>, <a href="https://doi.org/10.1075/dia.20038.gru" target="_blank" rel="noopener">Grünthal et al. 2022</a>, <a href="https://en.wikipedia.org/wiki/Proto-Afroasiatic_language" target="_blank" rel="noopener">Proto-Afroasiatic</a>. Earliest language: <a href="https://concepticon.clld.org/sources/Bengtson1994" target="_blank" rel="noopener">Bengtson and Ruhlen 1994</a>, <a href="https://doi.org/10.1073/pnas.1113716108" target="_blank" rel="noopener">Gell-Mann and Ruhlen 2011</a>, <a href="https://en.wikipedia.org/wiki/Proto-Human_language" target="_blank" rel="noopener">Proto-Human language</a> (summary of the debate). Latest language: <a href="https://www.cambridge.org/core/journals/english-language-and-linguistics/article/labiodental-fronting-of-in-london-andedinburgh-a-crossdialectal-study1/9CFB50F2B47AFB5345CFB703547C30F3" target="_blank" rel="noopener">TH-fronting in London and Edinburgh</a>, <a href="https://www.cambridge.org/core/journals/language-in-society/article/calibrate-to-innovate-community-age-vectors-and-the-real-time-incrementation-of-language-change/25944BA86C289F9AEF1A343003EAB517" target="_blank" rel="noopener">Holmes-Elliott 2020</a>, <a href="https://en.wikipedia.org/wiki/T-glottalization" target="_blank" rel="noopener">T-glottalization</a>, <a href="https://www.cambridge.org/core/product/2DC6720396D1D41919E76D24A1925C39/core-reader" target="_blank" rel="noopener">Andalusian ch study</a>, <a href="https://us.macmillan.com/books/9781250143785" target="_blank" rel="noopener">McWhorter, Words on the Move</a>.</p></div>
+</footer>
+<script>
+window.CLIP=(()=>{
+  let man=null,ctx=null,cur=null,srcs=[];const bufs={};
+  const ready=fetch('/audio/manifest.json').then(r=>r.ok?r.json():null).then(j=>{man=j&&j.files?j:null;return man}).catch(()=>null);
+  const has=k=>!!(man&&man.files[k]);
+  const stop=()=>{try{cur&&cur.pause()}catch(e){}cur=null;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+  const play=(k,slow,done)=>{if(!has(k))return false;stop();const a=new Audio('/audio/'+man.files[k]);a.preservesPitch=true;a.playbackRate=slow?.65:1;a.onended=a.onerror=()=>done&&done();cur=a;a.play().catch(()=>done&&done());return true};
+  const buf=async k=>{if(bufs[k])return bufs[k];const r=await fetch('/audio/'+man.files[k]);const ab=await r.arrayBuffer();bufs[k]=await ctx.decodeAudioData(ab);return bufs[k]};
+  const chain=(keys,slow,done)=>{const need=keys.filter(k=>k!=='|');if(!need.length||!need.every(has))return false;stop();
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
+    (async()=>{try{if(ctx.resume)await ctx.resume();const bs=await Promise.all(keys.map(k=>k==='|'?null:buf(k)));const rate=slow?.72:1;let t=ctx.currentTime+.05,last=null;
+      for(const b of bs){if(!b){t+=.16/rate;continue}const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.012);const d=b.duration/rate;g.gain.setValueAtTime(1,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);s.connect(g).connect(ctx.destination);s.start(t);srcs.push(s);last=s;t+=d-.035}
+      if(last)last.onended=()=>done&&done();else done&&done()}catch(e){done&&done()}})();
+    return true};
+  const voice=()=>man&&man.voice||'Chatterbox';
+  return {ready,has,play,chain,stop,voice};
+})();
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RULES={
+ g:['#4a2fc4','Grammar wears down','going to → gon, want to → wanna, whom → who. Gonna is already a contraction; gon is the next step, already heard in African American English.'],
+ d:['#0b8577','TH-stopping in small words','the → da, this → dis, them → dem. Common in London, Liverpool and Manchester, and in African American and Caribbean Englishes.'],
+ f:['#1d5fd0','TH-fronting','think → fink, brother → bruvver, both → bof. Well established among London teenagers and spreading to other cities, Edinburgh included.'],
+ t:['#cc2f2a','T-glottaling',"water → wa'er, night → nigh'. Increasingly common across British accents, including the old prestige accent, and heard among young Americans."],
+ l:['#c06f00','L-vocalisation','milk → miwk, wheel → weew. Part of the same set of urban "youth norms" in Britain.'],
+ e:['#7a3fd0','Simpler word edges',"guest → gues', going → goin', which → wich. Clusters lose their last consonant; wh merged with w long ago for most speakers."],
+ m:['#2d8530','Meaning drift','literally → very, nice → just okay, heart → to like. Praise and emphasis words wear out fastest.']
+};
+$('#frules').innerHTML=Object.entries(RULES).map(([k,r])=>`<li style="--k:${r[0]}"><i></i><div><b>${esc(r[1])}</b><span>${esc(r[2])}</span></div></li>`).join('');
+const STOP={the:'da',this:'dis',that:'dat',these:'dese',those:'dose',they:'dey',them:'dem',then:'den',there:'dere',their:'dere',theirs:'deres',than:'dan'};
+const MEAN={literally:'very',awesome:'good',nice:'just okay',heart:'to like',hearts:'likes',hearted:'liked',guest:'user with no account',guests:'users with no account',silly:'endearing',awful:'bad',terrible:'bad',amazing:'good',decimate:'wipe out'};
+const SPECIAL={should:["shou'",'e'],could:["cou'",'e'],would:["wou'",'e'],with:['wiv','f'],mother:['muvver','f'],brother:['bruvver','f'],other:['uvver','f'],another:['anuvver','f'],whom:['who','g'],fewer:['less','g']};
+function word(w){
+  const low=w.toLowerCase(),tags=new Set();let s=low;
+  if(SPECIAL[low]){s=SPECIAL[low][0];tags.add(SPECIAL[low][1])}
+  else if(STOP[low]){s=STOP[low];tags.add('d')}
+  else{
+    let a=s;
+    s=s.replace(/ther/g,'vver').replace(/^th/,'f').replace(/th$/,'f').replace(/th/g,'f');if(s!==a)tags.add('f');a=s;
+    if(/^wh(?!o)/.test(s))s=s.replace(/^wh/,'w');
+    if(s.length>5&&/ing$/.test(s)&&/[aeiouy]/.test(s.slice(0,-3)))s=s.slice(0,-3)+"in'";
+    s=s.replace(/(s|n|l|f|c)(t|d)$/,"$1'");if(s!==a)tags.add('e');a=s;
+    s=s.replace(/ght$/,"gh'").replace(/(?<=[aeiouy])tt?(?=le$)/,"'").replace(/(?<=[aeiouyr])tt?(?=[aeiouy])(?!i[oa])(?!ure)/g,"'").replace(/([aeioulnr])t$/,"$1'");if(s!==a)tags.add('t');a=s;
+    s=s.replace(/(?<=[^aeiou])le$/,'ow').replace(/(?<=[aeiou])ll?$/,'w').replace(/l(?=[bcdfgkmpstvz'])/g,'w');if(s!==a)tags.add('l');
+  }
+  if(MEAN[low])tags.add('m');
+  if(/^[A-Z]/.test(w))s=s.charAt(0).toUpperCase()+s.slice(1);
+  return {t:s,tags:[...tags],m:MEAN[low]};
+}
+function forward(text){
+  const toks=text.match(/[A-Za-z']+|[^A-Za-z']+/g)||[];
+  const isW=t=>/^[A-Za-z']+$/.test(t),W=[];toks.forEach((t,i)=>{if(isW(t))W.push(i)});
+  const out=toks.map(t=>isW(t)?null:{t,sep:1});const lw=k=>W[k]!=null?toks[W[k]].toLowerCase():'';
+  const put=(k1,k2,txt,o)=>{out[W[k1]]={t:txt,o,tags:['g']};for(let j=W[k1]+1;j<=W[k2];j++)out[j]={t:'',dead:1}};
+  const PH={want:'wanna',have:'hafta',has:'hasta',got:'gotta'};
+  for(let k=0;k<W.length;k++){
+    const a=lw(k),b=lw(k+1),c=lw(k+2),orig=n=>toks.slice(W[k],W[k+n]+1).join('');
+    if(['am','is','are',"'m","'re"].includes(a)&&b==='going'&&c==='to'){put(k,k+2,'gon',orig(2));k+=2;continue}
+    if(/^\w+'(m|re|s)$/.test(a)&&b==='going'&&c==='to'){put(k,k+2,toks[W[k]].split("'")[0]+' gon',orig(2));k+=2;continue}
+    if(a==='going'&&b==='to'){put(k,k+1,'gon',orig(1));k++;continue}
+    if(a==='gonna'){put(k,k,'gon',orig(0));continue}
+    if(PH[a]&&b==='to'){put(k,k+1,PH[a],orig(1));k++;continue}
+    const r=word(toks[W[k]]);out[W[k]]={...r,o:toks[W[k]]};
+  }
+  return out;
+}
+const sayable=s=>s.replace(/(\w)'(\w)/g,'$1 $2').replace(/'/g,'');
+let cur=[];
+function render(){
+  cur=forward($('#ft').value);
+  const txt=cur.map(x=>x.t).join('').replace(/ {2,}/g,' ').trim();
+  $('#fbig').textContent=txt||'';
+  $('#forig').textContent=txt?'Today: '+$('#ft').value.trim():'Type something to send forward.';
+  const ch=cur.filter(x=>x.o&&x.tags&&x.tags.length);
+  $('#fgl').innerHTML=ch.map(x=>`<li style="--k:${RULES[x.tags[0]][0]}"><b>${esc(x.t)}</b><span>${esc(x.o)} · ${esc(x.tags.map(t=>RULES[t][1]).join(', '))}${x.m?` · now means "${esc(x.m)}"`:''}</span></li>`).join('')||'<li style="--k:var(--line)"><span>No ongoing change touches these words.</span></li>';
+}
+const EX=['My father is going to think about the water tonight.','I want to see the little wheel.','They will literally love that guest.','My brother and mother feel healthy.','Whom should I tell about the night?','We are going to hold the milk with both hands.'];
+$('#fex').innerHTML=EX.map((e,i)=>`<button data-fx="${i}">${esc(e)}</button>`).join('');
+$('#fex').addEventListener('click',e=>{const b=e.target.closest('[data-fx]');if(b){$('#ft').value=EX[+b.dataset.fx];render()}});
+$('#ft').addEventListener('input',render);
+const synth=window.speechSynthesis;
+function speak(slow,btn){
+  const txt=$('#fbig').textContent;if(!txt)return;const note=$('#fnote');btn.classList.add('go');const done=()=>btn.classList.remove('go');
+  const i=EX.indexOf($('#ft').value.trim());
+  if(i>=0&&window.CLIP&&CLIP.play('fut/ex'+i,slow,done)){note.textContent=`Playing: ${CLIP.voice()} recording.`;return}
+  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){done();note.textContent='This browser cannot speak.';return}
+  try{synth.cancel()}catch(e){}
+  const vs=synth.getVoices(),v=vs.find(x=>/^en-gb/i.test(x.lang.replace('_','-')))||vs.find(x=>/^en/i.test(x.lang));
+  const u=new SpeechSynthesisUtterance(sayable(txt));if(v){u.voice=v;u.lang=v.lang}u.rate=slow?.55:.9;u.onend=u.onerror=done;try{synth.speak(u)}catch(e){done()}
+  note.textContent=`Playing: your device's ${v?v.name:'default'} voice. The example sentences above have Chatterbox recordings; your own sentences use the device voice.`;
+}
+$('#fsay').addEventListener('click',e=>speak(false,e.currentTarget));
+$('#fslow').addEventListener('click',e=>speak(true,e.currentTarget));
+render();
+window.FUTURE={forward,EX,sayable};
+}
+</script>
+<script>
+(function(){
+  var b=document.getElementById('thm'),r=document.documentElement;
+  var isDark=function(){var t=r.dataset.theme;return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches};
+  var paint=function(){var d=isDark();b.textContent=d?'\u2600 Light mode':'\u263E Dark mode';b.setAttribute('aria-pressed',String(d))};
+  b.addEventListener('click',function(){var t=isDark()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('wl-theme',t)}catch(e){}paint()});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);paint();
+})();
+</script>
+</body>
+</html>

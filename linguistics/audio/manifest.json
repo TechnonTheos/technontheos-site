@@ -249,6 +249,21 @@
 "syl/ye": "syl_ye.mp3",
 "syl/yi": "syl_yi.mp3",
 "syl/yo": "syl_yo.mp3",
-"syl/yu": "syl_yu.mp3"
+"syl/yu": "syl_yu.mp3",
+"father/fut": "father_fut.mp3",
+"father/esf": "father_esf.mp3",
+"night/fut": "night_fut.mp3",
+"night/esf": "night_esf.mp3",
+"heart/fut": "heart_fut.mp3",
+"wheel/fut": "wheel_fut.mp3",
+"guest/fut": "guest_fut.mp3",
+"nice/fut": "nice_fut.mp3",
+"silly/fut": "silly_fut.mp3",
+"fut/ex0": "fut_ex0.mp3",
+"fut/ex1": "fut_ex1.mp3",
+"fut/ex2": "fut_ex2.mp3",
+"fut/ex3": "fut_ex3.mp3",
+"fut/ex4": "fut_ex4.mp3",
+"fut/ex5": "fut_ex5.mp3"
 }
 }
