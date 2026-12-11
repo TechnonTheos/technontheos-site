@@ -936,7 +936,7 @@ const OTHER = [
  ["Psalm 69:9 (Heb. 69:10)","passover1","'Zeal for your house will consume me' (John 2:17)"],
  ["Exodus 33:19-22; 34:6; 1 Kings 19:11","walkwater","'He meant to pass by them' (ἤθελεν παρελθεῖν αὐτούς, Mark 6:48): the word used when the LORD passes by Moses and Elijah (Hebrew עבר; Greek OT παρέρχομαι)"],
  ["Exodus 3:14","walkwater","'It is I' (ἐγώ εἰμι, Mark 6:50), literally 'I am': God's name to Moses, אֶהְיֶה (Greek OT ἐγώ εἰμι ὁ ὤν)"],
- ["Job 9:8","walkwater","Walking on the sea belongs to God, who alone stretches out the heavens 'and treads on the waves of the sea' (וְדוֹרֵךְ עַל־בָּמֳתֵי יָם; Greek OT περιπατῶν … ἐπὶ θαλάσσης, the words of Mark 6:48)"],
+ ["Job 9:8","walkwater","Walking on the sea belongs to God, who alone stretches out the heavens 'and tramples down the waves of the sea' (LSB; וְדוֹרֵךְ עַל־בָּמֳתֵי יָם; Greek OT περιπατῶν … ἐπὶ θαλάσσης, the words of Mark 6:48)"],
  ["2 Peter 1:16-18","transfig","Peter: 'we were with him on the holy mountain'"],
  ["Zechariah 9:9","entry","'Your king comes to you … riding on a donkey'"],
  ["Psalm 118:26","entry","'Blessed is he who comes in the name of the LORD'"],
