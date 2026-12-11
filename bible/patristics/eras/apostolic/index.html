@@ -12,7 +12,7 @@
 <body>
 <header class="bar"><a class="home" href="../../">Patristics</a><span class="sub">The Early Church, Pentecost to Chalcedon (c. AD 30–451)</span>
 <button class="mbtn" aria-expanded="false" aria-controls="menu">Menu</button></header>
-<div class="scroll"><div class="roller top" aria-hidden="true"></div><div class="sheet">
+<div class="scroll"><div class="roller right" aria-hidden="true"></div><div class="roller left" aria-hidden="true"></div><div class="sheet">
 <div class="wrap has-toc">
 <nav id="menu" class="menu" aria-label="Sections"><a class="hublink" href="../../">Overview &amp; timeline</a><details class="sec" open><summary>Eras</summary><ul><li><a href="../../eras/apostolic/" aria-current="page">The Apostolic Age <span class="d">c. 30–100</span></a></li><li class="soon"><span>The Apostolic Fathers <span class="d">c. 100–150</span> <em>soon</em></span></li><li class="soon"><span>The Ante-Nicene Church <span class="d">c. 150–313</span> <em>soon</em></span></li><li class="soon"><span>The Nicene Era <span class="d">313–381</span> <em>soon</em></span></li><li class="soon"><span>The Post-Nicene Era <span class="d">381–451</span> <em>soon</em></span></li></ul></details><details class="sec"><summary>Key Figures</summary><ul><li class="soon"><span>Clement of Rome <span class="d">fl. c. 96</span> <em>soon</em></span></li><li class="soon"><span>Ignatius of Antioch <span class="d">d. c. 110</span> <em>soon</em></span></li><li class="soon"><span>Polycarp of Smyrna <span class="d">d. c. 155</span> <em>soon</em></span></li><li class="soon"><span>Justin Martyr <span class="d">d. c. 165</span> <em>soon</em></span></li><li class="soon"><span>Irenaeus of Lyons <span class="d">d. c. 200</span> <em>soon</em></span></li><li class="soon"><span>Tertullian <span class="d">d. after 220</span> <em>soon</em></span></li><li class="soon"><span>Origen <span class="d">c. 185–254</span> <em>soon</em></span></li><li class="soon"><span>Cyprian of Carthage <span class="d">d. 258</span> <em>soon</em></span></li><li class="soon"><span>Athanasius <span class="d">d. 373</span> <em>soon</em></span></li><li class="soon"><span>The Cappadocians <span class="d">4th century</span> <em>soon</em></span></li><li class="soon"><span>John Chrysostom <span class="d">d. 407</span> <em>soon</em></span></li><li class="soon"><span>Augustine of Hippo <span class="d">354–430</span> <em>soon</em></span></li></ul></details><details class="sec"><summary>Councils & Creeds</summary><ul><li class="soon"><span>Council of Jerusalem <span class="d">c. 49</span> <em>soon</em></span></li><li class="soon"><span>Nicaea <span class="d">325</span> <em>soon</em></span></li><li class="soon"><span>Constantinople <span class="d">381</span> <em>soon</em></span></li><li class="soon"><span>Ephesus <span class="d">431</span> <em>soon</em></span></li><li class="soon"><span>Chalcedon <span class="d">451</span> <em>soon</em></span></li></ul></details><details class="sec"><summary>Controversies</summary><ul><li class="soon"><span>Gnosticism <span class="d">2nd century</span> <em>soon</em></span></li><li class="soon"><span>Marcion <span class="d">c. 144</span> <em>soon</em></span></li><li class="soon"><span>Montanism <span class="d">c. 170</span> <em>soon</em></span></li><li class="soon"><span>Arianism <span class="d">318–381</span> <em>soon</em></span></li><li class="soon"><span>Pelagianism <span class="d">411–431</span> <em>soon</em></span></li></ul></details><details class="sec"><summary>Topics</summary><ul><li class="soon"><span>Formation of the Canon <em>soon</em></span></li><li class="soon"><span>Persecution &amp; Martyrdom <em>soon</em></span></li><li class="soon"><span>Worship, Baptism &amp; the Lord&#x27;s Supper <em>soon</em></span></li><li class="soon"><span>Elders, Bishops &amp; Church Order <em>soon</em></span></li><li class="soon"><span>Alexandria, Antioch &amp; Interpretation <em>soon</em></span></li></ul></details><details class="sec"><summary>Sources</summary><ul><li class="soon"><span>Primary Sources &amp; Editions <em>soon</em></span></li><li class="soon"><span>Bibliography <em>soon</em></span></li></ul></details></nav>
 <main>
@@ -186,18 +186,21 @@
 </main>
 <aside class="toc"><b>On this page</b><ol><li><a href="#summary">At a glance</a></li><li><a href="#boundaries">Scope and boundaries</a></li><li><a href="#chronology">Chronology</a></li><li><a href="#sources">The sources and how to weigh them</a></li><li><a href="#jerusalem">The Jerusalem church</a></li><li><a href="#gentiles">The Gentile mission and the Jerusalem council</a></li><li><a href="#order">Leadership and church order</a></li><li><a href="#worship">Worship and devotion</a></li><li><a href="#persecution">Persecution and the deaths of the apostles</a></li><li><a href="#seventy">AD 70 and the parting of the ways</a></li><li><a href="#transition">Into the second century</a></li><li><a href="#questions">Questions for further study</a></li><li><a href="#notes">Notes</a></li><li><a href="#bibliography">Bibliography</a></li></ol></aside>
 </div>
-</div><div class="roller bottom" aria-hidden="true"></div></div>
+</div></div>
 <script>
-// unroll the scroll once per visit (the first page opened); later pages, and readers who ask for less motion, see it open
-(function(){var s=document.querySelector('.scroll'),sh=s.querySelector('.sheet'),rb=s.querySelector('.roller.bottom');
+// open the scroll once per visit, the way a Hebrew scroll is opened: Hebrew is read from right to left, so the
+// text begins at the right-hand roller and the left-hand roller is unwound leftward. Later pages, and readers
+// who ask for less motion, see it already open.
+(function(){var s=document.querySelector('.scroll'),sh=s.querySelector('.sheet'),lr=s.querySelector('.roller.left');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-try{ if(sessionStorage.getItem('patristics-unrolled')) return; sessionStorage.setItem('patristics-unrolled','1'); }catch(e){}
-var H=sh.offsetHeight, end=Math.min(H, innerHeight*1.15), dur=1500, t0=0;
-function set(y){ sh.style.clipPath='inset(0 0 '+(H-y)+'px 0)'; rb.style.transform='translateY('+(y-H)+'px)'; rb.style.setProperty('--turn', (y/3)+'px'); }
+try{ if(sessionStorage.getItem('patristics-opened')) return; sessionStorage.setItem('patristics-opened','1'); }catch(e){}
+var W=sh.offsetWidth, run=W-lr.offsetWidth-4, dur=1700, t0=0;
+function set(e){ var tx=run*(1-e); sh.style.clipPath='inset(0 0 0 '+Math.max(0,tx)+'px)';
+  lr.style.transform='translateX('+tx+'px) scaleX('+(1+.35*(1-e))+')'; }
 set(0); s.classList.add('rolling');
-function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); set(e*end);
-  if(k<1) requestAnimationFrame(step); else { sh.style.clipPath=''; rb.style.transform=''; s.classList.remove('rolling'); } }
-requestAnimationFrame(step);
+function step(t){ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; set(e);
+  if(k<1) requestAnimationFrame(step); else { sh.style.clipPath=''; lr.style.transform=''; s.classList.remove('rolling'); } }
+setTimeout(function(){requestAnimationFrame(step);},250);
 })();
 </script>
 <footer>Scripture references link to the Legacy Standard Bible at <a href="https://read.lsbible.org/" target="_blank" rel="noopener">read.lsbible.org</a>.

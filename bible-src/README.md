@@ -80,4 +80,4 @@ python -I bible-src/patristics/build.py
 
 `site.json` lists every planned page in menu order; `pages/index.html` is the hub and `pages/<section>/<slug>.html`
 each page. A page without a source file shows "soon" in the menu. In page sources, `[[Acts 2:1-4]]` links the
-passage in the Legacy Standard Bible (read.lsbible.org) and `{{n: ...}}` makes a numbered footnote.
+passage in the Legacy Standard Bible (read.lsbible.org) and `{{n: ...}}` makes a numbered footnote. The text font is Merriweather (SIL OFL), served from `fonts/` so it works offline.

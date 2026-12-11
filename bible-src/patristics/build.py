@@ -126,7 +126,7 @@ def page(meta, body, section=None, slug=None):
 <body>
 <header class="bar"><a class="home" href="{hub}">Patristics</a><span class="sub">{SITE['subtitle']}</span>
 <button class="mbtn" aria-expanded="false" aria-controls="menu">Menu</button></header>
-<div class="scroll"><div class="roller top" aria-hidden="true"></div><div class="sheet">
+<div class="scroll"><div class="roller right" aria-hidden="true"></div><div class="roller left" aria-hidden="true"></div><div class="sheet">
 <div class="wrap{' has-toc' if toc else ''}">
 <nav id="menu" class="menu" aria-label="Sections"><a class="hublink" href="{hub}">Overview &amp; timeline</a>{menu(depth, (section, slug) if section else None)}</nav>
 <main>
@@ -139,18 +139,21 @@ def page(meta, body, section=None, slug=None):
 </main>
 {toc}
 </div>
-</div><div class="roller bottom" aria-hidden="true"></div></div>
+</div></div>
 <script>
-// unroll the scroll once per visit (the first page opened); later pages, and readers who ask for less motion, see it open
-(function(){{var s=document.querySelector('.scroll'),sh=s.querySelector('.sheet'),rb=s.querySelector('.roller.bottom');
+// open the scroll once per visit, the way a Hebrew scroll is opened: Hebrew is read from right to left, so the
+// text begins at the right-hand roller and the left-hand roller is unwound leftward. Later pages, and readers
+// who ask for less motion, see it already open.
+(function(){{var s=document.querySelector('.scroll'),sh=s.querySelector('.sheet'),lr=s.querySelector('.roller.left');
 if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-try{{ if(sessionStorage.getItem('patristics-unrolled')) return; sessionStorage.setItem('patristics-unrolled','1'); }}catch(e){{}}
-var H=sh.offsetHeight, end=Math.min(H, innerHeight*1.15), dur=1500, t0=0;
-function set(y){{ sh.style.clipPath='inset(0 0 '+(H-y)+'px 0)'; rb.style.transform='translateY('+(y-H)+'px)'; rb.style.setProperty('--turn', (y/3)+'px'); }}
+try{{ if(sessionStorage.getItem('patristics-opened')) return; sessionStorage.setItem('patristics-opened','1'); }}catch(e){{}}
+var W=sh.offsetWidth, run=W-lr.offsetWidth-4, dur=1700, t0=0;
+function set(e){{ var tx=run*(1-e); sh.style.clipPath='inset(0 0 0 '+Math.max(0,tx)+'px)';
+  lr.style.transform='translateX('+tx+'px) scaleX('+(1+.35*(1-e))+')'; }}
 set(0); s.classList.add('rolling');
-function step(t){{ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), e=1-Math.pow(1-k,3); set(e*end);
-  if(k<1) requestAnimationFrame(step); else {{ sh.style.clipPath=''; rb.style.transform=''; s.classList.remove('rolling'); }} }}
-requestAnimationFrame(step);
+function step(t){{ if(!t0) t0=t; var k=Math.min(1,(t-t0)/dur), e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2; set(e);
+  if(k<1) requestAnimationFrame(step); else {{ sh.style.clipPath=''; lr.style.transform=''; s.classList.remove('rolling'); }} }}
+setTimeout(function(){{requestAnimationFrame(step);}},250);
 }})();
 </script>
 <footer>Scripture references link to the Legacy Standard Bible at <a href="https://read.lsbible.org/" target="_blank" rel="noopener">read.lsbible.org</a>.
@@ -176,6 +179,7 @@ def main():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
     shutil.copy(HERE / "patristics.css", OUT / "patristics.css")
+    shutil.copytree(HERE / "fonts", OUT / "fonts")
     meta, body = read(HERE / "pages" / "index.html")
     (OUT / "index.html").write_text(page(meta, body), encoding="utf-8")
     n = 1
