@@ -27,6 +27,14 @@ a{color:var(--c-gmc)}
 :focus-visible{outline:2px solid var(--c-gmc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.thm{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.thm:hover{background:var(--soft)}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('wl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -43,7 +51,7 @@ a{color:var(--c-gmc)}
 .jump a{font-weight:500;padding:8px 0}
 </style>
 <header class="band hd">
-  <h1>Word lineages</h1>
+  <div class="topbar"><h1>Word lineages</h1><button type="button" class="thm" id="thm" aria-pressed="false">Dark mode</button></div>
   <p class="lede">Pick a word, then travel through six thousand years. Watch it branch into daughter languages, hear how each form probably sounded, and see what speakers meant by it at each moment.</p>
   <nav class="jump" aria-label="More pages"><a href="/families/">Language families of the world</a><a href="/first/">The earliest language, imagined</a></nav>
   <nav class="chips" id="chips" aria-label="Choose a word"></nav>
@@ -548,6 +556,15 @@ const ro=new ResizeObserver(()=>draw());ro.observe($('#wrap'));
 window.WORDLIST=WORDS.map(w=>({key:w.key,nodes:w.nodes.map(n=>({id:n.id,say:n.say,v:n.v||null,l:n.l,f:n.f,tr:n.tr||null}))}));
 setWord(isW(location.hash.slice(1))?location.hash.slice(1):'father',false);
 }
+</script>
+<script>
+(function(){
+  var b=document.getElementById('thm'),r=document.documentElement;
+  var isDark=function(){var t=r.dataset.theme;return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches};
+  var paint=function(){var d=isDark();b.textContent=d?'\u2600 Light mode':'\u263E Dark mode';b.setAttribute('aria-pressed',String(d))};
+  b.addEventListener('click',function(){var t=isDark()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('wl-theme',t)}catch(e){}paint()});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);paint();
+})();
 </script>
 </body>
 </html>
