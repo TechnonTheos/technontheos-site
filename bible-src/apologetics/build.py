@@ -96,6 +96,43 @@ def neighbours(section, slug, depth):
     return f'<nav class="pn" aria-label="Previous and next">{"".join(out)}</nav>'
 
 
+def plain(s):
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(s))).strip()
+
+
+def allbiblio(depth):
+    """Every bibliography entry on every page, merged, sorted by author, with links back to the pages that cite it."""
+    found = {}
+    for s in SITE["sections"]:
+        for p in s["pages"]:
+            f = src(s["id"], p["slug"])
+            if s["id"] == "sources" or not f.exists():
+                continue
+            for ul in re.findall(r'<ul class="biblio">(.*?)</ul>', read(f)[1], re.S):
+                for li in re.findall(r"<li>(.*?)</li>", ul, re.S):
+                    # the same work cited in fuller or shorter form on different pages: key on author and main title
+                    m = re.match(r"(.*?)<i>(.*?)</i>[\s.]*((?:Part|Vol\.) \w+)?", li, re.S)
+                    key = plain(m.group(1) + m.group(2).split(":")[0] + (m.group(3) or "")) if m else plain(li)
+                    key = re.sub(r"[^a-z0-9]", "", key.lower())
+                    e = found.setdefault(key, [li, []])
+                    if len(li) > len(e[0]):  # keep the fullest form of the entry
+                        e[0] = li
+                    if (s["id"], p) not in e[1]:
+                        e[1].append((s["id"], p))
+    out, letter = [], ""
+    for key, (li, pages) in sorted(found.items(), key=lambda kv: plain(kv[1][0]).lower()):
+        first = plain(li)[:1].upper()
+        if first != letter:
+            if letter:
+                out.append("</ul>")
+            letter = first
+            out.append(f'<h3 id="bib-{letter.lower()}">{letter}</h3><ul class="biblio">')
+        cited = ", ".join(f'<a href="{url(sec, p["slug"], depth)}">{p["name"]}</a>' for sec, p in pages)
+        out.append(f'<li>{li}<span class="cited">Cited in: {cited}</span></li>')
+    out.append("</ul>")
+    return f'<p class="bibcount">{len(found)} works cited across the guide.</p>' + "".join(out)
+
+
 def page(meta, body, section=None, slug=None):
     depth = 2 if section else 0
     up = "../" * depth
@@ -109,6 +146,8 @@ def page(meta, body, section=None, slug=None):
         toc = '<aside class="toc"><b>On this page</b><ol>' + "".join(f'<li><a href="#{i}">{l}</a></li>' for i, l in meta["toc"]) + "</ol></aside>"
     pn = neighbours(section, slug, depth) if section else ""
     body = re.sub(r"\{\{cards:(\w+)\}\}", lambda m: cards(m.group(1), depth), body)
+    if "{{allbiblio}}" in body:
+        body = body.replace("{{allbiblio}}", allbiblio(depth))
     body = re.sub(r"\[\[(.+?)\]\]", lsb, body)
     # a link to a page of this guide that is not written yet stays as plain text until it is
     if section:
