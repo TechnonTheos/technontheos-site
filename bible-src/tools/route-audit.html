@@ -38,8 +38,8 @@ async function audit(id){
   // the maps' offline cache would serve the last build: drop it and fetch fresh
   for(const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
   for(const k of await caches.keys()) await caches.delete(k);
-  await fetch('/bible/maps/'+id+'/',{cache:'reload'});
-  const fr=document.createElement('iframe'); fr.src='/bible/maps/'+id+'/?audit='+Date.now(); document.body.appendChild(fr);
+  await fetch('/bible/steps/'+id+'/',{cache:'reload'});
+  const fr=document.createElement('iframe'); fr.src='/bible/steps/'+id+'/?audit='+Date.now(); document.body.appendChild(fr);
   await new Promise(r=>fr.onload=r);
   for(let t=0;t<100 && !fr.contentWindow.__legs;t++) await new Promise(r=>setTimeout(r,100));
   const w=fr.contentWindow; if(!w.__legs) return id+': no audit hook (rebuild?)\n';
