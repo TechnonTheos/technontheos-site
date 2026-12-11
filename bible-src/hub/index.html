@@ -6,7 +6,7 @@
 <title>Footsteps Through Scripture</title>
 <meta name="description" content="Bible maps, a guide to the early church, and apologetics: study the Scriptures and the history of the faith.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#2a1f15">
+<meta name="theme-color" content="#26422b">
 <!-- The site hub (bible.technontheos.com/). Written by hand: bible-src/build.ps1 copies it to bible/index.html.
      Three doors, each made of its own section's material: the terrain of the maps, the papyrus of the early church
      guide, the limestone cornerstone of apologetics. To open Apologetics once it is live, turn its <a class="door stone" href="apologetics/">
@@ -15,30 +15,33 @@
 @font-face{font-family:'Merriweather';font-style:normal;font-weight:300 900;font-display:swap;src:url(patristics/fonts/merriweather-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:'Merriweather';font-style:italic;font-weight:300 900;font-display:swap;src:url(patristics/fonts/merriweather-italic-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 *{box-sizing:border-box}
-html{background:#2a1f15}
+html{background:#26422b}
 body{margin:0;min-height:100vh;color:#2b2118;font:16px/1.6 Merriweather,Georgia,'Times New Roman',serif;
-  background:#2a1f15 radial-gradient(ellipse 120% 70% at 50% 0,#4a3524,#2a1f15 70%) no-repeat}
+  background:#26422b}
 a{color:inherit}
 
-/* the heading: a lamp to the feet (Ps. 119:105), in Hebrew, over the site's name */
-header{text-align:center;color:#f3e8cf;padding:54px 20px 34px}
-.verse{margin:0 auto 18px;max-width:640px}
-.verse .he{display:block;font:400 26px/1.4 'SBL Hebrew','Ezra SIL','Taamey Frank CLM','Times New Roman',serif;color:#e9c97a;direction:rtl;letter-spacing:.01em}
-.verse .en{display:block;margin-top:4px;font:italic 300 14px/1.5 Merriweather,Georgia,serif;color:#cdbb98}
-.verse .en a{color:inherit;text-decoration:none;border-bottom:1px dotted #8d7a5a}
-.verse .en a:hover{color:#f3e8cf}
-header h1{margin:0;font-size:40px;font-weight:700;letter-spacing:.03em;line-height:1.2}
-header .tag{margin:12px auto 0;max-width:620px;color:#d9caa7;font-size:16.5px;font-weight:300}
-.rule{display:block;width:180px;height:14px;margin:22px auto 0;opacity:.85}
+/* the heading: a garden at first light, Eden with its river (Gen. 2:8-10), and John 15:5 over it */
+header{position:relative;text-align:center;color:#20391f;padding:58px 20px 230px;overflow:hidden;
+  background:radial-gradient(ellipse 60% 90% at 50% 100%,rgba(255,246,200,.9),rgba(251,233,166,.25) 55%,rgba(251,233,166,0) 80%),linear-gradient(#fbf4d8,#eef2d2 70%,#d7e6b8)}
+.scene{position:absolute;left:0;bottom:0;width:100%;height:250px;z-index:0}
+header .in{position:relative;z-index:1}
+.verse{margin:0 auto 16px;max-width:700px}
+.verse .gr{display:block;font:italic 400 27px/1.35 'Gentium Plus','Gentium Book Plus','Times New Roman',Georgia,serif;color:#6a4a14;letter-spacing:.01em}
+.verse .en{display:block;margin-top:6px;font:italic 300 14.5px/1.55 Merriweather,Georgia,serif;color:#3f5a35}
+.verse .en a{color:inherit;text-decoration:none;border-bottom:1px dotted #6f8a5f}
+.verse .en a:hover{color:#20391f}
+header h1{margin:0;font-size:42px;font-weight:700;letter-spacing:.03em;line-height:1.2;color:#1f3a20;text-shadow:0 1px 0 rgba(255,250,225,.7)}
+header .tag{margin:12px auto 0;max-width:620px;color:#34502e;font-size:16.5px;font-weight:400}
 
-main{max-width:1180px;margin:0 auto;padding:10px 20px 30px}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+main{position:relative;max-width:1180px;margin:0 auto;padding:78px 20px 30px}
+#vine{position:absolute;left:0;top:0;pointer-events:none;z-index:3;overflow:visible}
+.doors{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
 
 /* a door: a tall panel with a picture of its section on top and a short text below */
 .door{position:relative;display:flex;flex-direction:column;min-height:470px;border-radius:14px;overflow:hidden;text-decoration:none;
   box-shadow:0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45);transition:transform .25s ease,box-shadow .25s ease}
 a.door:hover,a.door:focus-visible{transform:translateY(-4px);box-shadow:0 2px 0 rgba(0,0,0,.35),0 26px 50px rgba(0,0,0,.55)}
-a.door:focus-visible{outline:3px solid #e9c97a;outline-offset:4px}
+a.door:focus-visible{outline:3px solid #e8d27a;outline-offset:4px}
 .door .art{position:relative;height:230px;flex:none}
 .door .art svg{position:absolute;inset:0;width:100%;height:100%}
 .door .txt{position:relative;flex:1;display:flex;flex-direction:column;padding:20px 24px 22px}
@@ -108,25 +111,27 @@ a.papyrus:hover .roller.r{transform:translateX(3px)}
 .door.soon .go::after{content:""}
 
 /* a few roads to start on */
-.start{margin:44px auto 0;max-width:1180px;text-align:center;color:#d9caa7}
-.start h3{margin:0 0 14px;font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#b8a47e}
+.start{margin:48px auto 0;max-width:1180px;text-align:center;color:#d6e4c4}
+.start h3{margin:0 0 14px;font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#b9cf9a}
 .start ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.start a{display:inline-block;text-decoration:none;font:14px system-ui,sans-serif;color:#f3e8cf;border:1px solid rgba(233,201,122,.4);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.03)}
-.start a:hover{background:rgba(233,201,122,.14);border-color:#e9c97a}
+.start a{display:inline-block;text-decoration:none;font:14px system-ui,sans-serif;color:#f2f6e6;border:1px solid rgba(190,220,150,.4);border-radius:999px;padding:7px 16px;background:rgba(255,255,255,.04)}
+.start a:hover{background:rgba(190,220,150,.16);border-color:#cfe3a8}
 
-footer{max-width:1180px;margin:0 auto;padding:46px 20px 36px;text-align:center;font-size:13px;color:#a8977a}
-footer a{color:#d9caa7}
+footer{max-width:1180px;margin:0 auto;padding:46px 20px 36px;text-align:center;font-size:13px;color:#a9bf98}
+footer a{color:#d6e4c4}
 
 @media (max-width:980px){
+  main{padding-top:50px}
   .doors{grid-template-columns:1fr;max-width:560px;margin:0 auto}
   .door{min-height:0}
   .door .art{height:190px}
 }
 @media (max-width:520px){
-  header{padding:38px 16px 24px}
+  header{padding:40px 16px 190px}
+  .scene{height:200px}
   header h1{font-size:29px}
-  .verse .he{font-size:22px}
-  main{padding:6px 14px 20px}
+  .verse .gr{font-size:22px}
+  main{padding:40px 14px 20px 34px}
   .door .art{height:160px}
   .door .txt{padding:18px 20px 20px}
   .papyrus .art{margin:0 34px}
@@ -140,11 +145,34 @@ footer a{color:#d9caa7}
 </head>
 <body>
 <header>
-  <p class="verse"><span class="he" lang="he">נֵר־לְרַגְלִי דְבָרֶךָ וְאוֹר לִנְתִיבָתִי</span>
-  <span class="en">&ldquo;Your word is a lamp to my feet and a light to my path.&rdquo; &mdash; <a href="https://read.lsbible.org/?q=Psalm+119:105">Psalm 119:105</a></span></p>
+  <svg class="scene" viewBox="0 180 1440 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4d8"/><stop offset=".55" stop-color="#eef2d2"/><stop offset="1" stop-color="#d7e6b8"/></linearGradient>
+      <radialGradient id="sun" cx="50%" cy="34%" r="45%"><stop offset="0" stop-color="#fff6c8" stop-opacity=".95"/><stop offset=".45" stop-color="#fbe9a6" stop-opacity=".35"/><stop offset="1" stop-color="#fbe9a6" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3c6a3f"/><stop offset="1" stop-color="#26422b"/></linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dcefe9"/><stop offset="1" stop-color="#8ec3c4"/></linearGradient>
+      <g id="tree"><rect x="-4" y="-6" width="8" height="40" rx="3" fill="#5b4126"/><circle cx="0" cy="-30" r="30"/><circle cx="-24" cy="-14" r="22"/><circle cx="24" cy="-12" r="22"/><circle cx="-10" cy="-52" r="20"/><circle cx="14" cy="-48" r="20"/></g>
+      <g id="palm"><path d="M0 40C2 10 -2 -20 4 -50" stroke="#6b4e2c" stroke-width="7" fill="none" stroke-linecap="round"/><g fill="none" stroke-linecap="round" stroke-width="7"><path d="M4 -50C-20 -62 -42 -52 -54 -36"/><path d="M4 -50C28 -64 48 -54 58 -38"/><path d="M4 -50C-8 -76 -30 -80 -44 -74"/><path d="M4 -50C16 -78 38 -82 50 -74"/><path d="M4 -50C2 -72 8 -86 14 -92"/></g></g>
+    </defs>
+    <path d="M0 300C140 250 260 262 380 280S620 236 760 262 1000 300 1120 270 1340 246 1440 262V430H0Z" fill="#c9dba6"/>
+    <path d="M0 330C160 300 300 318 430 330S700 300 860 318 1150 340 1300 312 1420 306 1440 310V430H0Z" fill="#a8c584"/>
+    <path d="M690 318C700 340 660 362 640 386S600 420 560 430H880C840 420 790 404 772 380S750 338 760 318Z" fill="url(#water)" opacity=".95"/>
+    <path d="M706 330C700 350 690 366 676 384M742 332C748 352 760 370 780 392" stroke="#f4fbf6" stroke-width="2" fill="none" opacity=".7"/>
+    <g fill="#8fb36c" opacity=".9"><use href="#tree" transform="translate(170 300) scale(.7)"/><use href="#tree" transform="translate(255 296) scale(.55)"/><use href="#tree" transform="translate(1230 296) scale(.62)"/><use href="#tree" transform="translate(1310 300) scale(.5)"/></g>
+    <g stroke="#7fa75e"><use href="#palm" transform="translate(470 300) scale(.8)"/><use href="#palm" transform="translate(1010 300) scale(.75) scale(-1 1)"/></g>
+    <path d="M0 372C180 340 360 356 540 372S560 400 600 430H0Z" fill="#76a35a"/>
+    <path d="M1440 368C1270 340 1080 354 920 370S860 404 840 430H1440Z" fill="#76a35a"/>
+    <g fill="#5d8d47"><use href="#tree" transform="translate(70 380) scale(1.25)"/><use href="#tree" transform="translate(1375 378) scale(1.3)"/><use href="#tree" transform="translate(300 392) scale(.85)"/><use href="#tree" transform="translate(1150 390) scale(.9)"/></g>
+    <g fill="#c8403a"><circle cx="50" cy="330" r="4"/><circle cx="95" cy="345" r="4"/><circle cx="1352" cy="326" r="4"/><circle cx="1398" cy="350" r="4"/><circle cx="1120" cy="356" r="3.5"/><circle cx="318" cy="360" r="3.5"/></g>
+    <g fill="#f6efc4"><circle cx="420" cy="398" r="2.4"/><circle cx="452" cy="408" r="2"/><circle cx="1000" cy="402" r="2.4"/><circle cx="1036" cy="396" r="2"/><circle cx="210" cy="412" r="2"/><circle cx="1260" cy="414" r="2.2"/></g>
+    <path d="M0 404C240 392 420 410 600 418S900 420 1100 408 1340 400 1440 404V430H0Z" fill="url(#ground)"/>
+  </svg>
+  <div class="in">
+  <p class="verse"><span class="gr" lang="grc">ἐγώ εἰμι ἡ ἄμπελος, ὑμεῖς τὰ κλήματα</span>
+  <span class="en">&ldquo;I am the vine; you are the branches. Whoever abides in Me, and I in him, bears much fruit, for apart from Me you can do nothing.&rdquo; &mdash; <a href="https://read.lsbible.org/?q=John+15:5">John 15:5</a></span></p>
   <h1>Footsteps Through Scripture</h1>
   <p class="tag">Walk the roads of the Bible, meet the church that came after it, and weigh the case for the faith.</p>
-  <svg class="rule" viewBox="0 0 180 14" aria-hidden="true"><path d="M0 7H74M106 7H180" stroke="#8d7a5a" stroke-width="1"/><path d="M90 1l6 6-6 6-6-6z" fill="#e9c97a"/><circle cx="80" cy="7" r="1.6" fill="#8d7a5a"/><circle cx="100" cy="7" r="1.6" fill="#8d7a5a"/></svg>
+  </div>
 </header>
 <main>
 <div class="doors">
@@ -218,6 +246,56 @@ footer a{color:#d9caa7}
 </nav>
 </main>
 <footer>Part of <a href="https://technontheos.com/">technontheos.com</a>. The maps keep working offline once opened. Scripture links go to the Legacy Standard Bible.</footer>
+<script>
+/* the vine (John 15:5): one stem comes down out of the garden and sends a branch to each section, with leaves and grapes */
+(function(){
+  var m=document.querySelector('main'), NS='http://www.w3.org/2000/svg', svg=document.createElementNS(NS,'svg');
+  svg.id='vine'; svg.setAttribute('aria-hidden','true'); m.insertBefore(svg,m.firstChild);
+  var doors=[].slice.call(m.querySelectorAll('.door'));
+  var LEAF='<path d="M0 0C-5 -5 -16 -5 -19 -13C-13 -14 -15 -20 -11 -25C-6 -23 -4 -29 0 -35C4 -29 6 -23 11 -25C15 -20 13 -14 19 -13C16 -5 5 -5 0 0Z"/><path d="M0 -1V-30M0 -9L-12 -17M0 -9L12 -17" fill="none" stroke="#2f5a26" stroke-width="1.1" opacity=".55"/>';
+  var GRAPES=(function(){ var r=[[-9,6],[0,6],[9,6],[-4.5,13.5],[4.5,13.5],[-9,13.5],[9,13.5],[0,21],[-4.5,28],[4.5,28],[-9,21],[9,21],[0,35]], o='<path d="M0 -8C0 -2 1 2 0 5" stroke="#5b3f22" stroke-width="2" fill="none"/>';
+    r.forEach(function(p){ o+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="5.2" fill="#5a2a5e"/><circle cx="'+(p[0]-1.6)+'" cy="'+(p[1]-1.8)+'" r="1.5" fill="#b98cbf" opacity=".8"/>'; }); return o; })();
+  function draw(){
+    var W=m.clientWidth, H=m.scrollHeight, mr=m.getBoundingClientRect();
+    svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var bx=doors.map(function(d){ var r=d.getBoundingClientRect(); return {l:r.left-mr.left, t:r.top-mr.top, w:r.width, h:r.height}; });
+    var one=bx.length>1 && Math.abs(bx[0].t-bx[1].t)>20, paths=[], ends=[];
+    if(!one){
+      var x0=W/2, top=bx[0].t;
+      bx.forEach(function(b,i){
+        var tx=b.l+b.w/2, ty=b.t+4;
+        if(Math.abs(tx-x0)<5){ paths.push('M'+x0+' -6C'+(x0-14)+' '+top*.35+' '+(x0+14)+' '+top*.7+' '+tx+' '+ty); }
+        else { var mid=x0+(tx-x0)*.15; paths.push('M'+x0+' -6C'+mid+' '+top*.6+' '+(tx-(tx-x0)*.15)+' '+(top*.15)+' '+tx+' '+ty); }
+      });
+    } else {
+      var vx=Math.max(10,bx[0].l-18);
+      var last=bx[bx.length-1];
+      paths.push('M'+vx+' -6C'+(vx+12)+' '+(last.t*.3)+' '+(vx-10)+' '+(last.t*.7)+' '+vx+' '+(last.t+80));
+      bx.forEach(function(b){ var ty=b.t+18; paths.push('M'+vx+' '+(ty-40)+'C'+(vx+4)+' '+(ty-14)+' '+(b.l-10)+' '+(ty-10)+' '+(b.l+6)+' '+ty); });
+    }
+    var o='<g fill="none" stroke-linecap="round">'+paths.map(function(d,i){ return '<path d="'+d+'" stroke="#4a3219" stroke-width="'+(one&&i==0?7:6)+'"/><path d="'+d+'" stroke="#7a5a34" stroke-width="2" transform="translate(-1 -1)" opacity=".7"/>'; }).join('')+'</g><g id="lv"></g>';
+    svg.innerHTML=o;
+    var seed=7, rnd=function(){ seed=(seed*16807)%2147483647; return seed/2147483647; }, lv='';
+    [].slice.call(svg.querySelectorAll('path[stroke="#4a3219"]')).forEach(function(p,pi){
+      var len=p.getTotalLength(), side=1;
+      if(!one || pi>0){ var g=p.getPointAtLength(Math.max(0,len-(one?26:78))); if(!one || pi>0) ends.push([g.x, g.y+(one?-6:2)]); }
+      for(var L=26+rnd()*10; L<len-18; L+=30+rnd()*16){
+        var a=p.getPointAtLength(L), b=p.getPointAtLength(L+1), nx=a.y-b.y, ny=b.x-a.x, ang=Math.atan2(ny,nx)*180/Math.PI*side+90;
+        if(side<0) ang=Math.atan2(-ny,-nx)*180/Math.PI+90;
+        if(bx.some(function(q){ return a.x>q.l+4 && a.x<q.l+q.w-4 && a.y>q.t+12; })) continue;
+        var sc=.75+rnd()*.45, col=rnd()<.5?'#4f8a3c':'#679f48';
+        lv+='<g fill="'+col+'" transform="translate('+a.x.toFixed(1)+' '+a.y.toFixed(1)+') rotate('+(ang+(rnd()*30-15)).toFixed(0)+') scale('+sc.toFixed(2)+')">'+LEAF+'</g>';
+        if(rnd()<.22) lv+='<path d="M'+a.x.toFixed(1)+' '+a.y.toFixed(1)+'c'+(side*8)+' -2 '+(side*12)+' 6 '+(side*6)+' 10s-8 -2 -3 -6" stroke="#6f9a45" stroke-width="1.4" fill="none"/>';
+        side=-side;
+      }
+    });
+    ends.forEach(function(e){ lv+='<g transform="translate('+e[0].toFixed(1)+' '+e[1].toFixed(1)+') scale('+(one?.8:1)+')">'+GRAPES+'</g>'; });
+    svg.querySelector('#lv').innerHTML=lv;
+  }
+  draw(); addEventListener('resize',draw); addEventListener('load',draw);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();
+</script>
 <script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
 </body>
 </html>
