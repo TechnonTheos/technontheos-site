@@ -1,0 +1,24 @@
+{
+    "name":  "Philip the Evangelist — Samaria, the Gaza Road and Caesarea",
+    "short_name":  "Philip",
+    "description":  "Follow Philip the evangelist through Acts 6, 8 and 21, with the Ethiopian official: chosen one of the Seven in Jerusalem, scattered by persecution, preaching in Samaria, the chariot on the desert road to Gaza and the baptism, carried away to Azotus, preaching along the coast to Caesarea, and Paul\u0027s visit to his house twenty years later, on a terrain map. Works offline.",
+    "start_url":  "./",
+    "scope":  "./",
+    "display":  "standalone",
+    "background_color":  "#f8f2e4",
+    "theme_color":  "#3f3224",
+    "icons":  [
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "192x192",
+                      "src":  "../../icon-192.png"
+                  },
+                  {
+                      "purpose":  "any maskable",
+                      "type":  "image/png",
+                      "sizes":  "512x512",
+                      "src":  "../../icon-512.png"
+                  }
+              ]
+}

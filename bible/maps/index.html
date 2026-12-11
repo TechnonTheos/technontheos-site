@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footsteps Through Scripture &mdash; Bible Maps</title>
+<meta name="description" content="Follow the people of the Bible on a terrain map, passage by passage. Works offline.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" href="../icon-192.png">
+<meta name="theme-color" content="#3f3224">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f2e4;color:#2b2118;font:16px/1.5 Georgia,'Times New Roman',serif}
+header{background:#3f3224;color:#f8f2e4;padding:28px 20px 24px;text-align:center}
+header h1{margin:0;font-size:30px;letter-spacing:.02em}
+header .up{margin:0 0 10px;font:600 13px system-ui,sans-serif;text-align:left;max-width:1040px;margin-left:auto;margin-right:auto}
+header .up a{color:#e8dcc0;text-decoration:none}
+header .up a:hover{color:#fff;text-decoration:underline}
+header p{margin:8px auto 0;max-width:640px;color:#e8dcc0}
+main{max-width:1040px;margin:0 auto;padding:12px 16px 40px}
+h2{font-size:22px;margin:30px 0 4px;border-bottom:2px solid #c8b68f;padding-bottom:4px}
+h4{font:600 13px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#7a6548;margin:18px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.card{display:block;background:#fffaf0;border:1px solid #d8c8a6;border-radius:10px;padding:14px 16px;color:inherit;text-decoration:none}
+.card h3{margin:0 0 2px;font-size:19px}
+.card p{margin:6px 0 0;font-size:14px;color:#5b4a36}
+.card .people{font:13px system-ui,sans-serif;color:#7a6548}
+.card.live{border-color:#a8895a;box-shadow:0 1px 3px rgba(60,40,20,.15)}
+.card.live:hover{background:#fff4dc;border-color:#7a5b2e}
+.card .go{display:inline-block;margin-top:8px;font:600 14px system-ui,sans-serif;color:#9b3a1f}
+.card.soon{opacity:.72}
+.badge{font:600 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#e8dcc0;color:#6b5a45;border-radius:10px;padding:2px 8px;vertical-align:3px}
+.card.featured{margin-top:20px;padding:20px 22px;border-width:2px}
+.card.featured h3{font-size:26px}
+.card.featured p{font-size:16px}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#7a6548}
+@media (max-width:520px){ header h1{font-size:24px} .grid{grid-template-columns:1fr} }
+/* desktop: a relief map from Jerusalem to Mount Sinai pans along the old road as the page scrolls,
+   and the map buttons wander down the page joined by one road, like Israel in the wilderness */
+#bgmap{display:none}
+@media (min-width:900px){
+#bgmap{display:block;position:fixed;left:0;top:0;background:url(landing-map.jpg) 0 0/100% 100% no-repeat;opacity:.25;transform-origin:0 0;pointer-events:none;z-index:-1;will-change:transform}
+.card{border-width:3px}
+.card.featured{border-width:4px}
+main.trail{position:relative}
+main.trail .grid{display:block}
+main.trail .card{position:relative;z-index:1;width:35%}
+main.trail .grid .card+.card{margin-top:84px}
+main.trail h4{position:relative;z-index:1;width:35%;margin:60px 0 8px}
+main.trail h4 span{background:#f8f2e4;padding:1px 6px;border-radius:4px}
+main.trail h2{text-align:center;border:0;margin:40px 0 10px;position:relative;z-index:1}
+main.trail h2 span{background:#f8f2e4;border:3px solid #a8895a;border-radius:999px;padding:4px 20px}
+main.trail .card.featured{width:62%;margin:20px auto 0}
+#trail{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+}</style>
+</head>
+<body>
+<div id="bgmap" aria-hidden="true"></div>
+<header><p class="up"><a href="../">&larr; Home: maps, the early church, apologetics</a></p><h1>Footsteps Through Scripture</h1><p>Follow the people of the Bible on a terrain map, passage by passage. Works offline.</p></header>
+<main>
+<a class="card live featured" href="jesus/"><h3>Jesus</h3><p>Every place in Matthew, Mark, Luke and John, in each gospel&#39;s order or all four together, with the Old Testament prophecies before them and, after them, Acts through Revelation.</p><span class="go">Open map &rarr;</span></a>
+<section><h2><span>Old Testament</span></h2><h4><span>Beginnings and the Patriarchs</span></h4><div class="grid"><a class="card live " href="patriarchs/"><h3>The Patriarchs</h3><div class="people">Noah (prologue), Abraham, Isaac, Jacob, Joseph</div><p>Ararat; Ur to Haran to Canaan and Egypt; Jacob&#39;s flight to Haran and return; Joseph sold into Egypt.</p><span class="go">Open map &rarr;</span></a></div><h4><span>Exodus and Conquest</span></h4><div class="grid"><a class="card live " href="moses/"><h3>Moses</h3><div class="people">with Aaron and Miriam</div><p>Egypt, Midian, the Red Sea, Sinai, the wilderness camps of Numbers 33, Mount Nebo. The main route theories as options.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="joshua/"><h3>Joshua</h3><div class="people">with Caleb</div><p>Crossing the Jordan, Jericho, Ai, Gibeon, the southern and northern campaigns, Shiloh.</p><span class="go">Open map &rarr;</span></a></div><h4><span>The Judges</span></h4><div class="grid"><a class="card live " href="judges/"><h3>The Judges</h3><div class="people">Deborah and Barak, Gideon, Samson, Ruth and Naomi, Samuel</div><p>Mount Tabor, the spring of Harod, Timnah and Gaza, Bethlehem and Moab, Samuel&#39;s yearly circuit.</p><span class="go">Open map &rarr;</span></a></div><h4><span>The Kingdom</span></h4><div class="grid"><a class="card live " href="saul/"><h3>Saul</h3><p>Gibeah, Jabesh-gilead, Gilgal, Michmash, Endor, Mount Gilboa.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="david/"><h3>David</h3><p>Bethlehem, the valley of Elah, the years fleeing Saul, Hebron, Jerusalem, Absalom&#39;s revolt.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="solomon/"><h3>Solomon</h3><p>Mostly Jerusalem: the temple and palace, Gibeon, the trade cities.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="elijah-elisha/"><h3>Elijah and Elisha</h3><p>The brook Cherith, Zarephath, Mount Carmel, Horeb, the Jordan, Shunem, Samaria, Damascus.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="jonah/"><h3>Jonah</h3><p>Joppa, toward Tarshish, Nineveh.</p><span class="go">Open map &rarr;</span></a></div><h4><span>Exile and Return</span></h4><div class="grid"><a class="card live " href="jeremiah/"><h3>Jeremiah</h3><p>Anathoth, Jerusalem, Mizpah, Tahpanhes in Egypt.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="exile/"><h3>Exile and Return</h3><div class="people">Daniel, Ezekiel, Esther and Mordecai, Ezra, Nehemiah</div><p>Jerusalem to Babylon, the Chebar canal, Susa and the Ulai, the return to rebuild Jerusalem.</p><span class="go">Open map &rarr;</span></a></div></section><section><h2><span>New Testament</span></h2><h4><span>Around Jesus</span></h4><div class="grid"><a class="card live " href="mary-joseph/"><h3>Mary and Joseph</h3><p>Nazareth, Bethlehem, Egypt, Nazareth, Jerusalem.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="john-the-baptist/"><h3>John the Baptist</h3><p>The Judean hill country, the wilderness, Bethany beyond the Jordan, Aenon, Machaerus.</p><span class="go">Open map &rarr;</span></a></div><h4><span>The Church</span></h4><div class="grid"><a class="card live " href="peter/"><h3>Peter</h3><p>Galilee, Jerusalem, Samaria, Lydda, Joppa, Caesarea, Antioch.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="paul/"><h3>Paul</h3><div class="people">with Silas and Timothy</div><p>Tarsus, Damascus, Arabia, three journeys, arrest, shipwreck, Rome.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="barnabas/"><h3>Barnabas</h3><p>Cyprus, Antioch, the first journey, back to Cyprus.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="philip/"><h3>Philip the evangelist</h3><p>Samaria, the Gaza road, Azotus, Caesarea.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="priscilla-aquila/"><h3>Priscilla and Aquila</h3><p>Rome, Corinth, Ephesus, Rome.</p><span class="go">Open map &rarr;</span></a><a class="card live " href="john/"><h3>John the apostle</h3><p>Patmos and the seven churches of Revelation.</p><span class="go">Open map &rarr;</span></a></div></section><section><h2><span>After the New Testament</span></h2><div class="grid"><a class="card live " href="../patristics/"><h3>The Early Church</h3><div class="people">Pentecost to Chalcedon, AD 30&ndash;451</div><p>A study guide to early church history: eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page.</p><span class="go">Open guide &rarr;</span></a></div></section>
+</main>
+<script>
+(function(){
+  var mq=matchMedia('(min-width:900px)'), m=document.querySelector('main'), NS='http://www.w3.org/2000/svg', svg=null;
+  var cards=[].slice.call(m.querySelectorAll('.card'));
+  // where each map button sits across the page (0 = far left, 1 = far right): a wandering line, not a zigzag
+  var F=[.04,.5,.94,.6,.16,.02,.45,.88,1,.55,.1,.48,.92,.62,.2,0,.42,.86,.55,.18];
+  function place(on){
+    var n=0;
+    cards.forEach(function(c){
+      if(c.classList.contains('featured')) return;
+      var left=on ? (2+F[n++%F.length]*61)+'%' : '';
+      c.style.marginLeft=left;
+      if(!c.previousElementSibling){ var h=c.parentNode.previousElementSibling; if(h && h.tagName=='H4') h.style.marginLeft=left; }
+    });
+  }
+  function box(c){ var r=c.getBoundingClientRect(), mr=m.getBoundingClientRect(); return {l:r.left-mr.left, t:r.top-mr.top, w:r.width, h:r.height, cx:r.left-mr.left+r.width/2}; }
+  function draw(){
+    if(!mq.matches){ m.classList.remove('trail'); place(false); if(svg) svg.style.display='none'; return; }
+    m.classList.add('trail'); place(true);
+    if(!svg){ svg=document.createElementNS(NS,'svg'); svg.id='trail'; svg.setAttribute('aria-hidden','true'); m.insertBefore(svg, m.firstChild); }
+    svg.style.display='';
+    var W=m.clientWidth, H=m.scrollHeight; svg.setAttribute('width',W); svg.setAttribute('height',H); svg.setAttribute('viewBox','0 0 '+W+' '+H);
+    var d='';
+    for(var i=0;i+1<cards.length;i++){
+      // leave the bottom of one stop and come into the top of the next, aiming between them, with a gentle sway
+      var A=box(cards[i]), B=box(cards[i+1]), mid=(A.cx+B.cx)/2;
+      var ax=Math.min(A.l+A.w-34, Math.max(A.l+34, mid)), ay=A.t+A.h, bx=Math.min(B.l+B.w-34, Math.max(B.l+34, mid)), by=B.t;
+      var k=Math.max(40,(by-ay)*.65), sw=(i%2?1:-1)*28;
+      var c1x=ax+sw, c1y=ay+k, c2x=bx-sw, c2y=by-k;
+      d+='M'+ax+' '+ay+'C'+c1x+' '+c1y+' '+c2x+' '+c2y+' '+bx+' '+by;
+    }
+    // an ancient track, not a paved road: trodden earth with ragged edges, worn footpaths along it and loose stones at its sides
+    svg.innerHTML='<defs><filter id="worn" x="-2%" y="-1%" width="104%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>'+
+      '<filter id="grit" x="-2%" y="-1%" width="104%" height="102%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="1" seed="5" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .22  0 0 0 -1.6 1.05"/><feComposite in2="SourceGraphic" operator="in"/><feMerge><feMergeNode in="SourceGraphic"/><feMergeNode/></feMerge></filter></defs>'+
+      '<g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#worn)">'+
+      '<path d="'+d+'" stroke="#b59a6c" stroke-width="25" opacity=".6"/>'+
+      '<path d="'+d+'" stroke="#d2ba8a" stroke-width="16" filter="url(#grit)"/>'+
+      '<path d="'+d+'" stroke="#a88859" stroke-width="2.2" stroke-dasharray="3 6 9 5 2 8" opacity=".55" transform="translate(-3 0)"/>'+
+      '<path d="'+d+'" stroke="#a88859" stroke-width="1.8" stroke-dasharray="7 9 2 6 4 7" opacity=".5" transform="translate(3 1)"/></g><g id="stones"></g>';
+    var road=svg.querySelector('path'), len=road.getTotalLength(), seed=11, rnd=function(){ seed=(seed*16807)%2147483647; return seed/2147483647; }, st='';
+    for(var L=4; L<len-2; L+=9+rnd()*16){
+      var p0=road.getPointAtLength(L), p1=road.getPointAtLength(Math.min(len,L+1)), nx=p0.y-p1.y, ny=p1.x-p0.x, nl=Math.hypot(nx,ny)||1, side=rnd()<.5?-1:1, off=side*(9+rnd()*6);
+      st+='<ellipse cx="'+(p0.x+nx/nl*off).toFixed(1)+'" cy="'+(p0.y+ny/nl*off).toFixed(1)+'" rx="'+(1.3+rnd()*2.2).toFixed(1)+'" ry="'+(1+rnd()*1.5).toFixed(1)+'" fill="'+(rnd()<.5?'#9a8058':'#b8a07a')+'"/>';
+    }
+    svg.querySelector('#stones').innerHTML=st;
+    pan();
+  }
+  // the background map: Jerusalem in the middle at the top of the page, then down the old road to Mount Sinai
+  var LM={"w":2304,"h":5376,"road":[[1577,2416],[1575,2423],[1572,2432],[1570,2439],[1568,2446],[1564,2454],[1560,2463],[1556,2473],[1551,2484],[1546,2497],[1541,2510],[1534,2524],[1526,2540],[1515,2556],[1503,2574],[1495,2584],[1486,2594],[1477,2605],[1466,2617],[1444,2641],[1420,2667],[1397,2692],[1374,2716],[1363,2728],[1353,2738],[1344,2748],[1336,2758],[1329,2766],[1322,2773],[1312,2786],[1303,2798],[1296,2808],[1288,2817],[1281,2827],[1272,2839],[1261,2852],[1254,2859],[1247,2867],[1231,2883],[1213,2900],[1195,2918],[1178,2936],[1162,2954],[1154,2964],[1148,2973],[1143,2982],[1138,2991],[1135,3000],[1134,3008],[1133,3017],[1134,3025],[1135,3034],[1137,3042],[1142,3059],[1146,3077],[1147,3086],[1147,3096],[1146,3106],[1144,3117],[1141,3129],[1136,3141],[1128,3154],[1120,3168],[1110,3182],[1099,3197],[1087,3213],[1074,3229],[1047,3262],[1018,3295],[990,3328],[962,3360],[949,3375],[937,3390],[913,3417],[887,3443],[861,3468],[836,3493],[824,3505],[813,3518],[802,3530],[792,3544],[784,3557],[776,3571],[770,3586],[765,3601],[762,3617],[761,3634],[760,3652],[762,3670],[764,3689],[767,3708],[775,3747],[785,3786],[795,3824],[804,3860],[808,3877],[812,3894],[818,3924],[825,3953],[833,3981],[840,4007],[847,4033],[853,4059],[858,4086],[861,4113],[862,4141],[861,4171],[859,4201],[856,4231],[853,4260],[850,4288],[849,4314],[849,4326],[850,4337],[853,4358],[858,4378],[863,4397],[870,4414],[876,4429],[882,4442],[888,4453],[891,4462]]}, bg=document.getElementById('bgmap'), R=LM.road, L=[0], busy=false;
+  for(var j=1;j<R.length;j++) L.push(L[j-1]+Math.hypot(R[j][0]-R[j-1][0], R[j][1]-R[j-1][1]));
+  bg.style.width=LM.w+'px'; bg.style.height=LM.h+'px';
+  function pan(){
+    busy=false; if(!mq.matches) return;
+    var vw=innerWidth, vh=innerHeight, sc=Math.max(1.5, vw/LM.w, vh/LM.h), de=document.documentElement;
+    var p=Math.min(1, Math.max(0, scrollY/Math.max(1, de.scrollHeight-vh))), t=p*L[L.length-1], j=1;
+    while(j<R.length-1 && L[j]<t) j++;
+    var u=Math.min(1,(t-L[j-1])/Math.max(1e-6, L[j]-L[j-1])), x=R[j-1][0]+(R[j][0]-R[j-1][0])*u, y=R[j-1][1]+(R[j][1]-R[j-1][1])*u;
+    var tx=Math.min(0, Math.max(vw-LM.w*sc, vw/2-x*sc)), ty=Math.min(0, Math.max(vh-LM.h*sc, vh/2-y*sc));
+    bg.style.transform='translate('+tx.toFixed(1)+'px,'+ty.toFixed(1)+'px) scale('+sc+')';
+  }
+  addEventListener('scroll', function(){ if(!busy){ busy=true; requestAnimationFrame(pan); } }, {passive:true});
+  draw(); addEventListener('resize', draw); addEventListener('load', draw);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+})();</script>
+<footer>Each map opens with a mobile or desktop layout and keeps working offline once opened. Places, roads and dates are best estimates; each map explains its sources.</footer>
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('../sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
+</body>
+</html>

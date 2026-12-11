@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footsteps Through Scripture</title>
+<meta name="description" content="Bible maps, a guide to the early church, and apologetics: study the Scriptures and the history of the faith.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
+<meta name="theme-color" content="#3f3224">
+<!-- The site hub (bible.technontheos.com/). Written by hand: bible-src/build.ps1 copies it to bible/index.html. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f2e4;color:#2b2118;font:16px/1.5 Georgia,'Times New Roman',serif}
+header{background:#3f3224;color:#f8f2e4;padding:36px 20px 30px;text-align:center}
+header h1{margin:0;font-size:34px;letter-spacing:.02em}
+header p{margin:8px auto 0;max-width:640px;color:#e8dcc0}
+main{max-width:1040px;margin:0 auto;padding:28px 16px 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;background:#fffaf0;border:3px solid #d8c8a6;border-radius:12px;padding:20px 22px;color:inherit;text-decoration:none}
+.card h2{margin:0 0 4px;font-size:24px}
+.card .sub{font:13px system-ui,sans-serif;color:#7a6548}
+.card p{margin:10px 0 0;font-size:15px;color:#5b4a36;flex:1}
+.card.live{border-color:#a8895a;box-shadow:0 1px 3px rgba(60,40,20,.15)}
+.card.live:hover{background:#fff4dc;border-color:#7a5b2e}
+.card .go{display:inline-block;margin-top:12px;font:600 14px system-ui,sans-serif;color:#9b3a1f}
+.card.soon{opacity:.72}
+.badge{font:600 11px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:#e8dcc0;color:#6b5a45;border-radius:10px;padding:2px 8px;vertical-align:4px}
+footer{max-width:1040px;margin:0 auto;padding:0 16px 30px;font-size:13px;color:#7a6548}
+footer a{color:#7a5b2e}
+@media (max-width:520px){ header h1{font-size:26px} }
+</style>
+</head>
+<body>
+<header><h1>Footsteps Through Scripture</h1><p>Walk the roads of the Bible, meet the early church, and weigh the case for the faith.</p></header>
+<main>
+<div class="grid">
+<a class="card live" href="maps/"><h2>Bible Maps</h2><div class="sub">Patriarchs to Paul, on terrain maps</div><p>Follow the people of the Bible passage by passage: Abraham, Moses, David, Jesus, Peter, Paul and more. Each map works offline once opened.</p><span class="go">Open the maps &rarr;</span></a>
+<a class="card live" href="patristics/"><h2>The Early Church</h2><div class="sub">Pentecost to Chalcedon, AD 30&ndash;451</div><p>A study guide to early church history: eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page.</p><span class="go">Open the guide &rarr;</span></a>
+<div class="card soon"><h2>Apologetics <span class="badge">coming soon</span></h2><div class="sub">Reasons for the hope within</div><p>The case for the Christian faith: the reliability of Scripture, the resurrection, and answers to common objections.</p></div>
+</div>
+</main>
+<footer>Part of <a href="https://technontheos.com/">technontheos.com</a>.</footer>
+<script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
+</body>
+</html>
