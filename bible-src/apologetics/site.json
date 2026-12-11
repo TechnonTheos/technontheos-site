@@ -1,0 +1,263 @@
+{
+ "title": "Apologetics",
+ "subtitle": "The Defense of the Christian Faith, from the Apostles to Today",
+ "sections": [
+  {
+   "id": "foundations",
+   "name": "Foundations",
+   "pages": [
+    {
+     "slug": "what-is-apologetics",
+     "name": "What Is Apologetics?",
+     "blurb": "The word apologia, the charge of 1 Peter 3:15, and how apologetics relates to theology, evangelism and philosophy."
+    },
+    {
+     "slug": "biblical-basis",
+     "name": "Apologetics in Scripture",
+     "blurb": "How the prophets, Jesus and the apostles argued: Elijah on Carmel, Isaiah's trial of the idols, Paul at Athens, Romans 1."
+    },
+    {
+     "slug": "faith-and-reason",
+     "name": "Faith and Reason",
+     "blurb": "Faith seeking understanding, the two books of nature and Scripture, the sense of the divine, and the witness of the Spirit."
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "name": "Methods",
+   "pages": [
+    {
+     "slug": "classical",
+     "name": "Classical Apologetics",
+     "blurb": "Two steps: first that God exists, then that he has spoken in Christ. Aquinas, Geisler, Sproul, Craig."
+    },
+    {
+     "slug": "evidential",
+     "name": "Evidential Apologetics",
+     "blurb": "One step: historical evidence, above all the resurrection, makes the case for God and Christ together. Butler, Montgomery, Habermas."
+    },
+    {
+     "slug": "cumulative-case",
+     "name": "Cumulative Case",
+     "blurb": "Christianity as the best explanation of all the data taken together. Mitchell, Feinberg, Lewis."
+    },
+    {
+     "slug": "presuppositional",
+     "name": "Presuppositional Apologetics",
+     "blurb": "Scripture as the starting point, and the transcendental argument that knowledge itself presupposes God. Van Til, Bahnsen, Frame."
+    },
+    {
+     "slug": "reformed-epistemology",
+     "name": "Reformed Epistemology",
+     "blurb": "Belief in God as properly basic, rational without argument. Plantinga, Wolterstorff, Alston."
+    },
+    {
+     "slug": "methods-compared",
+     "name": "The Methods Compared",
+     "blurb": "Where the schools agree and disagree on reason, the fall, evidence and the work of the Spirit, and how they work together."
+    }
+   ]
+  },
+  {
+   "id": "god",
+   "name": "Arguments for God",
+   "pages": [
+    {
+     "slug": "cosmological",
+     "name": "The Cosmological Argument",
+     "blurb": "From the existence of the universe to its cause: Aquinas's ways, Leibniz's contingency argument and the kalam."
+    },
+    {
+     "slug": "teleological",
+     "name": "The Design Argument",
+     "blurb": "From Paley's watch to fine-tuning and the information in biology, with Hume's and Darwin's objections."
+    },
+    {
+     "slug": "moral",
+     "name": "The Moral Argument",
+     "blurb": "Objective moral values and duties as evidence for God: Kant, Lewis, and the modern debate."
+    },
+    {
+     "slug": "ontological",
+     "name": "The Ontological Argument",
+     "blurb": "Anselm's proof, Gaunilo's island, Kant's reply, and Plantinga's modal version."
+    },
+    {
+     "slug": "mind-and-reason",
+     "name": "Arguments from Mind and Reason",
+     "blurb": "Consciousness, rationality and the argument from reason against naturalism: Lewis, Plantinga, Reppert."
+    }
+   ]
+  },
+  {
+   "id": "jesus",
+   "name": "Jesus Christ",
+   "pages": [
+    {
+     "slug": "historical-jesus",
+     "name": "The Historical Jesus",
+     "blurb": "What can be known from the Gospels, Paul, Josephus, Tacitus and others; the quests and their criteria."
+    },
+    {
+     "slug": "claims-of-christ",
+     "name": "The Claims of Christ",
+     "blurb": "Jesus' self-understanding: Son of Man, the Father's Son, forgiver of sins, Lord of the Sabbath. The trilemma and its critics."
+    },
+    {
+     "slug": "resurrection",
+     "name": "The Resurrection of Jesus",
+     "blurb": "The burial, the empty tomb, the appearances and the rise of the church, weighed against the naturalistic alternatives."
+    },
+    {
+     "slug": "prophecy",
+     "name": "Fulfilled Prophecy",
+     "blurb": "The messianic hope of the Old Testament and the apostolic argument from prophecy, from Justin to today."
+    }
+   ]
+  },
+  {
+   "id": "bible",
+   "name": "The Bible",
+   "pages": [
+    {
+     "slug": "nt-reliability",
+     "name": "The Text of the New Testament",
+     "blurb": "Manuscripts, papyri and textual criticism: how close our Greek New Testament is to what the apostles wrote."
+    },
+    {
+     "slug": "gospels",
+     "name": "Who Wrote the Gospels?",
+     "blurb": "Authorship, date and genre of the Gospels and Acts, and the case for eyewitness testimony."
+    },
+    {
+     "slug": "old-testament",
+     "name": "The Old Testament and History",
+     "blurb": "Archaeology and the patriarchs, the exodus, the conquest and the monarchy, with the debates honestly stated."
+    },
+    {
+     "slug": "canon",
+     "name": "The Canon",
+     "blurb": "Why these 66 books: the Hebrew canon, the apostolic writings, and the church's recognition of Scripture."
+    },
+    {
+     "slug": "inerrancy",
+     "name": "Alleged Contradictions",
+     "blurb": "Inerrancy as the Chicago Statement defines it, and how evangelical scholars handle the hard cases."
+    }
+   ]
+  },
+  {
+   "id": "objections",
+   "name": "Objections",
+   "pages": [
+    {
+     "slug": "problem-of-evil",
+     "name": "The Problem of Evil",
+     "blurb": "The logical and evidential arguments, the free-will defense, theodicies, and suffering in pastoral perspective."
+    },
+    {
+     "slug": "hiddenness",
+     "name": "Divine Hiddenness",
+     "blurb": "Schellenberg's argument that a loving God would make himself plain, and the replies."
+    },
+    {
+     "slug": "miracles",
+     "name": "Miracles",
+     "blurb": "Hume's argument against believing testimony to miracles and the answers from Campbell to Earman and Keener."
+    },
+    {
+     "slug": "science",
+     "name": "Science and Faith",
+     "blurb": "Methodological naturalism, the age of the earth, evolution and design, with the evangelical positions set side by side."
+    },
+    {
+     "slug": "pluralism",
+     "name": "Religious Pluralism",
+     "blurb": "Is Christ the only way? Exclusivism, inclusivism and pluralism, and the fate of the unevangelized."
+    },
+    {
+     "slug": "hell",
+     "name": "Hell and Judgment",
+     "blurb": "Eternal conscious punishment, conditional immortality and universalism, and the justice of God."
+    },
+    {
+     "slug": "ot-violence",
+     "name": "Violence in the Old Testament",
+     "blurb": "The conquest of Canaan and the ḥerem, and how evangelical scholars read it."
+    }
+   ]
+  },
+  {
+   "id": "apologists",
+   "name": "Apologists in History",
+   "pages": [
+    {
+     "slug": "early-church",
+     "name": "The Early Apologists",
+     "blurb": "Quadratus, Aristides, Justin, Athenagoras, Theophilus, Tertullian, Origen against Celsus.",
+     "dates": "c. 125–250"
+    },
+    {
+     "slug": "augustine",
+     "name": "Augustine",
+     "blurb": "Faith seeking understanding, and The City of God as an answer to pagan Rome.",
+     "dates": "354–430"
+    },
+    {
+     "slug": "anselm-aquinas",
+     "name": "Anselm and Aquinas",
+     "blurb": "The ontological argument, the five ways, and the Summa contra Gentiles.",
+     "dates": "1033–1274"
+    },
+    {
+     "slug": "pascal",
+     "name": "Blaise Pascal",
+     "blurb": "The Pensées: the wager, the reasons of the heart, and the greatness and wretchedness of man.",
+     "dates": "1623–1662"
+    },
+    {
+     "slug": "butler-paley",
+     "name": "Butler and Paley",
+     "blurb": "Answering deism and Hume: the Analogy of Religion, the Evidences of Christianity, Natural Theology.",
+     "dates": "1692–1805"
+    },
+    {
+     "slug": "old-princeton",
+     "name": "Old Princeton",
+     "blurb": "Hodge and Warfield: reason, evidence and the inspiration of Scripture.",
+     "dates": "1812–1921"
+    },
+    {
+     "slug": "lewis",
+     "name": "C. S. Lewis",
+     "blurb": "Mere Christianity, Miracles, The Problem of Pain, and the argument from desire.",
+     "dates": "1898–1963"
+    },
+    {
+     "slug": "van-til-schaeffer",
+     "name": "Van Til and Schaeffer",
+     "blurb": "Presuppositionalism at Westminster and its popular form at L'Abri.",
+     "dates": "1895–1987"
+    },
+    {
+     "slug": "contemporary",
+     "name": "Contemporary Apologists",
+     "blurb": "Geisler, Plantinga, Craig, Habermas, Licona, and the apologetics programs of evangelical schools.",
+     "dates": "1970–"
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "name": "Sources",
+   "pages": [
+    {
+     "slug": "bibliography",
+     "name": "Bibliography",
+     "blurb": "Every work cited in the guide, with where to start for each topic."
+    }
+   ]
+  }
+ ]
+}
