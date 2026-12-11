@@ -1,0 +1,210 @@
+{
+ "title": "Patristics",
+ "subtitle": "The Early Church, Pentecost to Chalcedon (c. AD 30–451)",
+ "sections": [
+  {
+   "id": "eras",
+   "name": "Eras",
+   "pages": [
+    {
+     "slug": "apostolic",
+     "name": "The Apostolic Age",
+     "dates": "c. 30–100",
+     "blurb": "Pentecost to the death of the last apostle: the Jerusalem church, the Gentile mission, Nero, and the fall of the Temple."
+    },
+    {
+     "slug": "sub-apostolic",
+     "name": "The Apostolic Fathers",
+     "dates": "c. 100–150",
+     "blurb": "Clement, Ignatius, Polycarp, the Didache and Hermas: the generation that knew the apostles' disciples."
+    },
+    {
+     "slug": "ante-nicene",
+     "name": "The Ante-Nicene Church",
+     "dates": "c. 150–313",
+     "blurb": "Apologists, Gnostic and Marcionite challenges, the rule of faith, Origen, and the Decian and Diocletian persecutions."
+    },
+    {
+     "slug": "nicene",
+     "name": "The Nicene Era",
+     "dates": "313–381",
+     "blurb": "Constantine, the Arian controversy, Athanasius and the Cappadocians, from Nicaea to Constantinople."
+    },
+    {
+     "slug": "post-nicene",
+     "name": "The Post-Nicene Era",
+     "dates": "381–451",
+     "blurb": "Augustine and Pelagius, Chrysostom, Nestorius and Cyril, and the Christological settlement at Chalcedon."
+    }
+   ]
+  },
+  {
+   "id": "figures",
+   "name": "Key Figures",
+   "pages": [
+    {
+     "slug": "clement-of-rome",
+     "name": "Clement of Rome",
+     "dates": "fl. c. 96"
+    },
+    {
+     "slug": "ignatius",
+     "name": "Ignatius of Antioch",
+     "dates": "d. c. 110"
+    },
+    {
+     "slug": "polycarp",
+     "name": "Polycarp of Smyrna",
+     "dates": "d. c. 155"
+    },
+    {
+     "slug": "justin-martyr",
+     "name": "Justin Martyr",
+     "dates": "d. c. 165"
+    },
+    {
+     "slug": "irenaeus",
+     "name": "Irenaeus of Lyons",
+     "dates": "d. c. 200"
+    },
+    {
+     "slug": "tertullian",
+     "name": "Tertullian",
+     "dates": "d. after 220"
+    },
+    {
+     "slug": "origen",
+     "name": "Origen",
+     "dates": "c. 185–254"
+    },
+    {
+     "slug": "cyprian",
+     "name": "Cyprian of Carthage",
+     "dates": "d. 258"
+    },
+    {
+     "slug": "athanasius",
+     "name": "Athanasius",
+     "dates": "d. 373"
+    },
+    {
+     "slug": "cappadocians",
+     "name": "The Cappadocians",
+     "dates": "4th century"
+    },
+    {
+     "slug": "chrysostom",
+     "name": "John Chrysostom",
+     "dates": "d. 407"
+    },
+    {
+     "slug": "augustine",
+     "name": "Augustine of Hippo",
+     "dates": "354–430"
+    }
+   ]
+  },
+  {
+   "id": "councils",
+   "name": "Councils & Creeds",
+   "pages": [
+    {
+     "slug": "jerusalem",
+     "name": "Council of Jerusalem",
+     "dates": "c. 49"
+    },
+    {
+     "slug": "nicaea",
+     "name": "Nicaea",
+     "dates": "325"
+    },
+    {
+     "slug": "constantinople",
+     "name": "Constantinople",
+     "dates": "381"
+    },
+    {
+     "slug": "ephesus",
+     "name": "Ephesus",
+     "dates": "431"
+    },
+    {
+     "slug": "chalcedon",
+     "name": "Chalcedon",
+     "dates": "451"
+    }
+   ]
+  },
+  {
+   "id": "controversies",
+   "name": "Controversies",
+   "pages": [
+    {
+     "slug": "gnosticism",
+     "name": "Gnosticism",
+     "dates": "2nd century"
+    },
+    {
+     "slug": "marcion",
+     "name": "Marcion",
+     "dates": "c. 144"
+    },
+    {
+     "slug": "montanism",
+     "name": "Montanism",
+     "dates": "c. 170"
+    },
+    {
+     "slug": "arianism",
+     "name": "Arianism",
+     "dates": "318–381"
+    },
+    {
+     "slug": "pelagianism",
+     "name": "Pelagianism",
+     "dates": "411–431"
+    }
+   ]
+  },
+  {
+   "id": "topics",
+   "name": "Topics",
+   "pages": [
+    {
+     "slug": "canon",
+     "name": "Formation of the Canon"
+    },
+    {
+     "slug": "persecution",
+     "name": "Persecution & Martyrdom"
+    },
+    {
+     "slug": "worship",
+     "name": "Worship, Baptism & the Lord's Supper"
+    },
+    {
+     "slug": "church-order",
+     "name": "Elders, Bishops & Church Order"
+    },
+    {
+     "slug": "interpretation",
+     "name": "Alexandria, Antioch & Interpretation"
+    }
+   ]
+  },
+  {
+   "id": "sources",
+   "name": "Sources",
+   "pages": [
+    {
+     "slug": "primary",
+     "name": "Primary Sources & Editions"
+    },
+    {
+     "slug": "bibliography",
+     "name": "Bibliography"
+    }
+   ]
+  }
+ ]
+}

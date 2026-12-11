@@ -111,6 +111,8 @@ foreach($tst in @('Old Testament','New Testament')){
   }
   $body += "</section>"
 }
+# the early church guide (bible/patristics, built by bible-src/patristics/build.py) follows the New Testament
+$body += '<section><h2><span>After the New Testament</span></h2><div class="grid"><a class="card live " href="patristics/"><h3>The Early Church</h3><div class="people">Pentecost to Chalcedon, AD 30&ndash;451</div><p>A study guide to early church history: eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page.</p><span class="go">Open guide &rarr;</span></a></div></section>'
 $f = $cat.featured
 $featured = Card ([pscustomobject]@{slug=$f.slug; title=$f.title; summary=$f.summary}) 'featured'
 $landMap = (Read-Text "$src\landing-map.json").Trim()
