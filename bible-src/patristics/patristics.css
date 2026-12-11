@@ -53,6 +53,9 @@ sup.fn a{text-decoration:none;padding:0 1px}
 .debate{background:rgba(120,80,30,.08);border-left:4px solid #a8895a;border-radius:0 8px 8px 0;padding:10px 16px;margin:18px 0}
 .debate>b:first-child{display:block;font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#7a6548;margin-bottom:2px}
 .debate ul{margin:6px 0;padding-left:20px}
+blockquote{margin:18px 0;padding:4px 0 4px 18px;border-left:3px solid #a8895a;font-style:italic}
+blockquote cite{display:block;font-style:normal;font-size:.88em;color:#7a6548;margin-top:6px}
+blockquote cite i{font-style:italic}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:12px 0}
 th,td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid rgba(110,75,35,.3)}
 th{font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;color:#7a6548}
@@ -61,6 +64,11 @@ td:first-child{white-space:nowrap;font-weight:bold}
 .biblio{padding-left:0;list-style:none}
 .biblio li{padding-left:2em;text-indent:-2em;margin:6px 0;font-size:14.5px}
 .tag{font:600 10.5px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;background:rgba(120,80,30,.15);color:#6b5a45;border-radius:8px;padding:1px 7px;vertical-align:1px;white-space:nowrap}
+.biblio .cited{display:block;text-indent:0;font:12.5px system-ui,sans-serif;color:#7a6548;margin-top:2px}
+.biblio .cited a{color:inherit}
+.bibcount,.biblegend{font-size:14px;color:#5a4a36}
+.letters{display:flex;flex-wrap:wrap;gap:4px 10px;font:600 15px system-ui,sans-serif;margin:10px 0 4px}
+.letters a{text-decoration:none}
 .pn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:34px 0 0;font:15px system-ui,sans-serif}
 .pn.top{margin:6px 0 10px;font-size:13px}
 .pn.top small{display:inline;margin-right:6px}
