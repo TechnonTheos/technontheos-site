@@ -81,3 +81,16 @@ python -I bible-src/patristics/build.py
 `site.json` lists every planned page in menu order; `pages/index.html` is the hub and `pages/<section>/<slug>.html`
 each page. A page without a source file shows "soon" in the menu. In page sources, `[[Acts 2:1-4]]` links the
 passage in the Legacy Standard Bible (read.lsbible.org) and `{{n: ...}}` makes a numbered footnote. The text font is Merriweather (SIL OFL), served from `fonts/` so it works offline.
+
+## Apologetics
+
+`apologetics/` builds the guide at **bible.technontheos.com/apologetics/** the same way:
+
+```
+python -I bible-src/apologetics/build.py
+```
+
+It uses the Patristics stylesheet and font for layout and navigation (`../patristics/patristics.css`), then
+`apologetics.css` turns the page into a cut limestone cornerstone (Matt. 21:42) in place of the papyrus scroll.
+Page sources use the same `[[...]]` and `{{n: ...}}` markup. A link to another page of the guide that is not written
+yet is shown as plain text until it is.
