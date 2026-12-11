@@ -148,7 +148,8 @@ for fn in sorted(glob.glob(os.path.join(steps_dir, '*-steps.json'))):
                 flag('boat', 'drawn by boat from %s (%.0f km) but no boat or ship word in the passage' % (A.get('name', L['a']), L['km']))
             if not L['boat'] and L['km'] > 3 and has(vs, BOAT_G, BOAT_H) and (A.get('water') is not None and A['water'] < 2) and (pl.get('water') is not None and pl['water'] < 2):
                 flag('boat', 'a boat or ship in the passage, but drawn on foot from %s (%.0f km)' % (A.get('name', L['a']), L['km']))
-            if L['boat'] and has(vs, SIDE_G, SIDE_H) and A.get('lon') and pl.get('lon') and 32.68 < pl['lat'] < 32.95 and 35.45 < pl['lon'] < 35.72:
+            # (a move that starts out on the water, e.g. from the disciples' boat, has no shore to compare)
+            if L['boat'] and A.get('kind') != 'water' and has(vs, SIDE_G, SIDE_H) and A.get('lon') and pl.get('lon') and 32.68 < pl['lat'] < 32.95 and 35.45 < pl['lon'] < 35.72:
                 ea, eb = A['lon'] > 35.6, pl['lon'] > 35.6
                 if ea == eb and abs(A['lat'] - pl['lat']) < 0.06:
                     flag('side', '"the other side", but from %s it lands on the same shore' % A.get('name', L['a']))

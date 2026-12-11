@@ -1,5 +1,5 @@
 // Offline cache for the Bible maps. The build stamps a new version so phones fetch the new pages.
-const CACHE='footsteps-202612111100';
+const CACHE='footsteps-202612111256';
 const CORE=['./','manifest.webmanifest','steps/','steps/manifest.webmanifest','steps/landing-map.jpg','icon-192.png','icon-512.png','apple-touch-icon.png','favicon.ico'];
 self.addEventListener('install',e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener('activate',e=>{ e.waitUntil((async()=>{

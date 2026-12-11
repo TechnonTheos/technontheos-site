@@ -33,6 +33,8 @@ const PLACES = {
   cana:["Cana",32.7470,35.3390,"town",2,"Traditional site Kafr Kanna; many scholars favor Khirbet Qana, 8 km north."],
   capernaum:["Capernaum",32.8810,35.5750,"town",1,"Fishing town on the north shore; Jesus' ministry base — 'his own city' (Matt 9:1)."],
   shore:["Lakeshore near Capernaum",32.8730,35.5490,"site",3,"NW shore of the lake (Tabgha area); traditional site of the calling of the fishermen and of John 21."],
+  praymount:["The mountain above the desolate place",32.8860,35.6900,"mtn",3,"“He went up on the mountain by himself to pray” (Matthew 14:23; Mark 6:46; John 6:15). The hills rise straight from the plain east of the feeding of the 5,000, about 380 m above it; from there he could see the boat out on the water (Mark 6:48)."],
+  boatmeet:["The disciples' boat, in the middle of the sea",32.8550,35.5920,"water",3,"Sent ahead toward Bethsaida with the wind against them (Mark 6:45, 48), they had rowed 25–30 stadia, about 5 km (John 6:19), when he came to them on the water."],
   sea:["Sea of Galilee (on the water)",32.8200,35.5900,"water",2,"Also called the Lake of Gennesaret (Luke 5:1) and the Sea of Tiberias (John 6:1; 21:1)."],
   mtbeatitudes:["Mount of Beatitudes (trad.)",32.8805,35.5560,"mtn",2,"The gospels say only 'the mountain'; this hill above Capernaum is the traditional site."],
   nain:["Nain",32.6310,35.3480,"town",2,"Village on the slope of the Hill of Moreh."],
@@ -237,10 +239,14 @@ const ROADS = [
 const BOAT_ARRIVALS = ["storm","gerasenes","jairus","paralytic","feed5000","walkwater","gennesaret","dalmanutha","leaven","bethsaidablind"];
 /* Jesus himself crosses the water on foot here (περιπατῶν ἐπὶ τῆς θαλάσσης — Mark 6:48; Matt 14:25; John 6:19);
    the disciples were in the boat, and he joins them in it afterwards (Mark 6:51; John 6:21) */
-const WATER_WALK = {walkwater:"Walking on the sea to the disciples' boat, in the fourth watch of the night (Mark 6:48; Matt 14:25), when they had rowed 25–30 stadia, about 5 km (John 6:19)"};
+const WATER_WALK = {walkwater:"Down from the mountain and over the sea to the disciples' boat, coming alongside as if to pass them (Mark 6:48), in the fourth watch of the night, when they had rowed 25–30 stadia, about 5 km (John 6:19)"};
+/* someone else's move shown at a step: the disciples' boat, sent ahead toward Bethsaida (Mark 6:45) and driven out into the middle of the sea by the wind (6:47–48) */
+const DISCIPLES_BOAT = {pts:[[32.8860,35.6340],[32.8890,35.6260],[32.8840,35.6130],[32.8720,35.6010],[32.8550,35.5920]], boat:1, icon:"⛵", label:"The disciples' boat, sent ahead toward Bethsaida, driven out by the wind"};
+const ALSO = {prayalone:[DISCIPLES_BOAT], walkwater:[DISCIPLES_BOAT]};
 /* by hand, used ahead of traced lanes: from the hillside of the feeding of the 4,000 (Matthew 15:29) down to the shore, then by boat (Mark 8:10) */
-const SEA_ROUTES_FIXED = {"decapolis>magdala":{p:[[32.7750,35.6405]],a:1,b:2}};
-const LAKESIDE = ["capernaum","shore","sea","kursi","bethsaida","feed5000","gennesaret","magdala","tiberias","decapolis","hippos"];
+const SEA_ROUTES_FIXED = {"decapolis>magdala":{p:[[32.7750,35.6405]],a:1,b:2},
+  "praymount>boatmeet":{p:[[32.8860,35.6750],[32.8830,35.6550],[32.8810,35.6390],[32.8551,35.5973],[32.8515,35.5919]],a:3,b:6}};
+const LAKESIDE = ["capernaum","shore","sea","praymount","boatmeet","kursi","bethsaida","feed5000","gennesaret","magdala","tiberias","decapolis","hippos"];
 
 /* ============================================================
    DATES — approximate date of each harmony event.
@@ -275,7 +281,7 @@ const DATES = {
  witheredhand:[28.34,"a Sabbath"], crowdsbysea:[28.36,""], choose12:[28.38,""], sermon:[28.4,"summer"], centurion:[28.45,""],
  nain:[28.48,""], johnquestion:[28.5,""], sinfulwoman:[28.52,""], womenhelp:[28.55,""], beelzebul:[28.6,""], parables:[28.62,"the same day"],
  storm:[28.64,"that evening"], gerasenes:[28.66,""], jairus:[28.7,""], blind2:[28.72,""], nazagain:[28.85,"a Sabbath"], sendtwelve:[28.95,"winter"],
- feed5000:[29.25,"near Passover (John 6:4) — green grass"], walkwater:[29.26,"that night"], gennesaret:[29.27,"next morning"], breadoflife:[29.28,"next day"],
+ feed5000:[29.25,"near Passover (John 6:4) — green grass"], prayalone:[29.255,"evening (Mark 6:47)"], walkwater:[29.26,"the fourth watch of the night (Mark 6:48)"], gennesaret:[29.27,"next morning"], breadoflife:[29.28,"next day"],
  tradition:[29.3,""], tyre:[29.4,"spring–summer"], sidon:[29.45,""], deafman:[29.5,""], feed4000:[29.52,""], dalmanutha:[29.54,""],
  leaven:[29.55,""], bethsaidablind:[29.56,""], confession:[29.6,"summer"], transfig:[29.62,"six days later"], epileptic:[29.63,"next day"],
  galileepass:[29.65,""], templetax:[29.67,""], brothers:[29.72,"before Tabernacles"], tabernacles:[29.76,"Feast of Tabernacles (Sept./Oct.)"],
@@ -352,6 +358,8 @@ const NAMES = {
   temple:["ἱερόν","בֵּית הַמִּקְדָּשׁ","Beit HaMiqdash","'house of the sanctuary'","later"],
   capernaum:["Καφαρναούμ","כְּפַר נַחוּם","Kefar Naḥum","'village of Nahum' (Nahum = 'comfort')","later"],
   shore:["θάλασσα τῆς Γαλιλαίας","יָם כִּנֶּרֶת","Yam Kinneret","'Sea of Kinneret' (Num 34:11)","OT"],
+  praymount:["τὸ ὄρος","","","‘the mountain’ (Mark 6:46; Matthew 14:23; John 6:15)",""],
+  boatmeet:["ἐν μέσῳ τῆς θαλάσσης","","","‘in the middle of the sea’ (Mark 6:47)",""],
   sea:["θάλασσα τῆς Γαλιλαίας / λίμνη Γεννησαρέτ","יָם כִּנֶּרֶת","Yam Kinneret","'Sea of Kinneret'; also Sea of Tiberias (John 21:1)","OT"],
   bethsaida:["Βηθσαϊδά","בֵּית צַיְדָא","Beit Tsayda","'house of fishing'","later"],
   feed5000:["ἔρημος τόπος","","","'a desolate place' (Mark 6:31)",""],
@@ -506,7 +514,8 @@ const H = [
  {id:"nazagain",p:"nazareth",t:"Teaches in his hometown synagogue — 'a prophet without honor'"},
  {id:"sendtwelve",p:"galilee",t:"Tours the villages and sends out the Twelve two by two"},
  {id:"feed5000",p:"feed5000",t:"Feeds the 5,000 with five loaves and two fish",m:["bethsaida","tiberias"],n:"Luke: near Bethsaida; John: across the sea, near Tiberias' boats; tradition: Tabgha."},
- {id:"walkwater",p:"sea",t:"Walks on the water in the night storm"},
+ {id:"prayalone",p:"praymount",t:"He makes the disciples get into the boat and go ahead of him to the other side, toward Bethsaida, while he sends the crowd away. Then he goes up on the mountain alone to pray. When evening comes, the boat is out in the middle of the sea and he is alone on the land",m:["bethsaida"]},
+ {id:"walkwater",p:"boatmeet",t:"He sees them straining at the oars, for the wind is against them. In the fourth watch of the night he comes to them walking on the sea, and he means to pass by them. They see him and cry out, thinking it is a ghost; at once he speaks to them: “Take heart; it is I. Do not be afraid.” He gets into the boat with them, and the wind ceases",n:"Matthew 14:28–31: Peter walks on the water toward him, begins to sink, and Jesus catches him by the hand. John 6:21: they gladly take him into the boat, and at once it reaches the land."},
  {id:"gennesaret",p:"gennesaret",t:"Lands at Gennesaret; all who touch his garment are healed"},
  {id:"breadoflife",p:"capernaum",t:"'I am the bread of life' in the Capernaum synagogue; many disciples leave"},
  {id:"tradition",p:"gennesaret",t:"Pharisees from Jerusalem object to unwashed hands; what truly defiles",m:["jerusalem"]},
@@ -620,7 +629,8 @@ const TRACKS = {   // each gospel's own passages, in its own order
   ["6:1-6","nazagain"],
   ["6:6-13","sendtwelve"],
   ["6:30-44","feed5000"],
-  ["6:45-52","walkwater"],
+  ["6:45-47","prayalone"],
+  ["6:48-52","walkwater"],
   ["6:53-56","gennesaret"],
   ["7:1-23","tradition"],
   ["7:24-30","tyre"],
@@ -699,7 +709,8 @@ const TRACKS = {   // each gospel's own passages, in its own order
   ["13:1-52","parables"],
   ["13:53-58","nazagain"],
   ["14:13-21","feed5000"],
-  ["14:22-33","walkwater"],
+  ["14:22-23","prayalone"],
+  ["14:24-33","walkwater"],
   ["14:34-36","gennesaret"],
   ["15:1-20","tradition"],
   ["15:21-28","tyre"],
@@ -827,7 +838,8 @@ const TRACKS = {   // each gospel's own passages, in its own order
   ["4:43-45","togalilee"],
   ["4:46-54","cana2"],
   ["5:1-47","feast2"],
-  ["6:1-15","feed5000"],
+  ["6:1-14","feed5000"],
+  ["6:15","prayalone"],
   ["6:16-21","walkwater"],
   ["6:22-71","breadoflife"],
   ["7:1-9","brothers"],

@@ -89,7 +89,7 @@ for bk, key in BOOK.items():
                  'mtbeatitudes':{'mountain'}, 'transfig':{'mountain'}, 'wilderness':{'wilderness'}, 'bethabara':{'jordan','bethany','across'},
                  'kursi':{'kursi'}, 'feed5000':{'bethsaida','wilderness','sea'}, 'golgotha':{'golgotha','tomb','garden'}, 'upperroom':{'upper room','city','jerusalem'},
                  'praetorium':{'praetorium'}, 'perea':{'jordan','across','judea'}, 'decapolis':{'decapolis','sea','mountain'}, 'galilee':{'galilee','synagogue','village','city'},
-                 'gennesaret':{'gennesaret'}, 'caiaphas':{'courtyard'}, 'annas':{'courtyard'}, 'samvillage':{'samaria','village'}, 'samaria':{'samaria'},
+                 'gennesaret':{'gennesaret'}, 'praymount':{'mountain'}, 'boatmeet':{'sea','boat'}, 'caiaphas':{'courtyard'}, 'annas':{'courtyard'}, 'samvillage':{'samaria','village'}, 'samaria':{'samaria'},
                  'judeacountry':{'judea'}, 'border':{'samaria','galilee'}, 'galileemtn':{'galilee','mountain'}, 'hasmonean':{'jerusalem'}, 'judea':set(), 'einkarem':{'judea','city'}}
         want = alias.get(place, {place})
         if not (want & names):
