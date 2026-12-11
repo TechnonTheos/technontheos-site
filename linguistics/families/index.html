@@ -27,6 +27,14 @@ a{color:var(--c-gmc)}
 :focus-visible{outline:2px solid var(--c-gmc);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<style>
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.thm{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.thm:hover{background:var(--soft)}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('wl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
 </head>
 <body>
 
@@ -43,7 +51,7 @@ a{color:var(--c-gmc)}
 .jump a{font-weight:500;padding:8px 0}
 </style>
 <header class="band hd">
-  <h1>Language families of the world</h1>
+  <div class="topbar"><h1>Language families of the world</h1><button type="button" class="thm" id="thm" aria-pressed="false">Dark mode</button></div>
   <p class="lede">How the world's roughly 7,000 languages group into families, how many people speak each, and one shared word you can hear in each.</p>
   <nav class="jump" aria-label="Pages"><a href="/">Word lineages</a><a href="/families/">Language families of the world</a><a href="/first/">The earliest language, imagined</a></nav>
 </header>
@@ -79,8 +87,7 @@ a{color:var(--c-gmc)}
 .fnote{font-size:14px;color:var(--mut);max-width:90ch;margin:18px 0 0}
 @media(max-width:600px){.fb{grid-template-columns:minmax(0,8em) minmax(0,1fr) 6em}}
 </style>
-<section class="band fam" id="families" aria-labelledby="famt">
-  <h2 class="sh" id="famt">Language families of the world</h2>
+<section class="band fam" id="families" aria-label="Language families of the world">
   <p class="lede2">Every word in the <a href="/">Word lineages</a> tree lives inside one family, Indo-European. Linguists sort the world's roughly 7,000 languages into somewhere between 140 and 400 families, depending on how cautiously they count. Ethnologue recognises 142, Glottolog about 240 top-level families, and Lyle Campbell (2019) 406 independent families.</p>
   <div class="fhead"><h3 id="fbt">Speakers by family</h3><div class="seg" role="group" aria-label="Measure"><button id="fm-sp" aria-pressed="true">Speakers</button><button id="fm-l" aria-pressed="false">Languages</button></div></div>
   <div class="fbars" id="fbars"></div>
@@ -178,6 +185,15 @@ document.addEventListener('click',e=>{
   if(r){const w=r.dataset.rsay;r.classList.add('go');const d=()=>r.classList.remove('go');if(window.CLIP&&(CLIP.play('root/'+w,false,d)||CLIP.chain(syl(w),false,d)))return;tts([['it',itl(w),resp(w).replace(/-/g,' ')],['es',esp(w),resp(w).replace(/-/g,' ')]],false,d)}
 });
 }
+</script>
+<script>
+(function(){
+  var b=document.getElementById('thm'),r=document.documentElement;
+  var isDark=function(){var t=r.dataset.theme;return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches};
+  var paint=function(){var d=isDark();b.textContent=d?'\u2600 Light mode':'\u263E Dark mode';b.setAttribute('aria-pressed',String(d))};
+  b.addEventListener('click',function(){var t=isDark()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('wl-theme',t)}catch(e){}paint()});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);paint();
+})();
 </script>
 </body>
 </html>
