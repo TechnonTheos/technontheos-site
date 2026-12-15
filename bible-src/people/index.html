@@ -33,6 +33,11 @@ header p{margin:0;color:#e8dcc0;font-size:13px}
 .ctl button:hover{background:#fff4dc}
 #tip{position:absolute;max-width:260px;background:#fffaf0;border:1px solid #a8895a;border-radius:8px;padding:7px 10px;font:13px/1.35 system-ui,sans-serif;box-shadow:0 2px 6px rgba(60,40,20,.25);display:none;z-index:3}
 #tip b{font-family:Georgia,serif;font-size:15px}
+#tip .tw{margin-top:6px;color:#7a6548}
+#tip .tl{max-height:180px;overflow:auto;margin-top:2px}
+#tip .tl a{color:#9b3a1f;font-weight:600;text-decoration:none}
+#tip .tl a:hover{text-decoration:underline}
+#tip .tl span{color:#7a6548;font-size:11px}
 #note{position:absolute;left:10px;bottom:8px;right:60px;font:12px system-ui,sans-serif;color:#3f3224;pointer-events:none}
 #note span{background:rgba(255,250,240,.85);border-radius:6px;padding:2px 7px}
 .search{padding:10px 12px 6px;border-bottom:1px solid #e2d4b4}
@@ -136,15 +141,17 @@ function fitAll(){ s=0; tx=0; ty=0; clamp(); const c=(WB.y0+WB.y1)/2; fitBox(WB.
 
 // drag, pinch, wheel
 const ptr=new Map(); let last=null, moved=false;
-map.addEventListener('pointerdown',e=>{ if(e.target.closest('.ctl')) return; map.setPointerCapture(e.pointerId); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false; map.classList.add('drag'); });
+map.addEventListener('pointerdown',e=>{ if(e.target.closest('.ctl')||e.target.closest('#tip')) return; ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false; map.classList.add('drag'); });
 map.addEventListener('pointermove',e=>{
   if(!ptr.has(e.pointerId)) return;
   const p=ptr.get(e.pointerId), r=map.getBoundingClientRect();
-  if(ptr.size===1){ const dx=e.clientX-p.x, dy=e.clientY-p.y; if(Math.abs(dx)+Math.abs(dy)>2) moved=true; tx+=dx; ty+=dy; p.x=e.clientX; p.y=e.clientY; apply(); }
+  if(ptr.size===1){ const dx=e.clientX-p.x, dy=e.clientY-p.y; if(!moved&&Math.abs(dx)+Math.abs(dy)<4) return;
+    // a drag: from here on the map keeps the pointer (capturing it on pointerdown would swallow clicks on the pins)
+    if(!moved){ moved=true; try{ map.setPointerCapture(e.pointerId); }catch(_){} } tx+=dx; ty+=dy; p.x=e.clientX; p.y=e.clientY; apply(); }
   else if(ptr.size===2){
     const [a,b]=[...ptr.values()], d0=Math.hypot(a.x-b.x,a.y-b.y);
     p.x=e.clientX; p.y=e.clientY; const [c,d]=[...ptr.values()], d1=Math.hypot(c.x-d.x,c.y-d.y);
-    moved=true; if(d0>0) zoomAt(d1/d0,(c.x+d.x)/2-r.left,(c.y+d.y)/2-r.top);
+    if(!moved){ moved=true; try{ map.setPointerCapture(e.pointerId); }catch(_){} } if(d0>0) zoomAt(d1/d0,(c.x+d.x)/2-r.left,(c.y+d.y)/2-r.top);
   }
 });
 const up=e=>{ ptr.delete(e.pointerId); if(!ptr.size) map.classList.remove('drag'); };
@@ -183,21 +190,29 @@ function draw(){
   });
   pins.innerHTML=circles+labels;
 }
+const spotKey=i=>PL[i][1]+','+PL[i][2];
 pins.addEventListener('click',e=>{
   const c=e.target.closest('circle'); if(!c||moved) return;
-  const i=+c.dataset.i;
-  if(!cur){ showTip(i,e); return; }
-  const k=PL[i][1]+','+PL[i][2];
-  const same=cur[7].filter(([j])=>PL[j][1]+','+PL[j][2]===k).map(([j])=>j);
-  focusPlace(same.includes(hlPlace) ? -1 : i, false); showTip(i,e,same);
+  const i=+c.dataset.i, k=spotKey(i);
+  if(!cur){                                                // every place at this spot, and everyone named with them
+    const at=[]; PL.forEach((p,j)=>{ if(spotKey(j)===k) at.push(j); });
+    showTip(at,e,true); return;
+  }
+  const same=cur[7].filter(([j])=>spotKey(j)===k).map(([j])=>j);
+  focusPlace(same.includes(hlPlace) ? -1 : same[0], false); showTip(same,e,false);
 });
-function showTip(i,e,same){
-  const r=map.getBoundingClientRect(), ids=same||[i];
+function showTip(ids,e,people){
+  const r=map.getBoundingClientRect();
   let h=ids.map(j=>`<b>${esc(PL[j][0])}</b>${PL[j][3]?'<br>'+esc(PL[j][3]):''}`).join('<hr style="border:0;border-top:1px solid #e2d4b4">');
-  if(!cur){ const who=PP.filter(p=>p[7].some(x=>x[0]===i)); h+=`<br><span style="color:#7a6548">Named with ${who.length} ${who.length===1?'person':'people'} here.</span>`; }
+  if(people){
+    const who=[]; PP.forEach(p=>{ const hit=p[7].filter(([j])=>ids.includes(j)); if(hit.length) who.push([p, hit[0][0], hit.reduce((n,x)=>n+x[1].length,0)]); });
+    who.sort((a,b)=>b[2]-a[2]);
+    h+=`<div class="tw">Named with ${who.length} ${who.length===1?'person':'people'} here:</div><div class="tl">`
+      +who.map(([p,j,n])=>`<a href="#${encodeURIComponent(p[4])}~${encodeURIComponent(PL[j][0])}">${esc(p[0])}</a> <span>${n}</span>`).join('<br>')+'</div>';
+  }
   tip.innerHTML=h; tip.style.display='block';
   let x=e.clientX-r.left+12, y=e.clientY-r.top+12;
-  if(x+260>W()) x=Math.max(4,x-280); if(y+tip.offsetHeight>H()) y=Math.max(4,y-tip.offsetHeight-24);
+  if(x+260>W()) x=Math.max(4,x-280); if(y+tip.offsetHeight>H()) y=Math.max(4,H()-tip.offsetHeight-4);
   tip.style.left=x+'px'; tip.style.top=y+'px';
 }
 map.addEventListener('pointerdown',e=>{ if(!e.target.closest('circle')&&!e.target.closest('#tip')) tip.style.display='none'; });
@@ -232,15 +247,15 @@ function fitPerson(){
 }
 function focusPlace(i,pan){
   hlPlace=i;
-  document.querySelectorAll('#person .chips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
-  const vs=new Set(i<0?[]:(cur[7].find(x=>x[0]===i)||[0,[]])[1]);
+  document.querySelectorAll('#person .chips button').forEach(b=>b.classList.toggle('on',i>=0&&spotKey(+b.dataset.i)===spotKey(i)));
+  const vs=new Set(i<0?[]:cur[7].filter(([j])=>spotKey(j)===spotKey(i)).flatMap(x=>x[1]));   // every place at that spot (e.g. Syria and Aram-zobah)
   let first=null;
   document.querySelectorAll('#person ol.vv li').forEach((li,k)=>{ const on=vs.has(k); li.classList.toggle('hl',on); if(on&&!first) first=li; });
   if(first) first.scrollIntoView({block:'nearest',behavior:'smooth'});
   if(pan&&i>=0){ const x=wx(PL[i][2]), y=wy(PL[i][1]); if(s<0.12) s=0.12; tx=W()/2-x*s; ty=H()/2-y*s; }
   apply();
 }
-function openPerson(id){
+function openPerson(id,placeName){
   const p=PP.find(r=>r[4]===id);
   if(!p){ cur=null; hlPlace=-1; $('person').style.display='none'; $('list').style.display=''; document.querySelector('.search').style.display=''; tip.style.display='none'; fitAll(); return; }
   cur=p; hlPlace=-1; tip.style.display='none';
@@ -260,8 +275,9 @@ function openPerson(id){
   $('person').style.display='block'; $('person').scrollTop=0;
   document.title=p[0]+' — Everyone Else — Footsteps Through Scripture';
   fitPerson();
+  if(placeName){ const hit=p[7].find(([i])=>PL[i][0]===placeName); if(hit) focusPlace(hit[0],false); }
 }
-function route(){ openPerson(decodeURIComponent(location.hash.slice(1))||null); }
+function route(){ const [id,place]=location.hash.slice(1).split('~').map(decodeURIComponent); openPerson(id||null,place); }
 addEventListener('hashchange',route);
 renderList(); fitAll(); route();
 // offline: keep this page, its data and the relief pictures in the cache (sw.js at the site root)
