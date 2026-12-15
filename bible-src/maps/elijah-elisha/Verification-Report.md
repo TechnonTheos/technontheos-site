@@ -69,5 +69,12 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Matthew 17:1-13 | chariot | OK — Greek ηλιας |
 | Mark 15:34-36 | chariot | OK — Greek ηλιας |
 | Luke 4:27 | naaman | OK — Greek ελισαιος |
+| Mark 9:2-13 | chariot | OK — Greek ηλιας |
+| Luke 9:28-36 | chariot | OK — Greek ηλιας |
+| Matthew 27:46-49 | chariot | OK — Greek ηλιας |
+| Matthew 11:13-14 | chariot | OK — Greek ηλιας |
+| John 1:19-21 | chariot | OK — Greek ηλιας |
+| Matthew 16:13-14 | chariot | OK — Greek ηλιας |
+| Luke 9:7-8 | chariot | OK — Greek ηλιας |
 
 **Problems: 0**

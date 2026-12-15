@@ -154,7 +154,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | John 1:51 | bethel1 | OK — Greek αγγελος |
 | Hosea 12:12 | marriages | OK — Hebrew H3290 (Hebrew 12:13) |
 | Hosea 12:3-4 | peniel | OK — Hebrew H1008 (Hebrew 12:4) |
-| John 4:5-6 | shechem | OK — Greek ιακωβ |
+| John 4:5-12 | shechem | OK — Greek ιακωβ |
 | 1 Samuel 10:2 | rachel | OK — Hebrew H7354 |
 | Jeremiah 31:15 | rachel | OK — Hebrew H7354 |
 | Matthew 2:18 | rachel | OK — Greek ραχηλ |
@@ -174,5 +174,11 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Hebrews 11:22 | josephdies | OK — Greek ιωσηφ |
 | Exodus 13:19 | bones | OK — Hebrew H3130 |
 | Joshua 24:32 | bones | OK — Hebrew H3130 |
+| Acts 7:8 | circumcision | OK — Greek περιτομη |
+| 1 Peter 3:6 | visitors | OK — Greek σαρρα |
+| Hebrews 6:13-15 | moriah | OK — Greek αβρααμ |
+| Psalm 105:8-11 | covenant | exists |
+| Joshua 24:4 | beersheba3 | exists |
+| Exodus 1:6-8 | josephdies | exists |
 
 **Problems: 0**

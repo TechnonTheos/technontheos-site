@@ -66,5 +66,12 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Nehemiah 13:26 | wives | OK — Hebrew H8010 |
 | 2 Kings 23:13 | wives | OK — Hebrew H8010 |
 | 1 Kings 12:1-20 | death | OK — Hebrew H7346 |
+| 2 Samuel 12:24-25 | anointed | OK — Hebrew H8010 |
+| Luke 12:27 | throne | OK — Greek σολομων |
+| Acts 3:11 | temple | OK — Greek σολομων |
+| Acts 5:12 | temple | OK — Greek σολομων |
+| 2 Kings 21:7 | second | exists |
+| 2 Kings 25:13-17 | castings | exists |
+| Proverbs 25:1 | kingdom | OK — Hebrew H8010 |
 
 **Problems: 0**

@@ -45,5 +45,11 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Matthew 11:7-15 | question | OK — Greek ιωαννης |
 | Luke 9:7-9 | death | OK — Greek ιωαννης |
 | Matthew 17:10-13 | death | OK — Greek ιωαννης |
+| John 1:6-8 | call | exists (3 verses) |
+| Luke 7:24-35 | question | OK — Greek ιωαννης |
+| Matthew 21:25-32 | preaching | OK — Greek ιωαννης |
+| John 4:1-3 | aenon | exists (3 verses) |
+| John 5:33-35 | aenon | exists (3 verses) |
+| Acts 10:37-38 | baptism | exists (2 verses) |
 
 **Problems: 0**

@@ -108,7 +108,13 @@ const OTHER = [
  ["Acts 12:1-2","pillar","Herod the king “killed James the brother of John with the sword” — the first of the apostles to die, as Jesus had said they would drink his cup"],
  ["Daniel 7:13-14","patmos","“With the clouds of heaven there came one like a son of man … and to him was given dominion” — echoed in John's vision"],
  ["Revelation 21:1-4","laodicea","“I saw a new heaven and a new earth … the holy city, new Jerusalem, coming down out of heaven from God … He will wipe away every tear from their eyes”"],
- ["Revelation 22:20","laodicea","“He who testifies to these things says, ‘Surely I am coming soon.’ Amen. Come, Lord Jesus!”"]
+ ["Revelation 22:20","laodicea","“He who testifies to these things says, ‘Surely I am coming soon.’ Amen. Come, Lord Jesus!”"],
+ ["Matthew 4:21-22","calling","James son of Zebedee and John his brother, in the boat with their father, mending their nets"],
+ ["Luke 5:10","calling","James and John, sons of Zebedee, partners with Simon"],
+ ["Matthew 17:1-8","transfig","He takes Peter, James and John his brother up a high mountain"],
+ ["Luke 9:28-36","transfig","He takes Peter, John and James up the mountain to pray"],
+ ["Matthew 20:20-28","request","The mother of the sons of Zebedee asks for her sons to sit at his right and left"],
+ ["Matthew 26:36-46","gethsemane","He takes Peter and the two sons of Zebedee"]
 ];
 
 /* ============================================================

@@ -42,5 +42,11 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Daniel 7:13-14 | patmos | OK — Hebrew H1247 |
 | Revelation 21:1-4 | laodicea | OK — Greek ιερουσαλημ |
 | Revelation 22:20 | laodicea | OK — Greek ερχομαι |
+| Matthew 4:21-22 | calling | OK — Greek ζεβεδαιος |
+| Luke 5:10 | calling | OK — Greek ζεβεδαιος |
+| Matthew 17:1-8 | transfig | exists (8 verses) |
+| Luke 9:28-36 | transfig | exists (9 verses) |
+| Matthew 20:20-28 | request | exists (9 verses) |
+| Matthew 26:36-46 | gethsemane | exists (11 verses) |
 
 **Problems: 0**

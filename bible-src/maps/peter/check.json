@@ -4,5 +4,5 @@
   "caiaphas":["αρχιερευς"],"golgotha":["μνημειον"],"jerusalem":["ιερουσαλημ","ιεροσολυμα"],"temple":["ιερος"],"samaria":["σαμαρεια"],
   "lydda":["λυδδα"],"joppa":["ιοππη"],"caesareamar":["καισαρεια"],"antioch":["αντιοχεια"],"rome":["βαβυλων"]},
  "key_ot": {"pentecost":[7307,7585]},
- "key_nt": {"meet":["πετρος"],"denial":["πετρος"],"tomb":["κηφας"],"transfig":["ορος"],"antioch":["κηφας"],"babylon":["πετρος"]}
+ "key_nt": {"meet":["πετρος"],"denial":["πετρος"],"tomb":["κηφας","πετρος"],"transfig":["ορος"],"antioch":["κηφας"],"babylon":["πετρος"]}
 }
