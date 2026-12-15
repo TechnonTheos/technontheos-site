@@ -10,7 +10,8 @@ People on a map are listed under "tipnr" in tools/people.json and left out here.
 list if they first appear there.
 
 Usage: python -I other-people.py <TIPNR file> <hb dir> <gnt dir> <maps dir>
-  writes <maps dir>/Other-OT-People.md, Other-NT-People.md and other-people.json (each person and their verses).
+  writes <maps dir>/Other-OT-People.md, Other-NT-People.md and other-people.json (each person: name, who, verses),
+  which tools/people-map.py turns into the "Everyone else" map.
 """
 import sys, os, re, json
 tipnr_path, hb_dir, gnt_dir, maps_dir = sys.argv[1:5]
@@ -111,6 +112,6 @@ def write(which, title, path):
 
 write('ot', 'Other Old Testament people', os.path.join(maps_dir, 'Other-OT-People.md'))
 write('nt', 'Other New Testament people', os.path.join(maps_dir, 'Other-NT-People.md'))
-json.dump({k: [{'id': e['id'], 'verses': e['verses']} for e in v] for k, v in out.items()},
+json.dump({k: [{'id': e['id'], 'name': e['name'], 'who': e['who'], 'brief': e['brief'], 'verses': e['verses']} for e in v] for k, v in out.items()},
           open(os.path.join(maps_dir, 'other-people.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=0)
 print('on a map (left out):', len(ON_MAP), '— missing from TIPNR:', [t for t in ON_MAP if t not in {p['id'].split('=')[0] for p in people}])
