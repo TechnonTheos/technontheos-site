@@ -90,6 +90,18 @@ is how a new map, a new person in `people.json` or a removed reference shows up.
 lists as the new baseline with `--update-baseline`. A name search lists everyone with that name and misses verses
 that don't use the name, so every list still needs a reader. For a new map, add its people to `people.json`.
 
+Everyone else gets two lists: `maps/Other-OT-People.md` and `maps/Other-NT-People.md`, every named person in the Bible
+who has no map yet, with every verse that names them (and `maps/other-people.json` with the same lists for scripts).
+Who is who comes from STEPBible's TIPNR (Translators Individualised Proper Names with all References, Tyndale House,
+CC BY 4.0), which tells apart people who share a name. Download it from github.com/STEPBible/STEPBible-Data ("Proper
+Nouns" folder); its licence asks that it not be copied elsewhere, so it isn't in this repository. Each verse is read
+in the Hebrew or Greek to confirm the name is there. When a map is added, list its people's TIPNR names under `tipnr`
+in `people.json` so they leave these lists.
+
+```
+python -I bible-src/tools/other-people.py "<TIPNR file>" <hb dir> <gnt dir> bible-src/maps
+```
+
 ## Build and publish
 
 ```powershell
