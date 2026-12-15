@@ -473,10 +473,13 @@ const PLACES = {
   tabor:["Mount Tabor (traditional)",32.6866,35.3906,"mtn",1,"“A high mountain” (Matthew 17:1); Tabor has been the traditional mountain of the transfiguration since the 4th century. Many prefer Mount Hermon, near Caesarea Philippi, where the story begins."],
   hermon:["Mount Hermon",33.4160,35.8570,"mtnctx",2,"Another candidate for the mountain of the transfiguration."],
   bethabara:["Bethany beyond the Jordan",31.8370,35.5500,"site",2,"Where John baptized (John 1:28). Here Andrew brought his brother Simon to Jesus: “You shall be called Cephas” (1:42)."],
+  feed5000:["Desolate place near Bethsaida",32.8920,35.6500,"site",3,"Where Jesus fed the 5,000 and Andrew, Simon Peter's brother, found the boy with five loaves and two fish (John 6:8–9). Luke 9:10 places it near Bethsaida; tradition commemorates it at Tabgha on the north-west shore."],
   // Jerusalem
   jerusalem:["Jerusalem",31.7778,35.2315,"town",1,"The center of the first church; Peter preached here at Pentecost and led the apostles until about AD 44."],
   temple:["The temple",31.7782,35.2355,"site",2,"Peter and John healed the lame man at the Beautiful Gate; the apostles met in Solomon's Portico (Acts 3:1–11; 5:12)."],
   upperroom:["The upper room (trad.)",31.7718,35.2292,"site",3,"The house is not identified; the Cenacle on Mount Zion is the traditional site."],
+  bethphage:["Bethphage",31.7853,35.2525,"town",3,"Village on the Mount of Olives on the road from Bethany; the name means “house of unripe figs”. Peter: “Rabbi, look! The fig tree that you cursed has withered” (Mark 11:21)."],
+  olives:["Mount of Olives",31.7785,35.2445,"mtn",2,"Peter, James, John and Andrew asked Jesus privately about the temple's end (Mark 13:3)."],
   gethsemane:["Gethsemane",31.7795,35.2397,"site",3,"Olive garden across the Kidron Valley; Peter drew his sword and cut off the ear of Malchus (John 18:10)."],
   caiaphas:["House of Caiaphas (trad.)",31.7716,35.2327,"site",3,"The courtyard where Peter denied Jesus three times. Traditional site: St. Peter in Gallicantu (“of the cock-crow”)."],
   golgotha:["The tomb (trad.)",31.7785,35.2296,"site",2,"Peter and the other disciple ran to the tomb on the first day of the week (John 20:3–8). Traditional site: the Church of the Holy Sepulchre."],
@@ -511,7 +514,10 @@ const NAMES = {
   joppa:["Ἰόππη","יָפוֹ","Yafo","'beautiful'","OT"],
   caesareamar:["Καισάρεια","קֵיסָרְיָה","Qeisariyya","'Caesar's city', built by Herod","later"],
   antioch:["Ἀντιόχεια","","","named for Antiochus","later"],
-  rome:["Ῥώμη / Βαβυλών","","","'Babylon' in 1 Peter 5:13","later"]
+  rome:["Ῥώμη / Βαβυλών","","","'Babylon' in 1 Peter 5:13","later"],
+  feed5000:["ἔρημος τόπος","","","'a desolate place' (Mark 6:31)",""],
+  bethphage:["Βηθφαγή","בֵּית פַּגֵּי","Beit Pagei","'house of unripe figs'","later"],
+  olives:["τὸ ὄρος τῶν ἐλαιῶν","הַר הַזֵּיתִים","Har ha-Zeitim","'the mountain of olives'","OT"]
 };
 
 /* ============================================================
@@ -523,12 +529,16 @@ const H = [
  {id:"call",p:"shore",t:"Jesus teaches the crowd from Simon's boat by the lake of Gennesaret. “Put out into the deep and let down your nets.” — “Master, we toiled all night and took nothing! But at your word I will let down the nets.” The nets begin to break. Simon falls at Jesus' knees: “Depart from me, for I am a sinful man, O Lord.” — “Do not be afraid; from now on you will be catching men.” They leave everything and follow him"},
  {id:"motherinlaw",p:"capernaum",t:"Leaving the synagogue they enter the house of Simon and Andrew. Simon's mother-in-law lies ill with a fever; Jesus takes her by the hand and lifts her up, and the fever leaves her, and she serves them. That evening the whole city gathers at the door",at:"Mark 1:21"},
  /* ---- With Jesus in Galilee ---- */
+ {id:"jairus",p:"capernaum",t:"Jairus, a ruler of the synagogue, falls at Jesus' feet: “My little daughter is at the point of death.” On the way a woman is healed by touching his garment. Word comes that the girl has died. “Do not fear, only believe.” He allows no one to follow him except Peter and James and John the brother of James; taking the child by the hand: “Talitha cumi” (“Little girl, I say to you, arise”). She gets up and walks",n:"The town is not named; Capernaum, “his own city”, is likely (Matthew 9:1).",at:"Matthew 4:13"},
+ {id:"feed5000",p:"feed5000",t:"A great crowd follows Jesus across the sea. Andrew, Simon Peter's brother: “There is a boy here who has five barley loaves and two fish, but what are they for so many?” Jesus gives thanks and feeds about five thousand men; twelve baskets of fragments are left over",m:["bethsaida"]},
  {id:"walk",p:"sea",t:"After the feeding of the five thousand the disciples row against the wind; in the fourth watch of the night Jesus comes walking on the sea. “Lord, if it is you, command me to come to you on the water.” — “Come.” Peter walks on the water toward Jesus, but seeing the wind he is afraid and begins to sink: “Lord, save me.” — “O you of little faith, why did you doubt?”"},
  {id:"words",p:"capernaum",t:"In the synagogue at Capernaum many disciples turn back at his hard words about the bread of life. “Do you want to go away as well?” Simon Peter: “Lord, to whom shall we go? You have the words of eternal life, and we have believed, and have come to know, that you are the Holy One of God”",at:"John 6:59"},
  {id:"confession",p:"caesarea",t:"In the district of Caesarea Philippi: “Who do you say that I am?” — “You are the Christ, the Son of the living God.” — “Blessed are you, Simon Bar-Jonah! … You are Peter, and on this rock I will build my church … I will give you the keys of the kingdom of heaven.” Then he foretells his death, and Peter rebukes him: “Get behind me, Satan!”"},
  {id:"transfig",p:"tabor",t:"Six days later Jesus takes Peter, James and John up a high mountain by themselves and is transfigured before them; his face shines like the sun. Moses and Elijah talk with him. “Lord, it is good that we are here. If you wish, I will make three tents here.” A bright cloud overshadows them: “This is my beloved Son … listen to him”"},
  {id:"coin",p:"capernaum",t:"At Capernaum the collectors of the temple tax ask Peter, “Does your teacher not pay the tax?” — “Yes.” “Go to the sea and cast a hook and take the first fish that comes up, and when you open its mouth you will find a shekel. Take that and give it to them for me and for yourself”"},
  /* ---- The last days in Jerusalem ---- */
+ {id:"figtree",p:"bethphage",t:"In the morning, as they pass by on the road from Bethany, they see the fig tree withered away to its roots. Peter remembers: “Rabbi, look! The fig tree that you cursed has withered.” — “Have faith in God … whatever you ask in prayer, believe that you have received it, and it will be yours”",n:"Place not named: on the road from Bethany into Jerusalem (Mark 11:11–12, 20)."},
+ {id:"olivet",p:"olives",t:"As he sits on the Mount of Olives opposite the temple, Peter and James and John and Andrew ask him privately: “Tell us, when will these things be, and what will be the sign when all these things are about to be accomplished?”"},
  {id:"supper",p:"upperroom",t:"At the supper Jesus washes the disciples' feet. “Lord, do you wash my feet? … You shall never wash my feet.” — “If I do not wash you, you have no share with me.” — “Lord, not my feet only but also my hands and my head!” Then: “Lord, why can I not follow you now? I will lay down my life for you.” — “The rooster will not crow till you have denied me three times”",at:"Luke 22:12"},
  {id:"garden",p:"gethsemane",t:"Across the brook Kidron, in the garden, Judas comes with a band of soldiers. Simon Peter, having a sword, draws it and strikes the high priest's servant, cutting off his right ear; the servant's name is Malchus. “Put your sword into its sheath; shall I not drink the cup that the Father has given me?”"},
  {id:"denial",p:"caiaphas",t:"They bring Jesus into the high priest's house; Peter follows at a distance and sits by the fire in the courtyard. A servant girl: “This man also was with him.” — “Woman, I do not know him.” Twice more he denies it; immediately the rooster crows. The Lord turns and looks at Peter, and Peter remembers, and goes out and weeps bitterly"},
@@ -559,8 +569,8 @@ const H = [
 /* each route's passages, in time order: [reference, event id]. Bare references are in the route's own book. */
 const TRACKS = {
  gospels:[
-  ["John 1:35-42","meet"],["Luke 5:1-11","call"],["Mark 1:29-34","motherinlaw"],["Matt 14:22-33","walk"],["John 6:60-71","words"],
-  ["Matt 16:13-23","confession"],["Matt 17:1-8","transfig"],["Matt 17:24-27","coin"],["John 13:1-38","supper"],["John 18:1-11","garden"],
+  ["John 1:35-42","meet"],["Luke 5:1-11","call"],["Mark 1:29-34","motherinlaw"],["Mark 5:21-43","jairus"],["John 6:1-15","feed5000"],["Matt 14:22-33","walk"],["John 6:60-71","words"],
+  ["Matt 16:13-23","confession"],["Matt 17:1-8","transfig"],["Matt 17:24-27","coin"],["Mark 11:20-25","figtree"],["Mark 13:1-4","olivet"],["John 13:1-38","supper"],["John 18:1-11","garden"],
   ["Luke 22:54-62","denial"],["John 20:1-10","tomb"],["John 21:1-19","breakfast"]
  ],
  acts:[
@@ -592,7 +602,8 @@ const OTHER = [
  ["Luke 24:12","tomb","Peter runs to the tomb and sees the linen cloths by themselves"],
  ["Mark 16:7","tomb","Go, tell his disciples and Peter that he is going before you to Galilee"],
  ["Galatians 1:18","lydda","Just before this, Paul goes up to Jerusalem to visit Cephas and stays with him fifteen days (Acts 9:26-31)"],
- ["Galatians 2:7-9","council15","James, Cephas and John, the pillars, give Paul and Barnabas the right hand of fellowship"]
+ ["Galatians 2:7-9","council15","James, Cephas and John, the pillars, give Paul and Barnabas the right hand of fellowship"],
+ ["Luke 8:49-56","jairus","He allows no one to enter with him except Peter and John and James, and the child's father and mother"]
 ];
 
 /* ============================================================
@@ -601,8 +612,8 @@ const OTHER = [
    ============================================================ */
 const BC = n => 1 - n;
 const DATES = {
- meet:[27.0,"winter"], call:[27.3,""], motherinlaw:[27.35,"a Sabbath (Mark 1:21)"], walk:[28.25,"near the Passover (John 6:4)"], words:[28.27,"the next day (John 6:22)"],
- confession:[28.6,""], transfig:[28.62,"six days later (Matthew 17:1)"], coin:[28.65,""],
+ meet:[27.0,"winter"], call:[27.3,""], motherinlaw:[27.35,"a Sabbath (Mark 1:21)"], jairus:[27.7,""], feed5000:[28.24,"near the Passover (John 6:4)"], walk:[28.25,"that night (Matthew 14:25)"], words:[28.27,"the next day (John 6:22)"],
+ confession:[28.6,""], transfig:[28.62,"six days later (Matthew 17:1)"], coin:[28.65,""], figtree:[30.2615,"Tuesday morning"], olivet:[30.2625,"Tuesday evening"],
  supper:[30.264,"Thursday evening"], garden:[30.2645,"that night"], denial:[30.265,"before the rooster crowed"], tomb:[30.27,"the first day of the week"],
  breakfast:[30.3,"after the resurrection (John 21:14)"], upperroom:[30.36,"after the ascension"], pentecost:[30.39,"the day of Pentecost"],
  lame:[30.5,""], council:[30.55,""], ananias:[31.0,""], apostles:[31.2,""], samaria:[34.0,"after Stephen's death"],
@@ -613,8 +624,8 @@ const DATES = {
 /* periods used as headers in the Both together list: [first event id, title] */
 const PERIODS = [
  ["meet","Called"],
- ["walk","With Jesus in Galilee"],
- ["supper","The last days in Jerusalem"],
+ ["jairus","With Jesus in Galilee"],
+ ["figtree","The last days in Jerusalem"],
  ["breakfast","Restored by the lake"],
  ["upperroom","Leader in Jerusalem"],
  ["samaria","Samaria and the coast"],
@@ -630,7 +641,7 @@ function TIMELINE(minY, maxY){
 }
 
 /* the lake: the boat on the night Peter walked on the water, and back to Capernaum */
-const LAKESIDE = ["capernaum","shore","sea","bethsaida"];
+const LAKESIDE = ["capernaum","shore","sea","bethsaida","feed5000"];
 const BOAT_ARRIVALS = ["walk","words"];
 const BOAT_NOTE = "On the Sea of Galilee — the lake surface is about 210 m below sea level.";
 

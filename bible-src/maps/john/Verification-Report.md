@@ -9,7 +9,9 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 |---|---|---|---|---|
 | life | Mark 1:16-20 | calling | shore | OK — place named (Greek θαλασσα) (5 verses) |
 | life | Mark 1:29-31 | motherinlaw | capernaum | OK — place named in context, Mark 1:21 (Greek καφαρναουμ) (3 verses) |
+| life | Mark 5:21-43 | jairus | capernaum | OK — place named in context, Matthew 4:13 (Greek καφαρναουμ); not named for this event itself (23 verses) |
 | life | Mark 9:2-8 | transfig | tabor | OK — place named (Greek ορος) (7 verses) |
+| life | Mark 9:38-41 | exorcist | capernaum | OK — place named in context, Mark 9:33 (Greek καφαρναουμ) (4 verses) |
 | life | Luke 9:51-56 | samvillage | samvillage | OK — place named (Greek σαμαριτης) (6 verses) |
 | life | Mark 10:35-45 | request | jericho | OK — place named in context, Mark 10:46 (Greek ιεριχω) (11 verses) |
 | life | Mark 13:1-4 | olivet | olives | OK — place named (Greek ελαια) (4 verses) |
@@ -18,6 +20,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | life | John 19:25-27 | cross | golgotha | OK — place named in context, John 19:17 (Greek γολγοθα) (3 verses) |
 | life | John 20:1-10 | tomb | golgotha | OK — place named (Greek μνημειον) (10 verses) |
 | life | John 21:1-24 | lake | shore | OK — place named (Greek θαλασσα) (24 verses) |
+| life | Acts 1:12-14 | upperroom | upperroom | OK — place named (Greek υπερωον) (3 verses) |
 | life | Acts 3:1-11 | temple | temple | OK — place named (Greek ιερος) (11 verses) |
 | life | Acts 4:1-22 | council | jerusalem | OK — place named (Greek ιερουσαλημ) (22 verses) |
 | life | Acts 8:14-25 | samaria | samaria | OK — place named (Greek σαμαρεια) (12 verses) |
@@ -48,5 +51,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Luke 9:28-36 | transfig | exists (9 verses) |
 | Matthew 20:20-28 | request | exists (9 verses) |
 | Matthew 26:36-46 | gethsemane | exists (11 verses) |
+| Luke 8:49-56 | jairus | exists (8 verses) |
+| Luke 9:49-50 | exorcist | exists (2 verses) |
 
 **Problems: 0**

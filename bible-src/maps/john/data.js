@@ -59,8 +59,10 @@ const H = [
  /* ---- Called by the lake ---- */
  {id:"calling",p:"shore",t:"Going on a little farther along the Sea of Galilee, Jesus sees James the son of Zebedee and John his brother, in their boat mending the nets. He calls them, and they leave their father Zebedee in the boat with the hired servants and follow him"},
  {id:"motherinlaw",p:"capernaum",t:"From the synagogue at Capernaum they enter the house of Simon and Andrew, with James and John; Simon's mother-in-law lies ill with a fever, and Jesus takes her by the hand and lifts her up",at:"Mark 1:21"},
+ {id:"jairus",p:"capernaum",t:"Jairus, a ruler of the synagogue, begs Jesus to come to his dying daughter. Word comes that she has died. “Do not fear, only believe.” He allows no one to follow him except Peter and James and John the brother of James; taking the child by the hand: “Talitha cumi” (“Little girl, I say to you, arise”). She gets up and walks",n:"The town is not named; Capernaum, “his own city”, is likely (Matthew 9:1).",at:"Matthew 4:13"},
  {id:"transfig",p:"tabor",t:"Jesus takes with him Peter and James and John, and leads them up a high mountain by themselves; he is transfigured before them, his clothes radiant, intensely white. Elijah with Moses appears, talking with Jesus. A voice from the cloud: “This is my beloved Son; listen to him”"},
  /* ---- Toward Jerusalem ---- */
+ {id:"exorcist",p:"capernaum",t:"In the house at Capernaum, after the disciples argue on the way about who is the greatest, John says: “Teacher, we saw someone casting out demons in your name, and we tried to stop him, because he was not following us.” — “Do not stop him, for no one who does a mighty work in my name will be able soon afterward to speak evil of me. For the one who is not against us is for us”",at:"9:33"},
  {id:"samvillage",p:"samvillage",t:"When the days draw near for him to be taken up, Jesus sets his face to go to Jerusalem; a village of the Samaritans will not receive him. James and John: “Lord, do you want us to tell fire to come down from heaven and consume them?” He turns and rebukes them, and they go on to another village"},
  {id:"request",p:"jericho",t:"On the road up to Jerusalem James and John come to him: “Grant us to sit, one at your right hand and one at your left, in your glory.” — “Are you able to drink the cup that I drink?” — “We are able.” — “Whoever would be great among you must be your servant … For even the Son of Man came not to be served but to serve, and to give his life as a ransom for many”",at:"Mark 10:46"},
  /* ---- The last days in Jerusalem ---- */
@@ -71,6 +73,7 @@ const H = [
  {id:"tomb",p:"golgotha",t:"Told the tomb is empty, Peter and the other disciple, the one whom Jesus loved, run together; the other disciple outruns Peter and reaches the tomb first, stoops and sees the linen cloths. Then he too goes in, “and he saw and believed”"},
  {id:"lake",p:"shore",t:"By the Sea of Tiberias the sons of Zebedee are among the seven who go fishing. At daybreak, 153 fish: the disciple whom Jesus loved says, “It is the Lord!” Peter asks, “Lord, what about this man?” — “If it is my will that he remain until I come, what is that to you?” “This is the disciple who is bearing witness about these things, and who has written these things”"},
  /* ---- In Jerusalem ---- */
+ {id:"upperroom",p:"upperroom",t:"After the ascension the apostles return from the Mount of Olives to Jerusalem and go up to the upper room where they are staying: Peter and John and James and Andrew, and the rest. All these with one accord devote themselves to prayer, together with the women and Mary the mother of Jesus, and his brothers",m:["olives"]},
  {id:"temple",p:"temple",t:"Peter and John go up to the temple at the hour of prayer. At the Beautiful Gate a man lame from birth asks for alms. Peter, with John, directs his gaze at him: “Look at us … In the name of Jesus Christ of Nazareth, rise up and walk!” He clings to Peter and John in Solomon's Portico"},
  {id:"council",p:"jerusalem",t:"Arrested and brought before the rulers in Jerusalem: “Whether it is right in the sight of God to listen to you rather than to God, you must judge, for we cannot but speak of what we have seen and heard.” The council sees the boldness of Peter and John and recognizes that they had been with Jesus"},
  {id:"samaria",p:"samaria",t:"The apostles in Jerusalem hear that Samaria has received the word of God and send Peter and John, who pray for them to receive the Holy Spirit. Returning to Jerusalem, they preach the gospel to many villages of the Samaritans"},
@@ -90,9 +93,9 @@ const H = [
 /* each route's passages, in time order: [reference, event id]. Bare references are in the route's own book. */
 const TRACKS = {
  life:[
-  ["1:16-20","calling"],["1:29-31","motherinlaw"],["9:2-8","transfig"],["Luke 9:51-56","samvillage"],["10:35-45","request"],["13:1-4","olivet"],
+  ["1:16-20","calling"],["1:29-31","motherinlaw"],["5:21-43","jairus"],["9:2-8","transfig"],["9:38-41","exorcist"],["Luke 9:51-56","samvillage"],["10:35-45","request"],["13:1-4","olivet"],
   ["Luke 22:7-13","prep"],["14:32-42","gethsemane"],["John 19:25-27","cross"],["John 20:1-10","tomb"],["John 21:1-24","lake"],
-  ["Acts 3:1-11","temple"],["Acts 4:1-22","council"],["Acts 8:14-25","samaria"],["Gal 2:9","pillar"]
+  ["Acts 1:12-14","upperroom"],["Acts 3:1-11","temple"],["Acts 4:1-22","council"],["Acts 8:14-25","samaria"],["Gal 2:9","pillar"]
  ],
  rev:[
   ["1:9-20","patmos"],["2:1-7","ephesus"],["2:8-11","smyrna"],["2:12-17","pergamum"],["2:18-29","thyatira"],["3:1-6","sardis"],
@@ -114,7 +117,9 @@ const OTHER = [
  ["Matthew 17:1-8","transfig","He takes Peter, James and John his brother up a high mountain"],
  ["Luke 9:28-36","transfig","He takes Peter, John and James up the mountain to pray"],
  ["Matthew 20:20-28","request","The mother of the sons of Zebedee asks for her sons to sit at his right and left"],
- ["Matthew 26:36-46","gethsemane","He takes Peter and the two sons of Zebedee"]
+ ["Matthew 26:36-46","gethsemane","He takes Peter and the two sons of Zebedee"],
+ ["Luke 8:49-56","jairus","He allows no one to enter with him except Peter and John and James, and the child's father and mother"],
+ ["Luke 9:49-50","exorcist","John answered: Master, we saw someone casting out demons in your name, and we tried to stop him"]
 ];
 
 /* ============================================================
@@ -123,9 +128,9 @@ const OTHER = [
    ============================================================ */
 const BC = n => 1 - n;
 const DATES = {
- calling:[27.3,""], motherinlaw:[27.35,"a Sabbath (Mark 1:21)"], transfig:[28.62,""], samvillage:[29.75,"setting his face to Jerusalem (Luke 9:51)"],
+ calling:[27.3,""], motherinlaw:[27.35,"a Sabbath (Mark 1:21)"], jairus:[27.7,""], transfig:[28.62,""], exorcist:[28.64,"in the house at Capernaum (Mark 9:33)"], samvillage:[29.75,"setting his face to Jerusalem (Luke 9:51)"],
  request:[30.24,"on the road up to Jerusalem (Mark 10:32)"], olivet:[30.262,"Tuesday"], prep:[30.264,"Thursday"], gethsemane:[30.2645,"that night"],
- cross:[30.2675,"Friday"], tomb:[30.27,"the first day of the week"], lake:[30.3,"after the resurrection"], temple:[30.5,""], council:[30.55,""],
+ cross:[30.2675,"Friday"], tomb:[30.27,"the first day of the week"], lake:[30.3,"after the resurrection"], upperroom:[30.36,"after the ascension"], temple:[30.5,""], council:[30.55,""],
  samaria:[34.0,""], pillar:[48.9,"fourteen years after Paul's conversion (Galatians 2:1)"],
  patmos:[95.0,"the Lord's day, under Domitian (tradition)"], ephesus:[95.02,""], smyrna:[95.03,""], pergamum:[95.04,""], thyatira:[95.05,""],
  sardis:[95.06,""], philadelphia:[95.07,""], laodicea:[95.08,""]
