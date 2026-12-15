@@ -42,6 +42,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | paul | Acts 18:22 | caesarea1 | caesarea | OK — place named (Greek καισαρεια) (1 verses) |
 | paul | Acts 18:23 | galatia | galatia | OK — place named (Greek γαλατικος) (1 verses) |
 | paul | Acts 19:1-41 | ephesus | ephesus | OK — place named (Greek εφεσος) (40 verses) |
+| paul | 2 Corinthians 2:12-13 | troas2 | troas | OK — place named (Greek τρωας) (2 verses) |
 | paul | Acts 20:1 | macedonia | philippi | OK — place named (Greek μακεδονια) (1 verses) |
 | paul | Acts 20:2-3 | greece | corinth | OK — place named (Greek ελλας) (2 verses) |
 | paul | Acts 20:4-6 | philippi2 | philippi | OK — place named (Greek φιλιπποι) (3 verses) |
@@ -114,5 +115,14 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | 2 Timothy 1:5 | timothy | OK — Greek ευνικη |
 | Hebrews 13:23 | timcome | OK — Greek τιμοθεος |
 | Isaiah 49:6 | pisidia | OK — Hebrew H216 |
+| 1 Thessalonians 1:1 | corinth | OK — Greek σιλουανος |
+| 2 Thessalonians 1:1 | corinth | OK — Greek σιλουανος |
+| 1 Corinthians 4:17 | timmacedonia | exists (1 verses) |
+| 1 Corinthians 16:10 | timmacedonia | exists (1 verses) |
+| 2 Corinthians 1:1 | timmacedonia | exists (1 verses) |
+| Romans 16:21 | greece | OK — Greek τιμοθεος |
+| Philippians 1:1 | timrome | exists (1 verses) |
+| Colossians 1:1 | timrome | exists (1 verses) |
+| Philemon 1 | timrome | exists (1 verses) |
 
 **Problems: 0**

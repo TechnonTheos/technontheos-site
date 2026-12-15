@@ -37,7 +37,8 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | saul | 1 Samuel 20:24-42 | arrows | gibeah | OK — place named in context, 1 Samuel 15:34 (H1390) (19 verses) |
 | saul | 1 Samuel 22:6-19 | nob | gibeah | OK — place named (H1390) (14 verses) |
 | saul | 1 Samuel 23:19-28 | maon | maon | OK — place named (H4584) (10 verses) |
-| saul | 1 Samuel 24:1-22 | engedi | engedi | OK — place named (H5872) (22 verses — Hebrew 24:2) |
+| saul | 1 Samuel 24:1-21 | engedi | engedi | OK — place named (H5872) (21 verses — Hebrew 24:2) |
+| saul | 1 Samuel 24:22 | home24 | gibeah | OK — place named in context, 1 Samuel 26:1 (H1390) (1 verses — Hebrew 24:23) |
 | saul | 1 Samuel 26:1-25 | hachilah | ziph | OK — place named (H2128) (25 verses) |
 | saul | 1 Samuel 28:4-6 | gilboa | gilboa | OK — place named (H1533) (3 verses) |
 | saul | 1 Samuel 28:7-25 | endor | endor | OK — place named (H5874) (19 verses) |
@@ -72,5 +73,8 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | 2 Samuel 2:4-7 | jabesh2 | OK — Hebrew H3003 |
 | 2 Samuel 21:12-14 | reburial | OK — Hebrew H6762 |
 | 2 Samuel 9:1-13 | covenant | OK — Hebrew H3083 |
+| Psalm 52:1 | nob | exists (Hebrew 52:3) |
+| Psalm 54:1 | maon | exists (Hebrew 54:3) |
+| Psalm 59:1 | window | exists (Hebrew 59:2) |
 
 **Problems: 0**

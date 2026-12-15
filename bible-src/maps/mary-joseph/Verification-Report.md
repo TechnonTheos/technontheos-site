@@ -46,5 +46,8 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | John 1:45-46 | nazarethreturn | OK — Greek ναζαρετ |
 | Matthew 13:54-56 | family | OK — Greek μαριαμ |
 | Acts 2:1-4 | upperroom | OK — Greek πεντηκοστη |
+| Mark 6:1-3 | family | OK — Greek μαρια |
+| Luke 4:16-22 | family | OK — Greek ιωσηφ |
+| John 6:42 | family | OK — Greek ιωσηφ |
 
 **Problems: 0**

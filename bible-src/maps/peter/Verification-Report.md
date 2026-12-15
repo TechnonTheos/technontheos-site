@@ -51,5 +51,16 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | 1 Corinthians 9:5 | antioch | OK — Greek κηφας |
 | 1 Peter 1:1 | babylon | OK — Greek πετρος |
 | John 21:17-19 | babylon | OK — Greek πετρος |
+| Mark 9:2-8 | transfig | OK — Greek ορος |
+| Luke 9:28-36 | transfig | OK — Greek ορος |
+| Mark 8:27-33 | confession | exists (7 verses) |
+| Luke 9:18-22 | confession | exists (5 verses) |
+| Mark 14:32-42 | garden | exists (11 verses) |
+| Luke 22:8-13 | supper | exists (6 verses) |
+| John 18:15-27 | denial | OK — Greek πετρος |
+| Luke 24:12 | tomb | OK — Greek πετρος |
+| Mark 16:7 | tomb | OK — Greek πετρος |
+| Galatians 1:18 | lydda | exists (1 verses) |
+| Galatians 2:7-9 | council15 | exists (3 verses) |
 
 **Problems: 0**

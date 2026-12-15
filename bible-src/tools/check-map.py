@@ -115,11 +115,15 @@ for src, items in tracks.items():
         elif hits(want, found, bk):
             res = 'OK — place named (%s)' % tag(bk, hits(want, found, bk)[0])
         elif hid in AT:
-            a = AT[hid]; abk = bk
-            if ' ' in a: n, a = a.rsplit(' ', 1); abk = bookref(n)   # map.json abbreviation (1 Sam), book name or OSIS (Num)
-            _, af = verses(abk, parse(a)); ah = hits(want, af or set(), abk)
-            if ah: res = 'OK — place named in context, %s %s (%s)' % (abk[2], a, tag(abk, ah[0])) + ('; not named for this event itself' if 'not named' in NOTES.get(hid, '') else '')
-            else: res = '**place not found at %s %s**' % (abk[2], a); problems += 1
+            res = None
+            for a in AT[hid].split(';'):                                  # at:"24:22; 26:1" = more than one verse
+                a = a.strip(); abk = bk
+                if ' ' in a: n, a = a.rsplit(' ', 1); abk = bookref(n)   # map.json abbreviation (1 Sam), book name or OSIS (Num)
+                _, af = verses(abk, parse(a)); ah = hits(want, af or set(), abk)
+                if ah:
+                    res = 'OK — place named in context, %s %s (%s)' % (abk[2], a, tag(abk, ah[0])) + ('; not named for this event itself' if 'not named' in NOTES.get(hid, '') else '')
+                    break
+            if res is None: res = '**place not found at %s %s**' % (bk[2], AT[hid]); problems += 1
         else: res = '**place not found in passage**'; problems += 1
         hv = '' if bk[0] == 'nt' or vids[0] == '%s.%d.%d' % (bk[1], r[0], r[1]) else ' — Hebrew %s' % vids[0].split('.', 1)[1].replace('.', ':')
         lines.append('| %s | %s | %s | %s | %s (%d verses%s) |' % (src, label, hid, place, res, len(vids), hv))

@@ -92,7 +92,10 @@ const OTHER = [
  ["Jeremiah 31:15","egypt","“A voice is heard in Ramah … Rachel weeping for her children” — quoted for Herod's slaughter of the children of Bethlehem (Matthew 2:17–18)"],
  ["John 1:45-46","nazarethreturn","“Jesus of Nazareth, the son of Joseph.” — “Can anything good come out of Nazareth?”"],
  ["Matthew 13:54-56","family","In his hometown: “Is not this the carpenter's son? Is not his mother called Mary? And are not his brothers James and Joseph and Simon and Judas?”"],
- ["Acts 2:1-4","upperroom","On the day of Pentecost they were all together in one place, and they were all filled with the Holy Spirit"]
+ ["Acts 2:1-4","upperroom","On the day of Pentecost they were all together in one place, and they were all filled with the Holy Spirit"],
+ ["Mark 6:1-3","family","In his hometown: Is not this the carpenter, the son of Mary?"],
+ ["Luke 4:16-22","family","In the synagogue at Nazareth: Is not this Joseph's son?"],
+ ["John 6:42","family","Is not this Jesus, the son of Joseph, whose father and mother we know?"]
 ];
 
 /* ============================================================

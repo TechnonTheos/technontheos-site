@@ -155,7 +155,10 @@ const OTHER = [
  ["1 Chronicles 10:1-14","death","Saul died for his breach of faith; he did not seek guidance from the LORD"],
  ["2 Samuel 2:4-7","jabesh2","David blesses the men of Jabesh-gilead for burying Saul"],
  ["2 Samuel 21:12-14","reburial","The bones of Saul and Jonathan buried in the tomb of Kish at Zela"],
- ["2 Samuel 9:1-13","covenant","For Jonathan's sake David shows kindness to his lame son Mephibosheth"]
+ ["2 Samuel 9:1-13","covenant","For Jonathan's sake David shows kindness to his lame son Mephibosheth"],
+ ["Psalm 52:1","nob","Psalm 52 heading: when Doeg the Edomite told Saul that David had come to the house of Ahimelech"],
+ ["Psalm 54:1","maon","Psalm 54 heading: when the Ziphites went and told Saul, “Is not David hiding among us?”"],
+ ["Psalm 59:1","window","Psalm 59 heading: when Saul sent men to watch his house in order to kill him"]
 ];
 
 /* ============================================================

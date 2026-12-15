@@ -165,6 +165,32 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Joshua 1:1-2 | death | OK — Hebrew H4872 |
 | Jude 9 | death | OK — Greek μωυσης |
 | Matthew 17:1-3 | death | OK — Greek μωυσης |
-| Hebrews 3:5 | death | OK — Greek μωυσης |
+| Hebrews 3:2-5 | death | OK — Greek μωυσης |
+| Mark 9:2-8 | death | OK — Greek μωυσης |
+| Luke 9:28-36 | death | OK — Greek μωυσης |
+| Matthew 22:31-32 | bush | OK — Greek αβρααμ |
+| Luke 20:37-38 | bush | OK — Greek βατος |
+| 2 Timothy 3:8 | plagues | exists (1 verses) |
+| Joshua 24:5-7 | plagues | OK — Hebrew H4714 |
+| Acts 7:36 | crossing | OK — Greek θαλασσα |
+| Psalm 77:19-20 | crossing | OK — Hebrew H3220 (Hebrew 77:20) |
+| 1 Samuel 12:6-8 | exodus | OK — Hebrew H4714 |
+| Nehemiah 9:9-21 | exodus | OK — Hebrew H4714 |
+| Psalm 99:6-7 | sinaiarrive | exists |
+| Nehemiah 9:13-14 | commandments | exists |
+| 1 Kings 8:9 | commandments | exists |
+| Malachi 4:4 | commandments | exists (Hebrew 3:22) |
+| Acts 7:44 | plans | OK — Greek τυπος |
+| Jeremiah 15:1 | calf | OK — Hebrew H4872 |
+| Romans 9:15 | glory | OK — Greek μωυσης |
+| Psalm 103:7 | glory | exists |
+| Joshua 14:6-12 | spies | exists |
+| Psalm 106:16-18 | wilderness | exists |
+| Hebrews 9:4 | wilderness | OK — Greek ααρων |
+| Joshua 13:8 | reubengad | exists |
+| Acts 3:22-23 | laws | OK — Greek μωυσης |
+| Acts 7:37 | laws | OK — Greek ισραηλ |
+| Romans 10:19 | songmoses | exists (1 verses) |
+| Psalm 90:1 | blessing | exists |
 
 **Problems: 0**

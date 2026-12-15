@@ -132,7 +132,14 @@ const OTHER = [
  ["Matthew 6:28-29","throne","Even Solomon in all his glory was not arrayed like one of these"],
  ["Nehemiah 13:26","wives","Did not Solomon king of Israel sin on account of such women?"],
  ["2 Kings 23:13","wives","Josiah defiled the high places east of Jerusalem, on the Mount of Corruption, which Solomon had built"],
- ["1 Kings 12:1-20","death","At Shechem Rehoboam answers harshly, and the ten tribes follow Jeroboam: the kingdom is divided"]
+ ["1 Kings 12:1-20","death","At Shechem Rehoboam answers harshly, and the ten tribes follow Jeroboam: the kingdom is divided"],
+ ["2 Samuel 12:24-25","anointed","Bathsheba bears Solomon; the LORD loved him and sent word by Nathan to name him Jedidiah"],
+ ["Luke 12:27","throne","Not even Solomon in all his glory was clothed like one of these"],
+ ["Acts 3:11","temple","The people run to the apostles in the portico called Solomon's"],
+ ["Acts 5:12","temple","They were all together in Solomon's portico"],
+ ["2 Kings 21:7","second","The house of which the LORD said to David and to Solomon: in this house I will put my name forever"],
+ ["2 Kings 25:13-17","castings","The Chaldeans break up the bronze pillars, stands and sea that Solomon made for the house of the LORD"],
+ ["Proverbs 25:1","kingdom","These also are proverbs of Solomon, which the men of Hezekiah copied"]
 ];
 
 /* ============================================================

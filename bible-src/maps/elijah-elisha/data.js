@@ -159,7 +159,14 @@ const OTHER = [
  ["Luke 1:17","chariot","John will go before the Lord “in the spirit and power of Elijah”"],
  ["Matthew 17:1-13","chariot","On the mountain of transfiguration Moses and Elijah talk with Jesus; “Elijah has already come” — John the Baptist"],
  ["Mark 15:34-36","chariot","At the cross: “Behold, he is calling Elijah … Let us see whether Elijah will come to take him down”"],
- ["Luke 4:27","naaman","“There were many lepers in Israel in the time of the prophet Elisha, and none of them was cleansed, but only Naaman the Syrian”"]
+ ["Luke 4:27","naaman","“There were many lepers in Israel in the time of the prophet Elisha, and none of them was cleansed, but only Naaman the Syrian”"],
+ ["Mark 9:2-13","chariot","Elijah with Moses on the mountain of transfiguration; Elijah has indeed come"],
+ ["Luke 9:28-36","chariot","Moses and Elijah appear in glory and speak of his departure at Jerusalem"],
+ ["Matthew 27:46-49","chariot","At the cross: This man is calling Elijah; let us see whether Elijah will come to save him"],
+ ["Matthew 11:13-14","chariot","If you are willing to accept it, he is Elijah who is to come"],
+ ["John 1:19-21","chariot","Priests and Levites ask John: Are you Elijah? He says, I am not"],
+ ["Matthew 16:13-14","chariot","Some say John the Baptist, others say Elijah"],
+ ["Luke 9:7-8","chariot","Herod hears that some said Elijah had appeared"]
 ];
 
 /* ============================================================

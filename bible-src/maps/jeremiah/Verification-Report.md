@@ -59,5 +59,7 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Lamentations 1:1-7 | fall | OK — Hebrew H3389 |
 | Jeremiah 31:15 | ramah | OK — Hebrew H7414 |
 | Matthew 2:17-18 | ramah | OK — Greek ιερεμιας |
+| 2 Chronicles 36:21-22 | letter | OK — Hebrew H3414 |
+| Matthew 27:9-10 | hinnom | exists (2 verses) |
 
 **Problems: 0**

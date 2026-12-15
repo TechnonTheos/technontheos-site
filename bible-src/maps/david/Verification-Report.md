@@ -112,5 +112,9 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | 2 Chronicles 3:1 | araunah | OK — Hebrew H4179 |
 | Acts 2:29-31 | death | OK — Greek δαυιδ |
 | Matthew 22:41-45 | death | OK — Greek δαυιδ |
+| Luke 6:3-4 | nob | OK — Greek δαυιδ |
+| Acts 13:36 | death | OK — Greek δαυιδ |
+| Mark 12:35-37 | death | OK — Greek δαυιδ |
+| Luke 20:41-44 | death | OK — Greek δαυιδ |
 
 **Problems: 0**
