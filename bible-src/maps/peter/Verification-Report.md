@@ -10,11 +10,15 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | gospels | John 1:35-42 | meet | bethabara | OK — place named in context, John 1:28 (Greek ιορδανης) (8 verses) |
 | gospels | Luke 5:1-11 | call | shore | OK — place named (Greek γεννησαρετ) (11 verses) |
 | gospels | Mark 1:29-34 | motherinlaw | capernaum | OK — place named in context, Mark 1:21 (Greek καφαρναουμ) (6 verses) |
+| gospels | Mark 5:21-43 | jairus | capernaum | OK — place named in context, Matthew 4:13 (Greek καφαρναουμ); not named for this event itself (23 verses) |
+| gospels | John 6:1-15 | feed5000 | feed5000 | place not named, not located (see the event and place notes) (15 verses) |
 | gospels | Matthew 14:22-33 | walk | sea | OK — place named (Greek θαλασσα) (12 verses) |
 | gospels | John 6:60-71 | words | capernaum | OK — place named in context, John 6:59 (Greek καφαρναουμ) (12 verses) |
 | gospels | Matthew 16:13-23 | confession | caesarea | OK — place named (Greek καισαρεια) (11 verses) |
 | gospels | Matthew 17:1-8 | transfig | tabor | OK — place named (Greek ορος) (8 verses) |
 | gospels | Matthew 17:24-27 | coin | capernaum | OK — place named (Greek καφαρναουμ) (4 verses) |
+| gospels | Mark 11:20-25 | figtree | bethphage | place not named, not located (see the event and place notes) (6 verses) |
+| gospels | Mark 13:1-4 | olivet | olives | OK — place named (Greek ελαια) (4 verses) |
 | gospels | John 13:1-38 | supper | upperroom | OK — place named in context, Luke 22:12 (Greek αναγαιον) (38 verses) |
 | gospels | John 18:1-11 | garden | gethsemane | OK — place named (Greek κηπος) (11 verses) |
 | gospels | Luke 22:54-62 | denial | caiaphas | OK — place named (Greek αρχιερευς) (9 verses) |
@@ -62,5 +66,6 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | Mark 16:7 | tomb | OK — Greek πετρος |
 | Galatians 1:18 | lydda | exists (1 verses) |
 | Galatians 2:7-9 | council15 | exists (3 verses) |
+| Luke 8:49-56 | jairus | exists (8 verses) |
 
 **Problems: 0**
