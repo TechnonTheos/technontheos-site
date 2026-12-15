@@ -22,7 +22,8 @@ bible-src/
   tools/           make-dem.ps1 (elevation data), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py (Jesus map),
                    check-map.py (Hebrew/Greek check for every other map, set up by the map's check.json),
                    route-audit.html, route-fit.html, apply-route-fit.py (roads and voyages against water and cliffs; below),
-                   text-check.py (each move against the Hebrew and Greek of its passage)
+                   text-check.py (each move against the Hebrew and Greek of its passage),
+                   coverage.py + people.json (every verse in the Bible naming a map's people that the map doesn't list yet)
   hub/             the site hub page (index.html, manifest.webmanifest) and _redirects, copied as they are to ../bible/
   maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/steps/<slug>/
   out/             single offline files (not committed)
@@ -39,6 +40,7 @@ bible-src/
 | `terrain.js` | Optional small relief pictures shown while the terrain loads |
 | `check.json` | For tools/check-map.py: the Strong's numbers of each place name and the key word of each other reference |
 | `Verification-Report.md` | Results of the Greek/Hebrew checks |
+| `Coverage-Report.md` | From tools/coverage.py: every verse in the Bible that names the map's people but isn't on the map yet |
 | `pages/<slug>/index.html` | Optional extra pages built to bible/steps/<map>/<slug>/ (e.g. the 3D walk-through of Beth Yahweh, the house of the LORD); each .js file beside it fills its `/*__NAME__*/` placeholder. map.json `links` puts a button on the steps it belongs to. |
 
 `maps/jesus/` is the complete example. In combined maps (Patriarchs, Judges, Exile and Return) the sources are
@@ -70,6 +72,23 @@ An `H` entry can stop a line being drawn: `appear:1` (a vision or appearance, no
 (a traveler setting out from a new place, e.g. Ezra from Babylon) and `aside:1` (an event elsewhere that nobody
 on the map travels to, e.g. the archive search at Ecbatana: no journey into it, and the next move starts from
 the place before it).
+
+## Coverage against the whole Bible
+
+`check-map.py` confirms that every reference on a map is real. `coverage.py` works the other way: it reads every
+verse of the Hebrew Bible (OSHB `wlc/*.xml`) and the Greek New Testament (MorphGNT `*.txt`), finds each verse that
+names a map's people (Strong's numbers and Greek lemmas in `tools/people.json`), and lists those that aren't inside
+a route passage or an other reference.
+
+```
+python -I bible-src/tools/coverage.py <hb dir> <gnt dir> bible-src/maps
+```
+
+It writes `maps/<map>/Coverage-Report.md` and the summary `maps/Coverage-Baseline.md`. The lists as they stood on
+2026-12-15 are saved in `maps/coverage-baseline.json`; later runs mark any verse that wasn't in it as **new**, which
+is how a new map, a new person in `people.json` or a removed reference shows up. After reviewing, save the current
+lists as the new baseline with `--update-baseline`. A name search lists everyone with that name and misses verses
+that don't use the name, so every list still needs a reader. For a new map, add its people to `people.json`.
 
 ## Build and publish
 
