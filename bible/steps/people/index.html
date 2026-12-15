@@ -55,6 +55,10 @@ header p{margin:0;color:#e8dcc0;font-size:13px}
 #list .w{display:block;font:12px system-ui,sans-serif;color:#7a6548;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #list .c{float:right;font:12px system-ui,sans-serif;color:#9b3a1f;margin-left:6px}
 #list .more{padding:10px 12px;font:13px system-ui,sans-serif;color:#7a6548}
+.pager{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid #eee3cb;background:#f6eedb}
+.pager button{font:600 12px system-ui,sans-serif;padding:5px 9px;border:1px solid #a8895a;border-radius:8px;background:#fffaf0;color:#3f3224;cursor:pointer;white-space:nowrap}
+.pager button:disabled{opacity:.4;cursor:default}
+.pager select{flex:1;min-width:0;font:12px system-ui,sans-serif;padding:5px 4px;border:1px solid #c8b68f;border-radius:8px;background:#fff}
 #person{padding:10px 14px 30px;display:none}
 #person .back{font:600 13px system-ui,sans-serif;color:#9b3a1f;cursor:pointer;background:none;border:0;padding:0}
 #person h2{margin:8px 0 2px;font-size:22px}
@@ -223,22 +227,36 @@ map.addEventListener('pointerdown',e=>{ if(!e.target.closest('circle')&&!e.targe
 // ---- list ----
 let tab='', onMap='', q='';
 const KEY=PP.map(p=>fold(p[0]+' '+p[1]));
+let page=0;
+const N=250;                                               // names per page
+function pager(hits,pages){
+  if(pages<2) return '';
+  const nm=i=>esc(PP[hits[Math.min(i,hits.length-1)]][0].replace(/ \(.*\)$/,''));
+  const opts=[...Array(pages).keys()].map(k=>`<option value="${k}"${k===page?' selected':''}>${k*N+1}&ndash;${Math.min((k+1)*N,hits.length)}: ${nm(k*N)} &ndash; ${nm((k+1)*N-1)}</option>`).join('');
+  return `<div class="pager"><button data-p="${page-1}"${page?'':' disabled'} title="Previous page">&lsaquo; Prev</button>`
+    +`<select aria-label="Page">${opts}</select>`
+    +`<button data-p="${page+1}"${page<pages-1?'':' disabled'} title="Next page">Next &rsaquo;</button></div>`;
+}
 function renderList(){
   const f=fold(q.trim()), hits=[];
   PP.forEach((p,i)=>{ if(tab&&p[3]!==tab) return; if(onMap&&(p[7].length>0)!==(onMap==='on')) return; if(f&&!KEY[i].includes(f)) return; hits.push(i); });
   if(f) hits.sort((a,b)=>(fold(PP[b][0]).startsWith(f))-(fold(PP[a][0]).startsWith(f)));
-  $('count').textContent=hits.length.toLocaleString()+(hits.length===1?' person':' people')+(f?' found':'');
-  const N=250;
-  $('list').innerHTML=hits.slice(0,N).map(i=>{ const p=PP[i];
+  const pages=Math.max(1,Math.ceil(hits.length/N)); page=Math.min(Math.max(page,0),pages-1);
+  $('count').textContent=hits.length.toLocaleString()+(hits.length===1?' person':' people')+(f?' found':'')
+    +(pages>1?` · showing ${(page*N+1).toLocaleString()}–${Math.min((page+1)*N,hits.length).toLocaleString()} (page ${page+1} of ${pages})`:'');
+  const pg=pager(hits,pages);
+  $('list').innerHTML=pg+hits.slice(page*N,(page+1)*N).map(i=>{ const p=PP[i];
     return `<a href="#${encodeURIComponent(p[4])}"><span class="c">${p[5].length} v${p[7].length?' &middot; '+p[7].length+' pl':''}</span><span class="n">${esc(p[0])}</span><span class="w">${esc(p[2]||p[1])}</span></a>`; }).join('')
-    +(hits.length>N?`<div class="more">Showing ${N} of ${hits.length.toLocaleString()}. Type a name to narrow the list.</div>`:'')
+    +pg
     +(!hits.length?'<div class="more">No one by that name. People with their own map (Moses, David, Peter&hellip;) are on the maps page.</div>':'');
+  $('list').querySelectorAll('.pager button').forEach(b=>b.onclick=()=>{ page=+b.dataset.p; renderList(); $('list').scrollTop=0; });
+  $('list').querySelectorAll('.pager select').forEach(sel=>sel.onchange=()=>{ page=+sel.value; renderList(); $('list').scrollTop=0; });
 }
-$('q').addEventListener('input',e=>{ q=e.target.value; renderList(); });
-document.querySelectorAll('#tt button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tt button').forEach(x=>x.classList.toggle('on',x===b)); tab=b.dataset.t; renderList(); });
+$('q').addEventListener('input',e=>{ q=e.target.value; page=0; renderList(); });
+document.querySelectorAll('#tt button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tt button').forEach(x=>x.classList.toggle('on',x===b)); tab=b.dataset.t; page=0; renderList(); });
 // on the map = at least one located place is named in their verses
 document.querySelectorAll('#mm button').forEach(b=>{ b.title=b.dataset.m==='on'?'People with at least one place named in their verses':b.dataset.m==='off'?'People whose verses name no place on the map':'';
-  b.onclick=()=>{ document.querySelectorAll('#mm button').forEach(x=>x.classList.toggle('on',x===b)); onMap=b.dataset.m; renderList(); }; });
+  b.onclick=()=>{ document.querySelectorAll('#mm button').forEach(x=>x.classList.toggle('on',x===b)); onMap=b.dataset.m; page=0; renderList(); }; });
 
 // ---- one person ----
 const lsb=v=>'https://read.lsbible.org/?q='+encodeURIComponent(v.replace(/ heading$/,'')).replace(/%20/g,'+');
