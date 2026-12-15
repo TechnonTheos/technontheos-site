@@ -23,6 +23,8 @@ header p{margin:0;color:#e8dcc0;font-size:13px}
 #map.drag{cursor:grabbing}
 #layers{position:absolute;left:0;top:0;transform-origin:0 0}
 #layers img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+/* the finer pictures fade out at their edges, so no seam shows where they meet the coarser one under them */
+#layers img.fine{-webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 3%,#000 97%,transparent);mask-composite:intersect}
 #pins{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
 #pins text{font:600 12px system-ui,sans-serif;paint-order:stroke;stroke:#fffaf0;stroke-width:3.5px;stroke-linejoin:round;fill:#2b2118;pointer-events:none}
 #pins circle.p{fill:#9b3a1f;stroke:#fffaf0;stroke-width:1.6;cursor:pointer}
@@ -86,7 +88,8 @@ ol.vv .at{font:12px system-ui,sans-serif;color:#1f5fa8}
   <div id="side">
     <div class="search">
       <input id="q" type="search" placeholder="Search a name, e.g. Aaron, Joab, Lydia" autocomplete="off" aria-label="Search people">
-      <div class="tabs"><button data-t="" class="on">Everyone</button><button data-t="ot">Old Testament</button><button data-t="nt">New Testament</button></div>
+      <div class="tabs" id="tt"><button data-t="" class="on">Everyone</button><button data-t="ot">Old Testament</button><button data-t="nt">New Testament</button></div>
+      <div class="tabs" id="mm"><button data-m="" class="on">All</button><button data-m="on">On the map</button><button data-m="off">Not on the map</button></div>
       <div id="count"></div>
     </div>
     <div id="list"></div>
@@ -95,9 +98,9 @@ ol.vv .at{font:12px system-ui,sans-serif;color:#1f5fa8}
   <div id="map" aria-label="Relief map">
     <div id="layers"></div>
     <svg id="pins"></svg>
-    <div class="ctl"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">&minus;</button><button id="fit" title="Show all their places" style="font-size:14px">&#9635;</button></div>
+    <div class="ctl"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">&minus;</button><button id="fit" title="Show all their places (or the whole map)" style="font-size:14px">&#9635;</button></div>
     <div id="tip"></div>
-    <div id="note"><span>Places named in the same verse as the person.</span></div>
+    <div id="note"><span>Places named in the same verse as the person. &#9635; shows all of them.</span></div>
   </div>
 </div>
 <script src="people-data.js"></script>
@@ -119,7 +122,7 @@ RELIEF.forEach(r=>{
   const x=r.x*T*k, y=r.y*T*k, w=r.w*k, h=r.h*k;
   img.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
   layers.appendChild(img);
-  if(!WB) WB={x0:x,y0:y,x1:x+w,y1:y+h};
+  if(!WB) WB={x0:x,y0:y,x1:x+w,y1:y+h}; else img.className='fine';
 });
 
 // ---- view ----
@@ -141,7 +144,7 @@ function fitAll(){ s=0; tx=0; ty=0; clamp(); const c=(WB.y0+WB.y1)/2; fitBox(WB.
 
 // drag, pinch, wheel
 const ptr=new Map(); let last=null, moved=false;
-map.addEventListener('pointerdown',e=>{ if(e.target.closest('.ctl')||e.target.closest('#tip')) return; ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false; map.classList.add('drag'); });
+map.addEventListener('pointerdown',e=>{ if(e.target.closest('.ctl')||e.target.closest('#tip')) return; cancelAnimationFrame(anim); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false; map.classList.add('drag'); });
 map.addEventListener('pointermove',e=>{
   if(!ptr.has(e.pointerId)) return;
   const p=ptr.get(e.pointerId), r=map.getBoundingClientRect();
@@ -159,7 +162,7 @@ map.addEventListener('pointerup',up); map.addEventListener('pointercancel',up);
 map.addEventListener('wheel',e=>{ e.preventDefault(); const r=map.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0015)), e.clientX-r.left, e.clientY-r.top); },{passive:false});
 $('zin').onclick=()=>zoomAt(1.6,W()/2,H()/2);
 $('zout').onclick=()=>zoomAt(1/1.6,W()/2,H()/2);
-$('fit').onclick=()=>{ cur ? fitPerson() : fitAll(); };
+$('fit').onclick=()=>{ cancelAnimationFrame(anim); cur ? fitPerson() : fitAll(); };
 addEventListener('resize',()=>apply());
 
 // ---- pins ----
@@ -199,7 +202,7 @@ pins.addEventListener('click',e=>{
     showTip(at,e,true); return;
   }
   const same=cur[7].filter(([j])=>spotKey(j)===k).map(([j])=>j);
-  focusPlace(same.includes(hlPlace) ? -1 : same[0], false); showTip(same,e,false);
+  const off=same.includes(hlPlace); focusPlace(off ? -1 : same[0], !off); showTip(same,e,false);
 });
 function showTip(ids,e,people){
   const r=map.getBoundingClientRect();
@@ -218,11 +221,11 @@ function showTip(ids,e,people){
 map.addEventListener('pointerdown',e=>{ if(!e.target.closest('circle')&&!e.target.closest('#tip')) tip.style.display='none'; });
 
 // ---- list ----
-let tab='', q='';
+let tab='', onMap='', q='';
 const KEY=PP.map(p=>fold(p[0]+' '+p[1]));
 function renderList(){
   const f=fold(q.trim()), hits=[];
-  PP.forEach((p,i)=>{ if(tab&&p[3]!==tab) return; if(f&&!KEY[i].includes(f)) return; hits.push(i); });
+  PP.forEach((p,i)=>{ if(tab&&p[3]!==tab) return; if(onMap&&(p[7].length>0)!==(onMap==='on')) return; if(f&&!KEY[i].includes(f)) return; hits.push(i); });
   if(f) hits.sort((a,b)=>(fold(PP[b][0]).startsWith(f))-(fold(PP[a][0]).startsWith(f)));
   $('count').textContent=hits.length.toLocaleString()+(hits.length===1?' person':' people')+(f?' found':'');
   const N=250;
@@ -232,18 +235,49 @@ function renderList(){
     +(!hits.length?'<div class="more">No one by that name. People with their own map (Moses, David, Peter&hellip;) are on the maps page.</div>':'');
 }
 $('q').addEventListener('input',e=>{ q=e.target.value; renderList(); });
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); tab=b.dataset.t; renderList(); });
+document.querySelectorAll('#tt button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#tt button').forEach(x=>x.classList.toggle('on',x===b)); tab=b.dataset.t; renderList(); });
+// on the map = at least one located place is named in their verses
+document.querySelectorAll('#mm button').forEach(b=>{ b.title=b.dataset.m==='on'?'People with at least one place named in their verses':b.dataset.m==='off'?'People whose verses name no place on the map':'';
+  b.onclick=()=>{ document.querySelectorAll('#mm button').forEach(x=>x.classList.toggle('on',x===b)); onMap=b.dataset.m; renderList(); }; });
 
 // ---- one person ----
 const lsb=v=>'https://read.lsbible.org/?q='+encodeURIComponent(v.replace(/ heading$/,'')).replace(/%20/g,'+');
-function fitPerson(){
+const inIsr=i=>PL[i][1]>29.3&&PL[i][1]<33.8&&PL[i][2]>33.6&&PL[i][2]<37;
+const closeS=i=>inIsr(i)?1.0:0.3;                          // as close as each relief picture stays sharp
+let anim=0;
+function flyTo(ns,ntx,nty){                                // a short glide to the new view
+  cancelAnimationFrame(anim);
+  const s0=s,x0=tx,y0=ty,t0=performance.now(), D=450;
+  // the point at the middle of the screen moves in a straight line while the scale changes geometrically
+  const cx=(W()/2-x0)/s0, cy=(H()/2-y0)/s0, nx=(W()/2-ntx)/ns, ny=(H()/2-nty)/ns;
+  const step=t=>{ let k=Math.min((t-t0)/D,1); k=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;
+    s=s0*Math.pow(ns/s0,k); const mx=cx+(nx-cx)*k, my=cy+(ny-cy)*k; tx=W()/2-mx*s; ty=H()/2-my*s; apply();
+    if(k<1) anim=requestAnimationFrame(step); };
+  anim=requestAnimationFrame(step);
+}
+function boxView(x0,y0,x1,y1,maxS){
+  const pad=60, w=Math.max(x1-x0,1), h=Math.max(y1-y0,1);
+  const ns=Math.max(Math.min((W()-2*pad)/w,(H()-2*pad)/h,maxS),minS());
+  return [ns, W()/2-(x0+x1)/2*ns, H()/2-(y0+y1)/2*ns];
+}
+function zoomTo(i){ const x=wx(PL[i][2]), y=wy(PL[i][1]), ns=closeS(i); flyTo(ns, W()/2-x*ns, H()/2-y*ns); }
+function bounds(list){ let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  list.forEach(i=>{ const x=wx(PL[i][2]), y=wy(PL[i][1]); x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
+  return [x0,y0,x1,y1]; }
+function fitPerson(){                                      // the ▣ button: every place named with them
   if(!cur[7].length){ fitAll(); return; }
-  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
-  cur[7].forEach(([i])=>{ const x=wx(PL[i][2]), y=wy(PL[i][1]); x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
-  // the land of Israel has the finest relief picture, so its people can be shown closer
-  const inIsrael=cur[7].every(([i])=>PL[i][1]>29.3&&PL[i][1]<33.8&&PL[i][2]>33.6&&PL[i][2]<37);
-  const m=Math.max(x1-x0,y1-y0)<40?(inIsrael?700:2500):0;  // one spot: show its surroundings
-  fitBox(x0-m,y0-m,x1+m,y1+m,inIsrael?0.6:0.25);
+  const all=cur[7].map(x=>x[0]), [x0,y0,x1,y1]=bounds(all), isr=all.every(inIsr);
+  const m=Math.max(x1-x0,y1-y0)<40?(isr?700:2500):0;
+  flyTo(...boxView(x0-m,y0-m,x1+m,y1+m,isr?0.6:0.25));
+}
+function zoomPerson(){                                     // on opening: close in on where most of their verses are
+  if(!cur[7].length){ fitAll(); return; }
+  const top=cur[7][0][0], km=(i,j)=>{ const r=Math.PI/180, a=PL[i][1]*r, b=PL[j][1]*r, d=(PL[j][2]-PL[i][2])*r;
+    return 6371*Math.acos(Math.min(1,Math.sin(a)*Math.sin(b)+Math.cos(a)*Math.cos(b)*Math.cos(d))); };
+  const near=cur[7].map(x=>x[0]).filter(i=>km(top,i)<120);
+  if(near.length<2){ zoomTo(top); return; }
+  const [x0,y0,x1,y1]=bounds(near);
+  flyTo(...boxView(x0,y0,x1,y1,Math.min(...near.map(closeS))));
 }
 function focusPlace(i,pan){
   hlPlace=i;
@@ -252,8 +286,7 @@ function focusPlace(i,pan){
   let first=null;
   document.querySelectorAll('#person ol.vv li').forEach((li,k)=>{ const on=vs.has(k); li.classList.toggle('hl',on); if(on&&!first) first=li; });
   if(first) first.scrollIntoView({block:'nearest',behavior:'smooth'});
-  if(pan&&i>=0){ const x=wx(PL[i][2]), y=wy(PL[i][1]); if(s<0.12) s=0.12; tx=W()/2-x*s; ty=H()/2-y*s; }
-  apply();
+  if(pan&&i>=0) zoomTo(i); else apply();
 }
 function openPerson(id,placeName){
   const p=PP.find(r=>r[4]===id);
@@ -274,8 +307,8 @@ function openPerson(id,placeName){
   $('list').style.display='none'; document.querySelector('.search').style.display='none';
   $('person').style.display='block'; $('person').scrollTop=0;
   document.title=p[0]+' — Everyone Else — Footsteps Through Scripture';
-  fitPerson();
-  if(placeName){ const hit=p[7].find(([i])=>PL[i][0]===placeName); if(hit) focusPlace(hit[0],false); }
+  const hit=placeName && p[7].find(([i])=>PL[i][0]===placeName);
+  if(hit) focusPlace(hit[0],true); else zoomPerson();
 }
 function route(){ const [id,place]=location.hash.slice(1).split('~').map(decodeURIComponent); openPerson(id||null,place); }
 addEventListener('hashchange',route);
