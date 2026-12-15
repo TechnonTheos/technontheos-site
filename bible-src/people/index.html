@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everyone Else &mdash; Footsteps Through Scripture</title>
+<meta name="description" content="Every other named person in the Bible, with the places named in the verses that name them, on a relief map. Works offline.">
+<link rel="manifest" href="../manifest.webmanifest"><link rel="apple-touch-icon" href="../../apple-touch-icon.png"><link rel="icon" href="../../icon-192.png">
+<meta name="theme-color" content="#3f3224">
+<!-- built by bible-src/tools/people-map.py from bible-src/people/index.html: edit the source, not bible/steps/people/ -->
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#f8f2e4;color:#2b2118;font:15px/1.45 Georgia,'Times New Roman',serif;display:flex;flex-direction:column;overflow:hidden}
+header{background:#3f3224;color:#f8f2e4;padding:8px 14px;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header a{color:#e8dcc0;text-decoration:none;font:600 13px system-ui,sans-serif}
+header a:hover{color:#fff;text-decoration:underline}
+header h1{margin:0;font-size:21px;letter-spacing:.02em}
+header p{margin:0;color:#e8dcc0;font-size:13px}
+#app{flex:1;display:flex;min-height:0}
+#side{width:370px;flex:none;display:flex;flex-direction:column;border-right:2px solid #c8b68f;background:#fbf6ea;min-height:0}
+#map{flex:1;position:relative;overflow:hidden;background:#b4d1e3;touch-action:none;cursor:grab}
+#map.drag{cursor:grabbing}
+#layers{position:absolute;left:0;top:0;transform-origin:0 0}
+#layers img{position:absolute;max-width:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
+#pins{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+#pins text{font:600 12px system-ui,sans-serif;paint-order:stroke;stroke:#fffaf0;stroke-width:3.5px;stroke-linejoin:round;fill:#2b2118;pointer-events:none}
+#pins circle.p{fill:#9b3a1f;stroke:#fffaf0;stroke-width:1.6;cursor:pointer}
+#pins circle.p.on{fill:#1f5fa8;stroke-width:2.4}
+#pins circle.d{fill:#5b4632;opacity:.45;cursor:pointer}
+.ctl{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.ctl button{width:34px;height:34px;border-radius:8px;border:1px solid #a8895a;background:#fffaf0;color:#3f3224;font:700 18px system-ui,sans-serif;cursor:pointer;box-shadow:0 1px 3px rgba(60,40,20,.2)}
+.ctl button:hover{background:#fff4dc}
+#tip{position:absolute;max-width:260px;background:#fffaf0;border:1px solid #a8895a;border-radius:8px;padding:7px 10px;font:13px/1.35 system-ui,sans-serif;box-shadow:0 2px 6px rgba(60,40,20,.25);display:none;z-index:3}
+#tip b{font-family:Georgia,serif;font-size:15px}
+#note{position:absolute;left:10px;bottom:8px;right:60px;font:12px system-ui,sans-serif;color:#3f3224;pointer-events:none}
+#note span{background:rgba(255,250,240,.85);border-radius:6px;padding:2px 7px}
+.search{padding:10px 12px 6px;border-bottom:1px solid #e2d4b4}
+.search input{width:100%;font:15px system-ui,sans-serif;padding:8px 10px;border:1px solid #a8895a;border-radius:8px;background:#fff}
+.tabs{display:flex;gap:6px;margin-top:8px}
+.tabs button{flex:1;font:600 12px system-ui,sans-serif;padding:5px 4px;border:1px solid #c8b68f;border-radius:999px;background:#fffaf0;color:#5b4a36;cursor:pointer}
+.tabs button.on{background:#3f3224;border-color:#3f3224;color:#f8f2e4}
+#count{font:12px system-ui,sans-serif;color:#7a6548;margin-top:6px}
+#list,#person{flex:1;overflow:auto;min-height:0}
+#list a{display:block;padding:7px 12px;border-bottom:1px solid #eee3cb;color:inherit;text-decoration:none}
+#list a:hover{background:#fff4dc}
+#list .n{font-weight:bold}
+#list .w{display:block;font:12px system-ui,sans-serif;color:#7a6548;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list .c{float:right;font:12px system-ui,sans-serif;color:#9b3a1f;margin-left:6px}
+#list .more{padding:10px 12px;font:13px system-ui,sans-serif;color:#7a6548}
+#person{padding:10px 14px 30px;display:none}
+#person .back{font:600 13px system-ui,sans-serif;color:#9b3a1f;cursor:pointer;background:none;border:0;padding:0}
+#person h2{margin:8px 0 2px;font-size:22px}
+#person .who{color:#5b4a36}
+#person .stat{font:12px system-ui,sans-serif;color:#7a6548;margin:6px 0 4px}
+#person h3{font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.08em;color:#7a6548;margin:14px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chips button{font:13px system-ui,sans-serif;padding:3px 9px;border:1px solid #c8b68f;border-radius:999px;background:#fffaf0;color:#2b2118;cursor:pointer}
+.chips button.on{background:#1f5fa8;border-color:#1f5fa8;color:#fff}
+.chips button i{font-style:normal;color:#9b3a1f;margin-left:4px}
+.chips button.on i{color:#dbe8f7}
+ol.vv{list-style:none;margin:0;padding:0}
+ol.vv li{padding:4px 0;border-bottom:1px solid #eee3cb;font-size:14px}
+ol.vv li.hl{background:#e6eef8}
+ol.vv a{color:#9b3a1f;text-decoration:none;font-weight:600}
+ol.vv a:hover{text-decoration:underline}
+ol.vv .at{font:12px system-ui,sans-serif;color:#1f5fa8}
+.none{font:13px system-ui,sans-serif;color:#7a6548;background:#f1e8d4;border-radius:8px;padding:8px 10px}
+.src{font:11px system-ui,sans-serif;color:#7a6548;margin-top:18px}
+@media (max-width:760px){
+  #app{flex-direction:column-reverse}
+  #side{width:auto;flex:1;border-right:0;border-top:2px solid #c8b68f}
+  #map{flex:none;height:46vh}
+  header p{display:none}
+}
+</style>
+</head>
+<body>
+<header><a href="../">&larr; All maps</a><h1>Everyone Else</h1><p>Every other named person in the Bible, and the places named with them.</p></header>
+<div id="app">
+  <div id="side">
+    <div class="search">
+      <input id="q" type="search" placeholder="Search a name, e.g. Aaron, Joab, Lydia" autocomplete="off" aria-label="Search people">
+      <div class="tabs"><button data-t="" class="on">Everyone</button><button data-t="ot">Old Testament</button><button data-t="nt">New Testament</button></div>
+      <div id="count"></div>
+    </div>
+    <div id="list"></div>
+    <div id="person"></div>
+  </div>
+  <div id="map" aria-label="Relief map">
+    <div id="layers"></div>
+    <svg id="pins"></svg>
+    <div class="ctl"><button id="zin" title="Zoom in">+</button><button id="zout" title="Zoom out">&minus;</button><button id="fit" title="Show all their places" style="font-size:14px">&#9635;</button></div>
+    <div id="tip"></div>
+    <div id="note"><span>Places named in the same verse as the person.</span></div>
+  </div>
+</div>
+<script src="people-data.js"></script>
+<script>
+(function(){
+'use strict';
+const Z0=9, T=256;                                        // world pixels: Web Mercator at zoom 9
+const wx=lon=>(lon+180)/360*T*(1<<Z0);
+const wy=lat=>{ const r=lat*Math.PI/180; return (1-Math.log(Math.tan(r)+1/Math.cos(r))/Math.PI)/2*T*(1<<Z0); };
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fold=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+const $=id=>document.getElementById(id);
+const map=$('map'), layers=$('layers'), pins=$('pins'), tip=$('tip');
+
+// ---- relief pictures ----
+let WB=null;                                               // bounds of the widest picture, world px
+RELIEF.forEach(r=>{
+  const k=1<<(Z0-r.z), img=new Image(); img.src=r.file; img.alt='';
+  const x=r.x*T*k, y=r.y*T*k, w=r.w*k, h=r.h*k;
+  img.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px`;
+  layers.appendChild(img);
+  if(!WB) WB={x0:x,y0:y,x1:x+w,y1:y+h};
+});
+
+// ---- view ----
+let s=1, tx=0, ty=0;
+function W(){ return map.clientWidth; } function H(){ return map.clientHeight; }
+function minS(){ return Math.max(W()/(WB.x1-WB.x0), H()/(WB.y1-WB.y0)); }
+function clamp(){
+  s=Math.min(Math.max(s,minS()),3);
+  tx=Math.min(-WB.x0*s, Math.max(W()-WB.x1*s, tx)); ty=Math.min(-WB.y0*s, Math.max(H()-WB.y1*s, ty));
+}
+function apply(){ clamp(); layers.style.transform=`translate(${tx}px,${ty}px) scale(${s})`; draw(); }
+function zoomAt(f, cx, cy){ const ns=Math.min(Math.max(s*f,minS()),3); tx=cx-(cx-tx)*ns/s; ty=cy-(cy-ty)*ns/s; s=ns; apply(); }
+function fitBox(x0,y0,x1,y1,maxS){
+  const pad=60, w=Math.max(x1-x0,1), h=Math.max(y1-y0,1);
+  s=Math.min((W()-2*pad)/w, (H()-2*pad)/h, maxS||0.6);
+  tx=W()/2-(x0+x1)/2*s; ty=H()/2-(y0+y1)/2*s; apply();
+}
+function fitAll(){ s=0; tx=0; ty=0; clamp(); const c=(WB.y0+WB.y1)/2; fitBox(WB.x0,wy(46),WB.x1,wy(8)); }
+
+// drag, pinch, wheel
+const ptr=new Map(); let last=null, moved=false;
+map.addEventListener('pointerdown',e=>{ if(e.target.closest('.ctl')) return; map.setPointerCapture(e.pointerId); ptr.set(e.pointerId,{x:e.clientX,y:e.clientY}); moved=false; map.classList.add('drag'); });
+map.addEventListener('pointermove',e=>{
+  if(!ptr.has(e.pointerId)) return;
+  const p=ptr.get(e.pointerId), r=map.getBoundingClientRect();
+  if(ptr.size===1){ const dx=e.clientX-p.x, dy=e.clientY-p.y; if(Math.abs(dx)+Math.abs(dy)>2) moved=true; tx+=dx; ty+=dy; p.x=e.clientX; p.y=e.clientY; apply(); }
+  else if(ptr.size===2){
+    const [a,b]=[...ptr.values()], d0=Math.hypot(a.x-b.x,a.y-b.y);
+    p.x=e.clientX; p.y=e.clientY; const [c,d]=[...ptr.values()], d1=Math.hypot(c.x-d.x,c.y-d.y);
+    moved=true; if(d0>0) zoomAt(d1/d0,(c.x+d.x)/2-r.left,(c.y+d.y)/2-r.top);
+  }
+});
+const up=e=>{ ptr.delete(e.pointerId); if(!ptr.size) map.classList.remove('drag'); };
+map.addEventListener('pointerup',up); map.addEventListener('pointercancel',up);
+map.addEventListener('wheel',e=>{ e.preventDefault(); const r=map.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY*(e.deltaMode?0.05:0.0015)), e.clientX-r.left, e.clientY-r.top); },{passive:false});
+$('zin').onclick=()=>zoomAt(1.6,W()/2,H()/2);
+$('zout').onclick=()=>zoomAt(1/1.6,W()/2,H()/2);
+$('fit').onclick=()=>{ cur ? fitPerson() : fitAll(); };
+addEventListener('resize',()=>apply());
+
+// ---- pins ----
+let cur=null, hlPlace=-1;
+function placeXY(i){ const p=PL[i]; return [wx(p[2])*s+tx, wy(p[1])*s+ty]; }
+const ALLP=[...new Set(PP.flatMap(r=>r[7].map(x=>x[0])))];
+function draw(){
+  let o='';
+  if(!cur){
+    ALLP.forEach(i=>{ const [x,y]=placeXY(i); if(x>-5&&y>-5&&x<W()+5&&y<H()+5) o+=`<circle class="d" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.6"/>`; });
+    pins.innerHTML=o; return;
+  }
+  // several places can share a spot (gates and pools of Jerusalem): one pin, every name listed on it
+  const spots=new Map();
+  cur[7].forEach(([i,vs])=>{ const k=PL[i][1]+','+PL[i][2]; if(!spots.has(k)) spots.set(k,{i,n:0,names:[],all:[]}); const sp=spots.get(k); sp.n+=vs.length; sp.names.push(PL[i][0]); sp.all.push(i); });
+  const list=[...spots.values()].sort((a,b)=>b.n-a.n), boxes=[];
+  let circles='', labels='';
+  list.slice().reverse().forEach(sp=>{
+    const [x,y]=placeXY(sp.i), r=Math.min(4+Math.sqrt(sp.n)*2.2,16), on=sp.all.includes(hlPlace);
+    circles+=`<circle class="p${on?' on':''}" data-i="${sp.i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}"/>`;
+    sp.x=x; sp.y=y; sp.r=r;
+  });
+  list.forEach(sp=>{                                       // labels, biggest first, skipping any that would overlap
+    const t=sp.names.length>2 ? sp.names[0]+' +'+(sp.names.length-1) : sp.names.join(', ');
+    const w=t.length*6.6+6, b={x0:sp.x+sp.r+3,y0:sp.y-8,x1:sp.x+sp.r+3+w,y1:sp.y+8};
+    if(boxes.some(c=>c.x0<b.x1&&b.x0<c.x1&&c.y0<b.y1&&b.y0<c.y1)) return;
+    boxes.push(b); labels+=`<text x="${b.x0.toFixed(1)}" y="${(sp.y+4).toFixed(1)}">${esc(t)}</text>`;
+  });
+  pins.innerHTML=circles+labels;
+}
+pins.addEventListener('click',e=>{
+  const c=e.target.closest('circle'); if(!c||moved) return;
+  const i=+c.dataset.i;
+  if(!cur){ showTip(i,e); return; }
+  const k=PL[i][1]+','+PL[i][2];
+  const same=cur[7].filter(([j])=>PL[j][1]+','+PL[j][2]===k).map(([j])=>j);
+  focusPlace(same.includes(hlPlace) ? -1 : i, false); showTip(i,e,same);
+});
+function showTip(i,e,same){
+  const r=map.getBoundingClientRect(), ids=same||[i];
+  let h=ids.map(j=>`<b>${esc(PL[j][0])}</b>${PL[j][3]?'<br>'+esc(PL[j][3]):''}`).join('<hr style="border:0;border-top:1px solid #e2d4b4">');
+  if(!cur){ const who=PP.filter(p=>p[7].some(x=>x[0]===i)); h+=`<br><span style="color:#7a6548">Named with ${who.length} ${who.length===1?'person':'people'} here.</span>`; }
+  tip.innerHTML=h; tip.style.display='block';
+  let x=e.clientX-r.left+12, y=e.clientY-r.top+12;
+  if(x+260>W()) x=Math.max(4,x-280); if(y+tip.offsetHeight>H()) y=Math.max(4,y-tip.offsetHeight-24);
+  tip.style.left=x+'px'; tip.style.top=y+'px';
+}
+map.addEventListener('pointerdown',e=>{ if(!e.target.closest('circle')&&!e.target.closest('#tip')) tip.style.display='none'; });
+
+// ---- list ----
+let tab='', q='';
+const KEY=PP.map(p=>fold(p[0]+' '+p[1]));
+function renderList(){
+  const f=fold(q.trim()), hits=[];
+  PP.forEach((p,i)=>{ if(tab&&p[3]!==tab) return; if(f&&!KEY[i].includes(f)) return; hits.push(i); });
+  if(f) hits.sort((a,b)=>(fold(PP[b][0]).startsWith(f))-(fold(PP[a][0]).startsWith(f)));
+  $('count').textContent=hits.length.toLocaleString()+(hits.length===1?' person':' people')+(f?' found':'');
+  const N=250;
+  $('list').innerHTML=hits.slice(0,N).map(i=>{ const p=PP[i];
+    return `<a href="#${encodeURIComponent(p[4])}"><span class="c">${p[5].length} v${p[7].length?' &middot; '+p[7].length+' pl':''}</span><span class="n">${esc(p[0])}</span><span class="w">${esc(p[2]||p[1])}</span></a>`; }).join('')
+    +(hits.length>N?`<div class="more">Showing ${N} of ${hits.length.toLocaleString()}. Type a name to narrow the list.</div>`:'')
+    +(!hits.length?'<div class="more">No one by that name. People with their own map (Moses, David, Peter&hellip;) are on the maps page.</div>':'');
+}
+$('q').addEventListener('input',e=>{ q=e.target.value; renderList(); });
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b)); tab=b.dataset.t; renderList(); });
+
+// ---- one person ----
+const lsb=v=>'https://read.lsbible.org/?q='+encodeURIComponent(v.replace(/ heading$/,'')).replace(/%20/g,'+');
+function fitPerson(){
+  if(!cur[7].length){ fitAll(); return; }
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  cur[7].forEach(([i])=>{ const x=wx(PL[i][2]), y=wy(PL[i][1]); x0=Math.min(x0,x); x1=Math.max(x1,x); y0=Math.min(y0,y); y1=Math.max(y1,y); });
+  // the land of Israel has the finest relief picture, so its people can be shown closer
+  const inIsrael=cur[7].every(([i])=>PL[i][1]>29.3&&PL[i][1]<33.8&&PL[i][2]>33.6&&PL[i][2]<37);
+  const m=Math.max(x1-x0,y1-y0)<40?(inIsrael?700:2500):0;  // one spot: show its surroundings
+  fitBox(x0-m,y0-m,x1+m,y1+m,inIsrael?0.6:0.25);
+}
+function focusPlace(i,pan){
+  hlPlace=i;
+  document.querySelectorAll('#person .chips button').forEach(b=>b.classList.toggle('on',+b.dataset.i===i));
+  const vs=new Set(i<0?[]:(cur[7].find(x=>x[0]===i)||[0,[]])[1]);
+  let first=null;
+  document.querySelectorAll('#person ol.vv li').forEach((li,k)=>{ const on=vs.has(k); li.classList.toggle('hl',on); if(on&&!first) first=li; });
+  if(first) first.scrollIntoView({block:'nearest',behavior:'smooth'});
+  if(pan&&i>=0){ const x=wx(PL[i][2]), y=wy(PL[i][1]); if(s<0.12) s=0.12; tx=W()/2-x*s; ty=H()/2-y*s; }
+  apply();
+}
+function openPerson(id){
+  const p=PP.find(r=>r[4]===id);
+  if(!p){ cur=null; hlPlace=-1; $('person').style.display='none'; $('list').style.display=''; document.querySelector('.search').style.display=''; tip.style.display='none'; fitAll(); return; }
+  cur=p; hlPlace=-1; tip.style.display='none';
+  const at=p[5].map(()=>[]); p[7].forEach(([i,vs])=>vs.forEach(v=>at[v].push(PL[i][0])));
+  const dag=p[6]&&p[6].includes('1');
+  $('person').innerHTML=`<button class="back">&larr; Everyone</button><h2>${esc(p[0])}</h2>`
+    +`<div class="who">${esc(p[1])}${p[2]&&p[2]!==p[1]?'<br>'+esc(p[2]):''}</div>`
+    +`<div class="stat">${p[3]==='ot'?'Old':'New'} Testament &middot; ${p[5].length} verse${p[5].length===1?'':'s'} &middot; ${p[7].length} place${p[7].length===1?'':'s'} named with them</div>`
+    +(p[7].length?`<h3>Places</h3><div class="chips">${p[7].map(([i,vs])=>`<button data-i="${i}">${esc(PL[i][0])}<i>${vs.length}</i></button>`).join('')}</div>`
+                 :`<p class="none">No place is named in the verses that name ${esc(p[0].replace(/ \(.*\)$/,''))}.</p>`)
+    +`<h3>Verses</h3><ol class="vv">${p[5].map((v,k)=>`<li><a href="${lsb(v)}" target="_blank" rel="noopener" title="Read ${esc(v)} (LSB)">${esc(v)}</a>${p[6]&&p[6][k]==='1'?' &dagger;':''}${at[k].length?' <span class="at">&middot; '+esc(at[k].join(', '))+'</span>':''}</li>`).join('')}</ol>`
+    +(dag?'<p class="src">&dagger; The verse speaks of this person without the name itself ("his wife", "the king"), or spells or numbers it differently.</p>':'')
+    +'<p class="src">Who is who and where each place is: STEPBible TIPNR (STEPBible.org, Tyndale House, CC BY 4.0). Verse links open the Legacy Standard Bible at read.lsbible.org.</p>';
+  $('person').querySelector('.back').onclick=()=>{ history.pushState(null,'',location.pathname); openPerson(null); };
+  $('person').querySelectorAll('.chips button').forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; focusPlace(i===hlPlace?-1:i,true); });
+  $('list').style.display='none'; document.querySelector('.search').style.display='none';
+  $('person').style.display='block'; $('person').scrollTop=0;
+  document.title=p[0]+' — Everyone Else — Footsteps Through Scripture';
+  fitPerson();
+}
+function route(){ openPerson(decodeURIComponent(location.hash.slice(1))||null); }
+addEventListener('hashchange',route);
+renderList(); fitAll(); route();
+// offline: keep this page, its data and the relief pictures in the cache (sw.js at the site root)
+if('serviceWorker' in navigator && /^https?:/.test(location.protocol)) navigator.serviceWorker.register('../../sw.js').then(()=>navigator.serviceWorker.ready).then(r=>{
+  if(r.active) [location.href.split('#')[0],'people-data.js'].concat(RELIEF.map(x=>x.file)).forEach(f=>r.active.postMessage({keep:new URL(f,location.href).href}));
+}).catch(e=>console.warn('offline cache not available',e));
+})();
+</script>
+</body>
+</html>

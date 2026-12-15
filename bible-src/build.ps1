@@ -113,8 +113,8 @@ foreach($tst in @('Old Testament','New Testament')){
   }
   $body += "</section>"
 }
-# the early church and apologetics guides (bible/patristics and bible/apologetics, built by their own build.py) follow the New Testament
-$body += '<section><h2><span>After the New Testament</span></h2><div class="grid"><a class="card live " href="../patristics/"><h3>The Early Church</h3><div class="people">Pentecost to Chalcedon, AD 30&ndash;451</div><p>A study guide to early church history: eras, key figures, councils and creeds, controversies, worship and the canon, with sources on every page.</p><span class="go">Open guide &rarr;</span></a><a class="card live " href="../apologetics/"><h3>Apologetics</h3><div class="people">From the apostles to today</div><p>A study guide to the defense of the faith: methods, arguments for God, the resurrection, the reliability of Scripture, objections and the great apologists, with sources on every page.</p><span class="go">Open guide &rarr;</span></a></div></section>'
+# everyone else: every other named person, on one map (bible/steps/people, built by tools/people-map.py, not by this script)
+$body += '<section><h2><span>Everyone Else</span></h2><div class="grid"><a class="card live " href="people/"><h3>Everyone Else</h3><div class="people">3,011 more people, Old and New Testament</div><p>Every other named person in the Bible, from Aaron to Zuriel: pick anyone to see the places named in the verses that name them, with every verse.</p><span class="go">Open map &rarr;</span></a></div></section>'
 $f = $cat.featured
 $featured = Card ([pscustomobject]@{slug=$f.slug; title=$f.title; summary=$f.summary}) 'featured'
 $landMap = (Read-Text "$src\landing-map.json").Trim()
@@ -176,7 +176,7 @@ main.trail .card.featured{width:62%;margin:20px auto 0}
 </head>
 <body>
 <div id="bgmap" aria-hidden="true"></div>
-<header><p class="up"><a href="../">&larr; Home: maps, the early church, apologetics</a></p><h1>$(HE $cat.title)</h1><p>$(HE $cat.subtitle)</p></header>
+<header><p class="up"><a href="../">&larr; Home</a></p><h1>$(HE $cat.title)</h1><p>$(HE $cat.subtitle)</p></header>
 <main>
 $featured
 $body

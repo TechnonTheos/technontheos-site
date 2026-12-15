@@ -25,6 +25,7 @@ bible-src/
                    text-check.py (each move against the Hebrew and Greek of its passage),
                    coverage.py + people.json (every verse in the Bible naming a map's people that the map doesn't list yet)
   hub/             the site hub page (index.html, manifest.webmanifest) and _redirects, copied as they are to ../bible/
+  people/          the "Everyone Else" page (tools/people-map.py builds it into ../bible/steps/people/)
   maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/steps/<slug>/
   out/             single offline files (not committed)
 ```
@@ -100,6 +101,24 @@ in `people.json` so they leave these lists.
 
 ```
 python -I bible-src/tools/other-people.py "<TIPNR file>" <hb dir> <gnt dir> bible-src/maps
+```
+
+## The "Everyone Else" map
+
+`bible/steps/people/` puts everyone in those two lists on one relief map: search or pick a person, and the map shows
+every place named in the same verse as them, sized by how many of their verses name it, with every verse listed
+(linked to the LSB) and the places in each. Where each place is comes from TIPNR's place records; places it leaves
+unlocated, Ophir and Uphaz (location unknown), and the Holy Place and Most Holy Place (rooms, not places) are left off.
+A place named beside someone may be where they were or only mentioned with them, and the page says so.
+
+The page is `people/index.html` (written by hand); `tools/people-map.py` writes its data and copies it and the relief
+pictures into `bible/steps/people/`. The pictures (the Bible world, the Near East from Italy to Persia, and the land of
+Israel) come from `tools/people-relief.py`, which downloads the same SRTM terrain tiles as `make-dem.ps1` and shades
+them with the terrain maps' colours. build.ps1 doesn't build this page; it only adds its card to the maps page.
+
+```
+python -I bible-src/tools/people-relief.py <tile cache dir> <relief dir>
+python -I bible-src/tools/people-map.py "<TIPNR file>" bible-src/maps <relief dir> bible/steps/people
 ```
 
 ## Build and publish
