@@ -115,8 +115,8 @@
     </li>
     <li class="now">
       <span class="when">Now · Dec 2026</span>
-      <h3>Firewall tuning, wireless, and automation</h3>
-      <p>Tightening firewall rule order, finishing the Cisco wireless build (APs and guest WLAN), and working through the Ansible phases.</p>
+      <h3>Cisco wireless, a lab-hosted cluster, and automation</h3>
+      <p>Finished the Cisco wireless build, moved the Proxmox cluster onto the lab switches with a VM template and live migration, and I'm working through the Ansible phases.</p>
     </li>
   </ol>
 </section>
@@ -191,10 +191,10 @@
       <tr><td>Oct 2026</td><td>Two-zone enterprise lab</td><td><span class="st done">Done</span></td><td>Done: OSPF campus, HSRP gateway redundancy, VLANs and Layer 2 protections (BPDU Guard, DHCP snooping, DAI). eBGP edge to the home gateway is up.</td></tr>
       <tr><td>Nov 2026</td><td>Central device login (TACACS+)</td><td><span class="st done">Done</span></td><td>Both routers, all three switches and the wireless controller, with command accounting and a tested break-glass fallback</td></tr>
       <tr><td>Nov 2026</td><td>eBGP edge to the home gateway</td><td><span class="st done">Done</span></td><td>Session established with MD5 authentication, TTL security and a prefix limit. Found and fixed a route overlap that pulled management traffic through the wrong router.</td></tr>
-      <tr><td>Nov 2026</td><td>Two-node Proxmox cluster</td><td><span class="st done">Done</span></td><td>Two Dell OptiPlex 7070 Micro nodes with NFS shared storage on a dedicated storage VLAN; first VM migrated onto it</td></tr>
+      <tr><td>Nov 2026</td><td>Two-node Proxmox cluster</td><td><span class="st done">Done</span></td><td>Two Dell OptiPlex 7070 Micro nodes on the Cisco lab switches, each on its own lab VLAN, with NFS shared storage on a dedicated storage VLAN. Debian 13 cloud-init VM template; VMs live-migrated between nodes.</td></tr>
       <tr><td>Oct 2026</td><td>Out-of-band console server</td><td><span class="st done">Done</span></td><td>Raspberry Pi serial console server with central syslog, Grafana and Loki</td></tr>
       <tr><td>Oct 2026</td><td>Lab ↔ production integration</td><td><span class="st done">Done</span></td><td>802.1Q trunk to the home network, with routes exchanged with the home gateway over eBGP and lab traffic filtered at the firewall</td></tr>
-      <tr><td>Oct 2026</td><td>Wireless: Cisco WLC and Wi-Fi 6/7</td><td><span class="st wip">In progress</span></td><td>Cisco 5508 WLC with lightweight APs (central login done; AP and guest WLAN setup in progress); two-floor UniFi coverage</td></tr>
+      <tr><td>Oct 2026</td><td>Wireless: Cisco WLC and Wi-Fi 6/7</td><td><span class="st done">Done</span></td><td>Cisco 5508 WLC with three lightweight APs joined, a guest WLAN and central login; two-floor UniFi coverage</td></tr>
       <tr><td>Sep 2026</td><td>Network automation with Ansible</td><td><span class="st wip">In progress</span></td><td>Studying and building a seven-phase plan, from toolchain to CI · <a href="https://www.linkedin.com/pulse/from-troubleshooting-network-automation-building-my-cisco-treadway-hghdc/">article</a></td></tr>
     </table>
   </div>
@@ -250,6 +250,25 @@
   <p class="sub">What I have been working on. Newest first.</p>
   <div class="updates">
     <!-- NEW WEEK: copy this block, paste it at the top, and edit it -->
+    <article class="card update">
+      <span class="when">Weeks of Dec 7–14, 2026</span>
+      <h3>Cisco wireless finished, cluster moved into the lab, Word Lineages</h3>
+      <ul>
+        <li>Finished the Cisco wireless build: all three lightweight APs joined to the 5508 controller, with a guest WLAN.</li>
+        <li>Moved both Proxmox cluster nodes onto the Cisco lab switches, each on its own lab VLAN.</li>
+        <li>Built a Debian 13 cloud-init VM template and live-migrated VMs between the two nodes.</li>
+        <li>Built a self-hosted tracker app for my projects, running as a VM on Proxmox over HTTPS.</li>
+        <li>Launched <a href="https://linguistics.technontheos.com/">Word Lineages</a>, a site that traces where words come from.</li>
+      </ul>
+      <p class="next"><b>Next:</b> Keep working through the Ansible phases on the physical lab.</p>
+    </article>
+    <article class="card update">
+      <span class="when">Week of Dec 1–5, 2026</span>
+      <h3>Footsteps of Jesus Bible map</h3>
+      <ul>
+        <li>Launched an offline, interactive <a href="https://bible.technontheos.com/steps/jesus/">Bible map</a> that follows each Gospel's route over real terrain.</li>
+      </ul>
+    </article>
     <article class="card update">
       <span class="when">Week of Nov 30, 2026</span>
       <h3>Firewall rule-order review</h3>
