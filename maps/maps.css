@@ -1,0 +1,54 @@
+/* Map pages: an old expedition map behind the usual site header. Loaded after /assets/style.css. */
+body.maps{background:#e8d3a4;color:#2b1a0c;--ink:#2b1a0c;--ink2:#5a4128;--red:#8e1f17;--paper:rgba(246,234,205,.94)}
+.trailmap{position:fixed;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:0}
+.trailmap-vig{position:fixed;inset:0;pointer-events:none;z-index:0;box-shadow:inset 0 0 180px rgba(88,50,16,.55),inset 0 0 40px rgba(60,32,8,.35)}
+body.maps main,body.maps .foot{position:relative;z-index:1}
+body.maps nav a[aria-current="page"]{color:var(--text)}
+
+/* trails draw themselves in, then stay */
+.tm-draw{stroke-dasharray:1 1;stroke-dashoffset:1;animation:tm-draw var(--tm-dur,2s) ease-in-out var(--tm-delay,0s) forwards}
+@keyframes tm-draw{to{stroke-dashoffset:0}}
+.tm-stop{opacity:0;animation:tm-pop .5s ease-out var(--tm-delay,0s) forwards}
+@keyframes tm-pop{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.tm-draw{animation:none;stroke-dashoffset:0}.tm-stop{animation:none;opacity:1}}
+
+/* text sits straight on the parchment */
+body.maps .hero{padding-top:64px;padding-bottom:8px}
+body.maps .eyebrow{color:var(--red);text-shadow:0 0 10px #f1e2bb}
+body.maps h1,body.maps h2,.journal h3{font-family:"IM Fell English",Georgia,"Times New Roman",serif;font-weight:400;color:var(--ink)}
+body.maps h1{font-size:clamp(38px,7vw,64px);letter-spacing:.5px;text-shadow:0 0 14px #f1e2bb,0 0 4px #f1e2bb}
+body.maps .lead{color:var(--ink);font-size:19px;text-shadow:0 0 2px #f1e2bb,0 0 5px #f1e2bb,0 0 9px #f1e2bb,0 0 16px #f1e2bb}
+body.maps h2{font-size:32px;text-shadow:0 0 10px #f1e2bb}
+body.maps .foot{color:var(--ink2);border-top-color:rgba(91,58,26,.35)}
+body.maps .foot a{color:var(--red)}
+body.maps .crumbs{font-size:14px;margin:0 0 6px}
+body.maps .crumbs a{color:var(--red);font-weight:600}
+
+/* journal cards: paper pinned over the map */
+.journal{position:relative;background:var(--paper);color:var(--ink);border:1px solid #6b4a24;border-radius:6px;padding:26px 26px 22px;
+  box-shadow:0 14px 34px rgba(60,35,10,.35),0 2px 0 rgba(255,255,255,.5) inset;outline:1px dashed rgba(107,74,36,.45);outline-offset:-9px}
+.journal p{color:var(--ink2);margin:8px 0}
+.journal .label{display:inline-block;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--red);margin-bottom:6px}
+.journal h3{font-size:28px;line-height:1.15;margin:0 0 4px}
+.journal .aka{font-size:14px;color:var(--ink2);font-style:italic;margin:0 0 8px}
+.journal .art{float:right;width:92px;height:92px;margin:-4px -4px 8px 14px;color:#5b3a1a}
+.journal .go{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;clear:both}
+.stamp{display:inline-block;background:var(--red);color:#f8ecd0;border:1px solid #5e130e;padding:10px 18px;border-radius:4px;font-weight:700;letter-spacing:.3px;box-shadow:0 2px 0 #5e130e}
+.stamp:hover{text-decoration:none;filter:brightness(1.12)}
+.stamp.alt{background:transparent;color:var(--red);box-shadow:none;border-color:rgba(142,31,23,.6)}
+.trailheads{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:28px}
+.trailheads .journal:nth-child(odd){transform:rotate(-.6deg)}
+.trailheads .journal:nth-child(even){transform:rotate(.5deg)}
+
+/* Sci-Fi series list */
+.series{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:18px}
+.series a{display:block;background:var(--paper);border:1px solid rgba(107,74,36,.7);border-radius:5px;padding:16px 16px 14px;color:var(--ink);
+  box-shadow:0 8px 20px rgba(60,35,10,.25);transition:transform .15s ease,box-shadow .15s ease}
+.series a:hover{text-decoration:none;transform:translateY(-2px) rotate(-.4deg);box-shadow:0 12px 26px rgba(60,35,10,.35)}
+.series b{display:block;font-family:"IM Fell English",Georgia,serif;font-weight:400;font-size:21px;line-height:1.2}
+.series small{display:block;color:var(--ink2);font-style:italic;font-size:13px;margin:2px 0 6px}
+.series span{display:block;color:var(--ink2);font-size:14.5px;line-height:1.45}
+.series i{display:inline-block;margin-top:10px;font-style:normal;font-weight:700;color:var(--red);font-size:14px}
+.fineprint{color:var(--ink2);font-size:13px;margin-top:22px;text-shadow:0 0 8px #f1e2bb}
+@media (prefers-reduced-motion:reduce){.series a{transition:none}}
+@media (max-width:640px){.journal{padding:22px 20px 18px}.journal .art{width:70px;height:70px}.trailheads .journal{transform:none!important}}

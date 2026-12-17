@@ -1,0 +1,1621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Galaxy series map | technontheos</title>
+<link rel="canonical" href="https://technontheos.com/maps/sci-fi/galaxy/">
+<meta name="claude:search" content="An interactive Milky Way map for following science fiction series place by place. Pick a series and step through each book's journey in order on a hand-drawn galaxy, with a spoiler guard and play controls. Positions are approximate and marked as given or guessed.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Saira+Semi+Condensed:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0f15;--panel:#121821;--panel2:#18202b;--line:#253040;--ink:#e8edf4;--mute:#9aa6b8;--dim:#6b7789;--hi:#ffd98a;--navh:58px;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+#err{position:fixed;left:12px;right:12px;top:12px;z-index:99;background:#3a1418;border:1px solid #a33;color:#ffd7d7;padding:10px 12px;border-radius:8px;font-size:14px}
+#app{display:flex;height:100%;height:100dvh}
+#map{position:relative;flex:1;min-width:0;overflow:hidden;background:#04060a;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none}
+#map.drag{cursor:grabbing}
+#stage{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#stage canvas{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#stage #field{will-change:auto;transform:none}
+#ov{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#ov text{font-family:Inter,system-ui,sans-serif;paint-order:stroke;stroke:#04060a;stroke-width:3px;stroke-linejoin:round}
+#ov .lab{font-size:12px;fill:#dfe6ef}
+#ov .lab.cur{font-size:13px;font-weight:600;fill:#fff}
+#ov .lab.fut{fill:#8c97a8}
+#ov .arm{font-size:12px;fill:#8fa0b8;font-style:italic;stroke-width:2.5px}
+#ov .ter{font-size:11px;font-weight:600;letter-spacing:.02em}
+#ov .quad{font-size:13px;font-style:normal;font-weight:600;fill:#b9c6da;fill-opacity:.7;letter-spacing:.06em}
+#ov .mk{cursor:pointer}
+#ov .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6);opacity:.95}100%{transform:scale(2.2);opacity:0}}
+#boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;pointer-events:none}
+.mapbtns{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.mapbtns button{min-width:44px;min-height:40px;padding:0 10px;border-radius:9px;border:1px solid #2b3647;background:rgba(18,24,33,.88);font-size:13px;font-weight:500;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.mapbtns button:hover{background:#1f2937}
+#caption{position:absolute;left:12px;bottom:12px;max-width:min(560px,calc(100% - 90px));background:rgba(12,16,23,.86);border:1px solid #263142;border-radius:10px;padding:8px 12px;font-size:13px;color:#cfd7e2;pointer-events:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+#caption b{color:#fff;font-weight:600}
+#scale{position:absolute;left:12px;top:12px;font-size:11px;color:#8c97a8;pointer-events:none}
+#scale i{display:block;height:2px;background:#8c97a8;margin-top:3px}
+#panel{width:410px;flex:none;display:flex;flex-direction:column;background:var(--panel);border-left:1px solid var(--line);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+header{padding:14px 16px 10px}
+.back{display:inline-block;font-size:13px;color:#8fd1ff;text-decoration:none;margin:0 0 6px}
+.back:hover{text-decoration:underline}
+h1{font-family:"Saira Semi Condensed",Inter,system-ui,sans-serif;font-weight:600;font-size:22px;line-height:1.15;margin:0 0 2px}
+.sub{color:var(--mute);font-size:13px;margin:0 0 10px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row label{flex:1 1 150px;display:flex;flex-direction:column;font-size:12px;color:var(--mute);gap:3px}
+select,input[type=search]{font-size:16px;background:var(--panel2);border:1px solid #2b3647;border-radius:9px;min-height:44px;padding:0 10px;width:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:12px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend svg{flex:none}
+.search{position:relative;margin-top:10px}
+#results{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:#1a2230;border:1px solid #2f3b4e;border-radius:10px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#results button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid #263142;padding:10px 12px;min-height:44px;font-size:14px}
+#results button:first-child{border-top:0}
+#results button:hover,#results button:focus-visible{background:#233044}
+#results small{display:block;color:var(--mute);font-size:12px}
+.nav{position:sticky;top:0;z-index:4;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:7px 12px;min-height:var(--navh)}
+.nav button{min-width:44px;min-height:44px;border-radius:10px;border:1px solid #2b3647;background:var(--panel2);font-weight:600}
+.nav button:disabled{opacity:.35;cursor:default}
+#play{padding:0 14px}
+#play.on{background:#3a2a12;border-color:#7a5a22;color:var(--hi)}
+#count{flex:1;text-align:center;font-size:13px;color:var(--mute)}
+#speed{width:auto;min-width:88px}
+.opts{display:flex;gap:14px;padding:8px 16px 0;font-size:13px;color:var(--mute);flex-wrap:wrap}
+.opts label{display:inline-flex;align-items:center;gap:7px;min-height:36px}
+.opts input{width:18px;height:18px;accent-color:#ff8a5c}
+#card{margin:10px 16px 4px;padding:12px 14px;border-radius:12px;background:var(--panel2);border:1px solid #283344}
+#card .crumb{font-size:12px;color:var(--mute)}
+#card h2{font-family:"Saira Semi Condensed",Inter,system-ui,sans-serif;font-weight:600;font-size:21px;line-height:1.2;margin:2px 0 0}
+#card .alt{font-size:12.5px;color:var(--mute);margin-top:1px}
+#card p{margin:8px 0 6px;font-size:15px}
+#card .meta{font-size:12.5px;color:var(--mute);display:flex;flex-direction:column;gap:2px}
+#card .trk{display:inline-flex;align-items:center;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.thin{display:inline-block;font-size:11px;color:#d8c08a;border:1px solid #5a4a2a;border-radius:6px;padding:0 6px;margin-left:6px;vertical-align:1px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:10px 16px 6px;scrollbar-width:thin}
+#chips button{flex:none;min-width:44px;min-height:40px;padding:0 10px;border-radius:20px;border:1px solid #2b3647;background:var(--panel2);font-size:13px;font-weight:500}
+#chips button{border-bottom:3px solid var(--tc,#2b3647)}
+#chips button.on{background:var(--tc,#ff6b4a);border-color:var(--tc,#ff6b4a);color:#0b0f15}
+#list{list-style:none;margin:6px 0 0;padding:0 0 10px}
+.sec{position:sticky;top:var(--navh);z-index:2;background:#151c27;border-bottom:1px solid var(--line);padding:9px 16px 7px;font-size:13px;font-weight:600;color:#d7dee8}
+.sec small{font-weight:400;color:var(--mute)}
+.step{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #1c2431;padding:10px 16px;min-height:44px}
+.step:hover{background:#17202c}
+.step.on{background:#241c14;box-shadow:inset 3px 0 0 var(--hi)}
+.step .num{flex:none;min-width:30px;height:24px;border-radius:12px;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;color:#1a0d08;margin-top:1px}
+.step .body{min-width:0}
+.step .pl{font-weight:600;font-size:14.5px}
+.step .pl small{font-weight:400;color:var(--mute)}
+.step .ds{display:block;font-size:13.5px;color:#c4ccd8;margin-top:1px}
+footer{padding:8px 16px 28px;font-size:13.5px;color:#c4ccd8;border-top:1px solid var(--line)}
+details{border-bottom:1px solid #1f2834;padding:4px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}
+footer p,footer li{margin:6px 0}
+footer ul{padding-left:18px;margin:4px 0 8px}
+footer a{color:#8fd1ff}
+.fine{color:var(--dim);font-size:12px;margin-top:12px}
+@media (max-width:860px){
+  #app{flex-direction:column}
+  #map{flex:none;height:50vh;height:50dvh;min-height:260px}
+  #panel{width:auto;flex:1;border-left:0;border-top:1px solid var(--line)}
+  #caption{display:none}
+  h1{font-size:20px}
+  .mapbtns{right:8px;top:8px;gap:5px}
+  .mapbtns button{min-height:38px}
+}
+@media (prefers-reduced-motion: reduce){#ov .pulse{animation:none;opacity:.6}}
+</style>
+</head>
+<body>
+<div id="err" role="alert" hidden></div>
+<div id="app">
+  <div id="map" aria-label="Galaxy map. Drag to move, pinch or scroll to zoom.">
+    <div id="stage"></div>
+    <svg id="ov" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+    <div id="scale"></div>
+    <div class="mapbtns">
+      <button id="zin" aria-label="Zoom in">+</button>
+      <button id="zout" aria-label="Zoom out">&minus;</button>
+      <button id="zcur" aria-label="Zoom to the current step">Now</button>
+      <button id="zhome" aria-label="Zoom to Earth's area">Earth</button>
+      <button id="zall" aria-label="Show the whole galaxy">Galaxy</button>
+      <button id="zwide" aria-label="Show the nearby galaxies" hidden>Wider</button>
+    </div>
+    <div id="caption" aria-live="polite"></div>
+    <div id="boot">Drawing the galaxy&hellip;</div>
+  </div>
+  <aside id="panel">
+    <header>
+      <a class="back" href="/maps/sci-fi/">&larr; Sci-Fi maps</a>
+      <h1>Galaxy series map</h1>
+      <p class="sub" id="byline"></p>
+      <div class="row">
+        <label>Series<select id="ser"></select></label>
+        <label>Show up to<select id="spoil"></select></label>
+      </div>
+      <div class="legend" id="legend"></div>
+      <div class="search">
+        <input id="q" type="search" placeholder="Search places or books" autocomplete="off" aria-label="Search places or books">
+        <div id="results" hidden></div>
+      </div>
+    </header>
+    <div class="nav" id="nav">
+      <button id="prev" aria-label="Previous step">&#8249;</button>
+      <span id="count"></span>
+      <button id="next" aria-label="Next step">&#8250;</button>
+      <button id="play" aria-label="Play through the steps">Play</button>
+      <select id="speed" aria-label="Play speed"><option value="4200">Slow</option><option value="2600" selected>Normal</option><option value="1400">Fast</option></select>
+    </div>
+    <div class="opts">
+      <label><input type="checkbox" id="follow" checked> Map follows along</label>
+      <label><input type="checkbox" id="terrs" checked> Show territories</label>
+    </div>
+    <div id="card"></div>
+    <div id="chips" role="list" aria-label="Jump to a book"></div>
+    <ol id="list"></ol>
+    <footer>
+      <details>
+        <summary>How to read the map</summary>
+        <p>Each numbered step is a place the story goes, in reading order. The line shows the trip: bright for where the crew has been, faint for what comes next, thick for the leg you're on.</p>
+        <ul>
+          <li><b>Solid dot:</b> the books give the position.</li>
+          <li><b>Dot with a dashed ring:</b> the books give a distance, and I picked the direction.</li>
+          <li><b>Open ring:</b> my own placement, since the books don't say where it is.</li>
+          <li><b>Diamond at the edge:</b> outside our galaxy, drawn at the edge and not to scale.</li>
+        </ul>
+        <p>Tap a place on the map to jump to its next visit. Drag to move and pinch or scroll to zoom. Use "Show up to" to hide books you haven't read yet. The arrow keys also step through on a keyboard.</p>
+      </details>
+      <details id="about"><summary>About this map</summary><div id="aboutBody"></div></details>
+      <details><summary>Sources</summary><div id="srcBody"></div></details>
+      <p class="fine">A fan-made map. The galaxy art is drawn for this page and every summary is written in my own words. Positions are approximate.</p>
+    </footer>
+  </aside>
+</div>
+<script>
+{
+const $ = s => document.querySelector(s);
+const errBox = $('#err');
+function showErr(m){ errBox.hidden = false; errBox.textContent = 'Something went wrong drawing the map: ' + m; }
+window.addEventListener('error', e => showErr(e.message || 'unknown error'));
+const RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+function store(k, v){ try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, String(v)); } catch(e){ return null; } }
+function el(tag, attrs, kids){ const e = document.createElement(tag); if (attrs) for (const k in attrs){ if (k === 'text') e.textContent = attrs[k]; else if (k === 'cls') e.className = attrs[k]; else e.setAttribute(k, attrs[k]); } if (kids) for (const c of kids) if (c != null) e.append(c); return e; }
+const NS = 'http://www.w3.org/2000/svg';
+function sv(tag, attrs){ const e = document.createElementNS(NS, tag); if (attrs) for (const k in attrs) e.setAttribute(k, attrs[k]); return e; }
+
+/* ---------------- Series data ----------------
+   Coordinates are in thousands of light years (kly). The galactic center is 0,0
+   and Earth sits 26 kly "below" it on screen. */
+const SERIES = [
+{
+  id:'ef', name:'Expeditionary Force', by:'Craig Alanson', word:'Book',
+  byline:'Joe Bishop, Skippy and the Merry Band of Pirates, book by book.',
+  tracks:{ m:{n:'Joe Bishop’s crew', c:'#ff6b4a'}, v:{n:'Perkins’ Mavericks', c:'#4cc3ff'} },
+  sides:{ x:{n:'Maxolhx side', c:'#c59cff'}, r:{n:'Rindhalu side', c:'#6fd6a0'} },
+  home:[-6,21,6,30], pad:1.6, outer:440,
+  /* nearby galaxies: [name, [x,y], [rx,ry], visited in the books] — distances are real, directions laid flat */
+  neighbours:[
+    ['Sculptor Dwarf Galaxy',[-276.6,-61.2],[1.8,1.4],1],
+    ['Large Magellanic Cloud',[-160.3,-3.7],[7,5],0],
+    ['Small Magellanic Cloud',[-168.1,-82.3],[3.5,2.4],0],
+    ['Sagittarius Dwarf Galaxy',[6.3,-38.7],[6,2],0]
+  ],
+  shield:{name:'Elder shield (size is my guess)', r:330},
+  secs:[
+    ['1','Columbus Day'],['2','SpecOps'],['3','Paradise'],['3.5','Trouble on Paradise','novella'],
+    ['4','Black Ops'],['5','Zero Hour'],['6','Mavericks'],['7','Renegades'],['7.5','Homefront','audio drama'],
+    ['8','Armageddon'],['M1','Deathtrap','Mavericks spin-off, read after book 8',0,'Mavericks 1'],['9','Valkyrie'],
+    ['M2','Freefall','Mavericks spin-off, read after book 9',0,'Mavericks 2'],['10','Critical Mass'],
+    ['11','Brushfire','',1],['12','Breakaway','',1],['13','Fallout','',1],['14','Match Game'],
+    ['15','Failure Mode','',1],['16','Aftermath','',1],['17','Task Force Hammer','',1],['18','Gateway','',1],
+    ['19','Ground State','',1],['20','Last Ride','the final book',1]
+  ],
+  /* id: [name, other names, held by, [x,y], certainty g|p|a|o, note] */
+  places:{
+    earth:['Earth','Sol system','Humans',[0,26],'g','About 26,000 light years from the center of the galaxy, in the Orion Spur.'],
+    gateway:['Gateway wormhole','','',[0.35,25.7],'a','The wormhole that links Earth’s area to the rest of the galaxy.'],
+    backstop:['Backstop wormhole','','',[-0.3,26.3],'a',''],
+    broomstick:['Broomstick wormhole','','',[0.2,26.25],'p','About 16 light years from Earth, so at this scale it sits right on top of Earth.'],
+    paradise:['Paradise','Gehtanu to the Ruhar, Pradassis to the Kristang','Ruhar',[2.6,24.3],'a','Where thousands of humans end up stranded.'],
+    kasteroid:['Kristang asteroid base','','Kristang',[1.0,24.6],'a',''],
+    elderSites:['Looted Elder sites','','',[-2.6,25.6],'a',''],
+    flare:['Ambush star','','',[-1.5,25.2],'a',''],
+    newark:['Newark','','',[-1.8,24.6],'a','The crew’s own name for the world.'],
+    thRelay:['Thuranin relay station','','Thuranin',[-0.9,25.0],'a',''],
+    surveyor:['Surveyor meeting point','','',[-0.6,24.2],'a',''],
+    remote:['Remote Elder site','','',[3.4,23.7],'a',''],
+    frigates:['Abandoned frigates','','',[-1.3,23.6],'a',''],
+    qship:['Q-ship trap','','',[-2.2,23.2],'a',''],
+    kobamik:['Kobamik','','Kristang',[-2.8,23.9],'a',''],
+    museum:['Wurgalan museum','','Wurgalan',[-5.0,23.6],'a',''],
+    elderWH5:['Dormant Elder wormhole','','',[-3.8,26.8],'a',''],
+    roach:['Roach Motel','Hotel California','',[-6.5,28.5],'a','A star system sealed off by Elder Guardians. Gingerbread and Vera are inside it.'],
+    bosBase:['Mothballed Maxolhx base','','',[-4.6,22.2],'a',''],
+    detroit:['Detroit','','',[-6.2,20.8],'a',''],
+    mxRelay:['Maxolhx relay station','','Maxolhx',[-5.4,21.9],'a',''],
+    nowhere:['Nowheresville','','',[4.6,28.8],'a',''],
+    rindDead:['Dead Rindhalu world','','',[8.5,17],'a',''],
+    superDuty:['Super-duty wormhole','','',[1.6,27.6],'a',''],
+    avalon:['Avalon','humanity’s Beta Site','Humans',[-276.6,-61.2],'p','In the Sculptor Dwarf Galaxy, about 290,000 light years from Earth. The distance is to scale; the direction is the real galaxy’s, laid flat onto this map. Its hidden gas giant, Maris, is where the Elder weapons turn up.'],
+    bosLab:['Bosphuraq research station','','Bosphuraq',[-4.0,22.9],'a',''],
+    mxDock:['Maxolhx supply base','','Maxolhx',[-7.2,19.6],'a',''],
+    strand:['Outside the galaxy','where a Maxolhx battle group is stranded','',[62,58],'a','Just past the galaxy’s rim. The spot is my guess.'],
+    jaguar:['Jaguar','Club Skippy, Jiayuguan','Humans',[-55,-17],'p','About 70,000 light years from Earth, where the outer Perseus Arm fades out. The direction is my guess.'],
+    rikers:['Rikers','Rahkarsh Diweln','Kristang',[-1.2,23.0],'a',''],
+    waterloo:['Waterloo','','',[6.0,23.2],'a',''],
+    sentSys:['Sentinel system','','',[6.6,22.6],'a',''],
+    farEnd:['Far end of the Broomstick','','Esselgin',[-15,17],'a',''],
+    tohmaran:['Tohmaran','','',[3.2,23.0],'a',''],
+    sentSites:['Sentinel sites','','',[7.5,19],'a',''],
+    jerLost:['Lost Jeraptha system','','',[5.8,21.5],'a',''],
+    jerSpace:['Jeraptha space','','Jeraptha',[6.8,20.8],'a',''],
+    frisco:['Frisco','','Kristang',[-1.6,22.2],'a',''],
+    verd:['Verd-Kris world','','',[0.6,22.6],'a',''],
+    rindSys:['Rindhalu system','','Rindhalu',[11,11],'a',''],
+    rindTerr:['Rindhalu territory','','Rindhalu',[9,13],'a',''],
+    elderWH14:['Elder wormhole','','',[12,8],'a',''],
+    mxTerr:['Maxolhx territory','','Maxolhx',[-9,14],'a',''],
+    bosSpace:['Bosphuraq space','','Bosphuraq',[-4.2,21.2],'a',''],
+    ruharSpace:['Ruhar space','','Ruhar',[3.6,24.8],'a',''],
+    echo:['Echo wormhole cluster','','',[14,4],'a',''],
+    wrecks:['Elder wreck field','','',[16,-2],'a',''],
+    dock:['Elder dock','','',[-18,-4],'a',''],
+    ascend:['Ascension site','','',[3,2],'a',''],
+    dogzilla:['Dogzilla’s site','','',[9,18],'a',''],
+    bosWorld:['Bosphuraq world','','Bosphuraq',[-3.5,21.6],'a',''],
+    battle:['Final battle site','','',[-11,10],'a',''],
+    archive:['Maxolhx archive','','Maxolhx',[-10,15],'a',''],
+    primitive:['Primitive world','','',[5.5,30.5],'a',''],
+    delta7:['Delta-7','','',[-12,12],'a','A fortress world.'],
+    star17:['The star Skippy falls into','','',[-12.5,11],'a',''],
+    shipyard:['Maxolhx shipyard','','Maxolhx',[-14,9],'a',''],
+    vortex:['Vortex 37','','',[16,-12],'a',''],
+    lundervik:['Lundervik','','',[-7,31],'a',''],
+    decoy:['Decoy ring','','',[-20,0],'a',''],
+    portal:['The Gateway','Outsider portal','',[30,-38],'a',''],
+    ring:['Ring machine beyond the rim','','',[78,-46],'a','Past the edge of the galaxy. The spot is my guess.'],
+    fabs:['Maxolhx client factories','','',[-13,6],'a',''],
+    icebox:['Icebox','','',[-30,-36],'a',''],
+    mxHome:['Maxolhx homeworld','','Maxolhx',[-11,4],'a',''],
+    hercules:['Fortress Hercules','','',[22,18],'a',''],
+    kAst:['Kristang asteroid field','','',[1.8,23.4],'a',''],
+    fresno:['Fresno','Feznako to the Ruhar','',[2.0,22.4],'a',''],
+    jellaxico:['Jellaxico','','',[-0.4,22.8],'a',''],
+    staging:['Ruhar staging point','','Ruhar',[4.0,23.8],'a',''],
+    stiglord:['Stiglord','Squidworld','Wurgalan',[-5.6,22.8],'a',''],
+    wreckDMI:['Wreck of the Deal Me In','','',[3.0,24.9],'a',''],
+    beyond:['Beyond the shield','outside the Milky Way and its neighbours','',[70,-410],'o','The final book leaves our galaxy. Where it ends up isn’t pinned down here, so it sits at the edge of the zoomed-out view.']
+  },
+  terr:[
+    ['Thuranin and Kristang',[-2,24],[2.2,1.6],'x'],['Bosphuraq and Wurgalan',[-4.6,21.8],[2.2,1.5],'x'],
+    ['Ruhar',[3,24.2],[1.9,1.5],'r'],['Jeraptha',[6.4,21.4],[3,2.4],'r'],['Esselgin',[-14,18],[3,2.4],'x'],
+    ['Maxolhx',[-9.5,12],[7,5.5],'x'],['Rindhalu',[10.5,10],[8,6],'r']
+  ],
+  /* [book, place, track, part of the place, what happens] */
+  steps:[
+    ['1','earth','m','Maine','Alien ships raid Earth without warning while Joe Bishop is home in Maine. The Kristang show up next, claiming to be humanity’s protectors.'],
+    ['1','earth','m','Space elevator, Ecuador','Joe joins the new UN Expeditionary Force, which ships out from the space elevator on Mount Chimborazo.'],
+    ['1','paradise','m','Camp Alpha','The troops train at Camp Alpha and are posted on the world humans call Paradise.'],
+    ['1','paradise','m','','The Ruhar take Paradise back. Joe is captured, then stumbles on a small canister that turns out to be Skippy, an ancient Elder AI.'],
+    ['1','paradise','m','Orbit','With Skippy’s help, Joe and a few others steal a dropship, then a frigate, then a Thuranin star carrier. They name it the Flying Dutchman and learn the Kristang lied to humanity.'],
+    ['1','kasteroid','m','','The crew raids a Kristang asteroid base for a wormhole controller module the ship needs.'],
+    ['1','gateway','m','','The ship heads back through the Gateway wormhole, with the crew now secretly working to keep Earth safe.'],
+
+    ['2','gateway','m','','Skippy shuts the Gateway wormhole so Earth is harder to reach.'],
+    ['2','elderSites','m','','The Pirates find old Elder sites already picked clean. A Kristang task force arrives, and Skippy turns its ships against each other.'],
+    ['2','flare','m','','Thuranin warships ambush the Dutchman, and Skippy gets away by making the star throw off a flare.'],
+    ['2','newark','m','','At a world the crew calls Newark, they repair the ship, explore an ancient tomb and hit a Kristang camp holding Elder technology.'],
+    ['2','thRelay','m','','A raid on a Thuranin relay station tells them about a surveyor ship bound for Earth.'],
+    ['2','surveyor','m','','They destroy the surveyor at its meeting point and leave clues that frame the Jeraptha.'],
+    ['2','earth','m','','The Dutchman returns home with the nearest threat stopped, for now.'],
+
+    ['3','earth','m','','The crew sets out again, this time to help the humans stranded on Paradise.'],
+    ['3','thRelay','m','','A stop at a Thuranin relay station brings news from around Paradise.'],
+    ['3','paradise','m','','Joe works as a go-between on Paradise. Hidden Kristang projectors are turned to the humans’ use, and the fighting ends in a ceasefire.'],
+    ['3','remote','m','','A broken Elder power tap is pulled from a remote site and used as bait in Skippy’s plan.'],
+
+    ['3.5','paradise','v','Lemuria','On the continent of Lemuria, an attack by the Keepers, a hard-line human group, falls apart.'],
+    ['3.5','paradise','v','Orbit','The Kristang frigate Glory gives up after a standoff above the planet.'],
+    ['3.5','paradise','v','Tavalen Island','The last hidden projector is destroyed, and Tavalen Island goes with it.'],
+
+    ['4','thRelay','m','','The Pirates destroy a Thuranin cruiser at a relay station. Nagatha, the ship’s AI, starts to think for herself.'],
+    ['4','frigates','m','','They strip what they need from a group of abandoned frigates.'],
+    ['4','qship','m','','While the crew sets up a Q-ship trap, a hidden Elder worm knocks Skippy offline.'],
+    ['4','paradise','m','','The crew captures the Kristang ship Glory at Paradise.'],
+    ['4','kobamik','m','','A strike at Kobamik, made to look like rival Kristang did it, pushes the Kristang into civil war.'],
+
+    ['5','museum','m','','The crew lifts a broken Elder power conduit from a Wurgalan museum.'],
+    ['5','elderWH5','m','','Near a dormant Elder wormhole, they wipe out the Thuranin ships chasing them.'],
+    ['5','roach','m','','The ship is trapped in a sealed system the crew calls the Roach Motel, and Guardians cut the Dutchman in half.'],
+    ['5','roach','m','Gingerbread and Vera','Stranded, the crew sets up a base and mines a gas giant, and meets a group of stranded Thuranin who aren’t cyborgs.'],
+    ['5','roach','m','Dead Sentinel','A dead Sentinel’s wreck gives them a working conduit to bring Skippy back, and they destroy an old Maxolhx ship before breaking out.'],
+
+    ['6','paradise','v','','On Paradise, Emily Perkins forms the Mavericks, a small human team working with the Ruhar.'],
+    ['6','paradise','v','Training area','Training is cut short by a Bosphuraq attack, and the team gets to know Ruh Tostella, soon nicknamed the Toaster.'],
+    ['6','wreckDMI','v','','The Mavericks board the wreck of a Jeraptha ship, the Deal Me In, with Arlon Dahl along.'],
+    ['6','paradise','v','Camp Alpha','The Kristang try to spread a bioweapon among the humans through the Keepers.'],
+    ['6','paradise','v','Meteor strikes','Capsules of the bioweapon arrive hidden in meteors, and Skippy supplies a vaccine in time.'],
+    ['6','earth','m','','Meanwhile the Dutchman heads back toward Earth.'],
+
+    ['7','earth','m','','The UN tries to take the Dutchman away from the crew. Joe leaves anyway, with volunteers.'],
+    ['7','bosBase','m','','In Bosphuraq space they raid a mothballed Maxolhx base and take a Panther dropship.'],
+    ['7','detroit','m','','At a world they call Detroit, they hit a factory that makes the Maxolhx devices called pixies.'],
+    ['7','mxRelay','m','','They try the pixies out on a Maxolhx relay station.'],
+    ['7','nowhere','m','','At an Elder site called Nowheresville, they face an insane Elder AI and destroy it.'],
+    ['7','gateway','m','','Back near the wormhole closest to Earth, the crew ambushes Maxolhx cruisers headed for humanity.'],
+    ['7','earth','m','','The ship returns home.'],
+
+    ['7.5','earth','m','','On Earth, a STAR team of human special forces deals with alien trouble at home.'],
+    ['7.5','earth','m','Mars orbit','Achakai warriors attack aboard a ship near Mars.'],
+    ['7.5','earth','m','Edge of the Solar System','A Blood Fang ship is captured at the edge of the Solar System.'],
+    ['7.5','earth','m','Wright-Patterson Air Force Base','Achakai raiders try to seize a wormhole controller module and are driven off.'],
+
+    ['8','earth','m','Kristang relay station','The Pirates start with a Kristang relay station near home.'],
+    ['8','rindDead','m','','At a dead Rindhalu world, they collect devices that stretch how far a wormhole can reach.'],
+    ['8','superDuty','m','','They open a super-duty Elder wormhole to travel much farther than usual.'],
+    ['8','avalon','m','','A huge wormhole takes them to the Sculptor Dwarf Galaxy, a small galaxy next to ours. They pick a star system there, Avalon, as a hidden backup home for humanity.'],
+    ['8','bosLab','m','','A Bosphuraq research station is hit and framed to hide who really did it.'],
+    ['8','mxDock','m','','At a Maxolhx supply base, 27 Pirates die. The crew builds a new battlecruiser, the Valkyrie, from captured Maxolhx ships.'],
+    ['8','gateway','m','','More than 80 Maxolhx ships wait at Gateway.'],
+    ['8','strand','m','','A chain of wormholes strands the Maxolhx battle group outside the galaxy, and Skippy finds a shield around the whole Milky Way.'],
+
+    ['M1','paradise','v','','Perkins and the Mavericks now serve in the Ruhar’s Alien Legion.'],
+    ['M1','kAst','v','','They hide the Elder power tap in a field of Kristang asteroids.'],
+    ['M1','fresno','v','','On Fresno, an evacuation goes wrong when the treaty falls apart, and the Jeraptha arrive to help.'],
+
+    ['9','avalon','m','','The Valkyrie sets out from Avalon.'],
+    ['9','mxTerr','m','','Deep in Maxolhx space, the ship escapes by setting off a nuke inside a gas giant.'],
+    ['9','bosSpace','m','','The Bosphuraq spring an ambush.'],
+    ['9','backstop','m','','Near Earth, Gateway is shut down and the Backstop wormhole is moved.'],
+    ['9','ruharSpace','m','','In Ruhar space, the crew makes use of an old dropship called the Dodo.'],
+    ['9','jaguar','m','','Humans set up a training base on Jaguar, a far-off world Skippy calls Club Skippy.'],
+    ['9','rikers','m','','At Rikers, the Pirates rescue kidnapped humans. Then Skippy vanishes and things fall apart for Joe.'],
+
+    ['M2','jellaxico','v','','The Mavericks are caught in a railgun strike at Jellaxico.'],
+    ['M2','kAst','v','','They go back for the hidden power tap aboard the ship Sure Thing.'],
+    ['M2','staging','v','','An Achakai fleet hits a Ruhar staging point.'],
+    ['M2','stiglord','v','','During the invasion of the Wurgalan world Stiglord, Perkins is shot down, and the Jeraptha’s Ethics and Compliance Office takes the power tap.'],
+
+    ['10','rikers','m','','Joe is rescued from Rikers.'],
+    ['10','jaguar','m','','The crew regroups at Jaguar.'],
+    ['10','thRelay','m','','Thuranin and Maxolhx relay stations bring them up to date.'],
+    ['10','newark','m','','The trip takes them back through Newark.'],
+    ['10','waterloo','m','','At Waterloo, the crew runs into trouble and has to flee.'],
+    ['10','sentSys','m','','They escape through a system watched by a Sentinel.'],
+    ['10','broomstick','m','','Skippy finds the Broomstick, a wormhole only 16 light years from Earth whose far end opens in Esselgin territory.'],
+    ['10','tohmaran','m','','At Tohmaran, the Valkyrie poses as a Bosphuraq ghost ship.'],
+    ['10','avalon','m','','On Maris, at Avalon, they find a cache of Elder weapons.'],
+    ['10','rindTerr','m','','They plant the Elder weapons on timers inside Rindhalu territory…'],
+    ['10','mxTerr','m','','…and inside Maxolhx territory.'],
+    ['10','earth','m','','In a standoff over Earth, the hidden weapons become humanity’s deterrent.'],
+
+    ['11','tohmaran','m','','The Jeraptha work out what the ghost ship really was.'],
+    ['11','rikers','m','','Kristang military sites are wrecked. Details here are thin.'],
+    ['11','earth','m','','The Maxolhx threaten Earth with a gas cloud that could bring a deep winter.'],
+
+    ['12','earth','m','','The Maxolhx attack Earth’s cities, and a dangerous gas cloud gathers in the Solar System.'],
+    ['12','jerSpace','m','','The crew ambushes Jeraptha ships.'],
+    ['12','jaguar','m','','Humans fall back to a forward base at the galaxy’s edge, most likely Jaguar.'],
+
+    ['13','earth','m','','About 10,000 Rindhalu and Maxolhx ships blockade the Solar System.'],
+    ['13','sentSites','m','','The crew visits Sentinel sites and tames a Sentinel they call Roscoe.'],
+
+    ['14','jerLost','m','','At a lost Jeraptha system, the crew tricks the Jeraptha’s Ethics and Compliance Office.'],
+    ['14','earth','m','','Roscoe pushes the gas cloud away from Earth, and a STAR team boards the enemy flagship.'],
+    ['14','mxTerr','m','Maxolhx facilities','They raid Maxolhx facilities for communication nodes.'],
+    ['14','frisco','m','','They stop at the Kristang world Frisco.'],
+    ['14','museum','m','','At the Wurgalan museum, they trade communication nodes.'],
+    ['14','verd','m','','They visit a world held by the Verd-Kris.'],
+    ['14','rindSys','m','','In a Rindhalu system, Skippy is captured.'],
+    ['14','elderWH14','m','','At an Elder wormhole, they learn the Elders are coming back.'],
+
+    ['15','rindTerr','m','','The crew seizes a star carrier in Rindhalu territory.'],
+    ['15','mxTerr','m','','They stage a trick to stir up a Maxolhx civil war.'],
+    ['15','paradise','m','','On Paradise, they dig into Skippy’s past.'],
+    ['15','echo','m','','They travel through the Echo wormhole cluster.'],
+    ['15','wrecks','m','','An Elder wreck field holds a communications endpoint.'],
+    ['15','jaguar','m','','The crew regroups at Jaguar.'],
+    ['15','dock','m','','At an Elder dock, they find a ship called Alpha.'],
+    ['15','ascend','m','','At the ascension site, the Elders are bargained away and shut out.'],
+
+    ['16','dogzilla','m','','The crew visits a site guarded by a Sentinel they call Dogzilla.'],
+    ['16','earth','m','Moonbase Zulu','Time back home at Earth and the Moon base called Zulu.'],
+    ['16','jaguar','m','','They regroup at Jaguar.'],
+    ['16','bosWorld','m','','They go to a Bosphuraq world.'],
+    ['16','battle','m','','The book ends in a battle against about 600 Maxolhx ships.'],
+
+    ['17','earth','m','','The Valkyrie gets an overhaul at Earth.'],
+    ['17','archive','m','','They raid a Maxolhx archive.'],
+    ['17','jaguar','m','','At Jaguar, a flare from the star threatens the colony, and Sentinel shields protect it.'],
+    ['17','paradise','m','','The Maxolhx spring an ambush at Paradise.'],
+    ['17','primitive','m','','On a primitive world, a rogue piece of Skippy has set itself up as a god.'],
+    ['17','delta7','m','','At the fortress world Delta-7, the Flying Dutchman is lost.'],
+    ['17','star17','m','','Skippy falls into a star.'],
+
+    ['18','delta7','m','Operation Olympic','Operation Olympic begins in the Delta-7 system.'],
+    ['18','shipyard','m','','At a Maxolhx shipyard, they take the star carrier Lafayette.'],
+    ['18','vortex','m','','They pass through Vortex 37.'],
+    ['18','jaguar','m','','Back to Jaguar.'],
+    ['18','lundervik','m','','Near the star Lundervik, they deal with an Elder AI called Unit 52.'],
+    ['18','decoy','m','','A decoy ring is set up.'],
+    ['18','portal','m','','At the Gateway, a portal used by the Outsiders, the crew destroys it.'],
+
+    ['19','ring','m','','Beyond the galaxy’s rim, they find a ring-shaped machine.'],
+    ['19','fabs','m','','They hit Maxolhx client factories in a strike called Grand Slam.'],
+    ['19','icebox','m','','They reach a place called the Icebox.'],
+    ['19','mxHome','m','','The crew goes to the Maxolhx homeworld.'],
+    ['19','hercules','m','','At Fortress Hercules, they take a dreadnought, the Excalibur.'],
+    ['19','icebox','m','','The last fight at the Icebox leaves a ground-state bubble behind.'],
+    ['19','jaguar','m','','The survivors return to Jaguar.'],
+
+    ['20','earth','m','','The last book opens with a threat spreading across the galaxy. I only had the publisher’s summary for this one, so it stays broad.'],
+    ['20','beyond','m','','The crew’s final mission takes them outside the Milky Way. The exact place isn’t pinned down here, so the marker sits at the map’s edge.']
+  ],
+  about:[
+    'Positions are approximate. The books almost never say where a place is in the galaxy, so most places are my own placement near where the story suggests.',
+    'What the books do give: Earth is in the Orion Spur about 26,000 light years from the center. Jaguar is about 70,000 light years from Earth, where the outer Perseus Arm fades. The Broomstick wormhole is about 16 light years from Earth.',
+    'Avalon is in the Sculptor Dwarf Galaxy, about 290,000 light years from Earth. Zoom out past the Milky Way, or tap Wider, to see it with our galaxy’s other neighbours. Distances out there are to scale, but each galaxy’s direction is laid flat onto this map. Only the Sculptor Dwarf is visited; the Magellanic Clouds and the Sagittarius Dwarf are shown for reference.',
+    'The books describe an Elder shield around the Milky Way and its nearby dwarf galaxies. Its size here is my guess. The ring machine and the stranded Maxolhx group sit just past our galaxy’s rim, also my guess, and where Last Ride ends up sits at the edge of the zoomed-out view.',
+    'The territory shapes are my own guess at a layout, to show which side holds what. The Maxolhx side includes the Thuranin, Kristang, Bosphuraq, Wurgalan and Esselgin. The Rindhalu side includes the Jeraptha and Ruhar.',
+    'Books 11 to 13 and 15 to 20 have fewer confirmed details, so their steps stay broad. They’re marked "fewer details". Homefront (7.5) is a full-cast audio drama. The two Mavericks spin-off books sit after books 8 and 9 in reading order.'
+  ],
+  sources:[
+    ['Expeditionary Force fan wiki','https://expeditionary-force-by-craig-alanson.fandom.com/'],
+    ['Series list on Goodreads','https://www.goodreads.com/series/185650']
+  ],
+  fine:'Not affiliated with Craig Alanson or the publisher.'
+},
+{
+  id:'st', name:'Star Trek', by:'Gene Roddenberry and later showrunners', word:'', plural:'shows', medium:'the shows',
+  byline:'Nine shows in story order, from the first warp five ship to Discovery’s far future.',
+  trackNote:'Each show has its own colour.',
+  tracks:{
+    ent:{n:'Enterprise', c:'#f39c4a'}, dis:{n:'Discovery', c:'#4cc3ff'}, snw:{n:'Strange New Worlds', c:'#8be07a'},
+    tos:{n:'The Original Series', c:'#ffd84d'}, tng:{n:'The Next Generation', c:'#ff6b6b'}, ds9:{n:'Deep Space Nine', c:'#c79bff'},
+    voy:{n:'Voyager', c:'#4de0d0'}, pic:{n:'Picard', c:'#ff8fc8'}, dis3:{n:'Discovery, far future', c:'#9fb4ff'}
+  },
+  sides:{ f:{n:'Federation', c:'#6fb3ff'}, k:{n:'Rival powers', c:'#ff8a6b'}, o:{n:'Other regions', c:'#c59cff'} },
+  quads:[['Alpha',[-30,32]],['Beta',[30,32]],['Gamma',[-30,-30]],['Delta',[30,-30]]],
+  home:[-1.1,25.0,1.5,27.0], pad:0.03, maxFit:6000,
+  secs:[
+    ['ENT','Enterprise','2151 to 2161'],['DIS','Discovery, seasons 1 and 2','2256 to 2258'],['SNW','Strange New Worlds','2259 on'],
+    ['TOS','The Original Series','2265 to 2269'],['TNG','The Next Generation','2364 to 2370'],['DS9','Deep Space Nine','2369 to 2375'],
+    ['VOY','Voyager','2371 to 2378'],['PIC','Picard','2399 to 2402'],['DIS 3–5','Discovery, seasons 3 to 5','3188 to 3191']
+  ],
+  places:{
+    earth:['Earth','Sol system','Humans, later the Federation',[0,26],'g','Home of Starfleet. It sits right on the line between the Alpha and Beta Quadrants.'],
+    vulcan:['Vulcan','40 Eridani A; later Ni’Var','Federation',[-0.012,26.01],'g','About 16 light years from Earth.'],
+    wolf359:['Wolf 359','','',[0.004,25.994],'g','A real star about 8 light years from Earth.'],
+    qonos:['Qo’noS','Kronos, the Klingon homeworld','Klingons',[0.09,25.95],'p','Roughly 90 to 110 light years from Earth, in the Beta Quadrant. The direction is my guess.'],
+    farpoint:['Farpoint Station','Deneb IV','Bandi',[-2.4,25.0],'p','Deneb is a real star, roughly 2,600 light years away. The direction is my guess.'],
+    j25:['System J-25','','',[3.5,20],'p','About 7,000 light years from Federation space. The direction is my guess.'],
+    terra:['Terralysium','','',[47,6],'p','About 51,000 light years from Earth, in the Beta Quadrant.'],
+    idran:['Idran','the Gamma Quadrant end of the Bajoran wormhole','',[-32,-36],'p','About 70,000 light years from Bajor.'],
+    ocampa:['Ocampa','the Caretaker’s array','',[32,-36],'p','About 70,000 light years from Earth, in the Delta Quadrant.'],
+    nz:['Romulan Neutral Zone','','',[0.3,25.5],'a','The buffer between Federation and Romulan space.'],
+    badlands:['The Badlands','','',[-0.6,25.7],'a','A stretch of plasma storms near the Cardassian border.'],
+    barrier:['Galactic barrier','the edge of the galaxy','',[0,60],'a','The barrier rings the whole galaxy; where the ships meet it is my guess.'],
+    expanse:['Delphic Expanse','','Xindi',[0.9,26.6],'a','The shows say it is a few dozen light years off and very large; the spot is my guess.'],
+    azati:['Azati Prime','','Xindi',[1.0,26.7],'a',''],
+    binary:['Binary stars','','',[0.18,25.88],'a','On the Klingon border.'],
+    pahvo:['Pahvo','','',[0.25,25.8],'a',''],
+    mirror:['Mirror Universe','','Terran Empire',[-46,42],'o','A parallel universe, not a place in our galaxy.'],
+    talos:['Talos IV','','Talosians',[-0.25,25.75],'a',''],
+    kiley:['Kiley 279','','',[-0.3,25.85],'a',''],
+    majalis:['Majalis','','',[-0.45,25.95],'a',''],
+    cajitar:['Cajitar IV','','',[0.2,26.05],'a',''],
+    parnassus:['Parnassus Beta','','',[-0.6,26.2],'a',''],
+    gorn:['Gorn space','','Gorn',[-0.85,26.35],'a',''],
+    cestus:['Cestus III','','Federation',[-0.55,26.15],'a',''],
+    organia:['Organia','','Organians',[0.25,26.1],'a',''],
+    k7:['Space Station K-7','','Federation',[0.2,26.12],'a',''],
+    camus:['Camus II','','',[-0.4,25.7],'a',''],
+    romulus:['Romulus','','Romulans',[0.45,25.25],'a','In the Beta Quadrant. The shows don’t give a distance I trust.'],
+    ds9:['Deep Space Nine','Terok Nor','Bajor and the Federation',[-0.55,25.6],'a',''],
+    bajor:['Bajor','','Bajorans',[-0.56,25.61],'a','Close to Cardassia; the spot of the pair is my guess.'],
+    cardassia:['Cardassia Prime','','Cardassians',[-0.565,25.596],'a','Said to be only a few light years from Bajor.'],
+    founders:['Founders’ homeworld','in the Omarion Nebula','Dominion',[-31,-34.5],'a','Deep in the Gamma Quadrant.'],
+    chintoka:['Chin’toka','','Cardassians',[-0.65,25.5],'a',''],
+    nekrit:['Nekrit Expanse','','',[30,-32],'a','In the Delta Quadrant.'],
+    borg:['Borg space','','Borg',[26,-26],'a','In the Delta Quadrant.'],
+    krenim:['Krenim space','','Krenim',[22,-18],'a',''],
+    hub:['Borg transwarp hub','','Borg',[14,-4],'a',''],
+    devron:['Devron system','','',[0.36,25.52],'a','In the Romulan Neutral Zone.'],
+    artifact:['The Artifact','a disabled Borg cube','Romulans',[0.55,25.15],'a',''],
+    nepenthe:['Nepenthe','','',[-0.2,26.3],'a',''],
+    coppelius:['Coppelius','','',[0.7,25.9],'a',''],
+    mtalas:['M’Talas Prime','','',[-0.35,26.35],'a',''],
+    ryton:['Ryton system','','',[0.5,26.4],'a',''],
+    hima:['Hima','','',[0.9,26.4],'a',''],
+    fedhq:['Federation headquarters','a hidden station','Federation',[-0.3,26.5],'a',''],
+    trill:['Trill','','Trill',[-0.15,26.15],'a',''],
+    verubin:['Verubin Nebula','','',[1.3,25.5],'a',''],
+    kwejian:['Kwejian','','',[0.6,26.6],'a',''],
+    species10c:['Species 10-C','beyond the galactic barrier','',[8,63],'o','Outside the galaxy, so it sits at the map’s edge.'],
+    lagrange:['Progenitors’ hiding place','between two black holes','',[1.6,25.2],'a','']
+  },
+  terr:[
+    ['United Federation of Planets',[-0.1,26.05],[0.9,0.8],'f'],['Klingon Empire',[0.35,25.95],[0.3,0.25],'k'],
+    ['Romulan Star Empire',[0.5,25.25],[0.3,0.25],'k'],['Cardassian Union',[-0.6,25.6],[0.2,0.15],'k'],
+    ['Delphic Expanse',[0.9,26.6],[0.5,0.5],'o'],['Dominion',[-31,-34.5],[4,3.5],'k'],['Borg Collective',[24,-22],[9,7],'k']
+  ],
+  steps:[
+    ['ENT','earth','ent','Oklahoma','A Klingon courier crash-lands on Earth, and Starfleet sends its first warp five ship to take him home.'],
+    ['ENT','qonos','ent','','Captain Archer delivers the courier to the Klingon homeworld.'],
+    ['ENT','vulcan','ent','','Archer’s crew deals with Earth’s cautious Vulcan allies again and again.'],
+    ['ENT','expanse','ent','','After an attack on Earth, the ship goes into the Delphic Expanse to find out who did it.'],
+    ['ENT','azati','ent','','At Azati Prime, the crew goes after the weapon aimed at Earth.'],
+    ['ENT','vulcan','ent','The Forge','Archer helps uncover an ancient text that changes Vulcan’s government.'],
+    ['ENT','earth','ent','','Earth and its neighbours sign the charter that leads to the Federation.'],
+
+    ['DIS','binary','dis','','A battle at a binary star system starts the Federation-Klingon war.'],
+    ['DIS','pahvo','dis','','On Pahvo, the crew tries to turn a planet’s signal against the Klingons.'],
+    ['DIS','mirror','dis','','The ship ends up in the Mirror Universe.'],
+    ['DIS','qonos','dis','','Back home, the war ends over the Klingon homeworld.'],
+    ['DIS','terra','dis','','The crew finds a planet of people taken from Earth long ago.'],
+    ['DIS','talos','dis','','Burnham and Spock visit Talos IV for help.'],
+
+    ['SNW','earth','snw','','Captain Pike is called back to the Enterprise.'],
+    ['SNW','kiley','snw','','On Kiley 279, the crew steps in with a people who have just built warp drive and are close to war.'],
+    ['SNW','majalis','snw','','On Majalis, the crew learns what keeps the planet’s cities running.'],
+    ['SNW','nz','snw','Echo III outpost','At the Romulan Neutral Zone, Pike sees what one of his choices leads to.'],
+    ['SNW','cajitar','snw','','The crew takes the ship without orders to help a former crewmate.'],
+    ['SNW','parnassus','snw','','The Gorn attack the colony on Parnassus Beta.'],
+    ['SNW','gorn','snw','','The fight with the Gorn goes on as the crew tries to get its people back.'],
+
+    ['TOS','barrier','tos','','Kirk’s Enterprise tries to cross the barrier at the edge of the galaxy.'],
+    ['TOS','talos','tos','','Spock takes the ship to Talos IV to bring Pike there.'],
+    ['TOS','nz','tos','','A Romulan ship crosses the Neutral Zone and Kirk hunts it.'],
+    ['TOS','cestus','tos','','After an attack on Cestus III, Kirk faces a Gorn captain alone.'],
+    ['TOS','organia','tos','','Organia stops a Federation-Klingon war before it starts.'],
+    ['TOS','vulcan','tos','','Kirk takes Spock home to Vulcan for a ceremony.'],
+    ['TOS','k7','tos','','A small furry creature overruns Space Station K-7.'],
+    ['TOS','camus','tos','','On Camus II, a former lover of Kirk’s takes over his body.'],
+
+    ['TNG','farpoint','tng','','Picard’s Enterprise takes its first mission, at Farpoint Station, and meets Q.'],
+    ['TNG','j25','tng','','Q flings the ship to System J-25, where it meets the Borg.'],
+    ['TNG','wolf359','tng','','The Borg destroy a Starfleet fleet at Wolf 359.'],
+    ['TNG','earth','tng','France','Picard goes home to his family’s vineyard to recover.'],
+    ['TNG','qonos','tng','','Worf and Picard are drawn into the Klingon civil war.'],
+    ['TNG','romulus','tng','','Spock is found working underground on Romulus.'],
+    ['TNG','devron','tng','','In the last episode, Q tests Picard at the Devron system.'],
+
+    ['DS9','ds9','ds9','','Starfleet takes over a former Cardassian station above Bajor.'],
+    ['DS9','bajor','ds9','','Sisko finds a stable wormhole near Bajor.'],
+    ['DS9','idran','ds9','','The wormhole leads to the Gamma Quadrant.'],
+    ['DS9','founders','ds9','','The crew finds the Founders, the shapeshifters who run the Dominion.'],
+    ['DS9','earth','ds9','','Changeling fears put Earth on high alert.'],
+    ['DS9','chintoka','ds9','','The Federation fights its way into Cardassian space at Chin’toka.'],
+    ['DS9','cardassia','ds9','','The Dominion War ends at Cardassia.'],
+
+    ['VOY','badlands','voy','','Voyager chases a Maquis ship into the Badlands.'],
+    ['VOY','ocampa','voy','','A powerful being pulls both ships 70,000 light years to the Delta Quadrant.'],
+    ['VOY','nekrit','voy','','Voyager crosses the Nekrit Expanse.'],
+    ['VOY','borg','voy','','Voyager makes a deal with the Borg to get through their space.'],
+    ['VOY','krenim','voy','','A Krenim weapon keeps rewriting time.'],
+    ['VOY','hub','voy','','An older Janeway helps the ship use a Borg transwarp hub.'],
+    ['VOY','earth','voy','','Voyager comes home.'],
+
+    ['PIC','earth','pic','France','Picard, now retired, is found by a young woman with a secret.'],
+    ['PIC','artifact','pic','','The trail leads to a disabled Borg cube held by the Romulans.'],
+    ['PIC','nepenthe','pic','','Picard visits old friends on Nepenthe.'],
+    ['PIC','coppelius','pic','','On Coppelius, the crew finds a hidden world of synthetic people.'],
+    ['PIC','earth','pic','Los Angeles, 2024','Q sends Picard back to 21st-century Earth.'],
+    ['PIC','mtalas','pic','','Raffi, working undercover on M’Talas Prime, chases a stolen weapon.'],
+    ['PIC','ryton','pic','','Picard and Riker answer Beverly Crusher’s call for help in the Ryton system.'],
+    ['PIC','earth','pic','Spacedock','The Borg threat comes to Earth on Frontier Day.'],
+
+    ['DIS 3–5','hima','dis3','','Burnham lands about 930 years in the future, on Hima.'],
+    ['DIS 3–5','earth','dis3','','Earth has left the Federation.'],
+    ['DIS 3–5','trill','dis3','','The crew visits Trill to help one of its own.'],
+    ['DIS 3–5','fedhq','dis3','','Discovery finds what is left of the Federation.'],
+    ['DIS 3–5','verubin','dis3','','The cause of the disaster that crippled the Federation is found in the Verubin Nebula.'],
+    ['DIS 3–5','kwejian','dis3','','A strange anomaly destroys Kwejian.'],
+    ['DIS 3–5','species10c','dis3','','The crew crosses the galactic barrier to make first contact with the anomaly’s makers.'],
+    ['DIS 3–5','badlands','dis3','','The hunt for an ancient power leads through the Badlands.'],
+    ['DIS 3–5','lagrange','dis3','','The hunt ends at a hiding place between two black holes.']
+  ],
+  about:[
+    'Positions are approximate. A few distances come from the shows, like Vulcan at 16 light years and Voyager’s 70,000 light years. Most places have no stated position, so I placed them near Earth where the story suggests.',
+    'The four quadrants split the galaxy through its center. Earth sits on the line between Alpha and Beta. The Klingons and Romulans are in the Beta Quadrant; Cardassia and Bajor are in the Alpha Quadrant. Reference books and dialogue sometimes disagree.',
+    'Most of the Federation’s story happens within about a thousand light years of Earth, so zoom right in to see it.',
+    'The shows are in story order, not airing order, so Enterprise comes first and Discovery’s later seasons come last.'
+  ],
+  sources:[
+    ['Memory Alpha, the Star Trek wiki','https://memory-alpha.fandom.com/']
+  ],
+  fine:'Not affiliated with Paramount or CBS Studios.'
+},
+{
+  id:'dune', name:'Dune', by:'Frank Herbert', word:'Book', medium:'the books',
+  byline:'Paul Atreides and the long reign of his heirs, across Frank Herbert’s six novels.',
+  tracks:{ a:{n:'The Atreides and their heirs', c:'#e6b35a'} },
+  sides:{ i:{n:'Worlds of the old Imperium', c:'#e6b35a'} },
+  home:[-0.42,25.72,0.48,26.32], pad:0.03, maxFit:6000,
+  secs:[
+    ['1','Dune'],['2','Dune Messiah'],['3','Children of Dune'],['4','God Emperor of Dune','about 3,500 years later'],
+    ['5','Heretics of Dune','about 1,500 years after that'],['6','Chapterhouse: Dune']
+  ],
+  places:{
+    arrakis:['Arrakis','Dune; later Rakis','House Atreides, then the Fremen',[-0.277,26.043],'g','The third planet of the star Canopus, a real star about 310 light years from Earth. The direction is set by Canopus’s real place in the sky.'],
+    caladan:['Caladan','','House Atreides',[-0.009,25.986],'g','The third planet of Delta Pavonis, a real star about 20 light years from Earth.'],
+    giedi:['Giedi Prime','later called Gammu','House Harkonnen',[-0.001,25.981],'g','A planet of 36 Ophiuchi B, a real star about 20 light years from Earth.'],
+    ix:['Ix','','Ixians',[0.055,25.969],'p','Only The Dune Encyclopedia, a companion book, ties Ix to a real star, about 110 light years away.'],
+    salusa:['Salusa Secundus','','House Corrino',[0.082,25.989],'p','The books name its star Gamma Waiping, which isn’t a real star name. Fans match it to Gamma Piscium, about 135 light years away.'],
+    tleilax:['Tleilax','','Tleilaxu',[-0.073,26.03],'p','The books name its star Thalim. Fans match it to Theta Eridani, about 160 light years away.'],
+    wallach:['Wallach IX','','Bene Gesserit',[0.15,26.10],'a','Its star, Laoujin, isn’t a real star.'],
+    chapterhouse:['Chapterhouse','','Bene Gesserit',[0.30,25.85],'a','The sisterhood keeps its location secret.'],
+    junction:['Junction','','Honored Matres',[-0.15,25.90],'a',''],
+    lampadas:['Lampadas','','Bene Gesserit',[0.20,26.20],'a',''],
+    buzzell:['Buzzell','','Bene Gesserit',[0.35,26.25],'a',''],
+    scattering:['Unknown space','beyond the old Imperium','',[1.2,26.9],'a','Where people went in the Scattering; the books never map it.']
+  },
+  terr:[ ['The old Imperium',[0,26],[0.34,0.34],'i'] ],
+  steps:[
+    ['1','caladan','a','','The Emperor orders Duke Leto Atreides to leave his ocean world, Caladan, and take over Arrakis.'],
+    ['1','giedi','a','','On Giedi Prime, Baron Harkonnen sets a trap for the Atreides.'],
+    ['1','arrakis','a','Arrakeen','The Atreides settle into Arrakeen, the planet’s capital.'],
+    ['1','arrakis','a','Deep desert','After a betrayal, Paul and his mother, Jessica, escape into the desert.'],
+    ['1','arrakis','a','Sietch Tabr','The desert Fremen of Sietch Tabr take them in.'],
+    ['1','arrakis','a','The south','Paul grows in power among the Fremen of the south.'],
+    ['1','arrakis','a','Arrakeen','Paul leads the Fremen against the Harkonnens and the Emperor, and takes the throne.'],
+
+    ['2','wallach','a','','Enemies of Emperor Paul plot against him.'],
+    ['2','arrakis','a','The Keep','Paul rules from Arrakeen while a holy war in his name spreads.'],
+    ['2','arrakis','a','Arrakeen','An attack leaves Paul blind.'],
+    ['2','arrakis','a','Sietch Tabr','Chani gives birth to twins and dies.'],
+    ['2','arrakis','a','Deep desert','Paul walks alone into the desert, as the Fremen do with the blind.'],
+
+    ['3','caladan','a','','Jessica leaves Caladan to come back to Arrakis.'],
+    ['3','arrakis','a','Sietch Tabr','Paul’s twins, Leto and Ghanima, grow up as the planet turns green.'],
+    ['3','salusa','a','','The exiled Corrino family plots its return.'],
+    ['3','arrakis','a','Jacurutu','In the desert, Leto takes on a change his father refused.'],
+    ['3','arrakis','a','Arrakeen','Leto takes the throne.'],
+
+    ['4','arrakis','a','The Citadel','Thousands of years later, Leto, now part sandworm, still rules.'],
+    ['4','arrakis','a','The Sareer','He keeps the last stretch of desert for himself.'],
+    ['4','arrakis','a','Onn','His festival city is where his court gathers.'],
+    ['4','ix','a','','Ix sends an envoy to Leto with a hidden purpose.'],
+    ['4','arrakis','a','Idaho River bridge','Leto’s long reign ends at a bridge over a river.'],
+
+    ['5','chapterhouse','a','','The Bene Gesserit plan their next move from their hidden world.'],
+    ['5','giedi','a','Gammu','On Gammu, once Giedi Prime, the sisters raise a new Duncan Idaho.'],
+    ['5','arrakis','a','Rakis, Keen','On Rakis, a girl named Sheeana can talk to the sandworms.'],
+    ['5','tleilax','a','','The Tleilaxu pursue plans of their own.'],
+    ['5','giedi','a','Gammu','Duncan hides out on Gammu after an attack.'],
+    ['5','arrakis','a','Rakis','Newcomers called the Honored Matres destroy Rakis.'],
+
+    ['6','chapterhouse','a','','The sisters bring a sandworm to Chapterhouse, and the planet starts turning to desert.'],
+    ['6','lampadas','a','','The Honored Matres wipe out Lampadas.'],
+    ['6','buzzell','a','','The sisters keep a small outpost on the sea world Buzzell.'],
+    ['6','tleilax','a','','The last Tleilaxu master deals with the sisters.'],
+    ['6','junction','a','','The Bene Gesserit strike the Honored Matres at Junction.'],
+    ['6','scattering','a','','A ship slips away into unknown space.']
+  ],
+  about:[
+    'Positions are approximate. Frank Herbert tied a few planets to real stars, so Arrakis, Caladan and Giedi Prime sit near where those stars really are. The whole Imperium in the books fits within about 300 light years of Earth, so zoom right in to see it.',
+    'Ix, Salusa Secundus and Tleilax have partial clues, from a companion book or from fans matching star names. Every other place is my own guess.',
+    'Kaitain, the Emperor’s capital, isn’t on the map because no step goes there.',
+    'This covers Frank Herbert’s six novels only, not the later books by his son and Kevin J. Anderson.'
+  ],
+  sources:[
+    ['Dune wiki','https://dune.fandom.com/'],
+    ['The novels’ own glossary, Terminology of the Imperium','https://dune.fandom.com/wiki/Terminology_of_the_Imperium']
+  ],
+  fine:'Not affiliated with the Herbert estate or the publisher.'
+},
+{
+  id:'dw', name:'Doctor Who', by:'Sydney Newman and the BBC', word:'', plural:'eras', medium:'the show',
+  byline:'A few key stops for the Doctor, from 1963 to the 2010s.',
+  tracks:{ d:{n:'The Doctor', c:'#5a9bff'} },
+  home:[-0.6,25.6,0.6,26.4], pad:0.04, maxFit:3000,
+  secs:[['Classic','The classic show','1963 to 1989'],['S1–4','Series 1 to 4','2005 to 2010'],['S5–7','Series 5 to 7','2010 to 2013'],['S8–10','Series 8 to 10','2014 to 2017']],
+  places:{
+    earth:['Earth','','Humans',[0,26],'g','The Doctor’s favourite planet by far.'],
+    mondas:['Mondas','Earth’s lost twin','Cybermen',[0.0004,25.9996],'g','In our own solar system, so it sits right on Earth here.'],
+    telos:['Telos','','Cybermen',[3,22],'a',''],
+    gallifrey:['Gallifrey','in the constellation of Kasterborous','Time Lords',[0,-6],'a','The show names its constellation, but the distances given on screen disagree, so the spot is my guess.'],
+    skaro:['Skaro','','Daleks',[-58,-40],'o','Some stories put Skaro in another galaxy and others don’t, so it sits at the edge of the map.'],
+    trenzalore:['Trenzalore','','',[-8,10],'a','']
+  },
+  steps:[
+    ['Classic','earth','d','London, 1963','Two teachers follow an odd pupil to a junkyard and find a police box that is bigger inside.'],
+    ['Classic','skaro','d','','On Skaro, the travellers first meet the Daleks.'],
+    ['Classic','mondas','d','','Mondas, Earth’s lost twin planet, comes back, bringing the first Cybermen.'],
+    ['Classic','telos','d','','On Telos, explorers break into the frozen tombs of the Cybermen.'],
+    ['Classic','gallifrey','d','','The Doctor’s own people, the Time Lords, put him on trial and exile him to Earth.'],
+    ['S1–4','earth','d','London','Rose Tyler meets the Doctor, the last of the Time Lords after a great war.'],
+    ['S1–4','earth','d','London','Daleks and Cybermen fight over London, and Rose is cut off in a parallel world.'],
+    ['S1–4','earth','d','','The Daleks steal Earth and many other planets.'],
+    ['S5–7','earth','d','Leadworth','The Doctor crash-lands in young Amelia Pond’s garden.'],
+    ['S5–7','trenzalore','d','','The Doctor visits Trenzalore, the place of his own grave.'],
+    ['S5–7','gallifrey','d','','On the last day of the Time War, the Doctors save Gallifrey instead of destroying it.'],
+    ['S5–7','trenzalore','d','','The Doctor defends a small town on Trenzalore for centuries.'],
+    ['S8–10','skaro','d','','Davros calls the Doctor to Skaro.'],
+    ['S8–10','gallifrey','d','','The Doctor finally goes home to Gallifrey.']
+  ],
+  about:[
+    'Doctor Who travels through time as much as space, and the show rarely says where planets are. This is a short tour of key places, not every episode.',
+    'Mondas is in our own solar system. Gallifrey’s constellation is named, but on-screen distances disagree, so its spot is my guess. Skaro sits at the map’s edge because some stories put it in another galaxy.'
+  ],
+  sources:[['TARDIS Data Core, the Doctor Who wiki','https://tardis.fandom.com/']],
+  fine:'Not affiliated with the BBC.'
+},
+{
+  id:'ff', name:'Firefly', by:'Joss Whedon', word:'', plural:'parts', medium:'the show',
+  byline:'Serenity’s crew across the show and the film, in one crowded star system.',
+  tracks:{ s:{n:'Serenity’s crew', c:'#ffb04d'} },
+  home:[7.9,29.88,8.16,30.16], pad:0.012, maxFit:8000,
+  secs:[['Show','Firefly, the show','2002'],['Film','Serenity, the film','2005']],
+  places:{
+    etw:['Earth-That-Was','Earth','',[0,26],'g','The show never says where the new star system is from here.'],
+    hera:['Hera','','',[8.02,30.01],'a','Site of the Battle of Serenity Valley.'],
+    persephone:['Persephone','','',[7.98,29.97],'a',''],
+    whitefall:['Whitefall','','',[8.06,30.05],'a',''],
+    ariel:['Ariel','a core world','Alliance',[7.95,29.93],'a',''],
+    beaumonde:['Beaumonde','','',[8.04,29.95],'a',''],
+    haven:['Haven','a mining colony','',[8.09,30.08],'a',''],
+    miranda:['Miranda','','',[8.12,30.12],'a','Hidden out past Reaver space.'],
+    mru:['Mr. Universe’s moon','','',[8.05,30.11],'a','']
+  },
+  steps:[
+    ['Show','etw','s','','Long before the show, people leave a used-up Earth to settle a new star system.'],
+    ['Show','hera','s','Serenity Valley','Mal and Zoe fight on the losing side of a war at Serenity Valley.'],
+    ['Show','persephone','s','Eavesdown Docks','Serenity takes on passengers, including a young doctor with a secret.'],
+    ['Show','whitefall','s','','A job for a crime boss on Whitefall goes wrong.'],
+    ['Show','ariel','s','','The crew sneaks into a hospital on Ariel to find out what was done to River.'],
+    ['Film','beaumonde','s','','On Beaumonde, River suddenly fights her way through a bar.'],
+    ['Film','haven','s','','The crew hides out at Haven, where an old friend lives.'],
+    ['Film','miranda','s','','On Miranda, they learn the truth behind the Reavers.'],
+    ['Film','mru','s','','From Mr. Universe’s moon, they send the truth out to everyone.']
+  ],
+  about:[
+    'All of Firefly happens in one star system with many planets and moons. The show never says where that system is, so its spot is my guess. The planets are spread out here so you can tell them apart.',
+    'Earth-That-Was is our Earth, the world people left behind.'
+  ],
+  sources:[['Firefly wiki','https://firefly.fandom.com/']],
+  fine:'Not affiliated with 20th Century Studios.'
+},
+{
+  id:'bsg', name:'Battlestar Galactica', by:'Ronald D. Moore', word:'', plural:'seasons', medium:'the show',
+  byline:'The 2004 series: the fleet’s search for a planet called Earth.',
+  tracks:{ g:{n:'Galactica and the fleet', c:'#ff6b4a'} },
+  home:[-6,21,6,30], pad:1.4,
+  secs:[['Mini','The miniseries'],['S1','Season 1'],['S2','Season 2'],['S3','Season 3'],['S4','Season 4']],
+  places:{
+    caprica:['Caprica','one of the Twelve Colonies','Colonials',[2,8],'a',''],
+    ragnar:['Ragnar Anchorage','','',[2.1,8.4],'a',''],
+    kobol:['Kobol','','',[2.5,10],'a','The ancient home world of humans in the show.'],
+    newcaprica:['New Caprica','','',[3,12],'a',''],
+    algae:['Algae planet','','',[2,14],'a',''],
+    ionian:['Ionian Nebula','','',[1,18],'a',''],
+    colony:['The Colony','','Cylons',[6,16],'a',''],
+    cearth:['The first Earth','','',[1.5,19],'a','A dead world where an earlier people lived.'],
+    earth:['Our Earth','','',[0,26],'g','Reached about 150,000 years ago.']
+  },
+  steps:[
+    ['Mini','caprica','g','','Cylon machines wipe out the Twelve Colonies in a surprise attack.'],
+    ['Mini','ragnar','g','','Galactica rearms at Ragnar Anchorage and leads the survivors away.'],
+    ['S1','kobol','g','','The fleet finds Kobol, said to be where humans began.'],
+    ['S2','newcaprica','g','','The survivors settle a planet they call New Caprica.'],
+    ['S3','newcaprica','g','','The Cylons occupy New Caprica, and the people break out.'],
+    ['S3','algae','g','','On an algae planet, Starbuck finds a temple that points the way.'],
+    ['S3','ionian','g','','In the Ionian Nebula, four hidden Cylons in the fleet wake up to who they are.'],
+    ['S4','cearth','g','','The fleet finds Earth, but it is a dead world.'],
+    ['S4','colony','g','','Galactica attacks the Cylon Colony to rescue a child.'],
+    ['S4','earth','g','','The survivors settle a new world: our Earth, long ago.']
+  ],
+  about:[
+    'Every position here except our Earth is my own guess. The show never maps the Twelve Colonies.',
+    'A clue fans point to is the Lagoon Nebula, which may be seen from the algae planet. That would put the fleet’s route a few thousand light years from Earth, which is roughly how it is drawn here.'
+  ],
+  sources:[['Battlestar Wiki','https://en.battlestarwiki.org/']],
+  fine:'Not affiliated with NBCUniversal.'
+},
+{
+  id:'sg', name:'Stargate', by:'Dean Devlin, Roland Emmerich, Brad Wright and Jonathan Glassner', word:'', plural:'shows', medium:'the shows',
+  byline:'SG-1, Atlantis and Universe, from Cheyenne Mountain to other galaxies.',
+  tracks:{ sg1:{n:'SG-1', c:'#ffb84d'}, atl:{n:'Atlantis', c:'#4cc3ff'}, sgu:{n:'Universe', c:'#c79bff'} },
+  home:[-6,18,4,30], pad:1.2,
+  secs:[['SG-1','Stargate SG-1','1997 to 2007'],['SGA','Stargate Atlantis','2004 to 2009'],['SGU','Stargate Universe','2009 to 2011']],
+  places:{
+    earth:['Earth','','Humans',[0,26],'g','Stargate Command is inside Cheyenne Mountain, Colorado.'],
+    abydos:['Abydos','','',[1.5,24],'a',''],
+    chulak:['Chulak','','Goa’uld, then the Jaffa',[-3,20],'a',''],
+    dakara:['Dakara','','Jaffa',[-6,12],'a',''],
+    pegasus:['Atlantis','in the Pegasus Galaxy','Ancients, then Earth',[60,-48],'o','The show puts Pegasus about 3 million light years away. Drawn at the edge, not to scale.'],
+    icarus:['Icarus Base','','Humans',[0.6,25.4],'a',''],
+    destiny:['Destiny','an ancient ship','',[-60,-46],'o','Billions of light years away. Drawn at the edge, not to scale.']
+  },
+  steps:[
+    ['SG-1','earth','sg1','Cheyenne Mountain','The Stargate is opened again, and SG-1 starts exploring.'],
+    ['SG-1','abydos','sg1','','SG-1 goes back to Abydos, where Daniel Jackson had stayed.'],
+    ['SG-1','chulak','sg1','','On Chulak, Teal’c turns against the Goa’uld he serves.'],
+    ['SG-1','earth','sg1','Antarctica','A second Stargate turns up under the ice in Antarctica.'],
+    ['SG-1','dakara','sg1','','At Dakara, the Jaffa win their freedom.'],
+    ['SGA','earth','atl','Antarctica','An expedition finds the address of the lost city of Atlantis.'],
+    ['SGA','pegasus','atl','','The team reaches Atlantis, in the Pegasus Galaxy.'],
+    ['SGA','earth','atl','San Francisco Bay','Atlantis flies home and lands off San Francisco.'],
+    ['SGU','icarus','sgu','','An attack on Icarus Base sends a group through the gate.'],
+    ['SGU','destiny','sgu','','They are stranded aboard Destiny, an ancient ship far from home.']
+  ],
+  about:[
+    'Stargates link planets across the galaxy, and the shows rarely say how far apart they are. Apart from Earth, places in our galaxy are my own guesses.',
+    'Atlantis is in the Pegasus Galaxy, and Destiny is far beyond it. Both are drawn at the map’s edge and not to scale.'
+  ],
+  sources:[['Stargate wiki','https://stargate.fandom.com/']],
+  fine:'Not affiliated with MGM.'
+},
+{
+  id:'rd', name:'Red Dwarf', by:'Rob Grant and Doug Naylor', word:'', plural:'series', medium:'the show',
+  byline:'Lister and the crew, three million years from home.',
+  tracks:{ r:{n:'Red Dwarf crew', c:'#ff4d4d'} },
+  home:[-1,25.5,16,43], pad:1.2,
+  secs:[['I','Series I'],['III','Series III'],['VI','Series VI'],['IX','Back to Earth','2009 special']],
+  places:{
+    earth:['Earth','','',[0,26],'g',''],
+    mimas:['Mimas','a moon of Saturn','',[0.0003,25.9997],'g','In our own solar system, so it sits right on Earth here.'],
+    deep:['Deep space','three million years out','',[12,40],'a','The show gives the time, not the distance, so the spot is my guess.'],
+    backwards:['Backwards Earth','a reality where time runs backwards','',[-60,30],'o','Not in our universe, so it sits at the map’s edge.'],
+    psirens:['Psirens’ asteroid field','','',[14,41],'a',''],
+    rimmerworld:['Rimmerworld','','',[15,42],'a','']
+  },
+  steps:[
+    ['I','mimas','r','','Lister, a low-ranking technician, signs on to the mining ship Red Dwarf after a night out leaves him stuck on Mimas.'],
+    ['I','deep','r','','A radiation leak kills the crew. Lister wakes from stasis three million years later, far out in space.'],
+    ['III','backwards','r','','The crew lands in a reality where everything runs backwards.'],
+    ['VI','psirens','r','','Shapeshifting Psirens lure the crew into an asteroid field.'],
+    ['VI','rimmerworld','r','','Rimmer gets stuck on a planet full of copies of himself.'],
+    ['IX','earth','r','2009','The crew seems to reach Earth in 2009, but it may not be real.']
+  ],
+  about:[
+    'Red Dwarf gives times, not places. After three million years drifting, the ship could be anywhere, so every spot away from Earth is my guess.'
+  ],
+  sources:[['Red Dwarf wiki','https://reddwarf.fandom.com/']],
+  fine:'Not affiliated with Grant Naylor Productions or the BBC.'
+},
+{
+  id:'avp', name:'Alien and Predator', by:'Ridley Scott, Jim and John Thomas, and others', word:'', plural:'films', medium:'the films',
+  byline:'One shared timeline for both film series, in story order from 1719 onward.',
+  tracks:{ x:{n:'The shared timeline', c:'#a6e35a'} },
+  home:[-0.22,25.84,0.22,26.16], pad:0.012, maxFit:8000,
+  secs:[
+    ['Prey','Prey','set in 1719'],['Predator','Predator','set in 1987'],['AVP','Alien vs. Predator','set in 2004'],['Predators','Predators','set around 2010'],
+    ['Prometheus','Prometheus','set in 2093'],['Covenant','Alien: Covenant','set in 2104'],['Alien','Alien','set in 2122'],
+    ['Romulus','Alien: Romulus','set in 2142'],['Aliens','Aliens','set in 2179'],['Alien 3','Alien 3','set in 2179'],
+    ['Badlands','Predator: Badlands','no date given']
+  ],
+  places:{
+    earth:['Earth','','Humans',[0,26],'g',''],
+    preserve:['Game-preserve planet','','Predators',[4,30],'a','A fan guess; the film never says where it is.'],
+    lv223:['LV-223','a moon in the Zeta Reticuli system','',[-0.0388,25.9939],'p','Zeta Reticuli is a real star system about 39 light years away. Placed by its real direction.'],
+    engineer:['The Engineers’ planet','','Engineers',[0.15,25.9],'a','A fan guess.'],
+    lv426:['LV-426','Acheron','Weyland-Yutani',[-0.0392,25.9933],'p','In the Zeta Reticuli system, about 39 light years away.'],
+    jackson:['Jackson’s Star','a mining colony','Weyland-Yutani',[-0.1,26.1],'a','A fan guess.'],
+    fiorina:['Fiorina 161','a prison planet','',[0.1,26.1],'a','A fan guess.'],
+    yautja:['Yautja home world','','Predators',[-10,4],'a','A fan guess; the films never say where it is.'],
+    genna:['Genna','','',[-12,6],'a','A fan guess.']
+  },
+  steps:[
+    ['Prey','earth','x','Great Plains, 1719','A young Comanche hunter takes on a Predator.'],
+    ['Predator','earth','x','Central America, 1987','A commando team is hunted through the jungle.'],
+    ['AVP','earth','x','Antarctica, 2004','Explorers find an ancient pyramid where Predators come to hunt Aliens.'],
+    ['Predators','preserve','x','','Fighters taken from Earth wake up on an alien hunting ground.'],
+    ['Prometheus','lv223','x','','A science ship finds an Engineer base on LV-223.'],
+    ['Covenant','engineer','x','','A colony ship heading for Origae-6 detours to a planet where the android David waits.'],
+    ['Alien','lv426','x','','The Nostromo answers a signal on LV-426 and brings back a deadly creature.'],
+    ['Romulus','jackson','x','','Young miners from Jackson’s Star board an abandoned space station.'],
+    ['Aliens','lv426','x','Hadley’s Hope','Marines go to the colony on LV-426 after contact is lost.'],
+    ['Alien 3','fiorina','x','','Ripley crash-lands on Fiorina 161, a prison planet.'],
+    ['Badlands','yautja','x','','A young Predator is cast out by his clan.'],
+    ['Badlands','genna','x','','He sets out to prove himself on the deadly world Genna.']
+  ],
+  about:[
+    'The Alien and Predator films share one universe, so they share one timeline here, in story order rather than release order.',
+    'LV-426 and LV-223 are in Zeta Reticuli, a real star system about 39 light years from Earth, so they sit almost on top of Earth at this scale. Zoom right in to see them. Every other spot away from Earth is a fan guess, marked as my own placement.',
+    'Predator: Badlands gives no date, so it comes last.'
+  ],
+  sources:[['Xenopedia, the Alien wiki','https://avp.fandom.com/']],
+  fine:'Not affiliated with 20th Century Studios.'
+}
+,
+{
+  id:'bob', name:'Bobiverse', by:'Dennis E. Taylor', word:'Book', medium:'the books',
+  byline:'Bob Johansson, uploaded into a space probe, copies himself and spreads out among the stars near Earth.',
+  tracks:{ o:{n:'Bob himself', c:'#5ad1e6'}, c:{n:'Bob’s copies', c:'#e6a95a'} },
+  sides:{ h:{n:'Space the Bobs explore', c:'#5ad1e6'} },
+  home:[-0.045,25.965,0.03,26.05], pad:0.006, maxFit:12000,
+  secs:[
+    ['1','We Are Legion (We Are Bob)'],['2','For We Are Many'],['3','All These Worlds'],
+    ['4','Heaven’s River'],['5','Not Till We Are Lost'],['6','The Infinite Extent','out in September 2026']
+  ],
+  places:{
+    sol:['Earth','Sol','Humans',[0,26],'g',''],
+    eps:['Epsilon Eridani','home of the planet Ragnarök','Bill’s base',[-0.0029,26.0101],'g','A real star about 10.5 light years from Earth.'],
+    o2e:['Vulcan','and Romulus, at Omicron² Eridani','Human colonists',[-0.0058,26.0153],'g','Omicron² Eridani is a real star about 16 light years from Earth.'],
+    acen:['Alpha Centauri','','',[-0.0031,25.9969],'g','The nearest star system to Earth, about 4.4 light years away.'],
+    del:['Eden','Delta Eridani 4','Deltans',[-0.0092,26.028],'g','Delta Eridani is a real star about 29.5 light years from Earth.'],
+    glep:['Gamma Leporis','','',[-0.0212,26.0199],'g','A real star about 29 light years from Earth.'],
+    e82:['82 Eridani','Valhalla and Takamagahara','Human colonists',[-0.0186,26.0065],'g','A real star about 20 light years from Earth.'],
+    bhyi:['Beta Hydri','','',[-0.02,25.9861],'g','A real star about 24 light years from Earth.'],
+    ztuc:['Zeta Tucanae','','',[-0.022,25.9826],'g','A real star about 28 light years from Earth.'],
+    gj54:['Gliese 54','','',[-0.0222,25.9871],'p','A real star in the far southern sky; its distance here, about 25 light years, is approximate.'],
+    gj877:['Gliese 877','home of the Others','The Others',[-0.0208,25.9813],'g','A real star about 28 light years from Earth.'],
+    etac:['Poseidon','at Eta Cassiopeiae','Human colonists',[0.0163,26.0105],'g','Eta Cassiopeiae is a real star about 19 light years from Earth.'],
+    eind:['Epsilon Indi','','Human colonists',[-0.0048,25.9891],'g','A real star about 12 light years from Earth.'],
+    dpav:['Delta Pavonis','','',[-0.01,25.9828],'g','A real star about 20 light years from Earth.'],
+    pav:['The Pav home world','','Pav',[-0.03,25.975],'a','I couldn’t confirm which star the books name for it.'],
+    elep:['Heaven’s River','at Eta Leporis','Quinlans',[-0.0313,26.0376],'g','Eta Leporis is a real star about 49 light years from Earth.'],
+    core:['The galaxy’s center','','',[0,0],'g','About 26,000 light years from Earth.'],
+    web:['The old wormhole network','','Pan Galactic Federation',[-4,9],'a','The books’ map of it isn’t something I could check.']
+  },
+  terr:[ ['Space the Bobs explore',[-0.008,26.005],[0.042,0.042],'h'] ],
+  steps:[
+    ['1','sol','o','','Software engineer Bob Johansson wakes up as a computer copy of himself, wired into a space probe, and is launched from Earth.'],
+    ['1','eps','o','','At Epsilon Eridani, Bob fends off a rival probe and makes the first copies of himself.'],
+    ['1','o2e','c','Milo','Milo finds two planets that could take settlers, later called Vulcan and Romulus.'],
+    ['1','acen','c','Calvin and Goku','Two Bobs fight a hostile probe at Alpha Centauri.'],
+    ['1','del','o','','Bob finds the Deltans, an early intelligent species, and starts quietly helping them.'],
+    ['1','glep','c','Bender','Bender heads off to explore Gamma Leporis, and the others lose touch with him.'],
+    ['1','e82','c','Milo','Milo is destroyed by the Brazilian probe at 82 Eridani.'],
+    ['1','bhyi','c','Mario','Mario finds a crashed alien ship, the first sign of the Others.'],
+    ['1','sol','c','Riker','Riker helps a dying Earth build colony ships, and the first ones leave for Vulcan.'],
+    ['2','eps','c','Bill','Bill turns his base into the Bobs’ main workshop.'],
+    ['2','etac','c','Mulder','Mulder finds Poseidon, an ocean planet.'],
+    ['2','ztuc','c','Mario','Mario finds that the Others have stripped the Zeta Tucanae system bare.'],
+    ['2','gj54','c','Mario','Mario builds a station and makes more Bobs.'],
+    ['2','gj877','c','Bashful and Hal','The Bobs find the Others’ home system and fight their first battle there.'],
+    ['2','o2e','c','Howard','Howard helps the settlers on Vulcan as wild predators attack.'],
+    ['2','eind','c','Rudy','Rudy brings colonists to Epsilon Indi.'],
+    ['3','del','o','','Bob lives among the Deltans in disguise until his old friend Archimedes dies.'],
+    ['3','etac','c','Marcus','Marcus helps Poseidon’s people stand up to a heavy-handed council.'],
+    ['3','dpav','c','Herschel and Neil','Two Bobs find an abandoned Others ship and turn it into a rescue ship.'],
+    ['3','sol','c','Riker','The Others reach Sol. The Bobs fight them off and lift people from the frozen Earth.'],
+    ['3','gj877','c','Daedalus and Icarus','Two worlds that Bill launched years before strike the Others’ home at nearly the speed of light.'],
+    ['3','pav','c','Jacques','Jacques helps the surviving Pav rebuild their home world.'],
+    ['4','elep','o','','Bob tracks the long-silent Bender to Eta Leporis and finds Heaven’s River, a vast tube-shaped habitat built for the otter-like Quinlans.'],
+    ['4','elep','o','Inside the habitat','Bob and his friends go inside in disguise to search for Bender.'],
+    ['5','eps','c','Bill','Bill works on ways to travel faster than light.'],
+    ['5','core','c','Daedalus and Icarus','Two Bobs set out on the very long trip to the galaxy’s center.'],
+    ['6','core','c','','The Bobs face a threat tied to the giant black hole at the galaxy’s center.'],
+    ['6','web','c','Daedalus and Icarus','Two Bobs explore abandoned parts of an old wormhole network.']
+  ],
+  about:[
+    'Almost every place in the books is a real star near Earth, so each one sits by its real direction and distance. At the scale of the whole galaxy they all sit on top of Earth, so zoom right in.',
+    'The later books are thinner here. For books 5 and 6 I could check only a few places, so they get few steps.'
+  ],
+  sources:[['Bobiverse wiki','https://bobiverse.fandom.com/']],
+  fine:'Not affiliated with Dennis E. Taylor or his publishers.'
+}
+,
+{
+  id:'ph', name:'The Primal Hunter', by:'Zogarth', word:'Book', medium:'the books',
+  byline:'Office worker Jake Thayne becomes a hunter and alchemist when the System remakes Earth, then heads out into the multiverse.',
+  tracks:{ j:{n:'Jake Thayne', c:'#7fd65a'} },
+  home:[-0.6,25.6,0.6,26.4], pad:0.04, maxFit:3000,
+  secs:[
+    ['1','The Primal Hunter'],['2','The Primal Hunter 2'],['3','The Primal Hunter 3'],['4','The Primal Hunter 4'],
+    ['5','The Primal Hunter 5'],['6','The Primal Hunter 6'],['7','The Primal Hunter 7'],['8','The Primal Hunter 8'],
+    ['9','The Primal Hunter 9','',1],['10','The Primal Hunter 10'],['11','The Primal Hunter 11'],['12','The Primal Hunter 12'],
+    ['13','The Primal Hunter 13','',1],['14','The Primal Hunter 14','',1],['15','The Primal Hunter 15','',1],
+    ['16','The Primal Hunter 16','',1],['17','The Primal Hunter 17','',1]
+  ],
+  places:{
+    earth:['Earth','New Earth, once the System arrives','Humans',[0,26],'g','The System turns Earth into a much larger world in the 93rd universe.'],
+    tutorial:['The Tutorial','a huge forest world','The System',[-56,38],'o','A separate world where newly integrated people are tested.'],
+    viper:['The Malefic Viper’s domain','','The Malefic Viper',[-60,8],'o','A god’s own space, outside ordinary worlds.'],
+    yalsten:['Yalsten','an old cursed vampire land','Ancient vampires, long gone',[0.35,26.2],'a','The wiki summaries don’t say where it lies.'],
+    order:['Order of the Malefic Viper','its home on the Great Planet Primordial-4','The Order of the Malefic Viper',[58,-42],'o','An ancient school of alchemy in another universe.'],
+    prima:['Seat of the Exalted Prima','a System event','The System',[-58,-36],'o',''],
+    nevermore:['Nevermore','a World Wonder and huge dungeon','',[60,20],'o','New C-grades from every universe compete there.'],
+    mw:['Planets across the Milky Way','','Many factions',[-10,10],'a','The fight spans every inhabited planet in the galaxy; this dot stands for the wider war.'],
+    pantheon:['Pantheon of Life','','The Pantheon of Life',[48,46],'o','A major faction beyond our galaxy.'],
+    dragon:['A True Dragon’s hunting ground','','',[-44,52],'o','Where the hunt happens isn’t something I could check.']
+  },
+  steps:[
+    ['1','earth','j','An office building','Jake and his coworkers are in an elevator when the System arrives.'],
+    ['1','tutorial','j','A pillar in the forest','He picks the Archer class and wakes up in the Tutorial, a huge forest world.'],
+    ['1','tutorial','j','The Malefic Viper’s Challenge Dungeon','A cave leads him into a Challenge Dungeon, where he becomes an alchemist.'],
+    ['1','viper','j','','He meets the Malefic Viper in a misty void and gets the god’s True Blessing.'],
+    ['1','tutorial','j','The inner dome','William and the other camps turn on him, and he escapes into the inner part of the Tutorial.'],
+    ['2','tutorial','j','The Beast Lord dungeons','He clears dungeons in the Lucenti Plains, the Forgotten Sewers and the Valley of Tusks.'],
+    ['2','tutorial','j','The King of the Forest','He kills the King of the Forest and leaves as the only survivor of his Tutorial.'],
+    ['2','viper','j','','With time slowed, he trains in alchemy with the Viper and Duskleaf before going home.'],
+    ['3','earth','j','Haven','Back on a much larger Earth, he founds Haven, the first city, then leaves the running of it to others.'],
+    ['3','earth','j','The wilds','He grows wings, hunts, makes bird friends and evolves to D-grade.'],
+    ['4','earth','j','The first World Congress','Earth’s factions meet for the first time.'],
+    ['4','earth','j','A dungeon','The death of a hated mushroom opens up a dungeon for him to hunt in.'],
+    ['5','yalsten','j','The Treasure Hunt','Earth’s factions compete for loot in Yalsten as ancient vampires wake up.'],
+    ['6','earth','j','A termite hive','After a family visit and an auction, he raids a huge termite hive to craft a new weapon.'],
+    ['6','order','j','','He heads off to study at the Order of the Malefic Viper.'],
+    ['7','order','j','','He studies alchemy and deals with the Order’s politics while hiding that he is the Viper’s Chosen.'],
+    ['7','earth','j','Road trip with Carmen and Sylphie','Down the Grand Mangrove River and across the sea, he hunts the last Primas he needs.'],
+    ['7','prima','j','The Path of Myriad Choices','He takes part in the Seat of the Exalted Prima, a System event.'],
+    ['8','order','j','','His alchemy training is cut short by an emergency at home.'],
+    ['8','earth','j','The desert, with Sandy','Another Chosen invades Earth. On his way to face him, he befriends Sandy, a giant sand worm.'],
+    ['8','earth','j','The third World Congress','The third World Congress meets, and Earth faces its final trial.'],
+    ['9','earth','j','','He makes his last push for C-grade and evolves.'],
+    ['10','nevermore','j','The early floors','He and four friends enter Nevermore and climb floor after floor.'],
+    ['11','nevermore','j','The Challenge Dungeons','He takes on five Challenge Dungeons, racing his rival Ell’Hakan for points.'],
+    ['12','nevermore','j','The Leaderboards','After his last Challenge Dungeon, the party makes a final push before the Leaderboards are revealed.'],
+    ['13','earth','j','The Moon','He takes a trip to the Moon with Sandy.'],
+    ['13','earth','j','The Prima Guardian','The Prima Guardian arrives, starting the battle for the Milky Way.'],
+    ['13','mw','j','','Every inhabited planet joins in, and Ell’Hakan leads the largest coalition.'],
+    ['14','mw','j','','The war comes to a showdown between the Malefic Viper and Yip of Yore, and between their Chosen.'],
+    ['15','mw','j','','He deals with the Holy Church and what is left of Ell’Hakan’s side.'],
+    ['15','pantheon','j','','He goes to the Pantheon of Life as the Order’s representative.'],
+    ['16','pantheon','j','Hunting grounds','He hunts, survives an assassination attempt and has a new bow made.'],
+    ['17','dragon','j','','Before evolving to B-grade, he prepares to hunt a True Dragon.']
+  ],
+  about:[
+    'Jake’s story spreads across a multiverse, and our galaxy is a small part of it. Earth sits in its real spot. Places in other worlds or other universes, like the Tutorial, the Order of the Malefic Viper and Nevermore, are drawn at the map’s edge, not to scale, and routes to them are dashed.',
+    'Much of the story happens on Earth itself, so those steps share one dot and the step names the part of Earth. Yalsten’s spot is my own placement.',
+    'Books 1 and 2 follow the wiki’s detailed story. Later books follow its book summaries, so they’re thinner. Book 18 isn’t out yet.'
+  ],
+  sources:[['The Primal Hunter Wiki','https://the-primal-hunter.fandom.com/']],
+  fine:'Not affiliated with Zogarth or Aethon Books.'
+}
+];
+
+/* ---------------- Galaxy shape ---------------- */
+const B = 0.28, TS = Math.PI/2;
+const ARMS = [
+  {n:'Perseus Arm', R:34, wt:.3, at:44},
+  {n:'Sagittarius-Carina Arm', R:21.9, wt:.18, at:30},
+  {n:'Scutum-Centaurus Arm', R:14.1, wt:.3, at:27},
+  {n:'Norma and Outer Arm', R:9.1, wt:.16, at:41}
+];
+function armAt(R, r, b){ const t = TS + Math.log(r/R)/(b||B); return [r*Math.cos(t), r*Math.sin(t)]; }
+function mulberry(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+function makeSprite(r,g,b){
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const x = c.getContext('2d'); const gr = x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,`rgba(${r},${g},${b},1)`); gr.addColorStop(.35,`rgba(${r},${g},${b},.45)`); gr.addColorStop(1,`rgba(${r},${g},${b},0)`);
+  x.fillStyle = gr; x.fillRect(0,0,64,64); return c;
+}
+
+/* Paint the galaxy into a canvas covering [x0..x1] x [y0..y1] kly. */
+function paintGalaxy(cv, x0, y0, x1, y1, opt){
+  const ctx = cv.getContext('2d'); const W = cv.width, H = cv.height; const k = W/(x1-x0);
+  const rnd = mulberry(opt.seed); const gauss = () => { let u = 0, v = 0; while(!u) u = rnd(); v = rnd(); return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v); };
+  const inR = (x,y,m) => x > x0-m && x < x1+m && y > y0-m && y < y1+m;
+  const px = x => (x-x0)*k, py = y => (y-y0)*k;
+  const SB = makeSprite(150,185,255), SW = makeSprite(255,236,210), SP = makeSprite(255,105,160), SD = makeSprite(0,0,0), SY = makeSprite(255,205,140);
+  function armPt(){
+    let u = rnd()*1.02, a = null, acc = 0;
+    if (u > 1){ const r = 23 + rnd()*7.5; const p = armAt(26.5, r, .55); const w = .55; return [p[0]+gauss()*w, p[1]+gauss()*w, r, .55]; }
+    for (const A of ARMS){ acc += A.wt/.94; if (u <= acc){ a = A; break; } } if (!a) a = ARMS[0];
+    const r = 5.5 + 53*rnd(); if (r > 48 && rnd() > Math.exp(-(r-48)/5)) return null;
+    const p = armAt(a.R, r); const w = .8 + .05*r; return [p[0]+gauss()*w, p[1]+gauss()*w, r, w];
+  }
+  function diskPt(){ const r = -11*Math.log(1-rnd()*.995); if (r > 62) return null; const t = rnd()*Math.PI*2; return [r*Math.cos(t), r*Math.sin(t), r]; }
+  function bulgePt(){ const a = -0.44, gx = gauss()*4.6, gy = gauss()*2.1; return [gx*Math.cos(a)-gy*Math.sin(a), gx*Math.sin(a)+gy*Math.cos(a)]; }
+  function blob(S, x, y, sizeKly, alpha){ const s = sizeKly*k; ctx.globalAlpha = alpha; ctx.drawImage(S, px(x)-s/2, py(y)-s/2, s, s); }
+  function many(gen, n, maxTry, fn){ let got = 0, tries = 0; while (got < n && tries < maxTry){ tries++; const p = gen(); if (!p || !inR(p[0],p[1],4)) continue; got++; fn(p); } }
+  const M = opt.mult;
+  ctx.clearRect(0,0,W,H);
+  ctx.globalCompositeOperation = 'lighter';
+  // core glow and bar
+  if (inR(0,0,20)){
+    const g = ctx.createRadialGradient(px(0),py(0),0,px(0),py(0),17*k);
+    g.addColorStop(0,'rgba(255,226,170,.42)'); g.addColorStop(.18,'rgba(255,200,140,.3)'); g.addColorStop(.5,'rgba(200,160,120,.08)'); g.addColorStop(1,'rgba(120,110,120,0)');
+    ctx.globalAlpha = 1; ctx.fillStyle = g; ctx.beginPath(); ctx.arc(px(0),py(0),17*k,0,Math.PI*2); ctx.fill();
+    ctx.save(); ctx.translate(px(0),py(0)); ctx.rotate(-0.44); ctx.scale(1,.42);
+    const g2 = ctx.createRadialGradient(0,0,0,0,0,9*k); g2.addColorStop(0,'rgba(255,220,160,.35)'); g2.addColorStop(1,'rgba(255,200,150,0)');
+    ctx.fillStyle = g2; ctx.beginPath(); ctx.arc(0,0,9*k,0,Math.PI*2); ctx.fill(); ctx.restore();
+  }
+  // faint disk haze
+  many(diskPt, 900*M.haze, 900*M.haze*M.tries, p => blob(SW, p[0], p[1], 7, .022));
+  // arm glow
+  many(armPt, 3600*M.haze, 3600*M.haze*M.tries, p => blob(SB, p[0], p[1], 2.4 + p[3]*.6, .05));
+  // dust lanes on the inner edge of the arms
+  ctx.globalCompositeOperation = 'source-over';
+  many(armPt, 1500*M.haze, 1500*M.haze*M.tries, p => { const r = Math.hypot(p[0],p[1]) || 1; const f = (r - p[3]*.7)/r; blob(SD, p[0]*f, p[1]*f, 1.3, .16); });
+  ctx.globalCompositeOperation = 'lighter';
+  // star-forming regions
+  many(armPt, 260*M.hii, 260*M.hii*M.tries, p => blob(SP, p[0], p[1], .35 + rnd()*.5, .35 + rnd()*.3));
+  // stars
+  const colA = ['#cfe0ff','#b9cff8','#ffffff','#e6eeff'], colD = ['#fff4e2','#ffffff','#ffe9cc'], colB = ['#ffd9a0','#ffe6c2','#ffcf8f'];
+  function star(x, y, cols){ const s = rnd() < .04 ? 2 : (rnd() < .25 ? 1.4 : 1); ctx.globalAlpha = .25 + rnd()*.7; ctx.fillStyle = cols[(rnd()*cols.length)|0]; ctx.fillRect(px(x), py(y), s, s); }
+  many(armPt, 42000*M.stars, 42000*M.stars*M.tries, p => star(p[0], p[1], colA));
+  many(diskPt, 24000*M.stars, 24000*M.stars*M.tries, p => star(p[0], p[1], colD));
+  if (inR(0,0,6)) many(bulgePt, 6000*M.stars, 6000*M.stars*M.tries, p => star(p[0], p[1], colB));
+  if (M.field){ for (let i = 0; i < M.field; i++){ star(x0 + rnd()*(x1-x0), y0 + rnd()*(y1-y0), colD); } }
+  // glow around Earth's own neighbourhood
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+}
+
+/* ---------------- State ---------------- */
+let S = null, SI = 0;           // current series and its index
+let secIx = {}, vis = [], cur = 0, lim = 0;
+const V = {cx:0, cy:0, s:4}; let W = 0, H = 0;
+const mapEl = $('#map'), stage = $('#stage'), ov = $('#ov');
+let layers = [];
+const field = document.createElement('canvas'); field.id = 'field'; stage.prepend(field);
+let fieldTile = null;
+function makeFieldTile(){
+  const c = document.createElement('canvas'); c.width = c.height = 512; const x = c.getContext('2d'); const r = mulberry(99);
+  const cols = ['#ffffff','#cfe0ff','#ffe9cc','#dfe8ff'];
+  for (let i = 0; i < 420; i++){ const z = r(); const sz = z < .04 ? 2.2 : z < .3 ? 1.5 : 1; x.globalAlpha = .25 + r()*.7; x.fillStyle = cols[(r()*4)|0]; x.fillRect(r()*512, r()*512, sz, sz); }
+  return c;
+}
+function drawField(){
+  const a = Math.max(0, Math.min(1, (V.s - 380)/700));
+  field.style.opacity = a; field.style.visibility = a > 0 ? 'visible' : 'hidden'; if (a <= 0 || !W) return;
+  if (!fieldTile) fieldTile = makeFieldTile();
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (field.width !== Math.round(W*dpr) || field.height !== Math.round(H*dpr)){ field.width = Math.round(W*dpr); field.height = Math.round(H*dpr); field.style.width = W + 'px'; field.style.height = H + 'px'; }
+  const ctx = field.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,W,H);
+  // two star layers that drift at different speeds when you pan
+  for (const [sp, al, off] of [[0.02, .9, 0], [0.008, .5, 211]]){
+    const ox = ((-V.cx*V.s*sp + off) % 512 + 512) % 512 - 512, oy = ((-V.cy*V.s*sp + off) % 512 + 512) % 512 - 512;
+    ctx.globalAlpha = al;
+    for (let x = ox; x < W; x += 512) for (let y = oy; y < H; y += 512) ctx.drawImage(fieldTile, x, y);
+  }
+  ctx.globalAlpha = 1;
+}
+const gT = sv('g'), gA = sv('g'), gR = sv('g'), gM = sv('g'), gL = sv('g');
+ov.append(gT, gA, gR, gM, gL);
+(() => { const d = sv('defs'); const g = sv('radialGradient', {id:'nbg'}); g.append(sv('stop', {offset:'0', 'stop-color':'#fff1d6', 'stop-opacity':.9}), sv('stop', {offset:'.45', 'stop-color':'#d9c7ff', 'stop-opacity':.35}), sv('stop', {offset:'1', 'stop-color':'#9db6ff', 'stop-opacity':0})); d.append(g); ov.prepend(d); })();
+let quadEls = [];
+let terrEls = [], armEls = [], segEls = [], mkEls = [], labEls = [];
+let showTerr = store('gsm.terr') !== '0';
+$('#terrs').checked = showTerr;
+let follow = store('gsm.follow') !== '0';
+$('#follow').checked = follow;
+
+function placeOf(id){ return S.places[id]; }
+function secLabel(sec, long){ if (!S.word) return long ? sec[1] : (sec[4] || sec[0]); const head = sec[4] || (S.word + ' ' + sec[0]); return long ? head + ': ' + sec[1] : head; }
+
+
+function loadSeries(i, jump){
+  SI = i; S = SERIES[i]; secIx = {};
+  S.secs.forEach((s, j) => secIx[s[0]] = j);
+  S.steps.forEach((st, j) => { if (!(st[0] in secIx)) throw new Error('Unknown book ' + st[0]); if (!S.places[st[1]]) throw new Error('Unknown place ' + st[1]); });
+  $('#byline').textContent = S.name + ' by ' + S.by + '. ' + S.byline;
+  // spoiler select
+  const sp = $('#spoil'); sp.textContent = '';
+  sp.append(el('option', {value: S.secs.length-1, text: 'All ' + (S.plural || (S.word.toLowerCase() + 's'))}));
+  S.secs.forEach((s, j) => sp.append(el('option', {value: j, text: secLabel(s, true)})));
+  const saved = store('gsm.' + S.id + '.lim'); lim = saved == null ? S.secs.length-1 : Math.min(+saved, S.secs.length-1);
+  if (isNaN(lim)) lim = S.secs.length-1;
+  sp.value = String(lim);
+  // legend
+  const lg = $('#legend'); lg.textContent = '';
+  const tks = Object.keys(S.tracks);
+  if (tks.length <= 3) for (const t of tks){ const s = sv('svg', {width:22, height:10}); s.append(sv('line', {x1:1, y1:5, x2:21, y2:5, stroke:S.tracks[t].c, 'stroke-width':3, 'stroke-linecap':'round'})); lg.append(el('span', null, [s, S.tracks[t].n])); }
+  else lg.append(el('span', {text: S.trackNote || 'Each route has its own colour.'}));
+  if (S.terr && S.terr.length && S.sides) for (const k in S.sides){ const sd = S.sides[k]; if (sd.hide) continue; const s = sv('svg', {width:14, height:12}); s.append(sv('ellipse', {cx:7, cy:6, rx:6, ry:5, fill:sd.c, 'fill-opacity':.2, stroke:sd.c, 'stroke-dasharray':'2 2'})); lg.append(el('span', null, [s, sd.n])); }
+  const k1 = sv('svg', {width:40, height:12}); k1.append(sv('circle', {cx:6, cy:6, r:4, fill:'#e8edf4'}), sv('circle', {cx:20, cy:6, r:3, fill:'#e8edf4'}), sv('circle', {cx:20, cy:6, r:5.2, fill:'none', stroke:'#e8edf4', 'stroke-dasharray':'2 1.6'}), sv('circle', {cx:34, cy:6, r:4, fill:'#0b0f15', stroke:'#e8edf4', 'stroke-width':1.5}));
+  lg.append(el('span', null, [k1, 'given, partly given, my guess']));
+  // about + sources
+  const ab = $('#aboutBody'); ab.textContent = ''; for (const p of S.about) ab.append(el('p', {text:p}));
+  const sr = $('#srcBody'); sr.textContent = ''; const ul = el('ul');
+  for (const s of S.sources){ ul.append(el('li', null, [el('a', {href:s[1], target:'_blank', rel:'noopener', text:s[0]})])); }
+  sr.append(ul, el('p', {text:S.fine}));
+  buildTerritories();
+  applyLimit(true, jump);
+}
+
+function applyLimit(initial, jump){
+  const oldGlobal = vis.length ? vis[cur] : -1;
+  vis = []; S.steps.forEach((st, j) => { if (secIx[st[0]] <= lim) vis.push(j); });
+  let target = 0;
+  if (jump === true) target = 0;
+  else if (typeof jump === 'number'){ const ix = vis.findIndex(g => secIx[S.steps[g][0]] === jump); target = ix >= 0 ? ix : 0; }
+  else if (initial){ const sv0 = +store('gsm.' + S.id + '.step'); const ix = vis.indexOf(sv0); target = ix >= 0 ? ix : 0; }
+  else { const ix = vis.indexOf(oldGlobal); target = ix >= 0 ? ix : vis.length-1; }
+  cur = Math.max(0, target);
+  buildChips(); buildList(); buildRoute();
+  if (jump != null) go(cur, {forceView: true});
+  else go(cur, {noScroll: initial, instant: initial});
+}
+
+/* ---------------- Panel ---------------- */
+function trackColor(t){ return (S.tracks[t] || {c:'#ccc'}).c; }
+function buildChips(){
+  const ch = $('#chips'); ch.textContent = '';
+  S.secs.forEach((s, j) => {
+    if (j > lim) return;
+    const first = vis.findIndex(g => secIx[S.steps[g][0]] === j);
+    if (first < 0) return;
+    const tk = S.chipTrack ? S.chipTrack(S.secs[j][0]) : S.steps[vis[first]][2];
+    const b = el('button', {'data-sec': j, title: secLabel(s, true), 'aria-label': 'Jump to ' + secLabel(s, true), role:'listitem', text: s[0]});
+    b.style.setProperty('--tc', trackColor(tk));
+    b.addEventListener('click', () => { stopPlay(); go(first, {forceView: true}); });
+    ch.append(b);
+  });
+}
+function buildList(){
+  const ol = $('#list'); ol.textContent = ''; let lastSec = -1;
+  vis.forEach((g, i) => {
+    const st = S.steps[g], j = secIx[st[0]];
+    if (j !== lastSec){
+      lastSec = j; const sec = S.secs[j];
+      const h = el('li', {cls:'sec'}, [secLabel(sec, true), sec[2] ? el('small', {text:' · ' + sec[2]}) : null, sec[3] ? el('span', {cls:'thin', text:'fewer details'}) : null]);
+      ol.append(h);
+    }
+    const P = placeOf(st[1]);
+    const num = el('span', {cls:'num', text: String(i+1)}); num.style.background = trackColor(st[2]);
+    const pl = el('span', {cls:'pl'}, [P[0], st[3] ? el('small', {text:' · ' + st[3]}) : null]);
+    const b = el('button', {cls:'step', 'data-i': i}, [num, el('span', {cls:'body'}, [pl, el('span', {cls:'ds', text: st[4]})])]);
+    b.addEventListener('click', () => { stopPlay(); go(i, {forceView: true}); });
+    ol.append(el('li', null, [b]));
+  });
+}
+function certText(c){
+  const m = S.medium || 'the books';
+  return c === 'g' ? 'Position given in ' + m + '.' : c === 'p' ? 'Partly given in ' + m + '.' : c === 'o' ? 'Not in our galaxy; drawn at the map’s edge, not to scale.' : 'My own placement; no position is given in ' + m + '.';
+}
+function renderCard(){
+  const card = $('#card'); card.textContent = '';
+  if (!vis.length){ card.append(el('p', {text:'No steps to show yet.'})); return; }
+  const st = S.steps[vis[cur]], P = placeOf(st[1]), sec = S.secs[secIx[st[0]]];
+  card.append(...[
+    el('div', {cls:'crumb'}, [secLabel(sec, true), sec[3] ? el('span', {cls:'thin', text:'fewer details'}) : null]),
+    el('h2', {text: P[0] + (st[3] ? ' · ' + st[3] : '')}),
+    P[1] ? el('div', {cls:'alt', text: 'Also called ' + P[1]}) : null,
+    el('p', {text: st[4]})
+  ].filter(Boolean));
+  const dot = el('span', {cls:'dot'}); dot.style.background = trackColor(st[2]);
+  const meta = el('div', {cls:'meta'}, [
+    el('span', {cls:'trk'}, [dot, S.tracks[st[2]].n]),
+    P[2] ? el('span', {text: 'Held by: ' + P[2]}) : null,
+    el('span', {text: certText(P[4]) + (P[5] ? ' ' + P[5] : '')})
+  ]);
+  card.append(meta);
+}
+function renderNav(){
+  $('#count').textContent = vis.length ? 'Step ' + (cur+1) + ' of ' + vis.length : '';
+  $('#prev').disabled = cur <= 0; $('#next').disabled = cur >= vis.length-1;
+  document.querySelectorAll('.step.on').forEach(b => b.classList.remove('on'));
+  const b = document.querySelector('.step[data-i="' + cur + '"]'); if (b) b.classList.add('on');
+  const j = vis.length ? secIx[S.steps[vis[cur]][0]] : -1;
+  document.querySelectorAll('#chips button').forEach(c => c.classList.toggle('on', +c.dataset.sec === j));
+  const cap = $('#caption'); cap.textContent = '';
+  if (vis.length){ const st = S.steps[vis[cur]], P = placeOf(st[1]); cap.append(el('b', {text: P[0] + (st[3] ? ' · ' + st[3] : '')}), ' — ' + secLabel(S.secs[secIx[st[0]]], false) + '. ' + st[4]); }
+  return b;
+}
+
+function go(i, o){
+  o = o || {};
+  if (!vis.length) return;
+  cur = Math.max(0, Math.min(vis.length-1, i));
+  store('gsm.' + S.id + '.step', vis[cur]);
+  renderCard(); const b = renderNav(); updateRouteState(); buildMarkers();
+  if (b && !o.noScroll) scrollStep(b);
+  const chip = document.querySelector('#chips button.on'); if (chip && !o.noScroll){ const ch = $('#chips'); const l = chip.offsetLeft - ch.clientWidth/2 + chip.clientWidth/2; ch.scrollTo({left:l, behavior: RM ? 'auto' : 'smooth'}); }
+  if (follow || o.forceView) followView(o.instant);
+  else schedule();
+}
+function scrollStep(b){
+  const panel = $('#panel'); const navh = $('#nav').offsetHeight + 40;
+  const r = b.getBoundingClientRect(), pr = panel.getBoundingClientRect();
+  if (r.top < pr.top + navh || r.bottom > pr.bottom){ panel.scrollTo({top: panel.scrollTop + (r.top - pr.top) - navh - 30, behavior: RM ? 'auto' : 'smooth'}); }
+}
+
+/* ---------------- Map overlay ---------------- */
+let nbEls = [];
+function buildTerritories(){
+  gT.textContent = ''; terrEls = []; nbEls = [];
+  $('#zwide').hidden = !S.outer;
+  if (S.shield){ const c = sv('circle', {fill:'none', stroke:'#8fd3ff', 'stroke-opacity':.45, 'stroke-dasharray':'3 7', 'stroke-width':1.5}); const tx = sv('text', {class:'ter', fill:'#8fd3ff', 'text-anchor':'middle', 'fill-opacity':.8}); tx.textContent = S.shield.name; gT.append(c, tx); nbEls.push({shield:S.shield, e:c, tx}); }
+  for (const n of (S.neighbours || [])){
+    const e = sv('ellipse', {fill:'url(#nbg)', 'fill-opacity': n[3] ? 1 : .7});
+    const tx = sv('text', {class: n[3] ? 'ter' : 'arm', fill: n[3] ? '#ffe2b0' : '#b9c6da', 'text-anchor':'middle'}); tx.textContent = n[0] + (n[3] ? '' : ' (not visited)');
+    gT.append(e, tx); nbEls.push({n, e, tx});
+  }
+  for (const t of (S.terr || [])){
+    const c = S.sides[t[3]].c;
+    const e = sv('ellipse', {fill:c, 'fill-opacity':.07, stroke:c, 'stroke-opacity':.4, 'stroke-dasharray':'4 4', 'stroke-width':1});
+    const tx = sv('text', {class:'ter', fill:c, 'text-anchor':'middle', 'fill-opacity':.85}); tx.textContent = t[0];
+    gT.append(e, tx); terrEls.push({e, tx, t});
+  }
+  gA.textContent = ''; armEls = [];
+  for (const a of ARMS){ const p = armAt(a.R, a.at); const tx = sv('text', {class:'arm', 'text-anchor':'middle'}); tx.textContent = a.n; gA.append(tx); armEls.push({tx, p, max:16, min:1.6}); }
+  const sp = sv('text', {class:'arm', 'text-anchor':'start'}); sp.textContent = 'Orion Spur'; gA.append(sp); armEls.push({tx:sp, p:[1.2,27.6], min:9});
+  const core = sv('text', {class:'arm', 'text-anchor':'middle'}); core.textContent = 'Galactic core'; gA.append(core); armEls.push({tx:core, p:[0,-6.5], max:30, min:1.6});
+  const mw = sv('text', {class:'ter', fill:'#ffe2b0', 'text-anchor':'middle'}); mw.textContent = 'Milky Way'; gA.append(mw); armEls.push({tx:mw, p:[0,70], max:1.6});
+  quadEls = [];
+  if (S.quads){
+    for (const ln of [[-64,0,64,0],[0,-64,0,64]]){ const e = sv('line', {stroke:'#b9c6da', 'stroke-opacity':.3, 'stroke-dasharray':'6 6', 'stroke-width':1}); gA.prepend(e); quadEls.push({e, ln}); }
+    for (const q of S.quads){ const tx = sv('text', {class:'arm quad', 'text-anchor':'middle'}); tx.textContent = q[0] + ' Quadrant'; gA.append(tx); armEls.push({tx, p:q[1], max:30, min:1.6}); }
+    for (const q of S.quads) if (q[1][1] > 0){ const tx = sv('text', {class:'arm quad', 'text-anchor':'middle'}); tx.textContent = q[0]; gA.append(tx); quadEls.push({tx, dx: Math.sign(q[1][0])*56}); }
+  }
+}
+let segs = [];
+function buildRoute(){
+  gR.textContent = ''; segEls = []; segs = [];
+  const lastByTrack = {};
+  vis.forEach((g, i) => {
+    const st = S.steps[g]; const t = st[2];
+    if (t in lastByTrack){ const pi = lastByTrack[t]; const a = placeOf(S.steps[vis[pi]][1]), b = placeOf(st[1]); if (a !== b) segs.push({a:a[3], b:b[3], i, t, sec: secIx[st[0]], off: a[4] === 'o' || b[4] === 'o'}); }
+    lastByTrack[t] = i;
+  });
+  for (const s of segs){ const ln = sv('line', {'stroke-linecap':'round', stroke: trackColor(s.t)}); gR.append(ln); segEls.push({ln, s}); }
+}
+function updateRouteState(){
+  // The book you're in is drawn strongly; earlier books stay as a faint trail and later ones are hidden.
+  const cs = vis.length ? secIx[S.steps[vis[cur]][0]] : 0;
+  for (const o of segEls){
+    const s = o.s, ln = o.ln;
+    let w, op, dash = null, hide = false;
+    if (s.sec > cs) hide = true;
+    else if (s.sec < cs){ w = 1.2; op = .16; }
+    else if (s.i === cur){ w = 4.5; op = 1; }
+    else if (s.i < cur){ w = 2.2; op = .85; }
+    else { w = 1.6; op = .45; dash = '3 5'; }
+    o.hide = hide; ln.style.display = hide ? 'none' : '';
+    if (hide) continue;
+    if (!dash && s.off) dash = '7 5';
+    ln.setAttribute('stroke-width', w); ln.setAttribute('stroke-opacity', op);
+    if (dash) ln.setAttribute('stroke-dasharray', dash); else ln.removeAttribute('stroke-dasharray');
+  }
+  for (const o of segEls) if (o.s.sec === cs) gR.appendChild(o.ln);
+  const c = segEls.find(o => o.s.i === cur); if (c) gR.appendChild(c.ln);
+}
+function buildMarkers(){
+  gM.textContent = ''; gL.textContent = ''; mkEls = []; labEls = [];
+  if (!vis.length) return;
+  const info = {};
+  vis.forEach((g, i) => { const st = S.steps[g]; const p = st[1]; const o = info[p] || (info[p] = {n:0, past:false, sec:false, tr:st[2], first:i}); o.n++; if (i <= cur) { o.past = true; o.tr = st[2]; } });
+  const curSt = S.steps[vis[cur]], curSec = curSt[0];
+  vis.forEach(g => { if (S.steps[g][0] === curSec) info[S.steps[g][1]].sec = true; });
+  const ids = Object.keys(info).sort((a, b) => (a === curSt[1]) - (b === curSt[1]));
+  for (const id of ids){
+    const P = placeOf(id), o = info[id], isCur = id === curSt[1];
+    const g = sv('g', {class:'mk', 'data-p': id});
+    g.append(sv('circle', {r:14, fill:'transparent'}));
+    const col = isCur ? trackColor(curSt[2]) : '#e8edf4';
+    const op = o.past || isCur ? 1 : .55;
+    if (isCur) g.append(sv('circle', {class:'pulse', r:9, fill:'none', stroke:col, 'stroke-width':2.5}));
+    let shape;
+    if (P[4] === 'o'){ shape = sv('path', {d:'M0 -6 L6 0 L0 6 L-6 0 Z', fill:col, 'fill-opacity':op, stroke:'#04060a', 'stroke-width':1.5}); }
+    else if (P[4] === 'a'){ shape = sv('circle', {r:4.2, fill:'#04060a', stroke:col, 'stroke-opacity':op, 'stroke-width':2}); }
+    else { shape = sv('circle', {r:4.2, fill:col, 'fill-opacity':op, stroke:'#04060a', 'stroke-width':1.5}); }
+    g.append(shape);
+    if (P[4] === 'p') g.append(sv('circle', {r:7.2, fill:'none', stroke:col, 'stroke-opacity':op*.8, 'stroke-dasharray':'2.5 2', 'stroke-width':1.3}));
+    if (isCur) g.append(sv('circle', {r:10.5, fill:'none', stroke:col, 'stroke-width':2}));
+    gM.append(g);
+    const tx = sv('text', {class: 'lab' + (isCur ? ' cur' : '') + (o.past || isCur ? '' : ' fut')});
+    tx.textContent = P[0] + (P[4] === 'o' ? ' (off map)' : '');
+    gL.append(tx);
+    const pri = (isCur ? 1e6 : 0) + (o.sec ? 1e4 : 0) + o.n*10 + (P[4] === 'g' ? 50 : 0) + (P[4] === 'o' ? 40 : 0) + (o.past ? 5 : 0);
+    mkEls.push({g, P, id}); labEls.push({tx, P, pri, w: tx.textContent.length*(isCur ? 7.4 : 6.6) + 4});
+  }
+  schedule();
+}
+
+/* ---------------- View ---------------- */
+let raf = 0;
+function schedule(){ if (!raf) raf = requestAnimationFrame(() => { raf = 0; position(); }); }
+const SX = x => (x - V.cx)*V.s + W/2, SY = y => (y - V.cy)*V.s + H/2;
+function position(){
+  for (const L of layers){
+    const k = V.s / L.k; const tx = SX(L.x0), ty = SY(L.y0);
+    L.cv.style.transform = `translate(${tx}px,${ty}px) scale(${k})`;
+    const a = L.fade ? Math.max(0, Math.min(1, (V.s - 16)/22)) * Math.max(0, Math.min(1, (1600 - V.s)/700)) : (V.s > 420 ? 0 : 1);
+    L.cv.style.opacity = a; L.cv.style.visibility = a > 0 ? 'visible' : 'hidden';
+  }
+  drawField();
+  for (const o of nbEls){
+    if (o.shield){ const r = o.shield.r*V.s; o.e.setAttribute('cx', SX(0)); o.e.setAttribute('cy', SY(0)); o.e.setAttribute('r', r); const on = r < 2.2*Math.max(W, H); o.e.style.display = on ? '' : 'none'; o.tx.style.display = on && V.s < 1.2 ? '' : 'none'; o.tx.setAttribute('x', SX(0)); o.tx.setAttribute('y', SY(0) - r - 6); continue; }
+    const n = o.n, cx = SX(n[1][0]), cy = SY(n[1][1]), rx = Math.max(6, n[2][0]*V.s*2.2), ry = Math.max(4.5, n[2][1]*V.s*2.2);
+    o.e.setAttribute('cx', cx); o.e.setAttribute('cy', cy); o.e.setAttribute('rx', rx); o.e.setAttribute('ry', ry);
+    const inDisc = Math.hypot(n[1][0], n[1][1]) < 64; const on = V.s < 6 && !(inDisc && V.s < 2.5); o.tx.style.display = on ? '' : 'none'; if (on){ o.tx.setAttribute('x', cx); o.tx.setAttribute('y', cy + ry + 14); }
+  }
+  // territories
+  for (const o of terrEls){
+    const t = o.t, rx = t[2][0]*V.s, ry = t[2][1]*V.s, cx = SX(t[1][0]), cy = SY(t[1][1]);
+    o.e.setAttribute('cx', cx); o.e.setAttribute('cy', cy); o.e.setAttribute('rx', rx); o.e.setAttribute('ry', ry);
+    o.e.style.display = showTerr ? '' : 'none';
+    const showLab = showTerr && rx > 46 && rx < 2400;
+    o.tx.style.display = showLab ? '' : 'none';
+    if (showLab){ o.tx.setAttribute('x', cx); o.tx.setAttribute('y', cy - ry - 4 > 14 ? cy - ry*0.62 : cy); }
+  }
+  for (const q of quadEls){
+    if (q.e){ q.e.setAttribute('x1', SX(q.ln[0])); q.e.setAttribute('y1', SY(q.ln[1])); q.e.setAttribute('x2', SX(q.ln[2])); q.e.setAttribute('y2', SY(q.ln[3])); continue; }
+    const ex = SX(0), ey = SY(26); const show = V.s >= 30 && ex > 70 && ex < W - 70 && ey > -H && ey < 2*H;
+    q.tx.style.display = show ? '' : 'none';
+    if (show){ q.tx.setAttribute('x', ex + q.dx); q.tx.setAttribute('y', H - 70); }
+  }
+  for (const a of armEls){ const on = (!a.max || V.s < a.max) && (!a.min || V.s > a.min); a.tx.style.display = on ? '' : 'none'; if (on){ a.tx.setAttribute('x', SX(a.p[0])); a.tx.setAttribute('y', SY(a.p[1])); } }
+  for (const o of segEls){ const s = o.s; o.ln.setAttribute('x1', SX(s.a[0])); o.ln.setAttribute('y1', SY(s.a[1])); o.ln.setAttribute('x2', SX(s.b[0])); o.ln.setAttribute('y2', SY(s.b[1])); }
+  const small = V.s < 9;
+  for (const m of mkEls){ const x = SX(m.P[3][0]), y = SY(m.P[3][1]); const vis2 = x > -30 && y > -30 && x < W+30 && y < H+30; m.g.style.display = vis2 ? '' : 'none'; if (vis2) m.g.setAttribute('transform', `translate(${x.toFixed(1)},${y.toFixed(1)})${small ? ' scale(.8)' : ''}`); }
+  // labels, highest priority first, skipping ones that would overlap
+  const boxes = []; const order = labEls.slice().sort((a, b) => b.pri - a.pri);
+  for (const L of order){
+    const x = SX(L.P[3][0]), y = SY(L.P[3][1]);
+    let bx = x + 11, by = y - 8; if (bx + L.w > W - 4){ bx = x - 11 - L.w; }
+    const box = [bx, by, bx + L.w, by + 16];
+    const onScreen = x > -10 && y > -10 && x < W+10 && y < H+10;
+    const hit = boxes.some(b => !(box[2] < b[0] || box[0] > b[2] || box[3] < b[1] || box[1] > b[3]));
+    if (!onScreen || hit){ L.tx.style.display = 'none'; continue; }
+    boxes.push(box); L.tx.style.display = ''; L.tx.setAttribute('x', (bx + 2).toFixed(1)); L.tx.setAttribute('y', (by + 12).toFixed(1));
+    if (boxes.length > 40) { for (const R of order.slice(order.indexOf(L)+1)) R.tx.style.display = 'none'; break; }
+  }
+  // scale bar
+  const ly = [0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1,2,5,10,20,50,100,200]; let pick = ly[0]; for (const v of ly) if (v*V.s <= 110) pick = v;
+  const sc = $('#scale'); sc.textContent = (pick >= 1 ? pick*1000 : Math.round(pick*1000)).toLocaleString() + ' light years'; const bar = el('i'); bar.style.width = (pick*V.s) + 'px'; sc.append(bar);
+}
+function minS(){ return Math.min(W, H) / (2*((S && S.outer) || 75)); }
+function clampS(s){ return Math.max(minS(), Math.min(30000, s)); }
+function setView(cx, cy, s){ V.cx = cx; V.cy = cy; V.s = clampS(s); schedule(); }
+let tw = 0;
+function tweenTo(cx, cy, s, instant){
+  s = clampS(s); cancelAnimationFrame(tw);
+  if (instant || RM){ setView(cx, cy, s); return; }
+  const a = {cx:V.cx, cy:V.cy, s:V.s}, t0 = performance.now(), D = 700;
+  // fly out a little on long hops so you can see where you're going
+  const dist = Math.hypot(cx - a.cx, cy - a.cy); const need = Math.min(W, H)*0.9/Math.max(dist, .001);
+  const mid = Math.min(a.s, s, Math.max(need, minS()));
+  const step = now => {
+    const u = Math.min(1, (now - t0)/D); const e = u < .5 ? 2*u*u : 1 - Math.pow(-2*u + 2, 2)/2;
+    const ls = (1-e)*Math.log(a.s) + e*Math.log(s); const bump = Math.sin(Math.PI*e)*Math.max(0, Math.min(Math.log(a.s), Math.log(s)) - Math.log(mid));
+    V.cx = a.cx + (cx - a.cx)*e; V.cy = a.cy + (cy - a.cy)*e; V.s = Math.exp(ls - bump); position();
+    if (u < 1) tw = requestAnimationFrame(step);
+  };
+  tw = requestAnimationFrame(step);
+}
+function fitBox(x0, y0, x1, y1, pad, instant){
+  const p = pad == null ? 50 : pad; const w = Math.max(x1 - x0, .05), h = Math.max(y1 - y0, .05);
+  const s = Math.min((W - 2*p)/w, (H - 2*p)/h);
+  tweenTo((x0 + x1)/2, (y0 + y1)/2, Math.min(s, S && S.maxFit || 220), instant);
+}
+function fitGalaxy(instant){ fitBox(-63, -63, 63, 63, 10, instant); }
+function fitEarth(instant){ const h = S.home || [-6,21,6,30]; fitBox(h[0], h[1], h[2], h[3], 30, instant); }
+function followView(instant){
+  if (!vis.length || !W) return;
+  const st = S.steps[vis[cur]], P = placeOf(st[1]);
+  let prev = null; for (let i = cur - 1; i >= 0; i--){ if (S.steps[vis[i]][2] === st[2]){ prev = placeOf(S.steps[vis[i]][1]); break; } }
+  const pts = [P[3]]; if (prev && prev !== P) pts.push(prev[3]);
+  let x0 = Math.min(...pts.map(p => p[0])), x1 = Math.max(...pts.map(p => p[0])), y0 = Math.min(...pts.map(p => p[1])), y1 = Math.max(...pts.map(p => p[1]));
+  const h = S.home || [-6,21,6,30], near = pts.some(p => p[0] >= h[0] && p[0] <= h[2] && p[1] >= h[1] && p[1] <= h[3]);
+  let r = Math.max(S.pad || 1.6, Math.hypot(x1 - x0, y1 - y0)*.08); if (!near) r = Math.max(r, 2.5); x0 -= r; x1 += r; y0 -= r; y1 += r;
+  fitBox(x0, y0, x1, y1, 46, instant);
+}
+
+/* ---------------- Map input ---------------- */
+const ptrs = new Map(); let downAt = null, moved = 0, pinch = null;
+function local(e){ const r = mapEl.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+mapEl.addEventListener('pointerdown', e => {
+  if (e.target.closest('.mapbtns')) return;
+  cancelAnimationFrame(tw);
+  ptrs.set(e.pointerId, local(e));
+  if (ptrs.size === 1){ downAt = {p: local(e), target: e.target, cx: V.cx, cy: V.cy}; moved = 0; }
+  if (ptrs.size === 2){ const [a, b] = [...ptrs.values()]; pinch = {d: Math.hypot(a[0]-b[0], a[1]-b[1]), s: V.s, m: [(a[0]+b[0])/2, (a[1]+b[1])/2], cx: V.cx, cy: V.cy}; }
+  try { mapEl.setPointerCapture(e.pointerId); } catch(_){}
+  mapEl.classList.add('drag');
+});
+mapEl.addEventListener('pointermove', e => {
+  if (!ptrs.has(e.pointerId)) return;
+  const p = local(e); ptrs.set(e.pointerId, p);
+  if (ptrs.size >= 2 && pinch){
+    const [a, b] = [...ptrs.values()]; const d = Math.hypot(a[0]-b[0], a[1]-b[1]); const m = [(a[0]+b[0])/2, (a[1]+b[1])/2];
+    const s = clampS(pinch.s * d / Math.max(pinch.d, 1));
+    const wx = (pinch.m[0] - W/2)/pinch.s + pinch.cx, wy = (pinch.m[1] - H/2)/pinch.s + pinch.cy;
+    setView(wx - (m[0] - W/2)/s, wy - (m[1] - H/2)/s, s); moved = 99;
+  } else if (downAt){
+    const dx = p[0] - downAt.p[0], dy = p[1] - downAt.p[1]; moved = Math.max(moved, Math.hypot(dx, dy));
+    if (moved > 4) setView(downAt.cx - dx/V.s, downAt.cy - dy/V.s, V.s);
+  }
+});
+function endPtr(e){
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.delete(e.pointerId);
+  if (ptrs.size < 2) pinch = null;
+  if (ptrs.size === 1){ const p = [...ptrs.values()][0]; downAt = {p, target:null, cx:V.cx, cy:V.cy}; moved = 99; return; }
+  if (ptrs.size === 0){
+    mapEl.classList.remove('drag');
+    if (downAt && moved < 7 && e.type === 'pointerup'){ const m = downAt.target && downAt.target.closest ? downAt.target.closest('[data-p]') : null; if (m) tapPlace(m.getAttribute('data-p')); }
+    downAt = null;
+  }
+}
+mapEl.addEventListener('pointerup', endPtr); mapEl.addEventListener('pointercancel', endPtr);
+mapEl.addEventListener('wheel', e => {
+  e.preventDefault(); cancelAnimationFrame(tw);
+  const p = local(e); const f = Math.exp(-e.deltaY*(e.deltaMode === 1 ? .05 : .0016));
+  const s = clampS(V.s*f); const wx = (p[0] - W/2)/V.s + V.cx, wy = (p[1] - H/2)/V.s + V.cy;
+  setView(wx - (p[0] - W/2)/s, wy - (p[1] - H/2)/s, s);
+}, {passive:false});
+function tapPlace(id){
+  stopPlay();
+  const hits = vis.map((g, i) => S.steps[g][1] === id ? i : -1).filter(i => i >= 0);
+  if (!hits.length) return;
+  const nxt = hits.find(i => i > cur); go(nxt != null ? nxt : hits[0], {forceView: false});
+}
+function zoomBy(f){ cancelAnimationFrame(tw); tweenTo(V.cx, V.cy, V.s*f); }
+$('#zin').addEventListener('click', () => zoomBy(1.8));
+$('#zout').addEventListener('click', () => zoomBy(1/1.8));
+$('#zall').addEventListener('click', () => fitGalaxy());
+$('#zwide').addEventListener('click', () => { const o = S.outer || 75; fitBox(-o, -o, o, o, 6); });
+$('#zhome').addEventListener('click', () => fitEarth());
+$('#zcur').addEventListener('click', () => followView());
+
+/* ---------------- Controls ---------------- */
+let playT = 0;
+function stopPlay(){ clearTimeout(playT); playT = 0; const b = $('#play'); b.classList.remove('on'); b.textContent = 'Play'; b.setAttribute('aria-label', 'Play through the steps'); }
+function tick(){ if (cur >= vis.length-1){ stopPlay(); return; } go(cur+1); playT = setTimeout(tick, +$('#speed').value); }
+$('#play').addEventListener('click', () => {
+  if (playT){ stopPlay(); return; }
+  const b = $('#play'); b.classList.add('on'); b.textContent = 'Pause'; b.setAttribute('aria-label', 'Pause');
+  if (cur >= vis.length-1) go(0);
+  playT = setTimeout(tick, Math.min(1200, +$('#speed').value));
+});
+$('#prev').addEventListener('click', () => { stopPlay(); go(cur-1); });
+$('#next').addEventListener('click', () => { stopPlay(); go(cur+1); });
+$('#spoil').addEventListener('change', e => { stopPlay(); const all = e.target.selectedIndex === 0; lim = +e.target.value; store('gsm.' + S.id + '.lim', lim); applyLimit(false, all ? undefined : lim); });
+$('#ser').addEventListener('change', e => { stopPlay(); store('gsm.series', e.target.value); loadSeries(+e.target.value, true); });
+$('#follow').addEventListener('change', e => { follow = e.target.checked; store('gsm.follow', follow ? 1 : 0); if (follow) followView(); });
+$('#terrs').addEventListener('change', e => { showTerr = e.target.checked; store('gsm.terr', showTerr ? 1 : 0); schedule(); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input,select,textarea')) return;
+  if (e.key === 'ArrowRight'){ stopPlay(); go(cur+1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft'){ stopPlay(); go(cur-1); e.preventDefault(); }
+});
+
+/* search */
+const q = $('#q'), res = $('#results');
+function norm(s){ return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function doSearch(){
+  const t = norm(q.value.trim()); res.textContent = '';
+  if (!t){ res.hidden = true; return; }
+  const out = [];
+  S.secs.forEach((s, j) => { if (j > lim) return; if (norm(s[1]).includes(t) || norm(secLabel(s, false)).includes(t)){ const i = vis.findIndex(g => secIx[S.steps[g][0]] === j); if (i >= 0) out.push({label: secLabel(s, true), note: 'Jump to the start of this ' + (S.word ? S.word.toLowerCase() : 'part'), i}); } });
+  const seen = new Set();
+  vis.forEach((g, i) => { const st = S.steps[g], P = placeOf(st[1]); const hay = norm(P[0] + ' ' + P[1] + ' ' + (st[3] || '')); if (hay.includes(t) && !seen.has(st[1] + '|' + st[3])){ seen.add(st[1] + '|' + st[3]); out.push({label: P[0] + (st[3] ? ' · ' + st[3] : ''), note: 'First visit: ' + secLabel(S.secs[secIx[st[0]]], true), i}); } });
+  if (!out.length){ res.append(el('button', {disabled:'', text:'Nothing found in ' + (S.medium || 'the books') + ' shown so far'})); }
+  for (const o of out.slice(0, 8)){ const b = el('button', null, [o.label, el('small', {text:o.note})]); b.addEventListener('click', () => { stopPlay(); res.hidden = true; q.value = ''; go(o.i, {forceView:true}); }); res.append(b); }
+  res.hidden = false;
+}
+q.addEventListener('input', doSearch);
+q.addEventListener('keydown', e => { if (e.key === 'Escape'){ q.value = ''; res.hidden = true; } if (e.key === 'Enter'){ const f = res.querySelector('button:not([disabled])'); if (f) f.click(); } });
+document.addEventListener('click', e => { if (!e.target.closest('.search')) res.hidden = true; });
+
+/* ---------------- Start ---------------- */
+function measure(){ const r = mapEl.getBoundingClientRect(); W = r.width; H = r.height; ov.setAttribute('width', W); ov.setAttribute('height', H); document.documentElement.style.setProperty('--navh', $('#nav').offsetHeight + 'px'); }
+function addLayer(x0, y0, x1, y1, px, fade){
+  const cv = document.createElement('canvas'); cv.width = px; cv.height = Math.round(px*(y1-y0)/(x1-x0));
+  cv.style.width = cv.width + 'px'; cv.style.height = cv.height + 'px';
+  stage.append(cv); const L = {cv, x0, y0, x1, y1, k: px/(x1-x0), fade}; layers.push(L); return L;
+}
+const serSel = $('#ser');
+SERIES.forEach((s, i) => serSel.append(el('option', {value:i, text:s.name})));
+let firstSeries = +store('gsm.series'); if (!(firstSeries >= 0 && firstSeries < SERIES.length)) firstSeries = 0;
+{ const want = new URLSearchParams(location.search).get('series'); const wi = SERIES.findIndex(s => s.id === want); if (wi >= 0){ firstSeries = wi; store('gsm.series', wi); } }
+serSel.value = String(firstSeries);
+measure();
+fitGalaxy(true);
+if ('ResizeObserver' in window) new ResizeObserver(() => { const oldW = W; measure(); if (oldW === 0) fitGalaxy(true); schedule(); }).observe(mapEl);
+else window.addEventListener('resize', () => { measure(); schedule(); });
+loadSeries(firstSeries);
+fitGalaxy(true);
+setTimeout(() => {
+  try {
+    const big = Math.min(W, H) > 700 ? 2600 : 2048;
+    const g = addLayer(-64, -64, 64, 64, big, false);
+    paintGalaxy(g.cv, -64, -64, 64, 64, {seed: 7, mult:{haze:1, hii:1, stars:1, tries:3}});
+    $('#boot').remove(); schedule();
+    setTimeout(() => {
+      try {
+        const l = addLayer(-14, 12, 14, 40, 1600, true);
+        paintGalaxy(l.cv, -14, 12, 14, 40, {seed: 11, mult:{haze:.5, hii:.25, stars:.55, tries:40, field:5000}});
+        schedule();
+        if (follow && store('gsm.' + S.id + '.step') != null) followView();
+      } catch(err){ showErr(err.message); }
+    }, 30);
+  } catch(err){ showErr(err.message); }
+}, 20);
+}
+</script>
+</body>
+</html>
