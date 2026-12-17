@@ -124,7 +124,7 @@ $landing = @"
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>$(HE $cat.title) &mdash; Bible Maps</title>
+<title>$(HE $cat.title) &mdash; Following Their Footsteps</title>
 <meta name="description" content="$(HE $cat.subtitle)">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="../apple-touch-icon.png"><link rel="icon" href="../icon-192.png">
 <meta name="theme-color" content="#3f3224">
@@ -252,7 +252,7 @@ $body
 "@
 Write-Text "$Maps\index.html" $landing
 Copy-Item "$src\landing-map.jpg" "$Maps\landing-map.jpg" -Force
-$rootManifest = [ordered]@{ name='Footsteps Through Scripture'; short_name='Bible Maps'; description=$cat.subtitle; start_url='./'; scope='./'; display='standalone'
+$rootManifest = [ordered]@{ name='Footsteps Through Scripture'; short_name='Footsteps'; description=$cat.subtitle; start_url='./'; scope='./'; display='standalone'
   background_color='#f8f2e4'; theme_color='#3f3224'
   icons=@(@{src='../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
 Write-Text "$Maps\manifest.webmanifest" ($rootManifest | ConvertTo-Json -Depth 4)
