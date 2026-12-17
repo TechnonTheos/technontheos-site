@@ -1,0 +1,12 @@
+// Cloudflare Worker that serves technontheos.com (static files only, no code).
+// Workers Builds: root directory = /, production deploy = npx wrangler deploy,
+// preview branches = npx wrangler preview (needs the "previews" block below).
+// Same values the production build used to auto-generate on every deploy.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "technontheos-site",
+  "compatibility_date": "2026-12-10",
+  "observability": { "enabled": true },
+  "assets": { "directory": "." },
+  "previews": {}
+}

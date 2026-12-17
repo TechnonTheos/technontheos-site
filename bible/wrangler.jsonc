@@ -1,0 +1,8 @@
+// Cloudflare Worker that serves bible.technontheos.com (static files only, no code).
+// Workers Builds: root directory = bible. Kept here so Wrangler does not pick up
+// the repository-root wrangler.jsonc (technontheos-site) when building this folder.
+{
+  "name": "technontheos-bible",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "." }
+}

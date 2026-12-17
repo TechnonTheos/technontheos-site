@@ -1,3 +1,5 @@
 # keep the Bible map's source files off technontheos.com (the built map is in bible/)
 bible-src
 .git
+.wrangler
+wrangler.jsonc
