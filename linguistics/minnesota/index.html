@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Languages of Minnesota</title>
+<meta name="claude:search" content="Languages of Minnesota: a time-slider family tree tracing Dakota, Ojibwe, English, French, German, Swedish, Spanish, Russian, Chinese, Karen, Hmong, Vietnamese, Khmer, Lao, Amharic, Oromo and Somali back through their language families, with the earliest dated record of each and when it reached Minnesota. Also Dakota and Ojibwe place-name trees (Minnesota, Minneapolis, Mississippi), census figures on languages spoken at home, a timeline of arrivals and the word for water in each language. Sources and certainty labelled; no audio yet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gentium+Book+Plus:ital,wght@0,400;0,700;1,400&family=Instrument+Sans:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, scholarly but warm
+   IDEA a philologist's printed genealogy plate laid along a time ruler
+   PICTURE the branching tree itself, x = time, growing as the cursor moves
+   COLOUR white / near-black ground, ink, one hue per language family, ink cursor
+   TYPE Gentium Book Plus for word forms and titles (IPA, Greek, Cyrillic) + Instrument Sans for interface
+   LAYOUT laptop: tree left, sticky reading panel right; phone: title, tree, controls, panel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121316);--ink:light-dark(#17191e,#ece9e3);--mut:light-dark(#61656f,#9da1aa);--line:light-dark(#e3e4e8,#2a2c32);--soft:light-dark(#f4f4f6,#1b1d21);--c-pie:light-dark(#17191e,#f1eee8);--c-gmc:light-dark(#1d5fd0,#79a8ff);--c-ita:light-dark(#cc2f2a,#ff8077);--c-grk:light-dark(#0b8577,#44d2bf);--c-iir:light-dark(#c06f00,#ffb547);--c-cel:light-dark(#2d8530,#74d26f);--c-sla:light-dark(#7a3fd0,#b893ff);--c-ana:light-dark(#8a6337,#d4aa74);--c-toc:light-dark(#bb3a83,#ff8bcb);--c-sio:light-dark(#00695c,#5fd3bd);--c-alg:light-dark(#5e35b1,#a58cff);--c-ie:var(--f-ie);--c-aa:var(--f-aa);--c-hm:light-dark(#a0306e,#f08cc0);--c-aus:var(--f-aus);--c-st:var(--f-st);--c-kd:var(--f-kd)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.w{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif}
+.band{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+button{font:inherit;color:inherit}
+a{color:var(--c-gmc)}
+:focus-visible{outline:2px solid var(--c-gmc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px}
+.thm{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;min-height:40px;padding:0 14px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.thm:hover{background:var(--soft)}
+</style>
+<script>
+(function(){try{var t=localStorage.getItem('wl-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}})();
+</script>
+</head>
+<body>
+
+<style>
+.hd{padding-top:clamp(20px,3vw,36px);padding-bottom:10px}
+.hd h1{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(32px,4.4vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+.lede{margin:0;color:var(--mut);max-width:68ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer;font-family:"Gentium Book Plus",Georgia,serif;font-size:18px}
+.chip:hover{background:var(--soft)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chipsep{align-self:center;font-size:13px;color:var(--mut);padding:0 2px 0 10px;border-left:1px solid var(--line);margin-left:4px}
+.chip.mn{border-color:color-mix(in srgb,var(--c-sio) 45%,var(--line))}
+.blurb{margin:0;max-width:72ch;font-size:17px}
+.jump{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:12px;font-size:15px}
+.jump a{font-weight:500;padding:8px 0}
+</style>
+<header class="band hd">
+  <div class="topbar"><h1>Languages of Minnesota</h1><button type="button" class="thm" id="thm" aria-pressed="false">Dark mode</button></div>
+  <p class="lede">Minnesota is named in Dakota, its biggest river in Ojibwe, and its homes now speak Spanish, Somali, Hmong, Karen and dozens more. Trace each language back through its family, see its earliest dated record and when it reached Minnesota, then explore Dakota and Ojibwe place names and today's numbers.</p>
+  <nav class="jump" aria-label="Pages"><a href="/">Word lineages</a><a href="/families/">Language families of the world</a><a href="/first/">The earliest language, imagined</a><a href="/latest/">The latest language, imagined</a><a href="/minnesota/" aria-current="page">Languages of Minnesota</a></nav>
+  <nav class="jump" aria-label="On this page"><a href="#mn-languages">Minnesota's languages today</a><a href="#mn-timeline">Layers of language</a><a href="#mn-water">Water in every language</a></nav>
+  <nav class="chips" id="chips" aria-label="Choose a tree"></nav>
+  <p class="blurb" id="blurb"></p>
+</header>
+
+<style>
+.main{padding-top:14px;padding-bottom:28px}
+.timebar{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 20px;align-items:center;padding:14px 0 10px;border-top:1px solid var(--line)}
+.yr{font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(28px,3.4vw,40px);font-weight:700;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;min-width:6.4em}
+.era{grid-column:1/-1;color:var(--mut);font-size:14px;min-height:1.4em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{background:var(--soft)}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);min-width:84px}
+.tog{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mut);min-height:44px;padding-left:6px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--ink)}
+#slide{grid-column:1/-1;width:100%;-webkit-appearance:none;appearance:none;height:44px;background:transparent;cursor:pointer;margin:0}
+#slide::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ink) var(--p,0%),var(--line) var(--p,0%))}
+#slide::-moz-range-track{height:6px;border-radius:3px;background:var(--line)}
+#slide::-moz-range-progress{height:6px;border-radius:3px;background:var(--ink)}
+#slide::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);margin-top:-9px}
+#slide::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:3px solid var(--ink)}
+.wrap{overflow-x:auto;overflow-y:hidden;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+#tree{display:block;overflow:visible;touch-action:pan-x pan-y}
+#tree text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.ruler{fill:var(--soft);cursor:ew-resize}
+.grid{stroke:var(--line);stroke-width:1}
+.tick{font-size:12px;fill:var(--mut);pointer-events:none}
+.e{fill:none;stroke-width:2;opacity:.75}
+.e.on{stroke-width:3.5;opacity:1}
+.e.bor{stroke-dasharray:6 5}
+.e.fut{opacity:.16;stroke-dasharray:2 4}
+.life{stroke-width:6;stroke-linecap:round;opacity:.16}
+.dead{stroke:var(--mut);stroke-width:2}
+.nd{cursor:pointer;outline:none}
+.nd .hit{fill:transparent}
+.nd .dot{fill:var(--c);stroke:var(--bg);stroke-width:2}
+.nd.rec .dot{fill:var(--bg);stroke:var(--c);stroke-dasharray:3 2;stroke-width:2.2}
+.nd.proj .dot{fill:var(--bg);stroke:var(--c);stroke-dasharray:1 2.5;stroke-width:2.6}
+.nd.proj .fm{font-style:italic}
+.e.pro{stroke-dasharray:1 5;stroke-linecap:round;stroke-width:2.6}
+.futz{fill:light-dark(#f3f0ff,#1b1a26);pointer-events:none}
+.nowl,.futt{pointer-events:none}
+.nowl{stroke:var(--mut);stroke-width:1;stroke-dasharray:3 3}
+.futt{font-size:12px;fill:var(--mut);font-style:italic}
+.nd .fm{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:15px;fill:var(--ink)}
+.nd .lg{font-size:11.5px;fill:var(--mut)}
+.nd.past .fm{fill:var(--mut)}
+.nd.cur .fm{font-weight:700}
+.nd.on .fm{fill:var(--ink)}
+.nd.fut{opacity:.24}
+.nd .ring{fill:none;stroke:var(--ink);stroke-width:2}
+.nd:focus-visible .ring2{stroke:var(--c-gmc);stroke-width:2;fill:none}
+.curl{stroke:var(--ink);stroke-width:1.5;pointer-events:none}
+.curf,.curt{pointer-events:none}
+.curf{fill:var(--ink)}
+.curt{fill:var(--bg);font-size:12px;font-weight:600;stroke:none!important}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);padding:10px 2px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.legend i{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block}
+.legend i.r{background:transparent;border:2px dashed var(--ink);width:12px;height:12px}
+.legend i.b{border-radius:0;height:0;width:22px;border-top:2px dashed var(--ink);background:none}
+.legend i.p{background:transparent;border:2px dotted var(--ink);width:12px;height:12px}
+.legend i.dm{width:10px;height:10px;border-radius:0;transform:rotate(45deg);background:var(--bg);border:2px solid var(--ink)}
+.mnd{fill:var(--bg);stroke:var(--c);stroke-width:2.2}.mnd.fut{opacity:.35}
+@media(min-width:1100px){.main{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:28px;align-items:start}.side{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+@media(max-width:600px){.timebar{grid-template-columns:minmax(0,1fr)}.ctl{justify-content:flex-start}.yr{min-width:0}}
+</style>
+<main class="band main">
+  <section aria-label="Time explorer">
+    <div class="timebar">
+      <div class="yr" id="yr" aria-live="polite">c. 1150 CE</div>
+      <div class="ctl">
+        <button class="btn" id="prev" title="Previous change (left arrow)">‹ Earlier</button>
+        <button class="btn pri" id="play">Play</button>
+        <button class="btn" id="next" title="Next change (right arrow)">Later ›</button>
+        <label class="tog"><input type="checkbox" id="fut" checked> Show forms still to come</label>
+      </div>
+      <input type="range" id="slide" min="0" max="1000" step="1" value="500" aria-label="Move through time">
+      <div class="era" id="era"></div>
+    </div>
+    <div class="wrap" id="wrap"><svg id="tree" role="img" aria-label="Family tree of the word over time"></svg></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <style>
+  .side{display:grid;gap:16px;margin-top:18px}
+  @media(min-width:1100px){.side{margin-top:0}}
+  .card{border:1px solid var(--line);border-radius:12px;padding:18px;background:var(--bg)}
+  .card h2{font-size:15px;margin:0 0 10px;font-weight:600}
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-bottom:14px}
+  .cr{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:3px 8px;cursor:pointer;display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1.2;min-height:36px;justify-content:center}
+  .cr b{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:15px;color:var(--c)}
+  .cr span{font-size:11px;color:var(--mut)}
+  .cr.me{border-color:var(--ink);background:var(--soft)}
+  .arr{color:var(--mut);font-size:13px}
+  .dh{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+  .big{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:clamp(34px,4vw,44px);line-height:1.05;font-weight:700;overflow-wrap:anywhere}
+  .tr{font-family:"Gentium Book Plus",Georgia,serif;font-size:19px;color:var(--mut);font-style:italic}
+  .meta{font-size:14px;color:var(--mut);margin-top:4px}
+  .meta b{color:var(--c);font-weight:600}
+  .say{display:flex;gap:6px}
+  .sbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;font-weight:500}
+  .sbtn.alt{background:var(--bg);color:var(--ink)}
+  .sbtn svg{width:18px;height:18px}
+  .sbtn.go{opacity:.65}
+  .ipa{font-family:"Gentium Book Plus",Georgia,serif;font-size:18px;margin:12px 0 0}
+  .ipa small{font-family:"Instrument Sans",system-ui,sans-serif;font-size:13px;color:var(--mut)}
+  .stat{font-size:14px;margin:10px 0 0;padding:8px 10px;border-radius:8px;background:var(--soft)}
+  .card h3{font-size:13px;color:var(--mut);font-weight:600;margin:16px 0 4px}
+  .card p{margin:0}
+  .senses{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .senses li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;padding:4px 8px;border-radius:6px;color:var(--mut)}
+  .senses li.now{background:var(--soft);color:var(--ink);font-weight:500}
+  .senses time{white-space:nowrap;font-variant-numeric:tabular-nums;font-size:14px}
+  .vnote{font-size:13px;color:var(--mut);margin-top:12px!important;min-height:1.3em}
+  .hold{font-size:14px;margin:12px 0 0;padding:8px 10px;border-radius:8px;border:1px dashed var(--line);color:var(--mut)}
+  .srcp{font-size:13px;color:var(--mut)}
+  .links{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:14px}
+  #alive{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+  #alive li{display:grid;grid-template-columns:minmax(0,1fr) 44px;align-items:center;border-radius:8px}
+  #alive li:hover{background:var(--soft)}
+  .ar{display:grid;grid-template-columns:12px minmax(0,1fr);gap:4px 10px;align-items:baseline;text-align:left;background:none;border:0;padding:6px 8px;cursor:pointer}
+  .ar i{width:10px;height:10px;border-radius:50%;background:var(--c);display:block}
+  .ar b{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:17px}
+  .ar span{grid-column:2;font-size:13px;color:var(--mut);line-height:1.35}
+  .ib{width:44px;height:44px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:var(--ink)}
+  .ib:hover{background:var(--line)}
+  .ib svg{width:18px;height:18px}
+  .empty{color:var(--mut);font-size:14px}
+  </style>
+  <aside class="side" aria-label="Details">
+    <div class="card" id="detail"></div>
+    <div class="card"><h2 id="alivet">Spoken at this moment</h2><ul id="alive"></ul></div>
+  </aside>
+</main>
+
+<style>
+:root{--f-ie:light-dark(#1d5fd0,#79a8ff);--f-st:light-dark(#d0342c,#ff7d73);--f-ac:light-dark(#e07b00,#ffad4d);--f-aa:light-dark(#a87a00,#e8c15a);--f-an:light-dark(#0a8f86,#3fd6c8);--f-dr:light-dark(#7b3fc4,#b892ff);--f-tu:light-dark(#2f7d32,#73cf6f);--f-ja:light-dark(#c2185b,#ff7fb0);--f-aus:light-dark(#5d7f00,#b5d94a);--f-kd:light-dark(#00838f,#4dd0e1);--f-ko:light-dark(#3949ab,#8f9bff);--f-ur:light-dark(#6d4c41,#c9a28f);--f-qu:light-dark(#9c27b0,#e08ff0);--f-mo:light-dark(#455a64,#a7bcc6);--f-my:light-dark(#00695c,#5fd3bd);--f-tp:light-dark(#558b2f,#9ccc65);--f-ka:light-dark(#bf360c,#ff8a65);--f-tng:light-dark(#4e342e,#bfa094);--f-ua:light-dark(#a66a00,#ffcc66);--f-om:light-dark(#283593,#7986cb);--f-nd:light-dark(#6a1b9a,#ce93d8);--f-ea:light-dark(#0277bd,#81d4fa);--f-pn:light-dark(#8d6e63,#d7b19d)}
+:root{--f-hm:light-dark(#a0306e,#f08cc0);--f-alg:light-dark(#5e35b1,#a58cff);--f-sio:light-dark(#00695c,#5fd3bd)}
+.mnb{padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(28px,4vw,56px);border-top:1px solid var(--line);background:light-dark(#f2f7fb,#121a20)}
+.mnhead{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 40px;align-items:end;margin-bottom:22px}
+@media(max-width:860px){.mnhead{grid-template-columns:minmax(0,1fr)}}
+.mnstat{display:flex;gap:10px 28px;flex-wrap:wrap}
+.mnstat div{min-width:0}
+.mnstat b{display:block;font-family:"Gentium Book Plus",Georgia,serif;font-size:clamp(30px,4vw,44px);line-height:1;white-space:nowrap}
+.mnstat span{font-size:13px;color:var(--mut)}
+.mnh3{font-size:18px;margin:26px 0 10px}
+.mnbars{display:grid;gap:6px;max-width:980px}
+.mnbar{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:12px;align-items:center}
+.mnbar .nm{font-size:14px}
+.mnbar .tr2{height:18px;background:var(--bg);border-radius:3px;overflow:hidden;border:1px solid var(--line)}
+.mnbar .tr2 i{display:block;height:100%;background:var(--c)}
+.mnbar .vl{font-size:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mnbar small{grid-column:1/-1;font-size:12.5px;color:var(--mut);margin:-2px 0 4px}
+@media(max-width:600px){.mnbar{grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.5em}}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0;max-width:1000px}
+.tl li{display:grid;grid-template-columns:8.5em 14px minmax(0,1fr);gap:0 14px;position:relative}
+.tl time{font-family:"Gentium Book Plus",Georgia,serif;font-weight:700;font-size:17px;text-align:right;padding-top:2px;white-space:nowrap}
+.tl .dotc{position:relative}
+.tl .dotc::before{content:"";position:absolute;left:6px;top:0;bottom:0;width:2px;background:var(--line)}
+.tl .dotc::after{content:"";position:absolute;left:1px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--c);border:2px solid var(--bg)}
+.tl .tx{padding-bottom:16px}
+.tl .tx b{font-size:16px}
+.tl .tx p{margin:2px 0 0;font-size:15px}
+.tl .tx small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px}
+@media(max-width:600px){.tl li{grid-template-columns:5.6em 14px minmax(0,1fr);gap:0 10px}.tl time{font-size:15px}}
+.wnote{max-width:80ch;font-size:15px;margin:0 0 12px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
+.lc{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px 18px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:4px}
+.lc::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.lc h4{margin:0;font-size:17px}
+.lc .en{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;color:var(--mut);font-size:15px}
+.lc .fm{font-size:12.5px;color:var(--c);font-weight:600}
+.lc .wt{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 2px}
+.lc .wt b{font-family:"Gentium Book Plus","Noto Sans Devanagari",Georgia,serif;font-size:30px;line-height:1.1;color:var(--c)}
+.lc .wt span{font-size:13px;color:var(--mut)}
+.lc p{margin:0;font-size:14px}
+.lc a{font-size:13.5px}
+.lc small{font-size:12px;color:var(--mut)}
+.mkey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:0 0 12px}
+.mkey span{display:inline-flex;align-items:center;gap:6px}
+.mkey i{width:11px;height:11px;border-radius:50%;background:var(--c)}
+.mnote{font-size:14px;color:var(--mut);max-width:90ch;margin:18px 0 0}
+</style>
+<section class="band mnb" id="mn-languages" aria-labelledby="mnt">
+  <div class="mnhead">
+    <div>
+      <h2 class="sh" id="mnt">Minnesota's languages today</h2>
+      <p class="lede2" style="margin:0">Minnesota is named in Dakota, its biggest river in Ojibwe, and its homes now speak Spanish, Somali, Hmong, Karen and dozens more. Here are the numbers, the layers of arrival and one shared word, colour-coded by language family to match the tree above. Every figure is labelled with its source.</p>
+    </div>
+    <div class="mnstat">
+      <div><b>706,900</b><span>Minnesotans age 5+ speak a language other than English at home (2025)</span></div>
+      <div><b>1 in 8</b><span>of Minnesotans</span></div>
+    </div>
+  </div>
+  <h3 class="mnh3">Which languages, by share of those speakers</h3>
+  <div class="mnbars" id="mnbars"></div>
+  <h3 class="mnh3" id="mn-timeline">Layers of language, oldest first</h3>
+  <ol class="tl" id="mntl"></ol>
+  <h3 class="mnh3" id="mn-water">Water, in Minnesota's languages</h3>
+  <p class="wnote">Minnesota's name means water, so here is that one word across the state's languages. Words from the same family are not always visibly alike, but some pairs are true cousins: Somali biyo and Oromo bishaan both come from Proto-Cushitic, and Vietnamese nước and Khmer tɨk share a Proto-Austroasiatic root. Spanish agua comes from Latin aqua; Russian voda is a cousin of English water.</p>
+  <div class="mkey" id="mnkey"></div>
+  <div class="lgrid" id="mngrid"></div>
+  <p class="mnote">Sources: the 2025 figures come from the US Census Bureau's American Community Survey as published by USAFacts; Hmong and Vietnamese shares from the Minnesota Star Tribune, citing the state demographer; history from MNopedia (Minnesota Historical Society) and the sources named on each entry. Water words were checked against the Ojibwe People's Dictionary, the World Loanword Database, Wiktionary and Harvard's ELIAS dictionary; Lao and Amharic come from secondary word lists.</p>
+</section>
+
+<style>
+.ft{padding-top:22px;padding-bottom:40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px 36px}
+.ft h2{font-size:15px;color:var(--ink);margin:0 0 4px}
+.ft p{margin:0;max-width:62ch}
+</style>
+<footer class="band ft">
+  <div><h2>Audio is on hold</h2><p>This page has no recordings yet. Chatterbox, the speech model used on the <a href="/">Word lineages</a> page, does not support Dakota, Ojibwe, Somali, Hmong, Karen, Vietnamese, Lao or Khmer, and a guessed pronunciation could teach the wrong sounds. For Ojibwe, the Ojibwe People's Dictionary has recordings of fluent speakers.</p></div>
+  <div><h2>How sure is this?</h2><p>Every entry in the tree lists its sources, marked verified (checked against a published source for this page), secondhand (from a reference work such as Wikipedia or Omniglot) or guess. Dates in the tree mark the earliest dated record of each language, not when it began to be spoken: most of these languages were spoken for centuries before anyone wrote them down. Reconstructed ancestors with no agreed date are placed only so the tree can be drawn.</p></div>
+  <div><h2>Reading the tree</h2><p>Left to right is time, on a stretched scale so that recent centuries get more room. Solid lines join a language to its ancestor; a diamond on a line marks when that language reached Minnesota. In the place-name trees, dashed lines are borrowings. Drag along the grey ruler at the top of the tree to scrub through time.</p></div>
+  <div><h2>Sources</h2><p><a href="https://usafacts.org/answers/how-many-people-speak-a-language-other-than-english-at-home/state/minnesota/" target="_blank" rel="noopener">USAFacts (ACS 2025)</a>, <a href="https://www.startribune.com/top-languages-spoken-at-home-in-minnesota-spanish-hmong-somali/601368610" target="_blank" rel="noopener">Star Tribune on home languages</a>, <a href="https://www.mnhs.org/mnopedia" target="_blank" rel="noopener">MNopedia</a>, <a href="https://ojibwe.lib.umn.edu/" target="_blank" rel="noopener">Ojibwe People's Dictionary</a>, <a href="https://wold.clld.org/" target="_blank" rel="noopener">World Loanword Database</a>, <a href="https://en.wikipedia.org/wiki/List_of_Minnesota_placenames_of_Native_American_origin" target="_blank" rel="noopener">Minnesota place names of Native American origin</a>. Dates: <a href="https://www.mnhs.org/mnopedia/search/index/swedish-immigration-minnesota" target="_blank" rel="noopener">MNopedia, Swedish immigration</a>, <a href="https://libguides.mnhs.org/chinese-americans" target="_blank" rel="noopener">MNHS, Chinese Americans</a>, <a href="https://mnopedia.org/node/9831" target="_blank" rel="noopener">MNopedia, Fort Snelling</a>, <a href="https://siarchives.si.edu/collections/siris_sic_13199" target="_blank" rel="noopener">Smithsonian, Riggs's Dakota dictionary</a>, <a href="https://www.wisconsinhistory.org/turningpoints/search.asp?id=1649" target="_blank" rel="noopener">Baraga's Ojibwe dictionary</a>, <a href="https://en.wikipedia.org/wiki/List_of_languages_by_first_written_account" target="_blank" rel="noopener">Languages by first written account</a>.</p></div>
+</footer>
+
+<script>
+window.CLIP=(()=>{
+  let man=null,ctx=null,cur=null,srcs=[];const bufs={};
+  const ready=fetch('/audio/manifest.json').then(r=>r.ok?r.json():null).then(j=>{man=j&&j.files?j:null;return man}).catch(()=>null);
+  const has=k=>!!(man&&man.files[k]);
+  const stop=()=>{try{cur&&cur.pause()}catch(e){}cur=null;srcs.forEach(s=>{try{s.stop()}catch(e){}});srcs=[];try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}};
+  const play=(k,slow,done)=>{if(!has(k))return false;stop();const a=new Audio('/audio/'+man.files[k]);a.preservesPitch=true;a.playbackRate=slow?.65:1;a.onended=a.onerror=()=>done&&done();cur=a;a.play().catch(()=>done&&done());return true};
+  const buf=async k=>{if(bufs[k])return bufs[k];const r=await fetch('/audio/'+man.files[k]);const ab=await r.arrayBuffer();bufs[k]=await ctx.decodeAudioData(ab);return bufs[k]};
+  const chain=(keys,slow,done)=>{const need=keys.filter(k=>k!=='|');if(!need.length||!need.every(has))return false;stop();
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
+    (async()=>{try{if(ctx.resume)await ctx.resume();const bs=await Promise.all(keys.map(k=>k==='|'?null:buf(k)));const rate=slow?.72:1;let t=ctx.currentTime+.05,last=null;
+      for(const b of bs){if(!b){t+=.16/rate;continue}const s=ctx.createBufferSource(),g=ctx.createGain();s.buffer=b;s.playbackRate.value=rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1,t+.012);const d=b.duration/rate;g.gain.setValueAtTime(1,t+d-.02);g.gain.linearRampToValueAtTime(0,t+d);s.connect(g).connect(ctx.destination);s.start(t);srcs.push(s);last=s;t+=d-.035}
+      if(last)last.onended=()=>done&&done();else done&&done()}catch(e){done&&done()}})();
+    return true};
+  const voice=()=>man&&man.voice||'Chatterbox';
+  return {ready,has,play,chain,stop,voice};
+})();
+</script>
+<script>window.PAGECFG={end:2026,f:1,proj:false,start:'languages'};</script>
+<script>
+{
+const N=(id,p,l,b,f,s,o={})=>({id,p,l,b,f,s,...o});
+const WORDS=[
+{key:'languages',label:'Language family tree',lang:1,na:1,rh:50,t:2026,focus:'dakota',blurb:'Each line is one of Minnesota\'s languages, traced back through its family. A dot marks the earliest dated record of the language, and a diamond marks when it reached Minnesota. Rings drawn with dashes are reconstructed ancestors that nobody wrote down. Dates come from published sources and are labelled verified, secondhand or guess in each entry.',nodes:[
+N('psio',null,'Siouan','sio','Proto-Siouan',-500,{rec:1,unk:1,dl:'date unknown',m:'the reconstructed ancestor of Dakota, Lakota, Ho-Chunk, Crow and the other Siouan languages',src:'Placed on the time axis for drawing only; no date is claimed.',wp:'Siouan_languages'}),
+N('dakota','psio','Siouan','sio','Dakota',1000,{oral:1,endo:'Dakhótiyapi',dl:'c. 1000 CE',mnY:1000,m:[[1000,'Dakota people are in Minnesota, as identified by archaeologists'],[1834,'Gideon and Samuel Pond devise a Dakota alphabet near Bde Maka Ska'],[1852,'the Smithsonian publishes Stephen Riggs\'s Dakota grammar and dictionary'],[2009,'an estimated five first-language Dakota speakers in Minnesota']],ctx:'Dakota oral history places the origin of the people at Bdote, where the Minnesota and Mississippi rivers meet. The date marks archaeological evidence, not the age of the language, which is older. Minnesota\'s own name comes from Dakota.',src:'Verified: Star Tribune and MNHS (c. 1000 CE); historical markers and MNHS (Pond alphabet, 1834); Smithsonian Institution Archives and MNopedia (Riggs, 1852). Secondhand: University of Minnesota (2009 estimate).',wp:'Dakota_language',links:[['UMN Dakota Language Program','https://cla.umn.edu/ais/undergraduate/dakota-ojibwe-language-programs/dakota-language-program']]}),
+N('palg',null,'Algic','alg','Proto-Algonquian',-500,{rec:1,unk:1,dl:'date unknown',m:'the reconstructed ancestor of Ojibwe, Cree, Menominee, Potawatomi and the other Algonquian languages',src:'Placed on the time axis for drawing only; no date is claimed.',wp:'Proto-Algonquian_language'}),
+N('ojibwe','palg','Algonquian','alg','Ojibwe',900,{oral:1,endo:'Anishinaabemowin',dl:'c. 900 CE (oral history)',mnY:1750,mnL:'by 1750',m:[[900,'Ojibwe oral history describes a westward migration beginning about now'],[1750,'major Ojibwe groups live in northeastern Minnesota'],[1853,'Frederic Baraga publishes his Ojibwe dictionary'],[2009,'an estimated 678 first-language Ojibwe speakers in Minnesota']],ctx:'The date comes from oral history, not writing. The Mississippi takes its name from Ojibwe Misi-ziibi. The Ojibwe People\'s Dictionary at the University of Minnesota has recordings of fluent speakers.',src:'Verified: MNopedia (migration from c. 900 CE); Star Tribune, citing Scott Anfinson (by 1750); Wisconsin Historical Society (Baraga, 1853). Secondhand: University of Minnesota (2009 estimate).',wp:'Ojibwe_language',links:[['Ojibwe People\'s Dictionary','https://ojibwe.lib.umn.edu/']]}),
+N('pie',null,'Indo-European','ie','Proto-Indo-European',-4000,{rec:1,dl:'c. 4500–2500 BCE',m:'the reconstructed ancestor of French, English, German, Swedish, Spanish and Russian',src:'Secondhand: Wikipedia; scholars\' estimates vary by more than a thousand years.',wp:'Proto-Indo-European_language'}),
+N('latin','pie','Italic','ie','Latin',-570,{dl:'c. 570–550 BCE',m:'one of the oldest Latin inscriptions, on a stone under the Lapis Niger shrine in the Roman Forum',src:'Secondhand: History of Information; University of Trier. Some Latin inscriptions may be a little older.',wp:'Old_Latin'}),
+N('french','latin','Romance','ie','French',842,{ex:1,mnY:1659,mnL:'1659–60',m:[[842,'the Oaths of Strasbourg, sworn on 14 February 842: the oldest surviving text in a Romance language'],[1659,'fur traders Radisson and Des Groseilliers reach the Lake Superior country'],[1680,'Louis Hennepin reaches the falls he names St. Anthony']],ctx:'French fur traders and priests left place names across Minnesota, such as Lac qui Parle, a French translation of a Dakota name.',src:'Verified: Taylor & Francis and History Today (Strasbourg Oaths). Secondhand: MNopedia (Radisson and Des Groseilliers; Hennepin).',wp:'Oaths_of_Strasbourg'}),
+N('spanish','latin','Romance','ie','Spanish',1000,{endo:'Español',dl:'10th or 11th century',mnY:1910,mnL:'early 1900s',m:[[1000,'the Glosas Emilianenses: notes in an early Romance language in the margins of a Latin manuscript'],[1910,'Mexican and Tejano sugar-beet workers start coming to Minnesota'],[1928,'more than 7,000 work in Minnesota\'s beet fields each year']],ctx:'The dating of the glosses is disputed, and Spain\'s Royal Academy has also promoted older documents, the Cartularies of Valpuesta, as holding the first written Spanish. Spanish is now the most common language after English in Minnesota homes.',src:'Secondhand: Wikipedia and Google Arts & Culture (glosses). Verified: MNopedia (beet workers, 1928 figure). Guess: 1910 stands for "early 1900s".',wp:'Glosas_Emilianenses'}),
+N('pgmc','pie','Germanic','ie','Proto-Germanic',-500,{rec:1,dl:'c. 500 BCE–200 CE',m:'the reconstructed ancestor of English, German and Swedish',src:'Secondhand: Wikipedia.',wp:'Proto-Germanic_language'}),
+N('english','pgmc','West Germanic','ie','English',650,{dl:'mid-600s',mnY:1766,mnL:'by 1766',m:[[650,'the first Old English literary works'],[1766,'the explorer Jonathan Carver reaches the Minnesota country'],[1819,'US troops land at Bdote on 24 August to build Fort Snelling']],src:'Secondhand: Wikipedia, Old English (mid-7th century). Verified: Hansen, Old Fort Snelling (Carver, 1766); MNopedia (24 August 1819).',wp:'Old_English'}),
+N('german','pgmc','West Germanic','ie','German',765,{dl:'765–775',mnY:1850,mnL:'about 1850',m:[[765,'the Abrogans, a Latin–Old High German glossary and the oldest surviving book in German'],[1850,'the first German immigrants enter Minnesota'],[1870,'more than 41,000 German-speaking immigrants have arrived']],src:'Secondhand: Wikipedia (Abrogans); Tolzmann, The German Language Press in Minnesota (1850). Verified: MNopedia (41,000 by 1870).',wp:'Abrogans'}),
+N('norse','pgmc','North Germanic','ie','Old Norse',750,{dl:'8th century',m:'the shared language of Scandinavia, written in runes',src:'Secondhand: Wikipedia, History of Swedish.',wp:'Old_Norse'}),
+N('swedish','norse','North Germanic','ie','Swedish',1225,{dl:'c. 1220–1225',mnY:1849,mnL:'1849',m:[[1225,'the Older Västergötland Law, the oldest Swedish text in Latin letters'],[1849,'the first wave of Swedish settlers reaches Minnesota (1849–1857)']],src:'Verified: Folia Scandinavica Posnaniensia; The Heroic Age (Västgötalagen); MNopedia (1849–1857).',wp:'Västgötalagen'}),
+N('pslav','pie','Slavic','ie','Proto-Slavic',500,{rec:1,dl:'c. 500 CE',m:'the reconstructed ancestor of Russian, Polish, Czech and the other Slavic languages',src:'Secondhand: Wikipedia, History of Proto-Slavic.',wp:'Proto-Slavic_language'}),
+N('russian','pslav','East Slavic','ie','Russian',1056,{endo:'Русский',dl:'1056–57',mnY:1990,mnL:'1990s',m:[[1056,'the Ostromir Gospels, the oldest dated East Slavic book, begun on 21 October 1056'],[1990,'refugees from the former Soviet Union settle in Minnesota']],src:'Verified: Presidential Library of Russia and Wikipedia (Ostromir Gospels). Secondhand: MNopedia and Star Tribune (1990s). Guess: 1990 stands for "the 1990s".',wp:'Ostromir_Gospels'}),
+N('pst',null,'Sino-Tibetan','st','Proto-Sino-Tibetan',-3900,{rec:1,dl:'c. 5,900 years ago',m:'the reconstructed ancestor of Chinese, Tibetan, Burmese and Karen',src:'Secondhand: Zhang et al. 2019 (Nature), also used in the Word lineages families section. Other estimates differ.',wp:'Proto-Sino-Tibetan_language'}),
+N('chinese','pst','Sinitic','st','Chinese',-1250,{endo:'中文',dl:'c. 1250–1050 BCE',mnY:1875,mnL:'mid-1870s',m:[[-1250,'oracle-bone inscriptions, the oldest Chinese writing'],[1875,'the first Chinese immigrants arrive in Minnesota'],[1883,'Woo Yee Sing and his brother open Canton Restaurant, the first Chinese restaurant in Minneapolis']],src:'Verified: Wikipedia and Smithsonian (oracle bones); MNHS library guide and MNopedia (mid-1870s); National Park Service (1883).',wp:'Oracle_bone_script'}),
+N('karen','pst','Karenic','st','S\'gaw Karen',1832,{dl:'1831–32',mnY:2000,mnL:'around 2000',m:[[1832,'missionary Jonathan Wade, helped by a Karen man named Paulah, adapts the Burmese script for S\'gaw Karen'],[2000,'Karen refugees from Burma begin arriving in St. Paul'],[2005,'arrivals in large numbers begin']],ctx:'Karen was spoken long before it was written. Minnesota now has the largest Karen community in the US.',src:'Secondhand: Wikipedia (Wade, 1831–32). Secondhand: Minnesota Digital Library and Culture Care Connection (2000, 2005).',wp:'S\'gaw_Karen_alphabet'}),
+N('phm',null,'Hmong-Mien','hm','Proto-Hmong-Mien',-500,{rec:1,unk:1,dl:'date unknown',m:'the reconstructed ancestor of the Hmong and Mien languages',src:'Placed on the time axis for drawing only; no date is claimed.',wp:'Hmong–Mien_languages'}),
+N('hmong','phm','Hmongic','hm','Hmong',1953,{endo:'Lus Hmoob',dl:'1951–53',mnY:1975,mnL:'5 November 1975',m:[[1953,'missionaries and Hmong advisers in Laos finish the Romanized Popular Alphabet'],[1959,'Shong Lue Yang creates the Pahawh Hmong script'],[1975,'the first Hmong family in Minnesota, Dang Her and Shoua Moua, arrives on 5 November']],ctx:'Hmong was spoken for centuries before it had a widely used alphabet; the date marks the alphabet most Hmong Minnesotans use. Minnesota has 28.5% of all US Hmong speakers.',src:'Verified: Wikipedia and Project MUSE (RPA, 1951–53); Wikipedia (Pahawh, 1959); MNopedia (1975).',wp:'Romanized_Popular_Alphabet'}),
+N('paus',null,'Austroasiatic','aus','Proto-Austroasiatic',-1500,{rec:1,unk:1,dl:'date unknown',m:'the reconstructed ancestor of Vietnamese, Khmer and many languages of mainland Southeast Asia and India',src:'Placed on the time axis for drawing only; no date is claimed.',wp:'Austroasiatic_languages'}),
+N('khmer','paus','Khmeric','aus','Khmer',611,{ex:1,endo:'ភាសាខ្មែរ',mnY:1975,mnL:'after 1975',m:[[611,'inscription K.600 at Angkor Borei, the earliest dated Khmer text'],[1975,'refugees from Cambodia begin resettling in Minnesota (1975–1986)']],src:'Verified: Jenner 1980 and Zakharov 2019 (K.600, 611 CE). Secondhand: MNopedia (refugee resettlement).',wp:'Old_Khmer'}),
+N('viet','paus','Vietic','aus','Vietnamese',1209,{endo:'Tiếng Việt',dl:'1209 (or 1343)',mnY:1975,mnL:'1975',m:[[1209,'the earliest known chữ Nôm writing, on a temple stele; one older study gives 1343'],[1651,'Alexandre de Rhodes publishes his dictionary in the Latin-based alphabet used today'],[1975,'Vietnamese refugees begin resettling in Minnesota']],src:'Secondhand: Omniglot (1209); Emeneau (1343); Wikipedia (1651). Secondhand: MNopedia (1975). Sources disagree on the first date.',wp:'Chữ_Nôm'}),
+N('ptai',null,'Kra-Dai','kd','Proto-Tai',0,{rec:1,unk:1,dl:'date unknown',m:'the reconstructed ancestor of Lao, Thai and the other Tai languages',src:'Placed on the time axis for drawing only; no date is claimed.',wp:'Proto-Tai_language'}),
+N('lao','ptai','Tai','kd','Lao',1497,{ex:1,endo:'ພາສາລາວ',mnY:1975,mnL:'1975',m:[[1497,'the earliest known inscription in Tai Noi, the old Lao script, found at Thakhek'],[1975,'Lao refugees begin resettling in Minnesota']],ctx:'Some sources claim written Lao from the 13th century, but the earliest dated inscription found is from 1497.',src:'Secondhand: Omniglot (1497); Radio Free Asia (13th-century claim). Secondhand: MNopedia (1975).',wp:'Tai_Noi_script'}),
+N('paa',null,'Afroasiatic','aa','Proto-Afroasiatic',-4200,{rec:1,dl:'older than this chart',m:'the reconstructed ancestor of Somali, Oromo, Amharic, Arabic and Hebrew',ctx:'Its age is disputed, but every estimate falls before 4000 BCE, so it sits at the left edge.',src:'Secondhand: Wikipedia, Proto-Afroasiatic.',wp:'Proto-Afroasiatic_language'}),
+N('amharic','paa','Ethio-Semitic','aa','Amharic',1600,{endo:'አማርኛ',dl:'late 1500s–early 1600s',mnY:1995,mnL:'by the mid-1990s',m:[[1600,'the oldest surviving Amharic texts: royal songs and praise poems'],[1995,'Ethiopians are among the East African refugees settling in Minnesota']],ctx:'Amharic is written in the Ge\'ez script, first used in King Ezana\'s inscriptions in the 4th century CE. The Ge\'ez language is Amharic\'s sister, not its parent.',src:'Secondhand: Nosnitsin, University of Hamburg (oldest Amharic texts). Verified: Ezana inscriptions, 4th century. Guess: 1995 stands for "the mid-1990s".',wp:'Amharic'}),
+N('pcush','paa','Cushitic','aa','Proto-Cushitic',-1000,{rec:1,unk:1,dl:'date unknown',m:'the reconstructed ancestor of Somali, Oromo and the other Cushitic languages',src:'Placed on the time axis for drawing only; no date is claimed.',wp:'Cushitic_languages'}),
+N('oromo','pcush','Cushitic','aa','Oromo',1991,{ex:1,endo:'Afaan Oromoo',mnY:1995,mnL:'by the mid-1990s',m:[[1991,'Qubee, a Latin alphabet, adopted at a meeting of Oromo scholars on 3 November 1991'],[1995,'Oromo refugees are among the East Africans settling in Minnesota']],ctx:'Oromo was spoken long before 1991. It had been written in Ge\'ez, Arabic and Latin letters, but writing it was long restricted in Ethiopia.',src:'Verified: Omniglot and University of Pennsylvania African Studies Center (3 November 1991). Guess: 1995 stands for "the mid-1990s".',wp:'Oromo_language'}),
+N('somali','pcush','Cushitic','aa','Somali',1972,{ex:1,endo:'Af Soomaali',mnY:1993,mnL:'1993',m:[[1972,'the Latin alphabet becomes Somalia\'s official script on 21 October 1972'],[1993,'Minnesota begins receiving Somali refugees directly']],ctx:'Somali has a long oral tradition, especially poetry, and was written in Arabic script and Osmanya before 1972. Minnesota has the largest Somali community in the US.',src:'Verified: Cambridge, Africa journal; Somali Law No. 60 of 21 October 1972. Secondhand: MNopedia and Star Tribune (1993).',wp:'Somali_language'})]},
+{key:'minnesota',label:'Minnesota',mn:1,na:1,pre:1,t:1860,focus:'mn',blurb:'One Dakota word, mní (water), sits inside dozens of Minnesota place names, starting with the state itself. Minneapolis joins it to a Greek word, so two unrelated language families meet in one city name.',nodes:[
+N('mni',null,'Dakota','sio','mní',1000,{oral:1,m:'water',ctx:'Dakota is a Siouan language. Archaeologists identify Dakota people in Minnesota from around 1000 CE, and Dakota oral history places the origin of the people at Bdote, where the Minnesota and Mississippi rivers meet. The date marks that presence, not the first use of the word, which is older than any record.',src:'Star Tribune (dating, quoting Minnesota Historical Society staff); MNHS MNopedia (Bdote); meaning confirmed by Dakota language expert Caŋtemaza Neil McKay, University of Minnesota (WCCO).'}),
+N('mnisota','mni','Dakota','sio','Mnísota',1000,{k:'d',oral:1,m:'the Minnesota River: clear, sky-coloured water, or cloudy water',ctx:'The second part is read two ways. Pronounced with a plain s, sota means clear or sky-coloured; another reading gives "cloudy", which may describe mist, turbulence or the sky reflected in the water.',src:'Star Tribune; MNHS MNopedia; MNHS curator Adam Scher (WCCO).'}),
+N('makoce','mnisota','Dakota','sio','Mni Sóta Makoce',1000,{k:'d',oral:1,m:'"land where the waters are so clear they reflect the clouds": the Dakota homeland',ctx:'Makoce means land. Gwen Westerman, co-author of Mni Sota Makoce: The Land of the Dakota (2012), says this is the form used in the Treaty of 1851.',src:'Star Tribune; Gwen Westerman (WCCO).'}),
+N('mn','mnisota','English','gmc','Minnesota',1849,{ex:1,k:'b',via:'borrowed from Dakota Mnísota',m:[[1849,'name of Minnesota Territory'],[1858,'name of the 32nd state']],ctx:'Four spellings were considered before "Minnesota" was chosen in 1849, when the territory was formed. Statehood followed on May 11, 1858.',src:'Wikipedia, Minnesota (spellings, 1849); WCCO (statehood date).'}),
+N('minnehaha','mni','English','gmc','Minnehaha',1855,{ex:1,by:1,k:'b',via:'from Dakota mní + a word for falling or curling',m:'the falls and creek in Minneapolis; literally "waterfall"',ctx:'The name was already in use when Henry Wadsworth Longfellow\'s 1855 poem The Song of Hiawatha made the falls world-famous. The popular gloss "laughing water" comes from the poem; the Dakota words describe water that falls or curls.',src:'MNHS MNopedia (mni + gaga); Wikipedia (mni + haha, name in common use by 1855); Star Tribune.'}),
+N('minnetonka','mni','English','gmc','Minnetonka',1852,{ex:1,k:'b',via:'from Dakota mní (water) + tonka (big)',m:'"big water": the lake west of Minneapolis',ctx:'Territorial Governor Alexander Ramsey named the lake in 1852. Sources disagree on whether Dakota people used this name for the lake: one local historian says Ramsey assembled it from Dakota words, another account says it had long been in use.',src:'Wikipedia; WCCO; MPR News; Minnesota History blog. Sources disagree.'}),
+N('minneapolis','mni','English','gmc','Minneapolis',1852,{ex:1,k:'b',p2:'polis',via:'coined from Dakota mní + Greek pólis',m:[[1852,'name proposed for the town at the falls'],[1867,'an incorporated city']],ctx:'In 1852 Charles Hoag proposed joining the Dakota word for water to the Greek word for city. In Dakota the city is Bde Óta Othúŋwe, "many lakes town". The Dakota called the great waterfall here Owámni, and the Ojibwe Gichi-gakaabikaa.',src:'Wikipedia, Minneapolis (Hoag, 1852; Bde Óta Othúŋwe); History News Network (Owámni, Gichi-gakaabikaa, incorporation in 1867).'}),
+N('polis',null,'Ancient Greek','grk','πόλις',-750,{tr:'pólis',m:'city, city-state',ctx:'Also the source of politics and police, and of other American city names ending in -polis, such as Indianapolis.'})]},
+
+{key:'mississippi',label:'Mississippi',mn:1,na:1,pre:1,t:1680,focus:'misi',blurb:'The river that starts in Minnesota carries an Ojibwe name, Misi-ziibi, "great river", reshaped by French mapmakers into Mississippi. The Ojibwe named each stretch of the river separately, and the Dakota had a name of their own.',nodes:[
+N('dakms',null,'Dakota','sio','Mníšošethąka',1000,{oral:1,m:'the Mississippi River in Dakota',ctx:'The Dakota had their own name for the river. English took its name from Ojibwe, not Dakota.',src:'Wikipedia, Mississippi River (2012 version). Secondhand: not yet checked against a Dakota dictionary.'}),
+N('ziibi',null,'Ojibwe','alg','ziibi',1600,{oral:1,opd:'ziibi',m:'river',ctx:'Ojibwe (Anishinaabemowin) is an Algic language. Ojibwe oral history describes a westward migration that began around 900 CE; Ojibwe people were present across the western Great Lakes in the 1600s and 1700s, and historians place major Ojibwe groups in northeastern Minnesota by 1750. The date marks that presence, not the age of the word.',src:'MNHS MNopedia (Thomas Peacock); Bemidji State University Anishinaabe timeline; Star Tribune (Scott Anfinson).'}),
+N('misi','ziibi','Ojibwe','alg','Misi-ziibi',1600,{k:'d',oral:1,opd:'misi-ziibi',m:'"great river"',ctx:'Misi- means great or big. Historically the Ojibwe used this name for the river below the Crow Wing River. The Smithsonian translates it as "long river".',src:'Online Etymology Dictionary; Wisconsin Historical Society; Wikipedia, Mississippi River (Crow Wing detail, secondhand); Smithsonian.'}),
+N('gichi','ziibi','Ojibwe','alg','Gichi-ziibi',1600,{k:'d',oral:1,opd:'gichi-ziibi',m:'"big river": the name at the headwaters',src:'Wikipedia, Mississippi River. Secondhand.'}),
+N('omash','ziibi','Ojibwe','alg','Omashkoozo-ziibi',1600,{k:'d',oral:1,m:'"Elk River": the stream flowing out of Lake Itasca, which the Ojibwe called Elk Lake',src:'Wikipedia, Mississippi River (2007 edition). Secondhand.'}),
+N('mitchisipi','misi','French','ita','Mitchisipi',1673,{ex:1,k:'b',via:'French spelling of the Ojibwe name',m:'the great river, as written on Jacques Marquette\'s 1673 map',ctx:'French explorers met the name near the river\'s northern reaches and wrote it in French spelling. French writers later glossed it "father of rivers", which is not what the Ojibwe words mean.',src:'Word Origins (Dave Wilton), citing Marquette\'s map; Smithsonian (Le Page du Pratz, 1758).'}),
+N('ms','mitchisipi','English','gmc','Mississippi',1800,{k:'b',m:'the river; later also a state',ctx:'Date is a guess: the English spelling settled sometime in the 1700s and 1800s, and no single date applies.',src:'Date: guess. Spelling history: Word Origins.'})]}
+
+];
+
+const BR={ie:'Indo-European',aa:'Afroasiatic',hm:'Hmong-Mien',aus:'Austroasiatic',st:'Sino-Tibetan',kd:'Kra-Dai',sio:'Siouan',alg:'Algic',pie:'Proto-Indo-European',gmc:'Germanic',ita:'Italic & Romance',grk:'Greek',iir:'Indo-Iranian',cel:'Celtic',sla:'Slavic',ana:'Anatolian',toc:'Tocharian'};
+const AB={'North Germanic':'N. Germanic','Proto-Sino-Tibetan':'Proto-ST','Proto-Indo-European':'PIE','Proto-Germanic':'Proto-Gmc','Old English':'Old Eng.','Middle English':'Mid. Eng.','Early Modern English':'E. Mod. Eng.','Old High German':'OHG','Old Norse':'Old Norse','Old French':'Old Fr.','Ancient Greek':'Greek','Proto-Indo-Iranian':'Proto-IIr','Sanskrit':'Sanskrit','Old Persian':'Old Pers.','Middle Persian':'Mid. Pers.','Proto-Celtic':'Proto-Celt.','Old Irish':'Old Irish','Proto-Slavic':'Proto-Slav.'};
+const PG=window.PAGECFG||{};const NOW=2026,END=PG.end??3000,F=PG.f??.84,T0=-4200,K=2300,L0=Math.log(K-T0),L1=Math.log(K-NOW);
+const pos=y=>{y=Math.max(T0,Math.min(END,y));return y<=NOW?F*(L0-Math.log(K-y))/(L0-L1):F+(1-F)*(y-NOW)/(END-NOW)};
+const yearAt=p=>p<=F?K-Math.exp(L0-(p/F)*(L0-L1)):NOW+(p-F)/(1-F)*(END-NOW);
+const rY=y=>y<-1000?Math.round(y/50)*50:Math.round(y/10)*10;
+const fmt=y=>{if(Math.abs(y-NOW)<.5)return'Today';y=rY(y);return y<0?`c. ${-y} BCE`:y===0?'c. 1 CE':`c. ${y} CE`};
+const fmtS=y=>y<0?`${-y} BCE`:y===0?'1 CE':`${y}`;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+
+for(const w of WORDS){
+  const m={};w.nodes.forEach(n=>{m[n.id]=n;n.kids=[];n.rec=!!n.rec||n.f.startsWith('*')});
+  w.nodes.forEach(n=>{if(n.p)m[n.p].kids.push(n)});
+  w.nodes.forEach(n=>{const inh=n.kids.filter(c=>!c.k).map(c=>c.s);n.e=n.end??(inh.length?Math.min(...inh):Infinity)});
+  let row=0;const lay=n=>{if(!n.kids.length)n.row=row++;else{n.kids.forEach(lay);n.row=(n.kids[0].row+n.kids[n.kids.length-1].row)/2}};
+  w.map=m;const roots=w.nodes.filter(n=>!n.p);if(w.pre){const pre=n=>{n.row=row++;n.kids.forEach(pre)};roots.forEach(pre)}else roots.forEach(lay);w.root=roots[0];w.rows=row;if(w.na)w.nodes.forEach(n=>{n.na=1});
+  const ev=new Set([NOW,END]);w.nodes.forEach(n=>{ev.add(n.s);if(n.mnY)ev.add(n.mnY);if(Array.isArray(n.m))n.m.forEach(s=>ev.add(s[0]))});
+  w.ev=[...ev].sort((a,b)=>a-b);
+}
+const anc=n=>{const a=[];let x=n;while(x){a.unshift(x);x=x.p?S.w.map[x.p]:null}return a};
+const senses=n=>Array.isArray(n.m)?n.m:[[n.s,n.m]];
+const senseAt=(n,t)=>{const ss=senses(n);let i=0;ss.forEach((s,j)=>{if(s[0]<=t)i=j});return i};
+const isCur=(n,t)=>n.s<=t&&t<n.e;
+const isLeaf=n=>!n.kids.length;
+const shortL=n=>isLeaf(n)?(n.k==='b'?`${n.l} · borrowed`:n.proj?`${n.l} · projected`:n.l):(AB[n.l]||n.l);
+
+const S={w:WORDS[0],t:WORDS[0].t,sel:null,fut:true};
+
+const chips=$('#chips');
+chips.innerHTML=WORDS.map((w,i)=>(w.mn&&!(WORDS[i-1]||{}).mn?'<span class="chipsep">Place names</span>':'')+`<button class="chip${w.mn?' mn':''}" data-k="${w.key}" aria-pressed="false">${w.label||w.key}</button>`).join('');
+
+function setWord(key,push){
+  const w=WORDS.find(x=>x.key===key)||WORDS[0];
+  stop();S.w=w;S.t=w.t;S.sel=w.map[w.focus]||w.root;
+  chips.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.k===w.key)));
+  $('#blurb').textContent=w.blurb;
+  const used=[...new Set(w.nodes.map(n=>n.b))];
+  const has=f=>w.nodes.some(f);
+  $('#legend').innerHTML=used.map(b=>`<span><i style="--c:var(--c-${b})"></i>${BR[b]}</span>`).join('')+(has(n=>n.rec)?`<span><i class="r"></i>${w.lang?'reconstructed ancestor':'reconstructed form'}</span>`:'')+(has(n=>n.proj)?'<span><i class="p"></i>projected to 3000</span>':'')+(has(n=>n.k==='b')?'<span><i class="b"></i>borrowed</span>':'')+(has(n=>n.mnY)?'<span><i class="dm"></i>reaches Minnesota</span>':'');
+  if(push&&location.hash!=='#'+w.key){try{history.replaceState(null,'','#'+w.key)}catch(e){}}
+  render();
+  const wr=$('#wrap');wr.scrollLeft=0;
+}
+
+function draw(){
+  const w=S.w,svg=$('#tree'),wrap=$('#wrap');
+  const Wd=Math.max(wrap.clientWidth-2,720),top=50,rh=w.rh||56,H=top+w.rows*rh+8;
+  const pl=16,pr=96,X=y=>pl+pos(y)*(Wd-pl-pr),Y=n=>top+(n.row+.5)*rh;
+  S.Wd=Wd;S.pl=pl;S.pr=pr;
+  svg.setAttribute('width',Wd);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${Wd} ${H}`);
+  const t=S.t,path=new Set(anc(S.sel).map(n=>n.id));
+  const xn=X(NOW);
+  let g=(PG.proj===false?'':`<rect class="futz" x="${xn}" y="30" width="${Wd-xn}" height="${H-30}"/>`)+`<rect class="ruler" x="0" y="0" width="${Wd}" height="30"/><line class="nowl" x1="${xn}" x2="${xn}" y1="30" y2="${H}"/>`+(PG.proj===false?`<text class="futt" x="${xn+6}" y="44">today</text>`:`<text class="futt" x="${xn+6}" y="44">projection</text>`);
+  let lx=-99;
+  for(const y of [-4000,-3000,-2000,-1000,1,500,1000,1500,1800,2000,2500,3000]){if(y>END)continue;const x=X(y);if(x-lx<70)continue;lx=x<40?x+34:x;
+    g+=`<line class="grid" x1="${x}" x2="${x}" y1="30" y2="${H}"/><text class="tick" x="${x}" y="20" text-anchor="${x<40?'start':'middle'}">${fmtS(y)}</text>`}
+  for(const n of w.nodes){
+    const fut=n.s>t;if(fut&&!S.fut)continue;
+    const x=X(n.s),y=Y(n);
+    if(!fut&&(isLeaf(n)||n.end!=null)){const x2=X(Math.min(n.e,t,END));if(x2>x+1)g+=`<line class="life" x1="${x}" x2="${x2}" y1="${y}" y2="${y}" style="stroke:var(--c-${n.b})"/>`;
+      if(n.e<=t&&n.e!==Infinity)g+=`<line class="dead" x1="${X(n.e)}" x2="${X(n.e)}" y1="${y-6}" y2="${y+6}"/>`}
+    if(!n.p)continue;const p=w.map[n.p];
+    const x1=X(p.s),y1=Y(p),mx=(x1+x)/2;
+    if(n.p2){const q=w.map[n.p2],qx=X(q.s),qy=Y(q),qm=(qx+x)/2;g+=`<path class="e bor${fut?' fut':''}${path.has(n.id)?' on':''}" style="stroke:var(--c-${q.b})" d="M${qx} ${qy}C${qm} ${qy} ${qm} ${y} ${x} ${y}"/>`}
+    g+=`<path class="e${fut?' fut':''}${n.k==='b'?' bor':''}${n.proj?' pro':''}${path.has(n.id)?' on':''}" style="stroke:var(--c-${n.b})" d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y} ${x} ${y}"/>`;
+  }
+  for(const n of w.nodes){
+    const fut=n.s>t;if(fut&&!S.fut)continue;
+    const x=X(n.s),y=Y(n),cur=isCur(n,t),sel=n===S.sel;
+    const cls='nd'+(fut?' fut':cur?' cur':' past')+(path.has(n.id)?' on':'')+(n.rec?' rec':'')+(n.proj?' proj':'');
+    g+=`<g class="${cls}" data-id="${n.id}" tabindex="0" role="button" aria-label="${esc((n.tr||n.f)+', '+n.l+', '+(n.dl||fmt(n.s)))}" style="--c:var(--c-${n.b})"><circle class="hit" cx="${x}" cy="${y}" r="18"/>${sel?`<circle class="ring" cx="${x}" cy="${y}" r="12"/>`:''}${n.mnY>n.s&&(S.fut||t>=n.mnY)?`<path class="mnd${t<n.mnY?' fut':''}" d="M${X(n.mnY)} ${y-7}l7 7-7 7-7-7z"><title>Reaches Minnesota: ${esc(n.mnL||n.mnY)}</title></path>`:''}<circle class="dot" cx="${x}" cy="${y}" r="${cur?7.5:5.5}"/><text class="fm" x="${x-5}" y="${y-11}">${esc(n.tr||n.f)}</text><text class="lg" x="${x-5}" y="${y+21}">${esc(shortL(n))}</text></g>`;
+  }
+  const cx=X(t),fl=fmt(t),fw=fl.length*7+18,fx=Math.min(Math.max(cx-fw/2,2),Wd-fw-2);
+  g+=`<line class="curl" x1="${cx}" x2="${cx}" y1="24" y2="${H}"/><rect class="curf" x="${fx}" y="4" width="${fw}" height="22" rx="11"/><text class="curt" x="${fx+fw/2}" y="19.5" text-anchor="middle">${esc(fl)}</text>`;
+  svg.innerHTML=g;
+}
+
+function bar(){
+  const p=pos(S.t);$('#yr').textContent=fmt(S.t);
+  const sl=$('#slide');sl.value=Math.round(p*1000);sl.style.setProperty('--p',(p*100).toFixed(1)+'%');
+  const line=anc(S.sel).filter(n=>n.s<=S.t),here=line[line.length-1];
+  if(S.w.lang){$('#era').innerHTML=here?`On the line to <b class="w">${esc(S.sel.f)}</b>, the furthest point recorded by this date is <b class="w">${esc(here.f)}</b>${S.sel.mnY&&S.t>=S.sel.mnY?', and it is spoken in Minnesota':''}.`:`<b class="w">${esc(S.sel.f)}</b> has no dated ancestor yet. Move later in time.`;return}
+  $('#era').innerHTML=here?`On the line to <b class="w">${esc(S.sel.tr||S.sel.f)}</b> (${esc(S.sel.l)}), speakers at this date said <b class="w">${esc(here.tr||here.f)}</b> in ${esc(here.l)}.`:`<b class="w">${esc(S.sel.tr||S.sel.f)}</b> has no ancestor in use yet. Move later in time.`;
+}
+
+function detail(){
+  const n=S.sel,t=S.t,a=anc(n),ss=senses(n),si=senseAt(n,t);
+  const crumbs=a.map(x=>`<button class="cr${x===n?' me':''}" data-id="${x.id}" style="--c:var(--c-${x.b})"><b>${esc(x.tr||x.f)}</b><span>${esc(AB[x.l]||x.l)}</span></button>`).join('<span class="arr" aria-hidden="true">→</span>');
+  let st;
+  if(n.proj)st=t<n.s?'A projection for about 3000 CE, made by running changes already under way forward. One possible outcome, not a prediction.':'Projected for this date: one possible outcome of changes already under way.';
+  else if(n.unk)st='Date unknown. This ancestor is placed on the time axis only so the tree can be drawn.';
+  else if(S.w.lang&&t<n.s)st=`No dated record yet at this point. The earliest known is from ${n.dl||fmtS(n.s)}.`;
+  else if(t<n.s)st=`Not yet in use at this date. It appears ${fmt(n.s).replace('c. ','around ')}.`;
+  else if(t>=n.e)st=isLeaf(n)?`No longer spoken: the language had died out by ${fmt(n.e).replace('c. ','about ')}.`:`By this date this form had given way to its descendants.`;
+  else st=`In use at this date.`+(n.mnY&&t>=n.mnY&&n.mnY>n.s?' Spoken in Minnesota.':'');
+  const mean=ss.length>1?`<ul class="senses">${ss.map((s,i)=>`<li class="${i===si&&t>=n.s?'now':''}"><time>${esc(fmtS(s[0]))}${s[0]>0?'':''}</time><span>${esc(s[1])}</span></li>`).join('')}</ul>`:`<p>${esc(ss[0][1])}</p>`;
+  const q=n.rec?`Reconstruction:${n.l}/${n.f.slice(1)}`:n.f;
+  const ety=S.w.key;
+  $('#detail').innerHTML=`<div class="crumbs" aria-label="Lineage">${crumbs}</div>
+  <div class="dh"><div><div class="big" style="color:var(--c-${n.b})">${esc(n.f)}</div>${n.tr||n.endo?`<div class="tr">${esc(n.tr||n.endo)}</div>`:''}<div class="meta" style="--c:var(--c-${n.b})"><b>${esc(n.l)}</b> · ${esc(n.dl||(n.ex?(n.by?'by ':'')+n.s:fmt(n.s)))} · ${n.ml||(n.rec?(S.w.lang?'reconstructed ancestor':'reconstructed'):n.proj?'projected':n.oral?(S.w.lang?'first dated evidence of the people':'spoken long before written records'):S.w.lang?'earliest known writing':'written record')}${n.via?` · ${esc(n.via)}`:''}</div></div>
+  ${n.na?'':`<div class="say"><button class="sbtn" data-say="${n.id}">${SPK}Listen</button><button class="sbtn alt" data-say="${n.id}" data-slow="1">Slowly</button></div>`}</div>
+  ${n.na?`<p class="hold">Audio on hold. There's no recording here yet that can be checked for accuracy.${n.opd?` <a href="https://ojibwe.lib.umn.edu/search?q=${encodeURIComponent(n.opd)}&search_language=ojibwe" target="_blank" rel="noopener">Hear fluent Ojibwe speakers in the Ojibwe People's Dictionary ↗</a>`:''}</p>`:`<p class="ipa">${n.ipa?`/${esc(n.ipa)}/ `:''}<small>say it like</small> ${esc(n.say)}</p>`}
+  <p class="stat">${esc(st)}</p>
+  <h3>${S.w.lang?(ss.length>1?'Known dates':'What is known'):ss.length>1?'Meaning over time':'Meaning'}</h3>${mean}
+  ${n.ctx?`<h3>Context and intent</h3><p>${esc(n.ctx)}</p>`:''}
+  ${n.ch?`<h3>What changed</h3><p>${esc(n.ch)}</p>`:''}
+  ${n.src?`<h3>Sources</h3><p class="srcp">${esc(n.src)}</p>`:''}
+  <p class="vnote" id="vnote"></p>
+  <div class="links">${n.wp||n.links||S.w.lang?(n.wp?`<a href="https://en.wikipedia.org/wiki/${n.wp}" target="_blank" rel="noopener">Wikipedia ↗</a>`:'')+(n.links||[]).map(l=>`<a href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])} ↗</a>`).join(''):''}${n.wp||n.links||S.w.lang?'':`${n.proj?'':`<a href="https://en.wiktionary.org/w/index.php?search=${encodeURIComponent(q)}" target="_blank" rel="noopener">Wiktionary entry ↗</a>`}<a href="https://www.etymonline.com/word/${encodeURIComponent(n.l==='English'?n.f:ety)}" target="_blank" rel="noopener">Online Etymology Dictionary ↗</a>`}</div>`;
+}
+
+function alive(){
+  const t=S.t,list=S.w.nodes.filter(n=>isCur(n,t)).sort((a,b)=>a.row-b.row);
+  $('#alivet').textContent=Math.abs(t-NOW)<.5?'Spoken today':t>NOW?`Projected for ${fmt(t).replace('c. ','about ')}`:`Spoken at ${fmt(t).replace('c. ','about ')}`;
+  $('#alive').innerHTML=list.length?list.map(n=>{const ss=senses(n),s=ss[senseAt(n,t)][1];
+    return `<li><button class="ar" data-id="${n.id}" style="--c:var(--c-${n.b})"><i></i><b>${esc(n.tr||n.f)}</b><span>${S.w.lang?esc(n.l+(n.mnY&&t>=n.mnY&&n.mnY>n.s?' · in Minnesota':'')):`${esc(n.l)}: ${esc(s)}`}</span></button>${n.na?'<span></span>':`<button class="ib" data-say="${n.id}" aria-label="Listen to ${esc(n.tr||n.f)}">${SPK}</button>`}</li>`}).join(''):'<li class="empty">Nothing yet. Move later in time.</li>';
+}
+
+function render(){draw();bar();detail();alive()}
+
+/* speech */
+const synth=window.speechSynthesis;let voices=[];
+const loadV=()=>{try{voices=synth?synth.getVoices():[]}catch(e){voices=[]}};
+if(synth){loadV();synth.onvoiceschanged=loadV}
+const pick=pre=>{if(!voices.length)loadV();const p=pre.toLowerCase();return voices.find(v=>v.lang.toLowerCase().replace('_','-')===p)||voices.find(v=>v.lang.toLowerCase().startsWith(p))};
+const LN={en:'English',de:'German',nl:'Dutch',sv:'Swedish',is:'Icelandic',fr:'French',es:'Spanish',it:'Italian',pt:'Portuguese',el:'Greek',hi:'Hindi',fa:'Persian',ga:'Irish',ru:'Russian',pl:'Polish'};
+function speak(id,slow,btn){
+  const n=S.w.map[id],note=$('#vnote');
+  if(btn)btn.classList.add('go');
+  if(window.CLIP&&CLIP.play(S.w.key+'/'+id,slow,()=>btn&&btn.classList.remove('go'))){if(note&&S.sel===n)note.textContent=`Playing: ${CLIP.voice()} recording.`;return}
+  if(btn)btn.classList.remove('go');
+  if(!synth||typeof SpeechSynthesisUtterance==='undefined'){if(note)note.textContent=`This browser can't speak. Say it like: ${n.say}`;return}
+  try{synth.cancel()}catch(e){}
+  let v=null,text,how;
+  if(n.v){v=pick(n.v[0]);if(v){text=n.v[1];how=`${LN[n.v[0]]||n.v[0]} voice reading ${n.v[1]}`+(n.v[0]==='it'&&n.l!=='Italian'?' (Italian vowels stand in for older ones)':'')}}
+  if(!v){v=pick('en-gb')||pick('en');text=n.say.replace(/-/g,' ').toLowerCase();how=`English voice reading the respelling "${n.say}"`+(n.v&&n.v[0]!=='en'?` (no ${LN[n.v[0]]||''} voice on this device)`:'')}
+  const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}u.rate=slow?.55:.85;
+  if(btn){btn.classList.add('go');u.onend=u.onerror=()=>btn.classList.remove('go')}
+  try{synth.speak(u)}catch(e){}
+  if(note&&S.sel===n)note.textContent=`Playing: ${how}.`;
+}
+
+/* time controls */
+let raf=null,last=0;
+function stop(){if(raf)cancelAnimationFrame(raf);raf=null;$('#play').textContent='Play'}
+function play(){
+  if(raf){stop();return}
+  if(S.t>=END-.5)S.t=T0;$('#play').textContent='Pause';last=performance.now();
+  const step=now=>{const dt=Math.min(now-last,100);last=now;const p=pos(S.t)+dt/32000;
+    if(p>=1){S.t=END;stop();render();return}S.t=yearAt(p);render();raf=requestAnimationFrame(step)};
+  raf=requestAnimationFrame(step);
+}
+const go=d=>{stop();const ev=S.w.ev;S.t=d>0?(ev.find(e=>e>S.t+.5)??END):([...ev].reverse().find(e=>e<S.t-.5)??T0);render()};
+const select=(id,jump)=>{const n=S.w.map[id];if(!n)return;stop();S.sel=n;if(jump)S.t=n.s;render()};
+
+chips.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)setWord(b.dataset.k,true)});
+$('#prev').addEventListener('click',()=>go(-1));
+$('#next').addEventListener('click',()=>go(1));
+$('#play').addEventListener('click',play);
+$('#fut').addEventListener('change',e=>{S.fut=e.target.checked;draw()});
+$('#slide').addEventListener('input',e=>{stop();const v=+e.target.value;S.t=v>=1000?END:rY(yearAt(v/1000));render()});
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){speak(s.dataset.say,!!s.dataset.slow,s);return}
+  const c=e.target.closest('.cr,.ar');if(c)select(c.dataset.id,true);
+});
+const tree=$('#tree');
+tree.addEventListener('click',e=>{const g=e.target.closest('.nd');if(g)select(g.dataset.id,true)});
+tree.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();const id=g.dataset.id;select(id,true);const ng=tree.querySelector(`.nd[data-id="${id}"]`);if(ng)ng.focus()}});
+let drag=false;
+const scrub=e=>{const r=tree.getBoundingClientRect(),x=e.clientX-r.left,p=Math.min(1,Math.max(0,(x-S.pl)/(S.Wd-S.pl-S.pr)));S.t=p>=.999?END:rY(yearAt(p));render()};
+tree.addEventListener('pointerdown',e=>{const r=tree.getBoundingClientRect();if(e.clientY-r.top<=30){drag=true;stop();try{tree.setPointerCapture(e.pointerId)}catch(_){}scrub(e)}});
+tree.addEventListener('pointermove',e=>{if(drag)scrub(e)});
+const end=()=>{drag=false};tree.addEventListener('pointerup',end);tree.addEventListener('pointercancel',end);
+document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowLeft'){e.preventDefault();go(-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(1)}});
+const isW=k=>WORDS.some(w=>w.key===k);
+window.addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(isW(k)&&k!==S.w.key)setWord(k,false)});
+const ro=new ResizeObserver(()=>draw());ro.observe($('#wrap'));
+
+window.WORDLIST=WORDS.map(w=>({key:w.key,nodes:w.nodes.map(n=>({id:n.id,say:n.say,v:n.v||null,l:n.l,f:n.f,tr:n.tr||null}))}));
+setWord(isW(location.hash.slice(1))?location.hash.slice(1):(PG.start||'father'),false);
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const FAMN={ie:'Indo-European',aa:'Afroasiatic',hm:'Hmong-Mien',aus:'Austroasiatic',st:'Sino-Tibetan',kd:'Kra-Dai',alg:'Algic',sio:'Siouan'};
+const BARS=[
+ ['Spanish','ie',34.8,'34.8%','USAFacts, 2025 American Community Survey'],
+ ['Amharic, Somali or other Afroasiatic','aa',14.2,'14.2%','about 100,550 people. USAFacts, 2025 American Community Survey'],
+ ['Hmong','hm',10,'≈10%','Minnesota Star Tribune, citing the state demographer'],
+ ['Vietnamese and related Austroasiatic','aus',3,'≈3%','Minnesota Star Tribune, citing the state demographer'],
+ ['Every other language','mut',38,'≈38%','what remains; figures above come from two sources and may differ in year']
+];
+$('#mnbars').innerHTML=BARS.map(b=>`<div class="mnbar" style="--c:${b[1]==='mut'?'var(--mut)':`var(--f-${b[1]})`}"><span class="nm">${esc(b[0])}</span><span class="tr2"><i style="width:${(b[2]/40*100).toFixed(1)}%"></i></span><span class="vl">${esc(b[3])}</span><small>${esc(b[4])}</small></div>`).join('');
+const TL=[
+ ['c. 1000','Dakota','sio','Archaeologists identify Dakota people in Minnesota from about this time. Dakota oral history places the origin of the people at Bdote, where the Minnesota and Mississippi rivers meet.','Star Tribune; MNHS'],
+ ['900 CE on','Ojibwe','alg','Ojibwe oral history describes a westward migration beginning around 900 CE toward "the land where food grows on water", meaning wild rice. Historians place major Ojibwe groups in northeastern Minnesota by 1750.','MNopedia; MNHS; Star Tribune'],
+ ['1659–1680','French','ie','Fur traders Radisson and Des Groseilliers reach the Lake Superior country in 1659–60; Daniel Greysolon, Sieur du Lhut, arrives in 1679 and Louis Hennepin in 1680. French place names such as Lac qui Parle, a translation of the Dakota for "lake that speaks", date from the fur-trade era.','MNopedia; Minnesota State Archaeologist; Wikipedia'],
+ ['1849–1900s','Swedish, Norwegian, German and more','ie','The first wave of Swedish settlers arrives in 1849–1857, and more than 41,000 German-speaking immigrants had arrived by 1870. By 1896 official voting instructions came in nine languages: Czech, English, Finnish, French, German, Italian, Norwegian, Polish and Swedish.','MNopedia'],
+ ['Early 1900s','Spanish','ie','Mexican and Tejano workers (betabeleros) come north for the sugar beet harvest; by 1928 more than 7,000 worked in Minnesota\'s beet fields each year. Spanish-speaking numbers grew sharply after 1990.','MNopedia'],
+ ['1975','Hmong, Vietnamese, Lao, Khmer','hm','Refugees from Vietnam, Laos and Cambodia resettle in Minnesota after the wars in Southeast Asia. The first Hmong family, Dang Her and Shoua Moua, arrives on November 5, 1975.','MNopedia; MNHS'],
+ ['1990s','Somali, Oromo, Amharic, Russian','aa','The US begins issuing visas to Somali refugees in 1992, and Minnesota accepts Somali primary refugee arrivals from 1993. Refugees also arrive from the former Soviet Union and from elsewhere in East Africa.','MNopedia; Star Tribune; University of Minnesota'],
+ ['2000s','Karen','st','Karen refugees from Burma begin arriving in St. Paul around 2000, in large numbers from 2005. Minnesota now has the largest Karen community in the US.','Minnesota Digital Library; Culture Care Connection; Wikipedia'],
+ ['Today','Dakota and Ojibwe, revitalized','sio','Minnesota funds Dakota and Ojibwe language revitalization through its Legacy Amendment. In 2009 there were an estimated 678 first-language Ojibwe speakers and five first-language Dakota speakers in the state; a University of Minnesota Dakota teacher reports that fluent first-language speakers in the four Dakota communities now number one.','University of Minnesota; Minnesota Indian Affairs Council']
+];
+$('#mntl').innerHTML=TL.map(e=>`<li style="--c:var(--f-${e[2]})"><time>${esc(e[0])}</time><span class="dotc" aria-hidden="true"></span><div class="tx"><b>${esc(e[1])}</b><p>${esc(e[3])}</p><small>Source: ${esc(e[4])}</small></div></li>`).join('');
+const L=[
+ ['Spanish','Español','ie','Indo-European, Romance','agua','','The most common language after English: 34.8% of Minnesotans who speak another language at home.'],
+ ['Somali','Af Soomaali','aa','Afroasiatic, Cushitic','biyo','','Minnesota has the largest Somali community in the US.'],
+ ['Hmong','Lus Hmoob','hm','Hmong-Mien','dej','also "river"','Minnesota has 28.5% of all US Hmong speakers, the largest share of any state.'],
+ ['Vietnamese','Tiếng Việt','aus','Austroasiatic','nước','','Its water word shares a Proto-Austroasiatic root with Khmer tɨk.'],
+ ['Chinese','中文','st','Sino-Tibetan','水','shuǐ (Mandarin)','The census counts Mandarin, Cantonese and other varieties together.'],
+ ['Russian','Русский','ie','Indo-European, Slavic','вода','voda','A cousin of English water; Spanish agua is not.'],
+ ['Lao','ພາສາລາວ','kd','Kra-Dai','ນ້ຳ','nam','A close relative of Thai, whose water word náam appears in the families section.'],
+ ['Oromo','Afaan Oromoo','aa','Afroasiatic, Cushitic','bishaan','','A Cushitic cousin of Somali; bishaan and biyo share a root.'],
+ ['Khmer','ភាសាខ្មែរ','aus','Austroasiatic','ទឹក','tɨk','Shares its water word\'s root with Vietnamese nước.'],
+ ['Amharic','አማርኛ','aa','Afroasiatic, Semitic','ውሃ','wuha','A Semitic language, related to Arabic and Hebrew.'],
+ ['Karen (S\'gaw)','','st','Sino-Tibetan, Karenic','ထံ','hṭee','Karen is the fifth most common home language among Minnesota K-12 students.'],
+ ['Ojibwe','Anishinaabemowin','alg','Algic (Algonquian)','nibi','','One of Minnesota\'s two Indigenous languages. Gave the Mississippi its name.','https://ojibwe.lib.umn.edu/main-entry/nibi-ni','Hear fluent speakers: Ojibwe People\'s Dictionary ↗'],
+ ['Dakota','Dakhótiyapi','sio','Siouan','mní','','Minnesota\'s name comes from Dakota. First-language speakers are now very few; programs are training new speakers.','https://cla.umn.edu/ais/undergraduate/dakota-ojibwe-language-programs/dakota-language-program','University of Minnesota Dakota Language Program ↗']
+];
+const used=[...new Set(L.map(l=>l[2]))];
+$('#mnkey').innerHTML=used.map(f=>`<span style="--c:var(--f-${f})"><i></i>${esc(FAMN[f])}</span>`).join('');
+$('#mngrid').innerHTML=L.map(l=>`<article class="lc" style="--c:var(--f-${l[2]})"><h4>${esc(l[0])}</h4>${l[1]?`<span class="en">${esc(l[1])}</span>`:''}<span class="fm">${esc(l[3])}</span><div class="wt"><b>${esc(l[4])}</b>${l[5]?`<span>${esc(l[5])}</span>`:''}<span>water</span></div><p>${esc(l[6])}</p>${l[7]?`<a href="${esc(l[7])}" target="_blank" rel="noopener">${esc(l[8])}</a>`:''}</article>`).join('');
+}
+</script>
+<script>
+(function(){
+  var b=document.getElementById('thm'),r=document.documentElement;
+  var isDark=function(){var t=r.dataset.theme;return t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches};
+  var paint=function(){var d=isDark();b.textContent=d?'\u2600 Light mode':'\u263E Dark mode';b.setAttribute('aria-pressed',String(d))};
+  b.addEventListener('click',function(){var t=isDark()?'light':'dark';r.dataset.theme=t;try{localStorage.setItem('wl-theme',t)}catch(e){}paint()});
+  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',paint);paint();
+})();
+</script>
+</body>
+</html>
