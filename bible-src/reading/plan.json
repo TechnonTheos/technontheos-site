@@ -2750,6 +2750,11 @@
 "joshua",
 "Joshua",
 "Joshua 24"
+],
+[
+"judges",
+"The Judges",
+"Judges 1"
 ]
 ]
 },
@@ -2770,6 +2775,11 @@
 "jesus",
 "Footsteps of Jesus",
 "Luke 24"
+],
+[
+"judges",
+"The Judges",
+"Judges 2"
 ]
 ]
 },
@@ -2867,6 +2877,11 @@
 "John 2"
 ],
 [
+"judges",
+"The Judges",
+"Judges 9"
+],
+[
 "mary-joseph",
 "Mary and Joseph",
 "John 2"
@@ -2895,6 +2910,11 @@
 "john-the-baptist",
 "John the Baptist",
 "John 3"
+],
+[
+"judges",
+"The Judges",
+"Judges 10"
 ]
 ]
 },
@@ -2914,7 +2934,7 @@
 [
 "judges",
 "The Judges",
-"Judges 13"
+"Judges 12"
 ]
 ]
 },
@@ -3348,6 +3368,11 @@
 "John 13"
 ],
 [
+"prophets",
+"The Prophets",
+"1 Samuel 22"
+],
+[
 "saul",
 "Saul",
 "1 Samuel 22"
@@ -3511,6 +3536,11 @@
 "david",
 "David",
 "2 Samuel 6"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 7"
 ]
 ]
 },
@@ -3541,6 +3571,11 @@
 "peter",
 "Peter",
 "John 18"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 8"
 ]
 ]
 },
@@ -3560,6 +3595,11 @@
 [
 "david",
 "David",
+"2 Samuel 11"
+],
+[
+"prophets",
+"The Prophets",
 "2 Samuel 11"
 ]
 ]
@@ -3596,6 +3636,11 @@
 "mary-joseph",
 "Mary and Joseph",
 "John 19"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 13"
 ]
 ]
 },
@@ -3615,6 +3660,11 @@
 [
 "david",
 "David",
+"2 Samuel 15"
+],
+[
+"prophets",
+"The Prophets",
 "2 Samuel 15"
 ]
 ]
@@ -3651,6 +3701,11 @@
 "peter",
 "Peter",
 "John 20"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 17"
 ]
 ]
 },
@@ -3686,6 +3741,11 @@
 "peter",
 "Peter",
 "John 21"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 19"
 ]
 ]
 },
@@ -3705,6 +3765,11 @@
 [
 "david",
 "David",
+"2 Samuel 20"
+],
+[
+"prophets",
+"The Prophets",
 "2 Samuel 20"
 ]
 ]
@@ -3741,6 +3806,11 @@
 "peter",
 "Peter",
 "Acts 1"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 22"
 ]
 ]
 },
@@ -3766,6 +3836,11 @@
 "peter",
 "Peter",
 "Acts 2"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 23"
 ]
 ]
 },
@@ -3796,6 +3871,11 @@
 "peter",
 "Peter",
 "Acts 3"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 1"
 ],
 [
 "solomon",
@@ -3993,6 +4073,16 @@
 ],
 "maps": [
 [
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 11"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 11"
+],
+[
 "solomon",
 "Solomon",
 "1 Kings 11"
@@ -4018,6 +4108,11 @@
 "Acts 9"
 ],
 [
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 12"
+],
+[
 "paul",
 "Paul",
 "Acts 9"
@@ -4026,6 +4121,11 @@
 "peter",
 "Peter",
 "Acts 9"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 12"
 ]
 ]
 },
@@ -4041,7 +4141,18 @@
 65,
 19
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 14"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 14"
+]
+]
 },
 {
 "d": 166,
@@ -4060,6 +4171,11 @@
 "elijah-elisha",
 "Elijah and Elisha",
 "1 Kings 17"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 16"
 ],
 [
 "peter",
@@ -4085,6 +4201,11 @@
 "elijah-elisha",
 "Elijah and Elisha",
 "1 Kings 18"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 18"
 ]
 ]
 },
@@ -4109,6 +4230,11 @@
 [
 "elijah-elisha",
 "Elijah and Elisha",
+"1 Kings 20"
+],
+[
+"kings",
+"Kings of Israel and Judah",
 "1 Kings 20"
 ],
 [
@@ -4149,6 +4275,11 @@
 "2 Kings 1"
 ],
 [
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 22"
+],
+[
 "peter",
 "Peter",
 "Acts 12"
@@ -4177,6 +4308,11 @@
 "elijah-elisha",
 "Elijah and Elisha",
 "2 Kings 2"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 3"
 ],
 [
 "paul",
@@ -4252,6 +4388,11 @@
 "elijah-elisha",
 "Elijah and Elisha",
 "2 Kings 8"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 9"
 ]
 ]
 },
@@ -4276,6 +4417,11 @@
 [
 "elijah-elisha",
 "Elijah and Elisha",
+"2 Kings 10"
+],
+[
+"kings",
+"Kings of Israel and Judah",
 "2 Kings 10"
 ],
 [
@@ -4363,6 +4509,11 @@
 ],
 "maps": [
 [
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 18"
+],
+[
 "paul",
 "Paul",
 "Acts 17"
@@ -4383,6 +4534,11 @@
 35
 ],
 "maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 20"
+],
 [
 "paul",
 "Paul",
@@ -4411,6 +4567,11 @@
 [
 "jeremiah",
 "Jeremiah",
+"2 Kings 22"
+],
+[
+"kings",
+"Kings of Israel and Judah",
 "2 Kings 22"
 ],
 [
@@ -4909,7 +5070,18 @@
 58,
 23
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 11"
+],
+[
+"prophets",
+"The Prophets",
+"2 Chronicles 12"
+]
+]
 },
 {
 "d": 203,
@@ -4923,7 +5095,13 @@
 56,
 25
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 13"
+]
+]
 },
 {
 "d": 204,
@@ -4937,7 +5115,13 @@
 67,
 13
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 16"
+]
+]
 },
 {
 "d": 205,
@@ -4951,7 +5135,13 @@
 48,
 39
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 19"
+]
+]
 },
 {
 "d": 206,
@@ -4965,7 +5155,13 @@
 53,
 12
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 21"
+]
+]
 },
 {
 "d": 207,
@@ -5008,7 +5204,13 @@
 63,
 9
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 29"
+]
+]
 },
 {
 "d": 210,
@@ -5022,7 +5224,13 @@
 54,
 36
 ],
-"maps": []
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 32"
+]
+]
 },
 {
 "d": 211,
@@ -6019,6 +6227,11 @@
 "paul",
 "Paul",
 "Philippians 2"
+],
+[
+"prophets",
+"The Prophets",
+"Isaiah 6"
 ]
 ]
 },
@@ -6034,7 +6247,13 @@
 47,
 21
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 7"
+]
+]
 },
 {
 "d": 272,
@@ -6048,7 +6267,13 @@
 55,
 29
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 9"
+]
+]
 },
 {
 "d": 273,
@@ -6062,7 +6287,13 @@
 44,
 23
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 11"
+]
+]
 },
 {
 "d": 274,
@@ -6076,7 +6307,13 @@
 55,
 29
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 14"
+]
+]
 },
 {
 "d": 275,
@@ -6090,7 +6327,13 @@
 52,
 23
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 17"
+]
+]
 },
 {
 "d": 276,
@@ -6104,7 +6347,13 @@
 60,
 25
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 21"
+]
+]
 },
 {
 "d": 277,
@@ -6123,6 +6372,11 @@
 "barnabas",
 "Barnabas",
 "Colossians 4"
+],
+[
+"prophets",
+"The Prophets",
+"Isaiah 24"
 ]
 ]
 },
@@ -6138,7 +6392,13 @@
 66,
 48
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 27"
+]
+]
 },
 {
 "d": 279,
@@ -6152,7 +6412,13 @@
 62,
 30
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 30"
+]
+]
 },
 {
 "d": 280,
@@ -6171,6 +6437,11 @@
 "paul",
 "Paul",
 "1 Thessalonians 3"
+],
+[
+"prophets",
+"The Prophets",
+"Isaiah 33"
 ]
 ]
 },
@@ -6186,7 +6457,13 @@
 60,
 18
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 36"
+]
+]
 },
 {
 "d": 282,
@@ -6200,7 +6477,13 @@
 61,
 28
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 38"
+]
+]
 },
 {
 "d": 283,
@@ -7598,7 +7881,13 @@
 59,
 21
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Amos 1"
+]
+]
 },
 {
 "d": 353,
@@ -7612,7 +7901,13 @@
 58,
 19
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Amos 5"
+]
+]
 },
 {
 "d": 354,
@@ -7648,6 +7943,11 @@
 "jonah",
 "Jonah",
 "Jonah 1"
+],
+[
+"prophets",
+"The Prophets",
+"Micah 1"
 ]
 ]
 },
@@ -7663,7 +7963,13 @@
 53,
 28
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Micah 2"
+]
+]
 },
 {
 "d": 357,
@@ -7723,7 +8029,13 @@
 50,
 24
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Haggai 1"
+]
+]
 },
 {
 "d": 361,
@@ -7738,7 +8050,13 @@
 57,
 21
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Haggai 2"
+]
+]
 },
 {
 "d": 362,
@@ -7753,7 +8071,13 @@
 64,
 29
 ],
-"maps": []
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Zechariah 3"
+]
+]
 },
 {
 "d": 363,
