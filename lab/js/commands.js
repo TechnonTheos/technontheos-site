@@ -173,8 +173,9 @@ function ntpServer(x) {
 // "logging X" and "logging host X" are the same setting.
 function logHost(x) {
   if (!x.a.a) return '% Incomplete command.';
-  x.c.filter('', l => l !== `logging ${x.a.a}` && l !== `logging host ${x.a.a}`);
+  const had = x.c.filter('', l => l !== `logging ${x.a.a}` && l !== `logging host ${x.a.a}`);
   if (!x.no) x.c.set('', `logging ${x.a.a}`);
+  if (x.net && x.dev && (x.no ? had : !had)) x.net.log(x.dev, `%SYS-6-LOGGINGHOST_STARTSTOP: Logging to host ${x.a.a} port 514 ${x.no ? 'stopped' : 'started'} - CLI initiated`);
 }
 function openLine(x) {
   if (x.w[1] === 'console') return enter('line', ['line con 0']);

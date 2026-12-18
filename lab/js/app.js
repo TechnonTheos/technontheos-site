@@ -3,7 +3,7 @@ import { h, $, fill, btn, toast, dialog, confirmBox, closePop, store, download }
 import { MODELS } from './models.js';
 import { Network } from './network.js';
 import { buildTsLab, upgradeLab } from './tslab.js';
-import { TICKETS, ticket, buildTickets, checkTicket } from './tickets.js';
+import { TICKETS, PACKS, DAYS, dayOf, ticket, buildTickets, checkTicket } from './tickets.js';
 import { Dock } from './dock.js';
 import { renderRacks, drawCables, siteOf, portLabel, portState } from './racks.js';
 import { renderMap } from './map.js';
@@ -11,7 +11,7 @@ import { renderPanel, testText } from './panels.js';
 import { shareable } from './exporter.js';
 import { deviceCard, portPicker, portCard, cableCard, groupCard, settings, explain, exportDialog, about, welcome } from './dialogs.js';
 
-const SET = 20; // number of tickets in the full queue when it was saved
+const SET = 20; // which version of the lab saved work came from
 const MODES = [['tickets', 'Tickets'], ['explore', 'Explore'], ['build', 'Build']];
 const SITES = [['hq', 'HQ'], ['br', 'Branch'], ['dc', 'Data Center'], ['wan', 'WAN']];
 const EXPLORE_TESTS = [['HQ-SALES-01', 'http://intranet.corp.local', 'web', true], ['HQ-ENG-01', 'www.internet.lab', 'ping', true], ['BR-OPS-01', 'DC-IT-01', 'ping', true], ['HOME-USER', 'http://www.corp-public.lab', 'web', true], ['BR-GUEST-01', '10.30.200.12', 'ping', false]].map(([from, to, kind, expect]) => ({ from, to, kind, expect }));
@@ -35,7 +35,7 @@ const app = {
     if (mode === 'explore') { const net = buildTsLab(); return { net, set: SET, base: baseOf(net), tests: EXPLORE_TESTS.map(t => ({ ...t })) }; }
     if (mode === 'build') { const net = new Network(); net.racks = [{ id: 'r1', name: 'Rack 1', u: 12, slots: [] }]; return { net, base: {}, tests: [], name: '' }; }
     const net = buildTsLab();
-    return { net, base: baseOf(net), tests: [], id: null, queue: false, done: {}, doneQ: {}, hints: {}, solution: null, result: null };
+    return { net, base: baseOf(net), tests: [], set: SET, pack: null, day: 1, id: null, queue: false, done: {}, doneQ: {}, hints: {}, solution: null, result: null };
   },
   load(mode) {
     const raw = store.get(mode);
@@ -43,11 +43,6 @@ const app = {
     try {
       const o = JSON.parse(raw);
       const flags = x => Object.fromEntries(TICKETS.filter(t => x?.[t.id]).map(t => [t.id, x[t.id] === true ? true : Math.min(9, +x[t.id] || 0)]));
-      if (mode === 'tickets' && o.queue === true && o.set !== SET) {
-        setTimeout(() => toast('There are new tickets, so the full queue starts again with all 20. Tickets you closed one at a time still count.'), 400);
-        const n = buildTickets(TICKETS.map(t => t.id));
-        return { ...this.fresh2(mode), net: n, base: baseOf(n), shape: shapeOf(n), fixed: false, tests: [], id: TICKETS[0].id, queue: true, set: SET, done: flags(o.done), doneQ: {}, hints: flags(o.hints) };
-      }
       const net = Network.fromJSON(o.net);
       if (mode !== 'build' && o.set !== SET) upgradeLab(net);
       net.restored = true;
@@ -55,7 +50,9 @@ const app = {
       const tests = Array.isArray(o.tests) ? o.tests.filter(t => t && typeof t.from === 'string' && typeof t.to === 'string' && ['ping', 'web', 'ssh'].includes(t.kind)).slice(0, 50).map(t => ({ from: t.from, to: t.to.slice(0, 100), kind: t.kind, expect: t.expect !== false })) : [];
       const s = { ...this.fresh2(mode), net, set: SET, base: o.base && typeof o.base === 'object' ? o.base : {}, tests, loose: Array.isArray(o.loose) ? o.loose.slice(-100) : [] };
       if (mode === 'tickets') {
-        Object.assign(s, { shape: String(o.shape || ''), fixed: o.fixed === true, id: ticket(o.id) ? o.id : null, queue: o.queue === true, set: SET, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
+        Object.assign(s, { shape: String(o.shape || ''), fixed: o.fixed === true, id: ticket(o.id) ? o.id : null, queue: o.queue === true, day: o.day === 2 ? 2 : 1,
+          // Work saved before there were sets: the first full queue had the eight tickets, the next one Day 1.
+          pack: Object.hasOwn(PACKS, String(o.pack)) ? String(o.pack) : o.queue === true ? (o.set === SET ? 'day1' : '8') : o.id ? 'day1' : null, set: SET, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
       }
       if (mode === 'build') s.name = String(o.name || '').slice(0, 60);
       return s;
@@ -96,41 +93,73 @@ const app = {
     this.saveSoon();
   },
   async reset() {
-    const S = this.slot, what = { tickets: S.queue ? 'All 20 faults come back and every ticket opens again.' : S.id ? `${S.id} starts again from the beginning.` : 'The lab goes back to the start.', explore: 'The healthy network comes back. Everything you changed is lost.', build: 'Everything in this setup is removed. Setups you saved by name are kept.' }[this.mode];
+    const S = this.slot, what = { tickets: S.queue ? `All ${this.loaded().length} faults come back and ${S.pack === 'all' ? `every Day ${S.day} ticket` : 'every ticket'} opens again.` : S.id ? `${S.id} starts again from the beginning.` : 'The lab goes back to the start.', explore: 'The healthy network comes back. Everything you changed is lost.', build: 'Everything in this setup is removed. Setups you saved by name are kept.' }[this.mode];
     if (!await confirmBox('Reset?', what, 'Reset', { danger: true })) return;
-    if (this.mode === 'tickets' && (S.id || S.queue)) this.startTicket(S.id, S.queue, true);
-    else { const keep = this.mode === 'tickets' ? { done: S.done } : {}; this.slots[this.mode] = Object.assign(this.fresh(this.mode), keep); this.attach(); this.draw(); this.saveSoon(); }
+    if (this.mode === 'tickets' && (S.id || S.queue)) this.startTicket(S.queue && dayOf(S.id) !== S.day && S.pack === 'all' ? DAYS[S.day][0] : S.id, S.queue, true);
+    else { const keep = this.mode === 'tickets' ? { done: S.done, pack: S.pack } : {}; this.slots[this.mode] = Object.assign(this.fresh(this.mode), keep); this.attach(); this.draw(); this.saveSoon(); }
     toast('Reset.');
   },
 
   // --- tickets ---
-  startTicket(id, queue, again) {
-    const old = this.slots.tickets || this.fresh('tickets'), net = buildTickets(queue ? TICKETS.map(t => t.id) : [id]);
-    const done = { ...old.done }, hints = { ...old.hints };
-    if (again && !queue) { delete done[id]; delete hints[id]; }
-    this.slots.tickets = { net, base: baseOf(net), shape: shapeOf(net), fixed: false, tests: [], id, queue, set: SET, done, doneQ: again || queue !== old.queue ? {} : old.doneQ, hints: queue && again ? {} : hints, solution: null, result: null };
+  // The tickets whose faults are in the lab now.
+  loaded() { const S = this.slot; return !S.queue ? [S.id].filter(Boolean) : S.pack === 'all' ? DAYS[S.day] : PACKS[S.pack].ids; },
+  dayLeft() { const S = this.slot, done = S.queue ? S.doneQ : S.done; return DAYS[1].filter(id => !done[id]).length; },
+  isLocked(id) { return this.slot.pack === 'all' && dayOf(id) === 2 && this.dayLeft() > 0; },
+  startTicket(id, queue, again, o = {}) {
+    const old = this.slots.tickets || this.fresh('tickets'), pack = o.pack || old.pack || (PACKS[8].ids.includes(id) ? '8' : `day${dayOf(id)}`), day = dayOf(id);
+    const ids = !queue ? [id] : pack === 'all' ? DAYS[day] : PACKS[pack].ids, net = buildTickets(ids);
+    const hints = { ...old.hints }, same = queue && pack === old.pack, doneQ = same ? { ...old.doneQ } : {};
+    if (again) for (const x of ids) { delete hints[x]; delete doneQ[x]; }
+    this.slots.tickets = { net, base: baseOf(net), shape: shapeOf(net), fixed: false, tests: [], pack, day, id, queue, set: SET, done: { ...old.done }, doneQ, hints, solution: null, result: null };
     this.mode = 'tickets';
-    if (id) this.site = ticket(id).tab;
+    this.site = ticket(id).tab;
     this.attach();
     this.draw();
     this.saveSoon();
   },
   async pickTicket(id) {
     const S = this.slot;
-    if (S.id === id) return;
-    if (S.queue) { S.id = id; S.solution = null; S.result = null; this.site = ticket(id).tab; this.draw(); this.saveSoon(); return; }
+    if (S.id === id || this.isLocked(id)) return;
+    if (S.queue && (S.pack !== 'all' || dayOf(id) === S.day || S.doneQ[id])) { S.id = id; S.solution = null; S.result = null; this.site = ticket(id).tab; this.draw(); this.saveSoon(); return; }
+    if (S.queue) { this.startTicket(id, true); return; } // Everything, all at once: Day 1 is done, so load Day 2
     if (S.id && !S.fixed && this.changed() && !await confirmBox(`Leave ${S.id}?`, `${id} starts with a new copy of the lab. What you changed for ${S.id} is lost.`, `Open ${id}`)) return;
     this.startTicket(id, false);
+  },
+  // Choose Everything, 8, Day 1 or Day 2.
+  async setPack(pack) {
+    const S = this.slot;
+    if (pack === S.pack) return;
+    const ids = PACKS[pack].ids, locked = id => pack === 'all' && dayOf(id) === 2 && DAYS[1].some(x => !S.done[x]);
+    if (!S.queue && S.id && ids.includes(S.id) && !locked(S.id)) { S.pack = pack; this.draw(); this.saveSoon(); return; } // the open ticket is in the new set too
+    if ((S.queue || S.id) && !S.fixed && this.changed() && !await confirmBox(`Switch to ${pack === '8' ? 'the 8 tickets' : PACKS[pack].name}?`, `This starts a new copy of the lab. Your current changes are lost${S.queue ? ', and tickets closed in this run open again' : ''}.`, 'Switch')) { this.drawPanel(); return; }
+    if (S.queue) { this.startTicket(ids[0], true, false, { pack }); return; }
+    this.slots.tickets = { ...this.fresh('tickets'), pack, done: S.done, hints: S.hints };
+    this.attach();
+    this.draw();
+    this.saveSoon();
+  },
+  async clearProgress() {
+    const S = this.slot;
+    if (!await confirmBox('Clear progress?', `Every ticket opens again and hints are hidden.${S.pack === 'all' ? ' Day 2 is locked until Day 1 is done.' : ''} This can't be undone.`, 'Clear', { danger: true })) return;
+    this.slots.tickets = { ...this.fresh('tickets'), pack: S.pack };
+    if (S.queue) this.startTicket(PACKS[S.pack].ids[0], true, true); else { this.attach(); this.draw(); this.saveSoon(); }
+    toast('Progress cleared.');
   },
   changed() { return JSON.stringify(baseOf(this.net)) !== JSON.stringify(this.slot.base) || shapeOf(this.net) !== this.slot.shape; },
   // A ticket is closed when this copy of the lab is fixed. "Done" remembers tickets closed earlier.
   isClosed(id) { const S = this.slot; return S.queue ? !!S.doneQ[id] : id === S.id ? !!S.fixed : false; },
   async setQueue(on) {
     const S = this.slot;
-    if ((S.id || S.queue) && this.changed() && !await confirmBox(on ? 'Start the full queue?' : 'Go back to one ticket at a time?', 'This starts a new copy of the lab. Your current changes are lost.', 'Start')) { this.drawPanel(); return; }
-    if (on) this.startTicket(S.id || TICKETS[0].id, true); else this.startTicket(S.id, false);
+    if ((S.id || S.queue) && !S.fixed && this.changed() && !await confirmBox(on ? 'Start all the faults at once?' : 'Go back to one ticket at a time?', 'This starts a new copy of the lab. Your current changes are lost.', 'Start')) { this.drawPanel(); return; }
+    if (on) {
+      if (S.pack === 'all' && S.id && dayOf(S.id) === 2) S.doneQ = Object.fromEntries(DAYS[1].map(id => [id, true])); // Day 1 was already closed one at a time
+      this.startTicket(S.id || PACKS[S.pack].ids[0], true);
+      return;
+    }
+    if (this.isLockedSingle(S.id)) { this.slots.tickets = { ...this.fresh('tickets'), pack: S.pack, done: S.done, hints: S.hints }; this.attach(); this.draw(); this.saveSoon(); } else this.startTicket(S.id, false);
   },
-  demo() { this.startTicket('INC-4109', false, true); this.openFrom('BR-OPS-01'); this.dock.type('BR-OPS-01', 'ping 10.30.200.11'); },
+  isLockedSingle(id) { const S = this.slot; return !id || (S.pack === 'all' && dayOf(id) === 2 && DAYS[1].some(x => !S.done[x])); },
+  demo() { this.startTicket('INC-4109', false, true, { pack: ['all', 'day1'].includes(this.slots.tickets?.pack) ? this.slots.tickets.pack : '8' }); this.openFrom('BR-OPS-01'); this.dock.type('BR-OPS-01', 'ping 10.30.200.11'); },
   hint(id) { this.slot.hints[id] = (this.slot.hints[id] || 0) + 1; this.drawPanel(); this.saveSoon(); },
   showSolution(id) { this.slot.solution = id; this.drawPanel(); },
   check() {
@@ -154,7 +183,7 @@ const app = {
   autoCheck() {
     const S = this.slot;
     if (this.mode !== 'tickets') return;
-    for (const id of S.queue ? TICKETS.map(t => t.id) : [S.id]) if (id && !this.isClosed(id) && checkTicket(this.net, id).pass) this.closeTicket(id);
+    for (const id of this.loaded()) if (!this.isClosed(id) && checkTicket(this.net, id).pass) this.closeTicket(id);
     if (S.result && !this.isClosed(S.result.id)) S.result = { id: S.result.id, ...checkTicket(this.net, S.result.id) };
   },
 

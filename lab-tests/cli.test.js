@@ -113,7 +113,7 @@ test('PC commands', () => {
   const net = buildTsLab(), { type, kinds } = term(net, 'HQ-SALES-01');
   has(type('ipconfig /all'), /DHCP Server.*10\.255\.255\.1/); has(type('ping intranet.corp.local'), 'Reply from 10.30.200.12'); has(type('nslookup intranet.corp.local'), '10.30.200.12');
   has(type('tracert 10.30.200.11'), 'Trace complete'); has(type('ping nowhere.lab'), 'could not find'); has(type('curl http://intranet.corp.local'), 'CORP INTRANET');
-  has(type('ping 10.30.77.7'), 'timed out'); ok(kinds.includes('explain')); has(type('frob'), 'not recognized'); has(type('arp -a'), '10.10.10.1');
+  has(type('ping 10.30.77.7'), 'Reply from 203.0.113.1: Destination host unreachable'); ok(kinds.includes('explain')); has(type('frob'), 'not recognized'); has(type('arp -a'), '10.10.10.1');
 });
 test('SSH from the NOC: login, wrong password, exit, refusal from a user PC', () => {
   const net = buildTsLab(), n = term(net, 'HQ-NOC-PC');

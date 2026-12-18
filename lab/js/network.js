@@ -220,6 +220,7 @@ export class Network {
         if (p !== s) say(`%HSRP-5-STATECHANGE: ${i} Grp ${g} state ${p} -> ${s}`);
       }
       for (const k in n.once) if (!was.once[k]) say(k);
+      if (!a) for (const h of S.d.get(id).c.syslog) say(`%SYS-6-LOGGINGHOST_STARTSTOP: Logging to host ${n2ip(h)} port 514 started`);
     }
   }
 
@@ -307,6 +308,7 @@ function brief(S) {
       b.hsrp[h.I.name + ':' + h.g.g] = h.state;
       if (h.diff) b.once[`%HSRP-4-DIFFVIP1: ${h.I.name} Grp ${h.g.g} active routers virtual IP address ${n2ip(h.diff)} is different to the locally configured address ${n2ip(h.vip)}`] = 1;
     }
+    for (const i of D.ospf?.issues || []) if (i.X.area !== 0 && i.peer.area === 0) b.once[`%OSPF-4-ERRRCV: Received invalid packet: mismatch area ID, from backbone area must be virtual-link but not found from ${n2ip(i.peer.I.ip)}, ${i.X.I.name}`] = 1;
     for (const p of S.pvid) if (p.id === D.dev.id) b.once[`%CDP-4-NATIVE_VLAN_MISMATCH: Native VLAN mismatch discovered on ${p.port} (${p.mine}), with ${p.far} ${p.farPort} (${p.theirs}).`] = 1;
     for (const I of D.l3) if (I.up && I.seg && I.ip !== null) {
       const o = S.segs.get(I.seg).ifs.find(x => x !== I && x.ip === I.ip);

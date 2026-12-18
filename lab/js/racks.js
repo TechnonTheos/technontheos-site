@@ -18,10 +18,10 @@ export function portState(app, id, port) {
   if (D.kind === 'injector') { const c = app.S.cable.get(id + '|' + port); return c ? { cls: 'up', text: 'cable plugged in' } : { cls: 'free', text: 'no cable' }; }
   if (!P.up) return { cls: 'down', text: 'down. ' + P.why };
   const name = P.member?.flag === 'P' ? 'Port-channel' + D.c.ifs.get(port).ch.n : port;
-  if (D.c && P.member && P.member.flag !== 'P') return { cls: 'blk', text: P.member.why };
+  if (D.c && P.member && P.member.flag !== 'P' && P.member.held) return { cls: 'blk', text: P.member.why };
   const nodes = [...D.stp.values()].filter(N => N.ports.has(name));
   if (nodes.length && nodes.every(N => !N.ports.get(name).fwd)) return { cls: 'blk', text: 'up, blocked by spanning tree' };
-  return { cls: 'up', text: 'up' };
+  return { cls: 'up', text: P.member?.flag === 'I' ? 'up, but not bundled' : 'up' };
 }
 export function farText(app, id, port) {
   const c = app.S.cable.get(id + '|' + port);

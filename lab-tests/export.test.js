@@ -1,7 +1,7 @@
 import { test, ok, eq, has, hasNot } from './t.js';
 import { Network } from '../lab/js/network.js';
 import { buildTsLab, IOS_DEVICES } from '../lab/js/tslab.js';
-import { buildTickets, TICKETS, ticket } from '../lab/js/tickets.js';
+import { buildTickets, TICKETS, DAYS, ticket } from '../lab/js/tickets.js';
 import { exportFiles, changesFor, layout, zip } from '../lab/js/exporter.js';
 import { applyLines, applyOffline } from '../lab/js/commands.js';
 import { Config, diffConfig } from '../lab/js/config.js';
@@ -12,9 +12,11 @@ import { ip2n } from '../lab/js/util.js';
 const baseOf = net => Object.fromEntries([...net.devices.values()].filter(d => d.cfg).map(d => [d.id, d.cfg.toJSON()]));
 const put = (net, id, text) => { const bad = applyLines(net.get(id), text.split('\n')); net.touch(); eq(bad, [], id); };
 
-test('changes then rollback returns the start, for all 20 ticket fixes', () => {
-  const net = buildTickets(TICKETS.map(t => t.id)), base = baseOf(net);
-  for (const t of TICKETS) for (const [id, l] of t.fix) if (net.get(id).cfg) applyLines(net.get(id), l.filter(x => !/^(enable|configure|copy|end)/.test(x)));
+const TOUCHED = { 1: ['BR-ACC2', 'BR-CORE', 'BR-DIST2', 'BR-EDGE', 'DC-LEAF2', 'DC-LEAF3', 'DC-SPINE2', 'HQ-ACC1', 'HQ-ACC2', 'HQ-ACC4', 'HQ-DIST1', 'HQ-DIST2', 'HQ-EDGE'],
+  2: ['BR-ACC3', 'BR-DIST1', 'BR-DIST2', 'BR-EDGE', 'BR-GUEST-SW', 'DC-EDGE', 'DC-LEAF1', 'DC-LEAF2', 'HQ-ACC2', 'HQ-ACC3', 'HQ-CORE2', 'HQ-DIST1', 'HQ-DIST2', 'HQ-EDGE'] };
+for (const day of [1, 2]) test(`changes then rollback returns the start, for all the Day ${day} ticket fixes`, () => {
+  const net = buildTickets(DAYS[day]), base = baseOf(net);
+  for (const t of TICKETS.filter(x => DAYS[day].includes(x.id))) for (const [id, l] of t.fix) if (net.get(id).cfg) applyLines(net.get(id), l.filter(x => !/^(enable|configure|copy|end)/.test(x)));
   net.touch(); net.settle();
   const n = [];
   for (const [id, b] of Object.entries(base)) {
@@ -27,7 +29,7 @@ test('changes then rollback returns the start, for all 20 ticket fixes', () => {
     eq(applyOffline(a, layout(c.apply.lines)), []); eq(a.cfg.canon(), d.cfg.canon(), id + ' apply');
     eq(applyOffline(a, layout(c.undo.lines)), []); eq(a.cfg.canon(), Config.fromJSON(b).canon(), id + ' undo');
   }
-  eq(n.sort(), ['BR-ACC2', 'BR-CORE', 'BR-DIST2', 'BR-EDGE', 'DC-LEAF2', 'DC-LEAF3', 'DC-SPINE2', 'HQ-ACC1', 'HQ-ACC2', 'HQ-ACC4', 'HQ-DIST1', 'HQ-DIST2', 'HQ-EDGE']);
+  eq(n.sort(), TOUCHED[day]);
 });
 
 // A repeatable random source, so a failure can be run again.

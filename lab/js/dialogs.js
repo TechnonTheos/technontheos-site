@@ -132,7 +132,7 @@ export function webDialog(app, id, url = '') {
   const go = e => {
     e?.preventDefault();
     const r = web(app.S, app.S.d.get(id), inp.value);
-    fill(page, r.ok ? [h('h3', null, r.title || '(no title)'), h('p', null, r.text), h('small', null, `Served by ${r.server} at ${n2ip(r.ip)}`)] : [h('h3', null, 'This page can\'t be reached'), h('p', null, r.stage === 'dns' ? 'The name couldn\'t be looked up.' : 'The server didn\'t answer.'), btn('Explain why', () => app.explain({ trip: r.trip, from: id, dst: r.ip, reason: r.reason }), { class: 'mini' })]);
+    fill(page, r.ok ? [h('h3', null, r.title || '(no title)'), h('p', null, r.text), h('small', null, `Served by ${r.server} at ${n2ip(r.ip)}`)] : [h('h3', null, 'This page can\'t be reached'), h('p', null, r.stage === 'dns' ? 'The name couldn\'t be looked up.' : r.trip?.code === 'refused' ? 'The server reset the connection.' : 'The server didn\'t answer.'), btn('Explain why', () => app.explain({ trip: r.trip, from: id, dst: r.ip, reason: r.reason }), { class: 'mini' })]);
   };
   dialog(`Web browser on ${app.net.get(id).name}`, [h('form', { class: 'url', onsubmit: go }, inp, h('button', { class: 'btn primary' }, 'Go')), page], { class: 'mid' });
   go();
@@ -198,6 +198,6 @@ export function welcome(app) {
   const pick = (t, d, fn, cls) => h('button', { type: 'button', class: 'pick ' + (cls || ''), onclick: () => { close(); fn(); } }, h('b', null, t), h('span', null, d));
   close = dialog('TS Lab', [h('p', null, 'A three-site network with real problems to solve. Open a ticket, work it from the command line, fix it and watch the network recover.'),
     pick('Start the 5-minute demo', 'An urgent ticket: a whole department is cut off, and SSH can\'t reach the faulty switch.', () => app.demo(), 'hot'),
-    h('div', { class: 'picks' }, pick('Tickets', '20 faults to find and fix.', () => app.setMode('tickets')), pick('Explore', 'The healthy network. Pull cables and change anything.', () => app.setMode('explore')), pick('Build', 'Empty racks and a list of equipment.', () => app.setMode('build'))),
+    h('div', { class: 'picks' }, pick('Tickets', '40 faults to find and fix, in sets you choose.', () => app.setMode('tickets')), pick('Explore', 'The healthy network. Pull cables and change anything.', () => app.setMode('explore')), pick('Build', 'Empty racks and a list of equipment.', () => app.setMode('build'))),
     h('p', { class: 'mut' }, 'Device login: user admin, password Cisco123. Everything stays in this browser.')], { class: 'mid', onclose: () => app.welcomed() }).close;
 }

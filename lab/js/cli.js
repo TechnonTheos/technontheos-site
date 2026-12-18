@@ -82,7 +82,7 @@ class Base {
   openSsh(dst, proto, user, refusedText, timeoutText) {
     const r = remote(this.net.S, this.D, dst, proto);
     if (!r.ok) {
-      this.write(r.code === 'refused' ? refusedText : timeoutText);
+      this.write(r.code === 'closed' ? `[Connection to ${n2ip(dst)} closed by foreign host]` : r.code === 'refused' ? refusedText : timeoutText);
       this.explain(r, dst);
       return;
     }
@@ -369,7 +369,7 @@ export class IosSession extends Base {
     if (dst === null) return;
     if (proto === 'telnet') {
       const r = remote(this.net.S, this.D, dst, 'telnet');
-      this.write(`Trying ${n2ip(dst)} ...\n${r.ok ? '% Telnet logins aren\'t supported in this simulator. Use SSH.' : r.code === 'refused' ? '% Connection refused by remote host' : '% Connection timed out; remote host not responding'}`);
+      this.write(`Trying ${n2ip(dst)} ...\n${r.ok ? '% Telnet logins aren\'t supported in this simulator. Use SSH.' : r.code === 'refused' || r.code === 'closed' ? '% Connection refused by remote host' : '% Connection timed out; remote host not responding'}`);
       if (!r.ok) this.explain(r, dst);
       return;
     }

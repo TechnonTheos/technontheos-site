@@ -205,6 +205,11 @@ function channels(S) {
       }
       if (negotiates(f.ch.mode, g.ch.mode)) { m.flag = 'P'; m.held = false; m.peer = key(P.far.id, 'Port-channel' + g.ch.n); m.why = ''; continue; }
       m.flag = 'I';
+      if (chProto(f.ch.mode) === chProto(g.ch.mode) && f.ch.mode !== 'on') { // both wait to be asked, so each cable works on its own
+        m.held = false;
+        m.why = `${chProto(f.ch.mode)} "${f.ch.mode}" on both ends only answers and never starts, so the cables aren't bundled and run separately`;
+        continue;
+      }
       m.why = `${chProto(f.ch.mode)} ${f.ch.mode} here and ${chProto(g.ch.mode)} ${g.ch.mode} on ${E.dev.name} can't form a channel`;
     }
   }

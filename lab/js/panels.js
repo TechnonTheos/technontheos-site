@@ -1,7 +1,7 @@
 // The left-hand panel: tickets, explore ideas, or the equipment list, plus the visitor's tests.
 import { h, fill, btn, icon, confirmBox } from './ui.js';
 import { MODELS } from './models.js';
-import { TICKETS, ticket } from './tickets.js';
+import { PACKS, DAYS, dayOf, ticket } from './tickets.js';
 import { runUserTest } from './checks.js';
 
 export function renderPanel(app, root) {
@@ -11,18 +11,26 @@ export function renderPanel(app, root) {
 }
 
 // --- tickets ---
+const ORDER = ['all', '8', 'day1', 'day2'];
 function ticketPanel(app) {
-  const S = app.slot, done = S.queue ? S.doneQ : S.done, n = TICKETS.filter(t => done[t.id]).length, t = S.id && ticket(S.id);
-  const item = x => {
-    const on = x.id === S.id, st = on && !app.isClosed(x.id) ? ['Open', 'now'] : done[x.id] ? ['\u2713 Closed', 'ok'] : S.queue ? ['Open', ''] : ['', ''];
-    return h('button', { type: 'button', class: 'tk' + (on ? ' on' : ''), 'aria-current': on ? 'true' : null, 'data-key': 'tk:' + x.id, onclick: () => app.pickTicket(x.id) }, h('span', { class: 'pri p' + x.priority[1] }, x.priority), h('span', null, h('b', null, x.id), h('small', null, x.title)), st[0] ? h('i', { class: st[1] }, st[0]) : null);
+  const S = app.slot;
+  if (!S.pack) {
+    return [h('div', { class: 'phead' }, h('h2', null, 'Tickets')), h('p', null, 'Which tickets do you want to work on?'),
+      h('div', { class: 'ideas packs' }, ORDER.map(k => [k, PACKS[k]]).map(([k, p]) => h('button', { type: 'button', class: 'idea', 'data-key': 'pack:' + k, onclick: () => app.setPack(k) }, h('b', null, k === '8' ? '8 tickets' : p.name), h('small', null, p.about))))];
+  }
+  const P = PACKS[S.pack], done = S.queue ? S.doneQ : S.done, n = P.ids.filter(id => done[id]).length, t = S.id && ticket(S.id), left = app.dayLeft();
+  const item = id => {
+    const x = ticket(id), on = id === S.id, locked = app.isLocked(id), st = locked ? ['Locked', ''] : on && !app.isClosed(id) ? ['Open', 'now'] : done[id] ? ['\u2713 Closed', 'ok'] : S.queue ? ['Open', ''] : ['', ''];
+    return h('button', { type: 'button', class: 'tk' + (on ? ' on' : '') + (locked ? ' locked' : ''), disabled: locked, 'aria-current': on ? 'true' : null, 'data-key': 'tk:' + id, onclick: () => app.pickTicket(id) }, h('span', { class: 'pri p' + x.priority[1] }, x.priority), h('span', null, h('b', null, id), h('small', null, x.title)), st[0] ? h('i', { class: st[1] }, st[0]) : null);
   };
+  const lists = S.pack === 'all' ? [1, 2].map(d => [h('h3', { class: 'sep' }, `Day ${d}`, h('span', { class: 'count' }, `${DAYS[d].filter(id => done[id]).length} of 20 closed`)), d === 2 && left ? h('p', { class: 'mut' }, `Day 2 opens when every Day 1 ticket is closed. ${left} to go.`) : null, h('div', { class: 'tks' }, DAYS[d].map(item))])
+    : [t ? h('h3', { class: 'sep' }, 'All tickets') : null, h('div', { class: 'tks' }, P.ids.map(item))];
   return [
-    h('div', { class: 'phead' }, h('h2', null, 'Tickets'), h('span', { class: 'count' }, `${n} of ${TICKETS.length} closed`)),
-    h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: S.queue, 'data-key': 'queue', onchange: e => app.setQueue(e.target.checked) }), 'All 20 faults at once, like the original lab'),
-    t ? detail(app, t, app.isClosed(t.id)) : h('p', { class: 'mut' }, 'Choose a ticket to start.'),
-    t ? h('h3', { class: 'sep' }, 'All tickets') : null,
-    h('div', { class: 'tks' }, TICKETS.map(item)),
+    h('div', { class: 'phead' }, h('h2', null, 'Tickets'), h('span', { class: 'count' }, `${n} of ${P.ids.length} closed`)),
+    h('div', { class: 'seg packseg', role: 'group', 'aria-label': 'Which tickets' }, ORDER.map(k => [k, PACKS[k]]).map(([k, p]) => h('button', { type: 'button', class: k === S.pack ? 'on' : '', 'aria-pressed': String(k === S.pack), title: p.about, 'data-key': 'pack:' + k, onclick: () => app.setPack(k) }, p.name))),
+    h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: S.queue, 'data-key': 'queue', onchange: e => app.setQueue(e.target.checked) }), S.pack === 'all' ? `All 20 faults of Day ${S.queue ? S.day : S.id && dayOf(S.id) === 2 ? 2 : 1} at once` : `All ${P.ids.length} faults at once`),
+    t ? detail(app, t, app.isClosed(t.id)) : h('p', { class: 'mut' }, 'Choose a ticket to start.'), lists,
+    n || Object.keys(S.hints).length ? h('button', { type: 'button', class: 'link clear', 'data-key': 'clear', onclick: () => app.clearProgress() }, 'Clear progress') : null,
   ];
 }
 function detail(app, t, closed) {
@@ -39,12 +47,15 @@ function detail(app, t, closed) {
     S.solution === t.id ? solution(app, t) : null);
 }
 function next(app, t) {
-  const S = app.slot, done = S.queue ? S.doneQ : S.done, n = TICKETS.find(x => x !== t && !done[x.id]);
-  return n ? btn(`Next: ${n.id}`, () => app.pickTicket(n.id), { class: 'mini' }) : h('p', null, 'That was the last one. All 20 tickets are closed.');
+  const S = app.slot, done = S.queue ? S.doneQ : S.done, ids = PACKS[S.pack].ids, n = ids.find(id => id !== t.id && !done[id]);
+  if (!n) return h('p', null, `That was the last one. All ${ids.length} tickets are closed.`);
+  if (app.isLocked(n)) return h('p', { class: 'mut' }, `${app.dayLeft()} Day 1 tickets are still open.`);
+  const day2 = S.pack === 'all' && n === DAYS[2][0];
+  return [day2 ? h('p', null, h('b', null, 'Day 1 is done. Day 2 is open.')) : null, btn(day2 ? 'Start Day 2' : `Next: ${n}`, () => app.pickTicket(n), { class: 'mini', 'data-key': 'next' })];
 }
 function solution(app, t) {
   return h('div', { class: 'sol' }, h('h4', null, 'What is broken'), h('p', null, t.cause), t.caveat ? h('p', { class: 'mut' }, t.caveat) : null, h('h4', null, 'How to find it'),
-    h('ul', null, t.isolate.map(([d, c, s]) => h('li', null, h('b', null, d + ': '), h('code', null, c), h('br'), s))), h('h4', null, 'How to fix it'), t.fix.map(([d, l, how]) => [h('p', { class: 'lab' }, d), how === 'settings' ? h('ol', null, l.map(x => h('li', null, x))) : h('pre', null, l.join('\n'))]), h('h4', null, 'How to check'), h('p', null, t.verify));
+    h('ul', null, t.isolate.map(([d, c, s, how]) => h('li', null, h('b', null, d + ': '), how === 'look' ? c : h('code', null, c), h('br'), s))), h('h4', null, 'How to fix it'), t.fix.map(([d, l, how]) => [h('p', { class: 'lab' }, d), how === 'settings' ? h('ol', null, l.map(x => h('li', null, x))) : h('pre', null, l.join('\n'))]), h('h4', null, 'How to check'), h('p', null, t.verify));
 }
 
 // --- explore ---

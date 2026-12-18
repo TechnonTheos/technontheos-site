@@ -1,4 +1,4 @@
-// The 20 Day 1 tickets: the first eight are here, the other 12 in tickets-more.js. Wording, fault,
+// All 40 tickets: the first eight are here, the other 12 of Day 1 in tickets-more.js and Day 2 in tickets-day2.js. Wording, fault,
 // isolation and fix follow the published TS-Tickets and TS-20items documents. Checks look at the
 // result, never at the commands that were typed.
 import { ip2n, fmtVlans, shortIf } from './util.js';
@@ -7,6 +7,7 @@ import { aclCheck } from './compile.js';
 import { buildTsLab } from './tslab.js';
 import { D, FA, GI, DNS, WEB, pcs, row, first, go, leases, portOf } from './ticket-tools.js';
 import { MORE } from './tickets-more.js';
+import { DAY2 } from './tickets-day2.js';
 
 const hsrpOf = (net, id, v) => D(net, id).hsrp.find(h => h.I.name === 'Vlan' + v);
 const HQ_VLANS = '10,20,30,40,50,99,150,1000';
@@ -169,7 +170,18 @@ const FIRST = [
     caveat: 'What the two ports do while the channel is down can vary by platform. On some Catalyst software they keep forwarding as separate links. This lab follows the published ticket, where traffic takes the long way.',
   },
 ];
-export const TICKETS = [...FIRST, ...MORE].sort((a, b) => (a.id < b.id ? -1 : 1));
+export const TICKETS = [...FIRST, ...MORE, ...DAY2].sort((a, b) => (a.id < b.id ? -1 : 1));
+export const dayOf = id => +id[5];
+const idsOf = f => TICKETS.filter(f).map(t => t.id);
+export const DAYS = { 1: idsOf(t => dayOf(t.id) === 1), 2: idsOf(t => dayOf(t.id) === 2) };
+// The sets a visitor can choose. In "Everything", Day 2 opens only when all of Day 1 is closed,
+// because Day 2 starts the next morning from a repaired network.
+export const PACKS = {
+  all: { name: 'Everything', ids: [...DAYS[1], ...DAYS[2]], about: 'All 40. Day 2 opens once every Day 1 ticket is closed.' },
+  8: { name: '8', ids: idsOf(t => FIRST.includes(t)), about: 'A short set with one of each main skill. Good for a first look.' },
+  day1: { name: 'Day 1', ids: DAYS[1], about: '20 tickets from the first morning.' },
+  day2: { name: 'Day 2', ids: DAYS[2], about: '20 different faults from the next morning.' },
+};
 export const ticket = id => TICKETS.find(t => t.id === id);
 
 // The lab with these faults in it, as if it had started that way.
@@ -183,7 +195,7 @@ export function buildTickets(ids) {
   }
   net.touch();
   net.settle();
-  for (const d of net.devices.values()) { d.rt.msgs = []; if (d.cfg) net.save(d); } // the log server starts empty
+  for (const d of net.devices.values()) { if (ids.includes('INC-4115')) d.rt.msgs = []; if (d.cfg) net.save(d); } // INC-4115 says no new messages arrived
   return net;
 }
 // renew: first let affected PCs without an address try again, so a good fix isn't marked wrong for that.

@@ -49,8 +49,9 @@ export function walk(S, D, pkt, opt = {}) {
         if (!r.permit) return fail('acl', `${name} drops it inbound on ${inI.name}: access list ${inI.f.aclIn} ${r.ace ? `line ${r.ace.seq} (${r.ace.text})` : 'has no matching permit line'}`);
       }
       if (inI.nat === 'outside') {
-        const st = c.natStatic.find(t => t.ig === pkt.dst && natHit(t, pkt, 'out'));
-        const dy = !st && cur.dev.rt.nat.find(t => t.ig === pkt.dst && t.gp === pkt.dport && t.proto === pkt.proto);
+        const q = pkt.inner || pkt; // an ICMP error is matched by the packet it quotes
+        const st = c.natStatic.find(t => t.ig === pkt.dst && natHit(t, q, 'out'));
+        const dy = !st && cur.dev.rt.nat.find(t => t.ig === pkt.dst && t.gp === q.dport && t.proto === q.proto);
         const to = st ? { ip: st.il, port: st.proto ? st.lp : pkt.dport } : dy ? { ip: dy.il, port: dy.lp } : null;
         if (to) { note(`NAT changes the destination from ${n2ip(pkt.dst)} to ${n2ip(to.ip)}`); pkt = { ...pkt, dst: to.ip, dport: to.port }; }
       }
@@ -127,7 +128,7 @@ function natOut(S, D, pkt, out, opt) {
 // Could an ICMP error sent by the failing device reach the sender?
 function errorReaches(S, r, src, to) {
   if (r.from === null || !r.at.c) return false;
-  const b = walk(S, r.at, { src: r.from, dst: to, proto: 'icmp', icmp: r.code === 'ttl' ? 'time-exceeded' : 'unreachable' }, { count: false });
+  const b = walk(S, r.at, { src: r.from, dst: to, proto: 'icmp', icmp: r.code === 'ttl' ? 'time-exceeded' : 'unreachable', inner: { proto: r.pkt.proto, dport: r.pkt.sport } }, { count: false });
   return b.ok && b.at === src;
 }
 
@@ -229,7 +230,7 @@ export function remote(S, D, dst, proto = 'ssh', src = null, o = {}) {
     if (X.dev.provider) return no(`${X.dev.name} is managed by the provider`);
     if (proto === 'ssh' && !X.c.rsa) return no(`${X.dev.name} has no RSA key, so SSH is off`);
     const v = X.c.vty[0];
-    if (!v || !v[proto]) return no(`The VTY lines on ${X.dev.name} don't allow ${proto.toUpperCase()}`);
+    if (!v || !v[proto]) return { code: 'closed', reason: `The VTY lines on ${X.dev.name} don't allow ${proto.toUpperCase()}` };
     if (v.acl && typeof dst !== 'bigint') { // an IPv4 access class doesn't filter IPv6
       const a = X.c.acls.get(v.acl), r = aclCheck(a, f.pkt);
       if (r.ace && o.count !== false) count(X, v.acl, r.ace.seq);

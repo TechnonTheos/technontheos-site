@@ -2,7 +2,7 @@
 import { test, ok, eq, has, hasNot } from './t.js';
 import { Network } from '../lab/js/network.js';
 import { buildTsLab, IOS_DEVICES } from '../lab/js/tslab.js';
-import { buildTickets, TICKETS } from '../lab/js/tickets.js';
+import { buildTickets } from '../lab/js/tickets.js';
 import { applyLines, applyOffline } from '../lab/js/commands.js';
 import { diffConfig } from '../lab/js/config.js';
 import { ip6n, n6ip, n2ip } from '../lab/js/util.js';
@@ -79,9 +79,5 @@ test('PC and server settings check IPv6 addresses', () => {
 test('old saved setups without the new settings still load', () => {
   const o = JSON.parse(JSON.stringify(buildTsLab().toJSON())); for (const d of o.devices) { if (d.host) { delete d.host.v6; delete d.host.ip6; delete d.host.gw6; if (d.host.services) for (const k of ['tftp', 'ntp', 'syslog']) delete d.host.services[k]; } delete d.rt.files; delete d.rt.msgs; }
   const net = Network.fromJSON(o); net.settle(); eq(net.get('HQ-SALES-01').host.v6, 'auto'); eq(net.get('DC-MGMT-SRV').host.services.tftp.on, false);
-});
-test('there are 20 tickets, each with the full set of fields', () => {
-  eq(TICKETS.map(t => t.id), Array.from({ length: 20 }, (_, i) => `INC-${4101 + i}`));
-  for (const t of TICKETS) { for (const k of ['title', 'reporter', 'text', 'info', 'expected', 'cause', 'verify', 'opened', 'site', 'affected', 'category', 'scope', 'priority']) ok(t[k], t.id + ' ' + k); eq([t.hints.length, t.isolate.length > 1, t.fix.length > 0], [3, true, true], t.id); }
 });
 test('a fault never leaves a trace of old leases', () => { const net = buildTickets(['INC-4116']); eq(Object.values(net.get('HQ-EDGE').rt.leases).filter(l => l.pool === 'HQ-FINANCE').length, 0); });

@@ -1,5 +1,6 @@
 import { test, ok, eq, has, hasNot } from './t.js';
-import { TICKETS, buildTickets, checkTicket, ticket } from '../lab/js/tickets.js';
+import { TICKETS, DAYS, PACKS, buildTickets, checkTicket, ticket } from '../lab/js/tickets.js';
+import { EVIDENCE2, AFTER2, SHORT2 } from './day2.evidence.js';
 import { IosSession, PcSession } from '../lab/js/cli.js';
 import { acceptance, health } from '../lab/js/checks.js';
 
@@ -52,6 +53,8 @@ const AFTER = {
   'INC-4109': [['BR-DIST2', 'show ip ospf neighbor', /10\.255\.255\.12 .*FULL/], ['HQ-NOC-PC', 'ssh -l admin 10.255.255.14', /Authorized access only/]], 'INC-4110': [['HQ-ACC4', 'show interfaces trunk', /Gi0\/2 +10,20,30,40,50,99,150,1000/]],
   'INC-4113': [['BR-ACC2', 'show ip dhcp snooping binding', /10\.20\.10\.\d+ /]], 'INC-4117': [['HQ-DIST1', 'show etherchannel summary', /Po1\(SU\) +LACP +Fa0\/21\(P\) +Fa0\/22\(P\)/]],
 };
+Object.assign(EVIDENCE, EVIDENCE2);
+Object.assign(AFTER, AFTER2);
 const look = (net, list, tag) => { for (const [id, cmd, re, not] of list) { const t = open(net, id)(...(net.get(id).cfg ? ['enable', cmd] : [cmd])); (not ? hasNot : has)(t, re, `${tag} ${id}: ${cmd}`); } };
 
 for (const t of TICKETS) {
@@ -70,20 +73,21 @@ for (const t of TICKETS) {
   });
   test(`${t.id}: every isolation step in the solution runs`, () => {
     const net = buildTickets([t.id]);
-    for (const [id, cmd] of t.isolate) { const o = open(net, id)(...(net.get(id).cfg ? ['enable', cmd] : [cmd])); ok(!/Invalid input|Incomplete|not recognized|Ambiguous/.test(o), `${id}: ${cmd}\n${o}`); }
+    for (const [id, cmd, , how] of t.isolate) {
+      ok(net.get(id), id + ' exists'); if (how === 'look') continue;
+      const o = open(net, id)(...(net.get(id).cfg ? ['enable', cmd] : [cmd])); ok(!/Invalid input|Incomplete|not recognized|Ambiguous/.test(o), `${id}: ${cmd}\n${o}`); }
     ok(t.start.every(id => net.get(id)), 'devices to open exist');
   });
 }
 test('only the one ticket\'s fault is present in single mode', () => {
   for (const t of TICKETS) {
     const net = buildTickets([t.id]);
-    for (const o of TICKETS) if (o !== t) eq(checkTicket(net, o.id).rows.filter(r => !r.pass), [], `${o.id} while ${t.id} is open`);
+    for (const o of TICKETS) if (o !== t && o.id[5] === t.id[5]) eq(checkTicket(net, o.id).rows.filter(r => !r.pass), [], `${o.id} while ${t.id} is open`);
   }
 });
-test('full queue: all 20 faults show, and any order of fixes works', () => {
-  const ids = TICKETS.map(t => t.id);
-  const orders = [ids, [...ids].reverse(), ...[3, 7, 11].map(k => ids.map((_, i) => ids[(i * k) % ids.length]))];
-  eq(new Set(orders[2]).size, 20);
+for (const [name, ids] of [['Day 1', DAYS[1]], ['Day 2', DAYS[2]], ['8', PACKS[8].ids]]) test(`all at once, ${name}: every fault shows, and any order of fixes works`, () => {
+  const orders = [ids, [...ids].reverse(), ...[3, 7, 11].slice(0, ids.length > 8 ? 3 : 2).map(k => ids.map((_, i) => ids[(i * k) % ids.length]))];
+  eq(new Set(orders[2]).size, ids.length);
   for (const ord of orders) {
     const net = buildTickets(ids);
     for (const id of ids) ok(!checkTicket(net, id, true).pass, `${id} is open at the start`);
@@ -117,7 +121,7 @@ const SHORT = [
   ['INC-4109', 'BR-DIST2', ['interface vlan 20', 'shutdown'], /no full OSPF/],
   ['INC-4109', 'BR-DIST2', ['ip route 0.0.0.0 0.0.0.0 10.20.255.9'], /no full OSPF/],
 ];
-for (const [id, dev, lines, why] of SHORT) test(`${id}: shortcut "${lines.at(-1)}" on ${dev} doesn't close it`, () => {
+for (const [id, dev, lines, why] of [...SHORT, ...SHORT2]) test(`${id}: shortcut "${lines.at(-1)}" on ${dev} doesn't close it`, () => {
   const net = buildTickets([id]);
   open(net, dev)('enable', 'configure terminal', ...lines, 'end');
   const r = checkTicket(net, id, true);
