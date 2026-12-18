@@ -20,7 +20,7 @@ bible-src/
   build.ps1        builds every map, the landing page and the offline cache
   catalog.json     the landing page: every planned map, grouped by Old/New Testament
   engine/          shared by all maps: template.html (page) and app.js (map, routes, terrain, Play, search, 3D, mobile)
-  tools/           make-dem.ps1 (elevation data), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py (Jesus map),
+  tools/           make-dem.ps1 (elevation data; make-dem.py does the same without Windows), make-terrain.ps1 (relief pictures), check-greek.py, check-hebrew.py (Jesus map),
                    check-map.py (Hebrew/Greek check for every other map, set up by the map's check.json),
                    route-audit.html, route-fit.html, apply-route-fit.py (roads and voyages against water and cliffs; below),
                    text-check.py (each move against the Hebrew and Greek of its passage),

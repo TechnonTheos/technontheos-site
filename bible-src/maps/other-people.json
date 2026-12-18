@@ -480,16 +480,6 @@
 ]
 },
 {
-"id": "Abdon@Jdg.12.13-",
-"name": "Abdon",
-"who": "Judge living before Israel's Monarchy",
-"brief": "A minor judge of Israel from Ephraim",
-"verses": [
-"Judges 12:13",
-"Judges 12:15"
-]
-},
-{
 "id": "Abdon@1Ch.8.23",
 "name": "Abdon",
 "who": "Man living at the time of Divided Monarchy",
@@ -887,51 +877,6 @@
 "Genesis 26:11",
 "Genesis 26:16",
 "Genesis 26:26"
-]
-},
-{
-"id": "Abimelech@Jdg.8.31-2Sa",
-"name": "Abimelech",
-"who": "Judge living before Israel's Monarchy",
-"brief": "Son of Gideon, self-proclaimed king of Shechem",
-"verses": [
-"Judges 8:31",
-"Judges 9:1",
-"Judges 9:3",
-"Judges 9:4",
-"Judges 9:6",
-"Judges 9:16",
-"Judges 9:18",
-"Judges 9:19",
-"Judges 9:20",
-"Judges 9:21",
-"Judges 9:22",
-"Judges 9:23",
-"Judges 9:24",
-"Judges 9:25",
-"Judges 9:27",
-"Judges 9:28",
-"Judges 9:29",
-"Judges 9:31",
-"Judges 9:34",
-"Judges 9:35",
-"Judges 9:38",
-"Judges 9:39",
-"Judges 9:40",
-"Judges 9:41",
-"Judges 9:42",
-"Judges 9:44",
-"Judges 9:45",
-"Judges 9:47",
-"Judges 9:48",
-"Judges 9:49",
-"Judges 9:50",
-"Judges 9:52",
-"Judges 9:53",
-"Judges 9:55",
-"Judges 9:56",
-"Judges 10:1",
-"2 Samuel 11:21"
 ]
 },
 {
@@ -7932,22 +7877,6 @@
 ]
 },
 {
-"id": "Ehud@Jdg.3.15-1Ch",
-"name": "Ehud",
-"who": "Judge living before Israel's Monarchy",
-"brief": "Left-handed Benjamite judge who delivered Israel from Moabite oppression",
-"verses": [
-"Judges 3:15",
-"Judges 3:16",
-"Judges 3:20",
-"Judges 3:21",
-"Judges 3:23",
-"Judges 3:26",
-"Judges 4:1",
-"1 Chronicles 8:6"
-]
-},
-{
 "id": "Ehud@1Ch.7.10",
 "name": "Ehud",
 "who": "Man living at the time of Divided Monarchy",
@@ -8308,44 +8237,6 @@
 "verses": [
 "2 Samuel 23:24",
 "1 Chronicles 11:26"
-]
-},
-{
-"id": "Eli@1Sa.1.3-1Ki",
-"name": "Eli",
-"who": "High Priest living at the time of United Monarchy",
-"brief": "High priest and judge of Israel at Shiloh",
-"verses": [
-"1 Samuel 1:3",
-"1 Samuel 1:9",
-"1 Samuel 1:12",
-"1 Samuel 1:13",
-"1 Samuel 1:14",
-"1 Samuel 1:17",
-"1 Samuel 1:25",
-"1 Samuel 2:11",
-"1 Samuel 2:12",
-"1 Samuel 2:20",
-"1 Samuel 2:22",
-"1 Samuel 2:27",
-"1 Samuel 3:1",
-"1 Samuel 3:2",
-"1 Samuel 3:5",
-"1 Samuel 3:6",
-"1 Samuel 3:8",
-"1 Samuel 3:9",
-"1 Samuel 3:12",
-"1 Samuel 3:14",
-"1 Samuel 3:15",
-"1 Samuel 3:16",
-"1 Samuel 4:4",
-"1 Samuel 4:11",
-"1 Samuel 4:13",
-"1 Samuel 4:14",
-"1 Samuel 4:15",
-"1 Samuel 4:16",
-"1 Samuel 14:3",
-"1 Kings 2:27"
 ]
 },
 {
@@ -9371,16 +9262,6 @@
 "verses": [
 "Genesis 46:14",
 "Numbers 26:26"
-]
-},
-{
-"id": "Elon@Jdg.12.11-",
-"name": "Elon",
-"who": "Judge living before Israel's Monarchy",
-"brief": "A judge of Israel from the tribe of Zebulun.",
-"verses": [
-"Judges 12:11",
-"Judges 12:12"
 ]
 },
 {
@@ -13780,16 +13661,6 @@
 ]
 },
 {
-"id": "Ibzan@Jdg.12.8-",
-"name": "Ibzan",
-"who": "Judge living before Israel's Monarchy",
-"brief": "A judge of Israel from Bethlehem.",
-"verses": [
-"Judges 12:8",
-"Judges 12:10"
-]
-},
-{
 "id": "Ichabod@1Sa.4.21-",
 "name": "Ichabod",
 "who": "Levite living at the time of United Monarchy",
@@ -15174,16 +15045,6 @@
 "2 Samuel 20:26",
 "1 Kings 4:13",
 "1 Chronicles 2:22"
-]
-},
-{
-"id": "Jair@Jdg.10.3-",
-"name": "Jair",
-"who": "Judge living before Israel's Monarchy",
-"brief": "Gileadite judge who led Israel",
-"verses": [
-"Judges 10:3",
-"Judges 10:5"
 ]
 },
 {
@@ -16609,40 +16470,6 @@
 "Exodus 6:15",
 "Numbers 26:12",
 "1 Chronicles 4:24"
-]
-},
-{
-"id": "Jephthah@Jdg.11.1-Heb",
-"name": "Jephthah",
-"who": "Judge living before Israel's Monarchy",
-"brief": "A judge of Israel, known for his tragic vow.",
-"verses": [
-"Judges 11:1",
-"Judges 11:2",
-"Judges 11:3",
-"Judges 11:5",
-"Judges 11:6",
-"Judges 11:7",
-"Judges 11:8",
-"Judges 11:9",
-"Judges 11:10",
-"Judges 11:11",
-"Judges 11:12",
-"Judges 11:13",
-"Judges 11:14",
-"Judges 11:15",
-"Judges 11:28",
-"Judges 11:29",
-"Judges 11:30",
-"Judges 11:32",
-"Judges 11:34",
-"Judges 11:40",
-"Judges 12:1",
-"Judges 12:2",
-"Judges 12:4",
-"Judges 12:7",
-"1 Samuel 12:11",
-"Hebrews 11:32"
 ]
 },
 {
@@ -25774,20 +25601,6 @@
 ]
 },
 {
-"id": "Othniel@Jos.15.17-1Ch",
-"name": "Othniel",
-"who": "Judge living before Israel's Monarchy",
-"brief": "First judge of Israel, Caleb's nephew",
-"verses": [
-"Joshua 15:17",
-"Judges 1:13",
-"Judges 3:9",
-"Judges 3:11",
-"1 Chronicles 4:13",
-"1 Chronicles 27:15"
-]
-},
-{
 "id": "Ozem@1Ch.2.15",
 "name": "Ozem",
 "who": "David's brother living at the time of United Monarchy",
@@ -28540,16 +28353,6 @@
 "brief": "Mighty man in David's army, a Harodite",
 "verses": [
 "1 Chronicles 11:44"
-]
-},
-{
-"id": "Shamgar@Jdg.3.31-",
-"name": "Shamgar",
-"who": "Judge living before Israel's Monarchy",
-"brief": "Judge of Israel who killed 600 Philistines",
-"verses": [
-"Judges 3:31",
-"Judges 5:6"
 ]
 },
 {
@@ -31562,15 +31365,6 @@
 "Numbers 26:23",
 "1 Chronicles 7:1",
 "1 Chronicles 7:2"
-]
-},
-{
-"id": "Tola@Jdg.10.1",
-"name": "Tola",
-"who": "Judge living before Israel's Monarchy",
-"brief": "Judge of Israel who succeeded Abimelech",
-"verses": [
-"Judges 10:1"
 ]
 },
 {
