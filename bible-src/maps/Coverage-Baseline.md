@@ -13,6 +13,7 @@ Read: 23213 Hebrew verses (OSHB) and 7927 Greek verses (SBLGNT), every verse of 
 | [David](david/Coverage-Report.md) | David | 964 | 379 (new: 0) |
 | [Solomon](solomon/Coverage-Report.md) | Solomon | 273 | 63 (new: 0) |
 | [Kings of Israel and Judah](kings/Coverage-Report.md) | Jeroboam, Rehoboam, Asa, Ahab, Jehoshaphat, Jehu, Hezekiah, Josiah | 531 | 172 (new: 0) |
+| [The Prophets](prophets/Coverage-Report.md) | Gad, Nathan, Ahijah, Shemaiah, Amos, Isaiah, Micah, Haggai, Zechariah | 315 | 201 (new: 0) |
 | [Elijah and Elisha](elijah-elisha/Coverage-Report.md) | Elijah, Elisha | 139 | 10 (new: 0) |
 | [Jonah](jonah/Coverage-Report.md) | Jonah | 24 | 0 (new: 0) |
 | [Jeremiah](jeremiah/Coverage-Report.md) | Jeremiah | 136 | 35 (new: 0) |
