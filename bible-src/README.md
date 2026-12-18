@@ -173,6 +173,7 @@ python -I bible-src/canon/build.py
 ```
 
 It uses the Patristics stylesheet and font (`../patristics/patristics.css`), then `canon.css` turns each page into a
-ruled, rubricated parchment leaf of a bound codex; the first page of a visit opens the cover. Page sources use the
+column of a Qumran leather scroll (stitched seam, torn edges, the unread part rolled at the left); the first page of
+a visit unrolls it from right to left. Page sources use the
 same `[[...]]`, `{{n: ...}}` and `{{cards:<section>}}` markup; `<span class="he" lang="he">` sets Hebrew right to left.
 Its hub opens with Isaiah 40:8 in Hebrew and 1 Peter 1:25 in Greek capitals.

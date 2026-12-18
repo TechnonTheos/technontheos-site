@@ -3,7 +3,7 @@
     python -I bible-src/canon/build.py
 
 It builds on the Patristics guide's stylesheet and Merriweather font (../patristics/patristics.css) for layout and
-navigation, and canon.css turns each page into a leaf of a bound parchment codex.
+navigation, and canon.css turns each page into a column of a Qumran leather scroll.
 
 Reads site.json (every planned page, in order) and pages/**.html (the pages written so far), and writes
 ../../bible/canon/. A page whose source file does not exist yet shows as "coming soon" in the menu.
@@ -165,13 +165,13 @@ def page(meta, body, section=None, slug=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(meta.get('description', SITE['subtitle']))}">
-<meta name="theme-color" content="#2a1a12">
+<meta name="theme-color" content="#2a1d12">
 <link rel="icon" href="{up}../icon-192.png">
 <link rel="stylesheet" href="{up}../patristics/patristics.css">
 <link rel="stylesheet" href="{up}canon.css">
 <script>
-// the first page opened in a visit shows the codex's cover being opened onto the leaf.
-// Later pages, and readers who ask for less motion, see the book already open.
+// the first page opened in a visit shows the scroll unrolling from right to left.
+// Later pages, and readers who ask for less motion, see it already open.
 try{{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('canon-open')){{
   sessionStorage.setItem('canon-open','1'); document.documentElement.classList.add('opening'); }} }}catch(e){{}}
 </script>
@@ -179,7 +179,7 @@ try{{ if(!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStor
 <body>
 <header class="bar"><a class="home" href="{hub}">Canon &amp; Manuscripts</a><span class="sub">{SITE['subtitle']}</span>
 <button class="mbtn" aria-expanded="false" aria-controls="menu">Menu</button></header>
-<div class="codex"><div class="cover" aria-hidden="true"></div><div class="sheet">
+<div class="qumran"><div class="roll" aria-hidden="true"></div><div class="sheet">
 <div class="wrap{' has-toc' if toc else ''}">
 <nav id="menu" class="menu" aria-label="Sections"><a class="hublink" href="{hub}">Overview</a>{menu(depth, (section, slug) if section else None)}</nav>
 <main>
