@@ -17,6 +17,7 @@
       {"slug": "saul", "title": "Saul", "summary": "Gibeah, Jabesh-gilead, Gilgal, Michmash, Endor, Mount Gilboa."},
       {"slug": "david", "title": "David", "summary": "Bethlehem, the valley of Elah, the years fleeing Saul, Hebron, Jerusalem, Absalom's revolt."},
       {"slug": "solomon", "title": "Solomon", "summary": "Mostly Jerusalem: the temple and palace, Gibeon, the trade cities."},
+      {"slug": "kings", "title": "Kings of Israel and Judah", "people": "Jeroboam and Rehoboam, Asa, Ahab, Jehoshaphat, Jehu, Hezekiah, Josiah", "summary": "Shechem, Bethel and Dan, Samaria and Jezreel, Ramoth-gilead, Lachish, the Gihon tunnel, Megiddo."},
       {"slug": "elijah-elisha", "title": "Elijah and Elisha", "summary": "The brook Cherith, Zarephath, Mount Carmel, Horeb, the Jordan, Shunem, Samaria, Damascus."},
       {"slug": "jonah", "title": "Jonah", "summary": "Joppa, toward Tarshish, Nineveh."}
     ]},
