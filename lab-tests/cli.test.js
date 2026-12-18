@@ -52,6 +52,7 @@ test('help and Tab', () => {
   const h = x => { const b = []; const w = s.write; s.write = y => b.push(y); s.help(x); s.write = w; return b.join('\n'); };
   has(h('show ip '), /route/); has(h('sh'), /show/); has(h('show ip route '), '<cr>');
   t.type('conf t', 'interface vlan 10');
+  hasNot(h(''), 'service-policy'); hasNot(h('standby 10 '), 'track');
   eq(s.complete('sta'), 'standby '); eq(s.complete('no sta'), 'no standby '); eq(s.complete('do sh'), 'do show '); has(h('standby 10 '), 'preempt'); has(h(''), 'exit');
 });
 test('pipes', () => {

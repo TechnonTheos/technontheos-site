@@ -8,6 +8,7 @@ const NOTE = ['Made in the TS Lab simulator. Review it before you use it on real
 
 export function redact(line) {
   return line
+    .replace(/^(\s*no (?:enable secret|username \S+)) .*/, '$1')
     .replace(/^(\s*enable secret) .*/, '$1 <ENABLE-SECRET>')
     .replace(/^(\s*username \S+(?: privilege \d+)? secret) .*/, '$1 <USER-PASSWORD>')
     .replace(/^(\s*(?:no )?snmp-server community) \S+/, '$1 <SNMP-COMMUNITY>')

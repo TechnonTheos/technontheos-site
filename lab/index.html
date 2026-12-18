@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TS Lab: network troubleshooting simulator | Nathan Treadway</title>
+<meta name="description" content="A three-site company network in your browser. Open a ticket, work it from an IOS-style command line, fix it and watch the network recover.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TS Lab: network troubleshooting simulator">
+<meta property="og:description" content="A three-site company network in your browser. Open a ticket, find the fault and fix it from the command line.">
+<meta property="og:url" content="https://technontheos.com/lab/">
+<link rel="canonical" href="https://technontheos.com/lab/">
+<script>
+// Set the theme before anything is drawn, so the page doesn't flash.
+(function () {
+  var t = null;
+  try { t = localStorage.getItem('tslab1:theme'); } catch (e) { /* storage is blocked */ }
+  if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+})();
+</script>
+<link rel="stylesheet" href="lab.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="/">&larr; technontheos.com</a>
+  <h1>TS Lab</h1>
+  <div id="modes" class="seg" role="group" aria-label="Mode"></div>
+  <span class="grow"></span>
+  <button type="button" class="btn" id="export">Export</button>
+  <button type="button" class="btn" id="reset">Reset</button>
+  <button type="button" class="btn" id="about">About</button>
+  <button type="button" class="btn round" id="theme" aria-label="Switch theme"></button>
+</header>
+<main>
+  <aside id="panel" aria-label="Guide" tabindex="-1"></aside>
+  <section id="stage" aria-label="Network">
+    <div class="tools">
+      <div id="views" class="seg" role="group" aria-label="View"></div>
+      <div id="sites" class="seg" role="group" aria-label="Site"></div>
+      <span class="grow"></span>
+      <span class="legend" aria-hidden="true"><i class="up"></i>Up <i class="blk"></i>Blocked <i class="down"></i>Down <i class="shut"></i>Shut down</span>
+    </div>
+    <div id="cablebar" role="status" hidden></div>
+    <div id="view"><p id="loading">Starting the network&hellip;</p></div>
+    <section id="dock" aria-label="Consoles">
+      <div id="grip" role="separator" aria-orientation="horizontal" aria-label="Console height" tabindex="0"></div>
+      <div id="tabs" role="tablist" aria-label="Open consoles"></div>
+      <div id="term"></div>
+    </section>
+  </section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:20px">This lab runs in your browser and needs JavaScript.</p></noscript>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

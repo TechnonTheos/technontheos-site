@@ -62,13 +62,13 @@ function parsePattern(src) {
 
 // --- syntax tree -> states ---
 const newState = () => ({ edges: [], eps: [], accept: null });
-function build(tree, from, to) {
+function build(tree, from, to, hidden) {
   let cur = from;
   tree.forEach((el, n) => {
     const next = n === tree.length - 1 ? to : newState();
-    if (el.kw || el.arg) cur.edges.push({ el, to: next });
+    if (el.kw || el.arg) cur.edges.push({ el, to: next, hidden });
     else {
-      for (const a of el.alt || el.opt) a.length ? build(a, cur, next) : cur.eps.push(next);
+      for (const a of el.alt || el.opt) a.length ? build(a, cur, next, hidden) : cur.eps.push(next);
       if (el.opt) cur.eps.push(next);
     }
     cur = next;
@@ -85,7 +85,8 @@ export class Grammar {
       end.accept = c;
       const start = newState();
       start.cmd = c;
-      build(parsePattern(c.p), start, end);
+      // Commands this simulator refuses are recognised when typed, but "?" and Tab don't offer them.
+      build(parsePattern(c.p), start, end, c.g === 'unsup' || c.unsup !== undefined || !!c.quietHelp);
       this.root.eps.push(start);
     }
   }
