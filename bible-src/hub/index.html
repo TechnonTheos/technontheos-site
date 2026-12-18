@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Footsteps Through Scripture</title>
-<meta name="description" content="Following Their Footsteps (Bible maps), a guide to the early church, and apologetics: study the Scriptures and the history of the faith.">
+<meta name="description" content="Following Their Footsteps (Bible maps), guides to the early church, apologetics, and the canon and manuscripts of the Bible: study the Scriptures and the history of the faith.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#2a1f15">
 <!-- The site hub (bible.technontheos.com/). Written by hand: bible-src/build.ps1 copies it to bible/index.html.
-     Three doors, each made of its own section's material: the terrain of the maps, the papyrus of the early church
-     guide, the limestone cornerstone of apologetics. To open Apologetics once it is live, turn its <a class="door stone" href="apologetics/">
+     Doors, each made of its own section's material: the terrain of the maps, the papyrus of the early church
+     guide, the limestone cornerstone of apologetics, the parchment codex of canon and manuscripts. To open Apologetics once it is live, turn its <a class="door stone" href="apologetics/">
      into <a class="door stone" href="apologetics/"> and drop the badge. -->
 <style>
 @font-face{font-family:'Merriweather';font-style:normal;font-weight:300 900;font-display:swap;src:url(patristics/fonts/merriweather-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -32,7 +32,7 @@ header .tag{margin:12px auto 0;max-width:620px;color:#d9caa7;font-size:16.5px;fo
 .rule{display:block;width:180px;height:14px;margin:22px auto 0;opacity:.85}
 
 main{max-width:1180px;margin:0 auto;padding:10px 20px 30px}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
 
 /* a door: a tall panel with a picture of its section on top and a short text below */
 .door{position:relative;display:flex;flex-direction:column;min-height:470px;border-radius:14px;overflow:hidden;text-decoration:none;
@@ -104,6 +104,16 @@ a.papyrus:hover .roller.r{transform:translateX(3px)}
 .stone p{color:#463e33}
 .stone .go{color:#7c2a16}
 .stone .badge{background:rgba(70,60,45,.16);color:#4a433a}
+/* 4. canon and manuscripts: an open parchment codex, ruled, with a rubricated initial, between leather boards */
+.codex{color:#2a1d12;background:#efe2c4 radial-gradient(ellipse at 70% 30%,#f7eed9,#ecdcb8 60%,#dcc79d);
+  box-shadow:inset 10px 0 0 #5a2e1a,inset 12px 0 0 #3a1d10,inset 26px 0 22px -12px rgba(80,50,20,.35),0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)}
+.codex .art{margin:0 18px 0 30px;border-bottom:1px solid rgba(142,36,20,.35)}
+.codex .txt{padding-left:40px}
+.codex h2{color:#8e2414;font-variant:small-caps;letter-spacing:.04em}
+.codex .kicker{color:#8e2414}
+.codex .sub{color:#6e5a40}
+.codex p{color:#4e3a24}
+.codex .go{color:#8e2414}
 .door.soon .go{color:#6d6457}
 .door.soon .go::after{content:""}
 
@@ -202,6 +212,31 @@ footer a{color:#d9caa7}
   </div>
 </a>
 
+<a class="door codex" href="canon/">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet">
+      <g stroke="#8c6a3c" stroke-width="1" opacity=".35">
+        <path d="M48 52h96M48 70h96M48 88h96M48 106h96M48 124h96M48 142h96M48 160h96M48 178h96"/>
+        <path d="M176 52h96M176 70h96M176 88h96M176 106h96M176 124h96M176 142h96M176 160h96M176 178h96"/>
+      </g>
+      <path d="M160 34v166" stroke="#7a5432" stroke-width="2" opacity=".5"/>
+      <g font-family="'Times New Roman',Georgia,serif" text-anchor="start" fill="#3d2a17" opacity=".85" font-size="13" letter-spacing="2">
+        <text x="74" y="66">ΕΝ ΑΡΧΗ</text><text x="50" y="84">ΗΝ Ο ΛΟΓΟΣ</text><text x="50" y="102">ΚΑΙ Ο ΛΟΓΟΣ</text><text x="50" y="120">ΗΝ ΠΡΟΣ ΤΟΝ</text><text x="50" y="138">Θ&#773;Ν ΚΑΙ Θ&#773;Σ</text><text x="50" y="156">ΗΝ Ο ΛΟΓΟΣ</text>
+        <text x="178" y="66">ΟΥΤΟΣ ΗΝ</text><text x="178" y="84">ΕΝ ΑΡΧΗ ΠΡΟΣ</text><text x="178" y="102">ΤΟΝ Θ&#773;Ν</text><text x="178" y="120">ΠΑΝΤΑ ΔΙ</text><text x="178" y="138">ΑΥΤΟΥ ΕΓΕ</text><text x="178" y="156">ΝΕΤΟ</text>
+      </g>
+      <text x="50" y="72" font-family="'Times New Roman',Georgia,serif" font-size="30" fill="#8e2414">Ε</text>
+      <text x="160" y="212" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#6e5a40">John 1:1, as a 4th-century codex writes it</text>
+    </svg>
+  </div>
+  <div class="txt">
+    <p class="kicker">A study guide</p>
+    <h2>Canon &amp; Manuscripts</h2>
+    <p class="sub">How the Scriptures were received and handed down</p>
+    <p>Why these books, and how we know their words: the Hebrew and Greek canons, the Dead Sea Scrolls, the papyri and great codices, textual criticism and the English Bible.</p>
+    <span class="go">Open the guide</span>
+  </div>
+</a>
+
 </div>
 
 <nav class="start" aria-label="Popular maps">
@@ -214,6 +249,7 @@ footer a{color:#d9caa7}
     <li><a href="steps/paul/">Paul</a></li>
     <li><a href="patristics/councils/nicaea/">The Council of Nicaea</a></li>
     <li><a href="apologetics/jesus/resurrection/">The Resurrection</a></li>
+    <li><a href="canon/ot-text/dead-sea-scrolls/">The Dead Sea Scrolls</a></li>
   </ul>
 </nav>
 </main>
