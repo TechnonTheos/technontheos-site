@@ -82,14 +82,13 @@ await testAsync('several unplugged cables go back together', async () => {
   has($('#loosebar').textContent, '4 cables unplugged'); click(button('Plug all back in'));
   eq([A().net.links.length, $('#loosebar').hidden], [total, true]);
 });
-await testAsync('controller settings turn LAG on, and its card shows the mismatch', async () => {
+await testAsync('controller settings turn LAG off and on, and its card shows the mismatch', async () => {
   start('racks', 'hq');
-  const net = A().net;
-  for (const l of ['interface range fa0/10 - 11', 'switchport access vlan 50', 'switchport mode access', 'channel-group 2 mode on', 'no shutdown', 'end']) { if (l[0] === 'i') A().dock.type('HQ-DIST1', 'enable'), A().dock.type('HQ-DIST1', 'Cisco123'), A().dock.type('HQ-DIST1', 'configure terminal'); A().dock.type('HQ-DIST1', l); }
-  net.connect('HQ-DIST1', 'FastEthernet0/11', 'HQ-WLC', 'GigabitEthernet2'); A().refresh();
+  const lag = () => { click(key('dev:HQ-WLC')); button('Settings').click(); [...doc().querySelectorAll('dialog[open] label')].find(l => l.textContent.includes('LAG')).querySelector('input').click(); button('Save').click(); };
+  click(key('dev:HQ-WLC')); has($('.pop').textContent, 'On, 2 of 4 ports up');
+  lag();
   click(key('dev:HQ-WLC')); has($('.pop').textContent, 'LAG is off on the controller');
-  button('Settings').click();
-  const box = [...doc().querySelectorAll('dialog label')].find(l => l.textContent.includes('LAG')).querySelector('input'); box.click(); button('Save').click();
+  lag();
   click(key('dev:HQ-WLC')); has($('.pop').textContent, 'On, 2 of 4 ports up');
 });
 f.remove();

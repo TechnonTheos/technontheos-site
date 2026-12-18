@@ -1,5 +1,5 @@
 import { test, ok, eq } from './t.js';
-import { buildTsLab, buildErrors, IOS_DEVICES } from '../lab/js/tslab.js';
+import { buildTsLab, buildErrors, IOS_DEVICES, LAG_LINK } from '../lab/js/tslab.js';
 import { LINKS, CONFIGS } from '../lab/js/tslab-data.js';
 import { acceptance, health, pcList } from '../lab/js/checks.js';
 import { n2ip } from '../lab/js/util.js';
@@ -43,7 +43,7 @@ test('loopbacks, management addresses and gateways match the addressing table', 
 test('every used access port matches the port map, and every unused port is shut in VLAN 999', () => {
   const used = new Map();
   for (const p of pcList()) used.set(p.sw + p.port, p.vlan);
-  used.set('HQ-ACC4FastEthernet0/23', 99); used.set('HQ-ACC1FastEthernet0/24', 50); used.set('HQ-ACC3FastEthernet0/24', 50); used.set('HQ-DIST1FastEthernet0/10', 50);
+  used.set('HQ-ACC4FastEthernet0/23', 99); used.set('HQ-ACC1FastEthernet0/24', 50); used.set('HQ-ACC3FastEthernet0/24', 50); used.set('HQ-DIST1FastEthernet0/10', 50); used.set('HQ-DIST1FastEthernet0/11', 50);
   for (let i = 1; i <= 5; i++) used.set('DC-LEAF4FastEthernet0/' + i, 200);
   const links = new Set(LINKS.flatMap(([a, b, c, d]) => [a + b, c + d]));
   for (const id of IOS_DEVICES) {
@@ -67,9 +67,9 @@ for (const r of acceptance(net)) test(r.label, () => eq(r.items, []));
 test('the health check finds nothing wrong', () => eq(health(net).filter(r => !r.pass), []));
 
 const state = n => JSON.stringify([...n.S.d.values()].map(X => [X.dev.id, X.on, X.dev.cfg?.canon(), X.dev.rt.lease?.ip, Object.keys(X.dev.rt.err), [...X.ports.values()].map(p => p.state), X.rib.map(r => [r.net, r.len, r.proto, r.metric, r.nhs.map(h => [h.ip, h.if?.name])]), X.hsrp.map(h => h.state), [...X.stp].map(([v, N]) => [v, N.root.D.dev.id, [...N.ports.values()].map(e => e.port + e.role + e.fwd).sort()])]));
-test('pulling and reconnecting each of the 46 cables returns the same state', () => {
+test('pulling and reconnecting each of the 46 cables, and the LAG cable, returns the same state', () => {
   const n = buildTsLab(), before = state(n);
-  for (const [a, b, c, d] of LINKS) {
+  for (const [a, b, c, d] of [...LINKS, LAG_LINK]) {
     n.disconnect(n.linkAt(a, b).id);
     n.settle();
     n.connect(a, b, c, d);

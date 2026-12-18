@@ -22,6 +22,19 @@ export const PC_BLOCKS = [
   ['DC-LEAF1', 1, 'DC-DEV', 1, 17, 110, 'Developers'], ['DC-LEAF2', 1, 'DC-IT', 1, 17, 120, 'IT'], ['DC-LEAF3', 1, 'DC-SUP', 1, 16, 130, 'Support'],
 ];
 
+// The one difference from the published guide, which has a single cable to HQ-WLC: a second cable,
+// bundled with the first. The controller uses LAG, so the switch side is "mode on".
+export const LAG_LINK = ['HQ-DIST1', 'FastEthernet0/11', 'HQ-WLC', 'GigabitEthernet2'];
+const LAG_CONFIG = { 'HQ-DIST1': `interface range FastEthernet0/10 - 11
+description HQ-WLC LAG member
+switchport access vlan 50
+switchport mode access
+spanning-tree portfast
+channel-group 2 mode on
+no shutdown
+interface Port-channel2
+description EtherChannel (mode on) to HQ-WLC LAG` };
+
 const DNS = '10.30.200.11', M24 = '255.255.255.0';
 const pool = v => ({ name: `DC-VLAN${v}`, net: `10.30.${v}.0`, mask: M24, gw: `10.30.${v}.1`, dns: DNS, domain: '', start: `10.30.${v}.21`, max: 200 });
 const rec = (name, ip) => ({ name, ip });
@@ -71,14 +84,14 @@ function assemble() {
   };
   for (const n of IOS_DEVICES) {
     const common = (MODEL(n) === 'ISR4331' ? COMMON.router : COMMON.switch).replace('<device label>', n);
-    ios(n, MODEL(n), `${common}\n${CONFIGS[n]}\n${COMMON.mgmt}`);
+    ios(n, MODEL(n), `${common}\n${CONFIGS[n]}\n${LAG_CONFIG[n] || ''}\n${COMMON.mgmt}`);
   }
   ios('ISP-RTR', 'ISR4331', ISP, { provider: true });
   ios('INET-SW', '2960-24TT', 'hostname INET-SW', { provider: true });
   ios('WAN-METRO-SW', '2960-24TT', 'hostname WAN-METRO-SW', { provider: true });
-  net.addDevice('WLC-3504', 'HQ-WLC', { id: 'HQ-WLC', host: { ip: '10.10.50.5', mask: M24, gw: '10.10.50.1', ssid: 'HQ-CORP', psk: 'CorpWiFi2026' } });
+  net.addDevice('WLC-3504', 'HQ-WLC', { id: 'HQ-WLC', host: { ip: '10.10.50.5', mask: M24, gw: '10.10.50.1', ssid: 'HQ-CORP', psk: 'CorpWiFi2026', lag: true } });
   for (const n of ['HQ-LAP1', 'HQ-LAP2']) net.addDevice('LAP', n, { id: n, host: { adapter: true }, group: 'HQ|Wi-Fi' });
-  for (const [a, b, c, d] of LINKS) {
+  for (const [a, b, c, d] of [...LINKS, LAG_LINK]) {
     const r = net.connect(a, b, c, d);
     if (typeof r === 'string') buildErrors.push({ name: a, line: b, why: r });
   }

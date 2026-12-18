@@ -169,7 +169,7 @@ export function exportDialog(app) {
 // --- about and welcome ---
 export function about(app) {
   dialog('About this lab', [
-    h('p', null, 'This is a three-site company network you can work on in the browser: 24 routers and switches, 200 wired PCs, Wi-Fi, servers and an Internet connection. Nathan Treadway designed and built the original in Cisco Packet Tracer, with a full build guide.'),
+    h('p', null, 'This is a three-site company network you can work on in the browser: 24 routers and switches, 200 wired PCs, Wi-Fi, servers and an Internet connection. Nathan Treadway designed and built the original in Cisco Packet Tracer, with a full build guide. This version adds one thing the guide doesn\'t have: a second cable to the wireless controller, bundled with LAG.'),
     h('p', null, 'The company, its people, addresses and passwords are made up for the lab.'),
     h('h3', null, 'What is real and what isn\'t'),
     h('ul', null, h('li', null, 'Every answer is worked out from the network as it is now. Nothing is scripted, so you can change, unplug or break anything.'), h('li', null, 'It shows the state a network settles into. It doesn\'t show timers counting down or single packets, and the OSPF designated router is always chosen as if every router started together.'), h('li', null, 'Commands it can\'t simulate are either kept in the config with a notice or refused in plain words.'), h('li', null, 'IPv6, QoS, VPNs, time sync, logging servers and backups are not simulated.')),
