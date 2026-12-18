@@ -2,7 +2,7 @@
 
 Built pages go to `../bible/` and are served at **bible.technontheos.com** (and technontheos.com/bible/).
 The site root is a hub with three sections: the maps at **/steps/**, the early church guide at **/patristics/**, and
-the apologetics guide at **/apologetics/**. The icons, `favicon.ico` and the offline cache `sw.js` stay at the root so they cover every section.
+the apologetics guide at **/apologetics/**, and the canon and manuscripts guide at **/canon/**. The icons, `favicon.ico` and the offline cache `sw.js` stay at the root so they cover every section.
 
 ```
 bible/
@@ -11,6 +11,7 @@ bible/
   steps/                              the maps landing page and every map (built by build.ps1)
   patristics/                         the early church guide (built by patristics/build.py)
   apologetics/                        the apologetics guide (built by apologetics/build.py)
+  canon/                              the canon and manuscripts guide (built by canon/build.py)
   reading/                            the daily reading plan (built by reading/build.py)
 ```
 This folder is kept off the public site by the root `.assetsignore`.
@@ -160,3 +161,19 @@ It uses the Patristics stylesheet and font for layout and navigation (`../patris
 `apologetics.css` turns the page into a cut limestone cornerstone (Matt. 21:42) in place of the papyrus scroll.
 Page sources use the same `[[...]]` and `{{n: ...}}` markup. A link to another page of the guide that is not written
 yet is shown as plain text until it is.
+
+## Canon and manuscripts
+
+`canon/` builds the guide at **bible.technontheos.com/canon/** (how the Old and New Testaments were received and
+copied: the canons, the Masoretic Text, the Dead Sea Scrolls, the Septuagint, the papyri and codices, textual
+criticism and the English Bible) the same way:
+
+```
+python -I bible-src/canon/build.py
+```
+
+It uses the Patristics stylesheet and font (`../patristics/patristics.css`), then `canon.css` turns each page into a
+column of a Qumran leather scroll (stitched seam, torn edges, the unread part rolled at the left); the first page of
+a visit unrolls it from right to left. Page sources use the
+same `[[...]]`, `{{n: ...}}` and `{{cards:<section>}}` markup; `<span class="he" lang="he">` sets Hebrew right to left.
+Its hub opens with Isaiah 40:8 in Hebrew and 1 Peter 1:25 in Greek capitals.

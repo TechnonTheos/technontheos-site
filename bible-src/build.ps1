@@ -2,7 +2,7 @@
 #   1. out\<offlineFile>   - one single offline file per map (open it in any browser)
 #   2. ..\bible\steps\<id>\     - each map as a page of the web app (bible.technontheos.com/steps/<id>/)
 #   3. ..\bible\steps\index.html - the maps landing page listing every map (catalog.json); maps not built yet show "coming soon"
-#      ..\bible\index.html      - the site hub (copied from hub\index.html): Maps, the Early Church, Apologetics
+#      ..\bible\index.html      - the site hub (copied from hub\index.html): Maps, the Early Church, Apologetics, Canon & Manuscripts
 #      ..\bible\sw.js           - one offline cache for the whole site (kept at the root so its scope covers every section)
 # A map folder holds: map.json (titles, books/people, colours, views), data.js, page.html (footer text),
 # and optionally terrain.js (small relief pictures) and terrain-dem.js (elevation data for the GPU terrain).
@@ -256,7 +256,7 @@ $rootManifest = [ordered]@{ name='Footsteps Through Scripture'; short_name='Foot
   background_color='#f8f2e4'; theme_color='#3f3224'
   icons=@(@{src='../icon-192.png'; sizes='192x192'; type='image/png'; purpose='any maskable'}, @{src='../icon-512.png'; sizes='512x512'; type='image/png'; purpose='any maskable'}) }
 Write-Text "$Maps\manifest.webmanifest" ($rootManifest | ConvertTo-Json -Depth 4)
-# the site hub at the root (Maps, the Early Church, Apologetics) is written by hand in hub\ and copied as it is
+# the site hub at the root (Maps, the Early Church, Apologetics, Canon & Manuscripts) is written by hand in hub\ and copied as it is
 Copy-Item "$src\hub\index.html" "$Site\index.html" -Force
 Copy-Item "$src\hub\manifest.webmanifest" "$Site\manifest.webmanifest" -Force
 # old addresses (bible.technontheos.com/<map>/ and /maps/<map>/) redirect to /steps/<map>/
