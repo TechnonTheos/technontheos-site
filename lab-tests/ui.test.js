@@ -17,7 +17,7 @@ function click(q) {
   if (!el) throw new Error('not on the page: ' + q);
   el.scrollIntoView({ block: 'center' });
   const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, hit = doc().elementFromPoint(x, y);
-  if (hit !== el && !el.contains(hit)) throw new Error(`${q} is covered by ${hit?.closest('g')?.getAttribute('class') || hit?.className || hit}`);
+  if (hit !== el && !el.contains(hit)) throw new Error(`${q} is covered by ${hit?.closest('g')?.getAttribute('class') || hit?.className || hit} ${hit?.getAttribute?.('aria-label') || ''} seen=${A().seen} ui=${f.contentWindow.localStorage.getItem('tslab1:ui')}`);
   hit.dispatchEvent(new (f.contentWindow.PointerEvent)('pointerdown', { bubbles: true, clientX: x, clientY: y }));
   hit.dispatchEvent(new (f.contentWindow.MouseEvent)('click', { bubbles: true, clientX: x, clientY: y }));
 }
@@ -35,6 +35,18 @@ for (const site of ['hq', 'br', 'dc', 'wan']) await testAsync(`racks, ${site}: e
   }
   eq(bad, []);
 });
+await testAsync('racks: every plugged-in port has a cable drawn, and cables that leave the rack have a tag', async () => {
+  const want = { hq: ['HQ-EDGE', 2], br: ['BR-EDGE', 1], dc: ['DC-EDGE', 1], wan: ['WAN-METRO-SW', 4] };
+  for (const site of Object.keys(want)) {
+    start('racks', site);
+    const drawn = new Set([...doc().querySelectorAll('.rack .cable')].map(g => g.dataset.link));
+    const none = [...doc().querySelectorAll('.rack .port')].map(p => p.dataset.key.split('|')).map(([id, port]) => A().net.linkAt(id, port)).filter(l => l && !drawn.has(l.id));
+    eq(none.map(l => l.a.id + ' ' + l.a.port), [], site); eq(doc().querySelectorAll('.exit').length, want[site][1], site);
+  }
+  eq([...doc().querySelectorAll('.exit')].map(t => t.textContent.trim().slice(2)).sort(), ['BR-EDGE Gi0/0/0', 'DC-EDGE Gi0/0/0', 'HQ-EDGE Gi0/0/0', 'HQ-EDGE Gi0/0/1']);
+  click([...doc().querySelectorAll('.exit')].find(t => t.textContent.includes('BR-EDGE'))); eq([A().site, A().sel], ['br', 'BR-EDGE']);
+  A().unplug(A().net.linkAt('BR-EDGE', 'GigabitEthernet0/0/0').id); eq(doc().querySelectorAll('.exit').length, 0); click(button('Plug it back in')); eq(doc().querySelectorAll('.exit').length, 1);
+});
 await testAsync('racks: unplug every cable from its port, then plug it back by clicking both ports', async () => {
   let n = 0;
   for (const site of ['hq', 'br', 'dc', 'wan']) {
@@ -51,6 +63,11 @@ await testAsync('racks: unplug every cable from its port, then plug it back by c
   }
   ok(n >= 40, n + ' cables'); eq($('#loosebar').hidden, true);
   return `${n} cables`;
+});
+await testAsync('closing the welcome panel is remembered at once, even if the page is refreshed straight away', async () => {
+  localStorage.clear(); A().save = () => {}; await load();
+  ok($('dialog[open]'), 'first visit shows it'); $('dialog[open] .x').click(); A().save(); await load();
+  ok(!$('dialog'), 'second visit does not');
 });
 await testAsync('the "Plug it back in" strip stays until it is used, in both views and after a refresh', async () => {
   for (const view of ['racks', 'map']) {

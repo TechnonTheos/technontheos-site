@@ -97,34 +97,59 @@ export function renderRacks(app, root) {
       if (d) { const n = Math.max(1, MODELS[d.model].u); rows.push(h('div', { class: 'slot full', 'data-u': u }, h('span', { class: 'unum' }, String(u)), unit(app, d, { drag: build }))); u += n - 1; } else if (build) rows.push(h('div', { class: 'slot empty', 'data-u': u, ondragover: e => { e.preventDefault(); e.currentTarget.classList.add('over'); }, ondragleave: e => e.currentTarget.classList.remove('over'), ondrop: e => { e.preventDefault(); e.currentTarget.classList.remove('over'); app.drop(e.dataTransfer.getData('text/plain'), r.id, u); } }, h('span', { class: 'unum' }, String(u)), h('span', { class: 'vent' })));
       else if (u <= Math.max(0, ...at.keys())) rows.push(h('div', { class: 'slot gap' }));
     }
-    return h('section', { class: 'rack', 'data-rack': r.id, 'aria-label': r.name + ' rack' }, h('div', { class: 'rhead' }, h('h3', null, r.name, build ? ` (${r.u}U)` : ''), build ? h('span', { class: 'rbtns' }, h('button', { type: 'button', class: 'link', onclick: () => app.renameRack(r) }, 'Rename'), h('button', { type: 'button', class: 'link', onclick: () => app.removeRack(r) }, 'Remove')) : null), h('div', { class: 'rbody' }, rows, s('svg', { class: 'cables', 'aria-hidden': 'true' })));
+    return h('section', { class: 'rack', 'data-rack': r.id, 'aria-label': r.name + ' rack' }, h('div', { class: 'rhead' }, h('h3', null, r.name, build ? ` (${r.u}U)` : ''), build ? h('span', { class: 'rbtns' }, h('button', { type: 'button', class: 'link', onclick: () => app.renameRack(r) }, 'Rename'), h('button', { type: 'button', class: 'link', onclick: () => app.removeRack(r) }, 'Remove')) : null), h('div', { class: 'rbody' }, exits(app, r), rows, s('svg', { class: 'cables', 'aria-hidden': 'true' })));
   });
   const deskEl = h('section', { class: 'desks', 'aria-label': 'Desks', ondragover: build ? e => e.preventDefault() : null, ondrop: build ? e => { e.preventDefault(); app.drop(e.dataTransfer.getData('text/plain'), null, 0); } : null }, h('h3', null, 'Desks'), loose.length ? desks(app, loose) : h('p', { class: 'mut' }, build ? 'PCs, laptops, access points and injectors go here.' : 'Nothing here.'));
   fill(root, h('div', { class: 'floor' }, h('div', { class: 'rackcol' }, rackEls.length ? rackEls : h('p', { class: 'mut' }, 'Add a rack to start.')), deskEl));
   drawCables(app, root);
 }
 
-// Cables run below each unit to a side channel, each in its own lane, like a tidy rack.
+// Cables that leave this rack for a device in another one. Each gets a tag at the top of the rack.
+function exits(app, r) {
+  const here = new Set(r.slots.map(x => x.id)), racked = new Map(app.net.racks.flatMap(q => q.slots.map(x => [x.id, q])));
+  const list = [];
+  for (const l of app.net.links) for (const [me, far] of [[l.a, l.b], [l.b, l.a]]) if (here.has(me.id) && !here.has(far.id) && racked.has(far.id)) list.push({ l, me, far, rack: racked.get(far.id) });
+  if (!list.length) return null;
+  return h('div', { class: 'exits' }, list.map(({ l, me, far, rack }) => {
+    const name = `${app.net.get(far.id).name} ${portLabel(far.port)}`;
+    return h('button', { type: 'button', class: 'exit', 'data-exit': l.id, 'data-key': 'exit:' + l.id, title: `Cable from ${app.net.get(me.id).name} ${portLabel(me.port)} to ${name} in the ${rack.name} rack. Click to go there.`, 'aria-label': `Cable to ${name}, in the ${rack.name} rack. Go there`, onclick: () => app.show(far.id) }, '\u2191 ', app.mode === 'build' ? h('b', null, rack.name + ' ') : null, name);
+  }));
+}
+
+// Cables run below each unit to a side channel, each in its own lane, like a tidy rack. One that goes to
+// another rack climbs to its tag at the top. Desk cables are bundled and leave on the right.
 export function drawCables(app, root) {
   for (const body of root.querySelectorAll('.rbody')) {
     const svg = body.querySelector('svg.cables'), box = body.getBoundingClientRect();
     if (!box.width) continue;
     svg.replaceChildren();
     svg.setAttribute('viewBox', `0 0 ${box.width} ${box.height}`);
-    const at = new Map();
+    const at = new Map(), tags = new Map();
     for (const b of body.querySelectorAll('.port')) { const r = b.getBoundingClientRect(), u = b.closest('.unit').getBoundingClientRect(); at.set(b.dataset.key, { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top, floor: u.bottom - box.top }); }
-    const list = app.net.links.map(l => [l, at.get(l.a.id + '|' + l.a.port), at.get(l.b.id + '|' + l.b.port)]).filter(x => x[1] && x[2]);
+    for (const t of body.querySelectorAll('.exit')) { const r = t.getBoundingClientRect(); tags.set(t.dataset.exit, { x: r.left + r.width / 2 - box.left, y: r.bottom - box.top, floor: r.bottom - box.top }); }
+    const desk = [], list = [];
+    for (const l of app.net.links) {
+      const a = at.get(l.a.id + '|' + l.a.port), b = at.get(l.b.id + '|' + l.b.port);
+      if (!a && !b) continue;
+      if (a && b) list.push([l, a, b]); else if (tags.has(l.id)) list.push([l, a || b, tags.get(l.id)]); else desk.push([l, a || b]);
+    }
+    const isHot = l => app.sel && (l.a.id === app.sel || l.b.id === app.sel), anyHot = [...list, ...desk].some(x => isHot(x[0]));
+    const name = l => `${app.net.get(l.a.id).name} ${portLabel(l.a.port)} to ${app.net.get(l.b.id).name} ${portLabel(l.b.port)}`;
+    const state = l => { const st = [l.a, l.b].map(x => portState(app, x.id, x.port).cls); return st.some(c => /down|err|shut/.test(c)) ? 'down' : st.includes('blk') ? 'blk' : 'up'; };
+    const draw = (l, d, hit, cls = '') => svg.append(s('g', { class: `cable ${cls}${state(l)}${isHot(l) ? ' hot' : ''}${anyHot && !isHot(l) ? ' dim' : ''}`, 'data-link': l.id, onclick: e => app.cableCard(l, e) }, s('path', { d: hit, class: 'hit' }), s('path', { d, class: 'wire' }), s('title', null, name(l))));
+    const right = Math.max(...[...body.querySelectorAll('.unit')].map(u => u.getBoundingClientRect().right - box.left), 0);
+    // Desk bundle: one loom under each unit, out through the side of the rack.
+    const looms = new Map(), edge = box.width + (app.mode === 'build' ? 10 : 24);
+    for (const [, p] of desk) looms.set(p.floor, Math.min(looms.get(p.floor) ?? Infinity, p.x));
+    for (const [floor, x] of looms) svg.append(s('path', { d: `M${x} ${floor + 14}H${edge}`, class: 'loom' }), s('path', { d: `M${edge - 5} ${floor + 10}l5 4l-5 4`, class: 'loomend' }));
+    for (const [l, p] of desk) draw(l, isHot(l) ? `M${p.x} ${p.y}V${p.floor + 14}H${edge}` : `M${p.x} ${p.y}V${p.floor + 14}`, `M${p.x} ${p.y}V${p.floor + 12}`, 'desk ');
     list.sort((p, q) => Math.abs(p[1].y - p[2].y) - Math.abs(q[1].y - q[2].y));
-    const right = Math.max(...[...body.querySelectorAll('.unit')].map(u => u.getBoundingClientRect().right - box.left), 0), used = new Map();
-    const lane = Math.min(6, (box.width - right - 8) / Math.max(1, list.length));
-    const isHot = l => app.sel && (l.a.id === app.sel || l.b.id === app.sel), anyHot = list.some(x => isHot(x[0]));
+    const used = new Map(), lane = Math.min(6, (box.width - right - 8) / Math.max(1, list.length));
     list.forEach(([l, a, b], i) => {
       const off = p => { const n = used.get(p.floor) || 0; used.set(p.floor, n + 1); return p.floor + 2 + (n % 6) * 2; };
-      const ya = off(a), yb = off(b), x = right + 5 + i * lane, st = portState(app, l.a.id, l.a.port).cls, st2 = portState(app, l.b.id, l.b.port).cls;
-      const cls = [st, st2].some(c => /down|err|shut/.test(c)) ? 'down' : [st, st2].includes('blk') ? 'blk' : 'up';
-      const hot = isHot(l);
+      const ya = off(a), yb = off(b), x = right + 5 + i * lane;
       const d = Math.abs(ya - yb) < 1 ? `M${a.x} ${a.y}V${ya}H${b.x}V${b.y}` : `M${a.x} ${a.y}V${ya}H${x}V${yb}H${b.x}V${b.y}`;
-      svg.append(s('g', { class: `cable ${cls}${hot ? ' hot' : ''}${anyHot && !hot ? ' dim' : ''}`, onclick: e => app.cableCard(l, e) }, s('path', { d, class: 'hit' }), s('path', { d, class: 'wire' }), s('title', null, `${app.net.get(l.a.id).name} ${portLabel(l.a.port)} to ${app.net.get(l.b.id).name} ${portLabel(l.b.port)}`)));
+      draw(l, d, d);
     });
   }
 }

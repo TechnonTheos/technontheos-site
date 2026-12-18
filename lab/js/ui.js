@@ -31,9 +31,12 @@ export const btn = (text, onclick, o = {}) => h('button', { type: 'button', ...o
 // --- dialogs ---
 export function dialog(title, body, o = {}) {
   const d = h('dialog', { class: 'dlg ' + (o.class || ''), 'aria-label': title });
-  const close = () => { d.close(); };
+  // Finish at once when closed from the page. The browser's own close event, used for Escape, comes a little later.
+  let done = false;
+  const finish = () => { if (done) return; done = true; d.remove(); o.onclose?.(); };
+  const close = () => { d.close(); finish(); };
   d.append(h('div', { class: 'dlg-head' }, h('h2', null, title), o.locked ? null : h('button', { type: 'button', class: 'x', 'aria-label': 'Close', onclick: close }, '\u00d7')), h('div', { class: 'dlg-body' }, body), o.foot ? h('div', { class: 'dlg-foot' }, o.foot(close)) : '');
-  d.addEventListener('close', () => { d.remove(); o.onclose?.(); });
+  d.addEventListener('close', finish);
   d.addEventListener('click', e => { if (e.target === d && !o.locked) close(); });
   document.body.append(d);
   d.showModal();
