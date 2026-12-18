@@ -433,9 +433,32 @@ function interfaces(net, S) {
     const a = h.dhcp ? D.dev.rt.lease : h.ip ? { ip: ip2n(h.ip), mask: ip2n(h.mask), gw: h.gw ? ip2n(h.gw) : null, dns: h.dns ? ip2n(h.dns) : null } : null;
     const I = add(D, { name: P.name, kind: 'host', mac: net.portMac(D.dev, P.name), speed: P.speed, up: P.up, why: P.why });
     if (a) Object.assign(I, { ip: a.ip, mask: a.mask, gw: a.gw, dns: a.dns });
+    if (D.kind === 'wlc') {
+      D.lag = lagState(S, D);
+      if (h.lag) { I.mac = net.portMac(D.dev, MODELS[D.dev.model].ports[0]); I.speed = D.lag.speed; }
+      if (I.up && D.lag.why) { I.l2why = D.lag.why; continue; }
+    }
     if (I.up) attach(S, D, I, P.name, 0);
   }
   wifi(net, S, add);
+}
+
+// A controller with LAG on uses all its ports as one link. It can't negotiate, so the switch needs
+// "channel-group ... mode on". Returns the ports in use, and why it can't work if it can't.
+function lagState(S, D) {
+  const on = !!D.dev.host.lag, up = [...D.ports.values()].filter(p => p.up), r = { on, up: up.map(p => p.name), speed: up.reduce((n, p) => n + p.speed, 0), why: '' };
+  const ends = up.map(p => { const E = S.d.get(p.far.id), sw = isSwitch(E.kind); return { E, name: sw ? carrier(E, p.far.port) : p.far.port, ch: sw ? E.c.ifs.get(p.far.port).ch : null }; });
+  if (on && up.length > 1) {
+    const sw = new Set(ends.map(e => e.E)), bad = ends.find(e => !e.name?.startsWith('Port-channel'));
+    if (sw.size > 1) r.why = `LAG is on, but the cables go to ${[...sw].map(E => E.dev.name).join(' and ')}. All of them have to go to one switch`;
+    else if (bad) r.why = bad.ch ? `LAG is on, but ${bad.E.dev.name} uses "mode ${bad.ch.mode}". The controller can't negotiate, so the switch needs "channel-group ${bad.ch.n} mode on"`
+      : `LAG is on, but ${bad.E.dev.name} doesn't bundle every port to it. Put them all in one channel group with "mode on"`;
+    else if (new Set(ends.map(e => e.name)).size > 1) r.why = `LAG is on, but the cables go to different port-channels on ${bad?.E.dev.name || ends[0].E.dev.name}`;
+  } else if (!on && up.length > 1) {
+    const po = ends.find((e, i) => e.name?.startsWith('Port-channel') && ends.some((o, j) => j !== i && o.E === e.E && o.name === e.name));
+    if (po) r.why = `${po.E.dev.name} bundles its ports to the controller in ${po.name}, but LAG is off on the controller, so traffic is lost`;
+  }
+  return r;
 }
 
 function wifi(net, S, add) {
@@ -452,7 +475,7 @@ function wifi(net, S, add) {
     else {
       const w = wlcs.find(W => W.l3[0].up && W.l3[0].seg === I.seg && W.l3[0].ip && sameNet(W.l3[0].ip, I.ip, I.mask));
       if (w) r.joined = w.dev.id;
-      else r.why = wlcs.length ? 'No controller is in its VLAN' : 'There is no controller with power';
+      else r.why = wlcs.find(W => W.lag.why)?.lag.why || (wlcs.length ? 'No controller is in its VLAN' : 'There is no controller with power');
     }
   }
   for (const D of S.d.values()) {

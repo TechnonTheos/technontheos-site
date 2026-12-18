@@ -23,6 +23,7 @@ export function deviceCard(app, id, anchor) {
     if (a.dns) rows.push(['DNS', a.dns]);
     if (d.kind === 'ap') { const r = app.S.aps.get(id); rows.push(['Controller', r.joined ? `Joined ${net.get(r.joined).name}` : r.why, r.joined ? '' : 'bad']); }
   }
+  if (D.lag && D.on) rows.push(['LAG', D.lag.why || (D.lag.on ? `On, ${D.lag.up.length} of ${m.ports.length} ports up` : 'Off, uses one port'), D.lag.why ? 'bad' : '']);
   if (d.provider) rows.push(['Owner', 'Managed by the provider. Its settings can\'t be changed, but you can pull its cables.']);
   const term = !d.provider || d.kind === 'pc', shell = d.kind === 'pc' || d.kind === 'laptop' || d.kind === 'server';
   const ports = m.ports.some(p => !net.linkAt(id, p)), at = anchor.getBoundingClientRect();
@@ -85,6 +86,7 @@ export function settings(app, id) {
     const k = d.kind, addr = [text(o, 'ip', 'IP address', '10.1.10.50'), text(o, 'mask', 'Subnet mask', '255.255.255.0'), text(o, 'gw', 'Gateway', '10.1.10.1'), k !== 'wlc' ? text(o, 'dns', 'DNS server', '10.1.10.5') : null];
     fill(body, k === 'ap' ? [check(o, 'adapter', 'Uses its own power adapter'), h('p', { class: 'mut' }, 'An access point has no other settings. It joins a controller in its own VLAN once it has power and an address.')] : null,
       k === 'laptop' || k === 'wlc' ? h('fieldset', null, h('legend', null, 'Wi-Fi'), text(o, 'ssid', 'Network name (SSID)'), text(o, 'psk', 'Passphrase')) : null,
+      k === 'wlc' ? h('fieldset', null, h('legend', null, 'Ports'), check(o, 'lag', 'Use all ports as one link (LAG)'), h('p', { class: 'mut' }, 'The switch ports need to be in one channel group with "mode on". The controller doesn\'t use LACP or PAgP. On a real controller this change needs a restart.')) : null,
       k === 'pc' || k === 'laptop' ? check(o, 'dhcp', 'Get an address automatically (DHCP)', draw) : null,
       k !== 'ap' && !o.dhcp ? h('fieldset', null, h('legend', null, 'Address'), addr) : null,
       k === 'server' ? [h('fieldset', null, h('legend', null, 'Web page'), check(o.services.http, 'on', 'Serve a web page', draw), o.services.http.on ? [text(o.services.http, 'title', 'Title'), text(o.services.http, 'text', 'Text')] : null),

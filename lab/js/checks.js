@@ -59,7 +59,8 @@ export function health(net) {
 
   const ch = [];
   for (const X of list) for (const po of X.pos.values()) for (const m of po.members) if (m.flag !== 'P') ch.push(`${nm(X, m.port)} isn't bundled in ${shortIf(po.name)}: ${m.why || 'the port is down'}`);
-  add('EtherChannel members are bundled', ch);
+  for (const X of list) if (X.lag?.why) ch.push(`${X.dev.name}: ${X.lag.why}`);
+  add('EtherChannel and controller LAG links are bundled', ch);
 
   const os = new Set();
   for (const X of list) for (const i of X.ospf?.issues || []) {

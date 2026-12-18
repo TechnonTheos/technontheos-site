@@ -13,7 +13,7 @@ export function defaultHost(kind) {
   if (kind === 'pc') return { dhcp: true, ip: '', mask: '', gw: '', dns: '' };
   if (kind === 'laptop') return { dhcp: true, ip: '', mask: '', gw: '', dns: '', ssid: '', psk: '' };
   if (kind === 'ap') return { dhcp: true, adapter: false };
-  if (kind === 'wlc') return { dhcp: false, ip: '', mask: '', gw: '', ssid: '', psk: '' };
+  if (kind === 'wlc') return { dhcp: false, ip: '', mask: '', gw: '', ssid: '', psk: '', lag: false };
   if (kind === 'server') {
     return { dhcp: false, ip: '', mask: '', gw: '', dns: '',
       services: { dhcp: { on: false, pools: [] }, dns: { on: false, records: [] }, http: { on: false, title: '', text: '' } } };
