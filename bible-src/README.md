@@ -12,6 +12,7 @@ bible/
   patristics/                         the early church guide (built by patristics/build.py)
   apologetics/                        the apologetics guide (built by apologetics/build.py)
   canon/                              the canon and manuscripts guide (built by canon/build.py)
+  reading/                            the daily reading plan (built by reading/build.py)
 ```
 This folder is kept off the public site by the root `.assetsignore`.
 
@@ -26,6 +27,8 @@ bible-src/
                    text-check.py (each move against the Hebrew and Greek of its passage),
                    coverage.py + people.json (every verse in the Bible naming a map's people that the map doesn't list yet)
   hub/             the site hub page (index.html, manifest.webmanifest) and _redirects, copied as they are to ../bible/
+  reading/         the daily reading plan: make-plan.py (365 days in two tracks, and the maps each day touches) -> plan.json;
+                   build.py puts plan.json into page.html -> ../bible/reading/index.html. Re-run both after adding a map.
   people/          the "Everyone Else" page (tools/people-map.py builds it into ../bible/steps/people/)
   maps/<slug>/     one folder per map; the folder name is the web address: bible.technontheos.com/steps/<slug>/
   out/             single offline files (not committed)

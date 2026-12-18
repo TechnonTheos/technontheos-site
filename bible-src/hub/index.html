@@ -31,8 +31,8 @@ header h1{margin:0;font-size:40px;font-weight:700;letter-spacing:.03em;line-heig
 header .tag{margin:12px auto 0;max-width:620px;color:#d9caa7;font-size:16.5px;font-weight:300}
 .rule{display:block;width:180px;height:14px;margin:22px auto 0;opacity:.85}
 
-main{max-width:1180px;margin:0 auto;padding:10px 20px 30px}
-.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px}
+main{max-width:1440px;margin:0 auto;padding:10px 20px 30px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
 
 /* a door: a tall panel with a picture of its section on top and a short text below */
 .door{position:relative;display:flex;flex-direction:column;min-height:470px;border-radius:14px;overflow:hidden;text-decoration:none;
@@ -117,6 +117,17 @@ a.papyrus:hover .roller.r{transform:translateX(3px)}
 .door.soon .go{color:#6d6457}
 .door.soon .go::after{content:""}
 
+/* the daily reading plan: a leather-bound book, open, with a silk ribbon */
+.bound{color:#f3e8cf;background:#5a2e1a radial-gradient(ellipse at 30% 20%,#7a4128,#5a2e1a 55%,#3d1d10);
+  box-shadow:inset 0 0 0 7px #5a2e1a,inset 0 0 0 8px rgba(214,170,90,.55),0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)}
+.bound .art svg{inset:18px 18px 0;width:calc(100% - 36px);height:calc(100% - 18px)}
+.bound .txt{padding:18px 28px 26px}
+.bound .kicker{color:#e0b870}
+.bound h2{color:#f6ead0}
+.bound .sub{color:#d9c19a}
+.bound p{color:#ead9bb}
+.bound .go{color:#f0c77a}
+
 /* a few roads to start on */
 .start{margin:44px auto 0;max-width:1180px;text-align:center;color:#d9caa7}
 .start h3{margin:0 0 14px;font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#b8a47e}
@@ -127,6 +138,12 @@ a.papyrus:hover .roller.r{transform:translateX(3px)}
 footer{max-width:1180px;margin:0 auto;padding:46px 20px 36px;text-align:center;font-size:13px;color:#a8977a}
 footer a{color:#d9caa7}
 
+/* five doors: one row when wide; between, three above and two centred below */
+@media (min-width:981px) and (max-width:1339px){
+  .doors{grid-template-columns:repeat(6,1fr)}
+  .doors>.door{grid-column:span 2}
+  .doors>.door:nth-child(4){grid-column:2/span 2}
+}
 @media (max-width:980px){
   .doors{grid-template-columns:1fr;max-width:560px;margin:0 auto}
   .door{min-height:0}
@@ -237,11 +254,39 @@ footer a{color:#d9caa7}
   </div>
 </a>
 
+<a class="door bound" href="reading/">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 360 212" preserveAspectRatio="xMidYMid meet">
+      <path d="M22 48Q100 30 178 52V196Q100 176 22 192Z" fill="#c9b48a"/>
+      <path d="M338 48Q260 30 182 52V196Q260 176 338 192Z" fill="#c9b48a"/>
+      <path d="M28 42Q102 24 178 46V190Q102 170 28 186Z" fill="#f4ead2"/>
+      <path d="M332 42Q258 24 182 46V190Q258 170 332 186Z" fill="#f4ead2"/>
+      <path d="M150 46Q166 48 178 46V190Q166 190 150 186Z" fill="#8a6a3c" opacity=".18"/>
+      <path d="M210 46Q194 48 182 46V190Q194 190 210 186Z" fill="#8a6a3c" opacity=".18"/>
+      <g fill="#7a2418" font-family="'Times New Roman',Georgia,serif" font-variant="small-caps">
+        <text x="52" y="72" font-size="17" font-weight="700">Day 1</text><text x="208" y="72" font-size="17" font-weight="700">Day 2</text>
+      </g>
+      <g stroke="#8a7350" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="M52 92h90M52 106h72M52 128h96M52 142h60"/><path d="M208 92h92M208 106h68M208 128h88M208 142h76"/>
+      </g>
+      <path d="M262 30h14v176l-7-8-7 8Z" fill="#a8231a"/><path d="M262 30h4v176l-4 0Z" fill="#6e120c" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="txt">
+    <p class="kicker">365 days</p>
+    <h2>Daily Reading</h2>
+    <p class="sub">The whole Bible in a year</p>
+    <p>An Old Testament reading and a New Testament reading each day, with the Psalms woven through. Each reading opens in the Legacy Standard Bible, and each day links to its map. Tick off the days as you go.</p>
+    <span class="go">Open today&rsquo;s reading</span>
+  </div>
+</a>
+
 </div>
 
 <nav class="start" aria-label="Popular maps">
   <h3>Or start on a road</h3>
   <ul>
+    <li><a href="reading/">Today&rsquo;s reading</a></li>
     <li><a href="steps/jesus/">Jesus</a></li>
     <li><a href="steps/patriarchs/">The Patriarchs</a></li>
     <li><a href="steps/moses/">Moses</a></li>
