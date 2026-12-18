@@ -230,12 +230,14 @@ export function remote(S, D, dst, proto = 'ssh', src = null, o = {}) {
     if (X.dev.provider) return no(`${X.dev.name} is managed by the provider`);
     if (proto === 'ssh' && !X.c.rsa) return no(`${X.dev.name} has no RSA key, so SSH is off`);
     const v = X.c.vty[0];
-    if (!v || !v[proto]) return { code: 'closed', reason: `The VTY lines on ${X.dev.name} don't allow ${proto.toUpperCase()}` };
+    const closed = { code: 'closed', reason: `The VTY lines on ${X.dev.name} don't allow ${proto.toUpperCase()}` };
+    if (!v) return closed;
     if (v.acl && typeof dst !== 'bigint') { // an IPv4 access class doesn't filter IPv6
       const a = X.c.acls.get(v.acl), r = aclCheck(a, f.pkt);
       if (r.ace && o.count !== false) count(X, v.acl, r.ace.seq);
       if (!r.permit) return no(`${X.dev.name} refuses ${n2ip(f.pkt.src)}: VTY access list ${v.acl} permits other addresses only`);
     }
+    if (!v[proto]) return closed;
     if (proto === 'ssh' && v.login !== 'local') return no(`The VTY lines on ${X.dev.name} need "login local" for SSH`);
     return null;
   } });

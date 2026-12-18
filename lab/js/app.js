@@ -54,6 +54,11 @@ const app = {
           // Work saved before there were sets: the first full queue had the eight tickets, the next one Day 1.
           pack: Object.hasOwn(PACKS, String(o.pack)) ? String(o.pack) : o.queue === true ? (o.set === SET ? 'day1' : '8') : o.id ? 'day1' : null, set: SET, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
       }
+      if (mode === 'tickets' && (s.id || s.queue)) {
+        const day = s.id && dayOf(s.id), done = s.queue ? s.doneQ : s.done;
+        // Damaged work: no ticket, one from another set, or Day 2 before Day 1 is done. Keep what was closed and start again.
+        if (!s.id || !PACKS[s.pack].ids.includes(s.id) || (s.pack === 'all' && ((s.queue && day > s.day) || (Math.max(day, s.queue ? s.day : 1) === 2 && DAYS[1].some(id => !done[id]))))) return { ...this.fresh(mode), pack: s.pack, done: { ...s.done, ...s.doneQ } };
+      }
       if (mode === 'build') s.name = String(o.name || '').slice(0, 60);
       return s;
     } catch (e) {
@@ -93,7 +98,7 @@ const app = {
     this.saveSoon();
   },
   async reset() {
-    const S = this.slot, what = { tickets: S.queue ? `All ${this.loaded().length} faults come back and ${S.pack === 'all' ? `every Day ${S.day} ticket` : 'every ticket'} opens again.` : S.id ? `${S.id} starts again from the beginning.` : 'The lab goes back to the start.', explore: 'The healthy network comes back. Everything you changed is lost.', build: 'Everything in this setup is removed. Setups you saved by name are kept.' }[this.mode];
+    const S = this.slot, what = { tickets: S.queue ? `All ${this.loaded().length} faults come back and ${S.pack === 'all' ? `every Day ${S.day} ticket` : 'every ticket'} opens again.` : S.id ? `${S.id} starts again from the beginning.${S.done[S.id] ? ' It still counts as closed.' : ''}` : 'The lab goes back to the start.', explore: 'The healthy network comes back. Everything you changed is lost.', build: 'Everything in this setup is removed. Setups you saved by name are kept.' }[this.mode];
     if (!await confirmBox('Reset?', what, 'Reset', { danger: true })) return;
     if (this.mode === 'tickets' && (S.id || S.queue)) this.startTicket(S.queue && dayOf(S.id) !== S.day && S.pack === 'all' ? DAYS[S.day][0] : S.id, S.queue, true);
     else { const keep = this.mode === 'tickets' ? { done: S.done, pack: S.pack } : {}; this.slots[this.mode] = Object.assign(this.fresh(this.mode), keep); this.attach(); this.draw(); this.saveSoon(); }
@@ -106,11 +111,12 @@ const app = {
   dayLeft() { const S = this.slot, done = S.queue ? S.doneQ : S.done; return DAYS[1].filter(id => !done[id]).length; },
   isLocked(id) { return this.slot.pack === 'all' && dayOf(id) === 2 && this.dayLeft() > 0; },
   startTicket(id, queue, again, o = {}) {
-    const old = this.slots.tickets || this.fresh('tickets'), pack = o.pack || old.pack || (PACKS[8].ids.includes(id) ? '8' : `day${dayOf(id)}`), day = dayOf(id);
+    const old = this.slots.tickets ||= this.load('tickets'), pack = o.pack || old.pack || (PACKS[8].ids.includes(id) ? '8' : `day${dayOf(id)}`), day = dayOf(id);
     const ids = !queue ? [id] : pack === 'all' ? DAYS[day] : PACKS[pack].ids, net = buildTickets(ids);
-    const hints = { ...old.hints }, same = queue && pack === old.pack, doneQ = same ? { ...old.doneQ } : {};
+    const hints = { ...old.hints }, same = queue && pack === old.pack, doneQ = o.doneQ || (same ? { ...old.doneQ } : {});
+    const done = same ? { ...old.done } : { ...old.done, ...old.doneQ }; // leaving a run: what was closed in it still counts
     if (again) for (const x of ids) { delete hints[x]; delete doneQ[x]; }
-    this.slots.tickets = { net, base: baseOf(net), shape: shapeOf(net), fixed: false, tests: [], pack, day, id, queue, set: SET, done: { ...old.done }, doneQ, hints, solution: null, result: null };
+    this.slots.tickets = { net, base: baseOf(net), shape: shapeOf(net), fixed: false, tests: [], pack, day, id, queue, set: SET, done, doneQ, hints, solution: null, result: null };
     this.mode = 'tickets';
     this.site = ticket(id).tab;
     this.attach();
@@ -129,10 +135,10 @@ const app = {
   async setPack(pack) {
     const S = this.slot;
     if (pack === S.pack) return;
-    const ids = PACKS[pack].ids, locked = id => pack === 'all' && dayOf(id) === 2 && DAYS[1].some(x => !S.done[x]);
+    const ids = PACKS[pack].ids, locked = id => pack === 'all' && dayOf(id) === 2 && !this.day1Done();
     if (!S.queue && S.id && ids.includes(S.id) && !locked(S.id)) { S.pack = pack; this.draw(); this.saveSoon(); return; } // the open ticket is in the new set too
-    if ((S.queue || S.id) && !S.fixed && this.changed() && !await confirmBox(`Switch to ${pack === '8' ? 'the 8 tickets' : PACKS[pack].name}?`, `This starts a new copy of the lab. Your current changes are lost${S.queue ? ', and tickets closed in this run open again' : ''}.`, 'Switch')) { this.drawPanel(); return; }
-    if (S.queue) { this.startTicket(ids[0], true, false, { pack }); return; }
+    if ((S.queue || S.id) && !S.fixed && this.changed() && !await confirmBox(`Switch to ${pack === '8' ? 'the 8 tickets' : PACKS[pack].name}?`, this.lostText(), 'Switch')) { this.drawPanel(); return; }
+    if (S.queue) { this.startRun(pack); return; }
     this.slots.tickets = { ...this.fresh('tickets'), pack, done: S.done, hints: S.hints };
     this.attach();
     this.draw();
@@ -144,22 +150,25 @@ const app = {
     this.slots.tickets = { ...this.fresh('tickets'), pack: S.pack };
     if (S.queue) this.startTicket(PACKS[S.pack].ids[0], true, true); else { this.attach(); this.draw(); this.saveSoon(); }
     toast('Progress cleared.');
+    document.querySelector('.packseg .on')?.focus();
   },
   changed() { return JSON.stringify(baseOf(this.net)) !== JSON.stringify(this.slot.base) || shapeOf(this.net) !== this.slot.shape; },
   // A ticket is closed when this copy of the lab is fixed. "Done" remembers tickets closed earlier.
   isClosed(id) { const S = this.slot; return S.queue ? !!S.doneQ[id] : id === S.id ? !!S.fixed : false; },
   async setQueue(on) {
     const S = this.slot;
-    if ((S.id || S.queue) && !S.fixed && this.changed() && !await confirmBox(on ? 'Start all the faults at once?' : 'Go back to one ticket at a time?', 'This starts a new copy of the lab. Your current changes are lost.', 'Start')) { this.drawPanel(); return; }
-    if (on) {
-      if (S.pack === 'all' && S.id && dayOf(S.id) === 2) S.doneQ = Object.fromEntries(DAYS[1].map(id => [id, true])); // Day 1 was already closed one at a time
-      this.startTicket(S.id || PACKS[S.pack].ids[0], true);
-      return;
-    }
-    if (this.isLockedSingle(S.id)) { this.slots.tickets = { ...this.fresh('tickets'), pack: S.pack, done: S.done, hints: S.hints }; this.attach(); this.draw(); this.saveSoon(); } else this.startTicket(S.id, false);
+    if ((S.id || S.queue) && !S.fixed && this.changed() && !await confirmBox(on ? 'Start all the faults at once?' : 'Go back to one ticket at a time?', this.lostText(), 'Start')) { this.drawPanel(); return; }
+    if (on) this.startRun(S.pack, S.id); else this.startTicket(S.id, false);
   },
-  isLockedSingle(id) { const S = this.slot; return !id || (S.pack === 'all' && dayOf(id) === 2 && DAYS[1].some(x => !S.done[x])); },
-  demo() { this.startTicket('INC-4109', false, true, { pack: ['all', 'day1'].includes(this.slots.tickets?.pack) ? this.slots.tickets.pack : '8' }); this.openFrom('BR-OPS-01'); this.dock.type('BR-OPS-01', 'ping 10.30.200.11'); },
+  lostText() { const S = this.slot; return `This starts a new copy of the lab. Your current changes are lost.${Object.keys({ ...S.done, ...S.doneQ }).length ? ' Tickets you closed still count.' : ''}`; },
+  // Has every Day 1 ticket been closed, one at a time or in a run?
+  day1Done() { const S = this.slot; return DAYS[1].every(id => S.done[id] || S.doneQ[id]); },
+  // All the faults of a set at once. Everything starts with Day 2 when Day 1 is already done.
+  startRun(pack, id) {
+    const two = pack === 'all' && this.day1Done() && (!id || dayOf(id) === 2);
+    this.startTicket(id || (two ? DAYS[2][0] : PACKS[pack].ids[0]), true, false, { pack, doneQ: two ? Object.fromEntries(DAYS[1].map(x => [x, true])) : {} });
+  },
+  demo() { this.slots.tickets ||= this.load('tickets'); this.startTicket('INC-4109', false, true, { pack: ['all', 'day1'].includes(this.slots.tickets.pack) ? this.slots.tickets.pack : '8' }); this.openFrom('BR-OPS-01'); this.dock.type('BR-OPS-01', 'ping 10.30.200.11'); },
   hint(id) { this.slot.hints[id] = (this.slot.hints[id] || 0) + 1; this.drawPanel(); this.saveSoon(); },
   showSolution(id) { this.slot.solution = id; this.drawPanel(); },
   check() {

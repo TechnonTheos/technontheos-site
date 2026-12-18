@@ -484,6 +484,7 @@ function ospfNetwork(x) {
   const len = mask2len(ip2n(x.a.w));
   if (len !== null && len > 0 && len < 32) { x.a.w = n2ip(~ip2n(x.a.w) >>> 0); x.w[2] = x.a.w; }
   x.w[1] = n2ip((ip2n(x.a.n) & ~ip2n(x.a.w)) >>> 0);
+  if (!x.no) x.c.filter(x.sec, l => !l.startsWith(`network ${x.w[1]} ${x.w[2]} area `)); // the same network in another area moves, as in IOS
   generic(x);
 }
 function passive(x) {

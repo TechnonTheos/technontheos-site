@@ -502,7 +502,7 @@ export class PcSession extends Base {
     let line = 'Request timed out.';
     const six = typeof dst === 'bigint', I = this.D.l3[0];
     if (r.ok) line = `Reply from ${n2ip(r.replyFrom ?? dst)}: ${six ? 'time=1ms' : `bytes=32 time=1ms TTL=${r.ttl ?? 128}`}`;
-    else if (r.icmpFrom) line = `Reply from ${n2ip(r.icmpFrom)}: Destination host unreachable.`;
+    else if (r.icmpFrom) line = `Reply from ${n2ip(r.icmpFrom)}: ${r.code === 'ttl' ? 'TTL expired in transit.' : 'Destination host unreachable.'}`;
     else if (!I.up || (six ? r.at === this.D && r.code === 'noroute' : I.ip === null)) line = 'PING: transmit failed. General failure.';
     this.write(`\nPinging ${ip} with 32 bytes of data:\n\n${Array(n).fill(line).join('\n')}\n\nPing statistics for ${ip}:\n    Packets: Sent = ${n}, Received = ${r.ok ? n : 0}, Lost = ${r.ok ? 0 : n} (${r.ok ? 0 : 100}% loss)`);
     this.explain(r, dst);

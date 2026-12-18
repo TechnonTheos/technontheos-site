@@ -220,7 +220,7 @@ export class Network {
         if (p !== s) say(`%HSRP-5-STATECHANGE: ${i} Grp ${g} state ${p} -> ${s}`);
       }
       for (const k in n.once) if (!was.once[k]) say(k);
-      if (!a) for (const h of S.d.get(id).c.syslog) say(`%SYS-6-LOGGINGHOST_STARTSTOP: Logging to host ${n2ip(h)} port 514 started`);
+      if (!o?.on) for (const h of S.d.get(id).c.syslog) say(`%SYS-6-LOGGINGHOST_STARTSTOP: Logging to host ${n2ip(h)} port 514 started`);
     }
   }
 

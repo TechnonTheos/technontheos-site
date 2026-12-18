@@ -30,7 +30,7 @@ function ticketPanel(app) {
     h('div', { class: 'seg packseg', role: 'group', 'aria-label': 'Which tickets' }, ORDER.map(k => [k, PACKS[k]]).map(([k, p]) => h('button', { type: 'button', class: k === S.pack ? 'on' : '', 'aria-pressed': String(k === S.pack), title: p.about, 'data-key': 'pack:' + k, onclick: () => app.setPack(k) }, p.name))),
     h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: S.queue, 'data-key': 'queue', onchange: e => app.setQueue(e.target.checked) }), S.pack === 'all' ? `All 20 faults of Day ${S.queue ? S.day : S.id && dayOf(S.id) === 2 ? 2 : 1} at once` : `All ${P.ids.length} faults at once`),
     t ? detail(app, t, app.isClosed(t.id)) : h('p', { class: 'mut' }, 'Choose a ticket to start.'), lists,
-    n || Object.keys(S.hints).length ? h('button', { type: 'button', class: 'link clear', 'data-key': 'clear', onclick: () => app.clearProgress() }, 'Clear progress') : null,
+    [S.done, S.doneQ, S.hints].some(x => Object.keys(x).length) ? h('button', { type: 'button', class: 'link clear', 'data-key': 'clear', onclick: () => app.clearProgress() }, 'Clear progress') : null,
   ];
 }
 function detail(app, t, closed) {
@@ -50,7 +50,7 @@ function next(app, t) {
   const S = app.slot, done = S.queue ? S.doneQ : S.done, ids = PACKS[S.pack].ids, n = ids.find(id => id !== t.id && !done[id]);
   if (!n) return h('p', null, `That was the last one. All ${ids.length} tickets are closed.`);
   if (app.isLocked(n)) return h('p', { class: 'mut' }, `${app.dayLeft()} Day 1 tickets are still open.`);
-  const day2 = S.pack === 'all' && n === DAYS[2][0];
+  const day2 = S.pack === 'all' && dayOf(t.id) === 1 && n === DAYS[2][0] && !(S.queue && S.day === 2) && !DAYS[2].some(id => done[id]);
   return [day2 ? h('p', null, h('b', null, 'Day 1 is done. Day 2 is open.')) : null, btn(day2 ? 'Start Day 2' : `Next: ${n}`, () => app.pickTicket(n), { class: 'mini', 'data-key': 'next' })];
 }
 function solution(app, t) {

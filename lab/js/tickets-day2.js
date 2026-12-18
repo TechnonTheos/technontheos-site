@@ -3,7 +3,7 @@
 // to click, not a command. A fix marked 'settings' is made in a device's Settings window.
 import { ip2n, ip6n, n2ip, n6ip, shortIf } from './util.js';
 import { run, reach, leaseProblem } from './checks.js';
-import { remote, resolve, service, web, trace, ntpSource } from './packet.js';
+import { remote, resolve, service, trip, web, trace, ntpSource } from './packet.js';
 import { lookup } from './solve.js';
 import { D, FA, GI, DNS, WEB, pcs, row, go, leases, portOf, first } from './ticket-tools.js';
 
@@ -12,7 +12,11 @@ const MGMT = '10.30.200.13', NOC = 'HQ-NOC-PC', V6 = '2001:DB8:CAFE:100::10';
 const GUESTS = ['BR-GUEST-01', 'BR-GUEST-02', 'BR-GUEST-04'];
 const wifi = [1, 2, 3, 4].map(n => ({ id: `HQ-WIFI-0${n}`, net: '10.10.50' }));
 const full = (net, id, peer) => (D(net, id).ospf?.ifs || []).flatMap(x => x.nbrs).filter(n => n.state === 'FULL' && (!peer || n.X.D.dev.id === peer)).length;
-const blocked = (net, id, ip) => reach(net, id, ip).code === 'acl';
+// Blocked means every kind of traffic, not only ping: web, SSH, and the management services.
+const PROBES = [['icmp'], ['tcp', 22], ['tcp', 80], ['tcp', 443], ['udp', 69], ['udp', 123], ['udp', 161], ['udp', 514]];
+const blocked = (net, id, ip) => PROBES.every(([proto, dport]) => { const r = trip(net.S, D(net, id), ip2n(ip), { proto, dport, count: false }); return r.code === 'acl' && r.stage === 'out'; });
+// Only the path is tested, because INC-4204 turns the web service itself off.
+const webPath = (net, ids, ip) => first(ids.map(id => (trip(net.S, D(net, id), ip2n(ip), { proto: 'tcp', dport: 80, count: false }).ok ? null : `${id}'s web traffic doesn't get to ${ip}`)));
 const hsrp = (net, id, v) => D(net, id).hsrp.find(h => h.I.name === 'Vlan' + v);
 const names = (net, ids, n, ip) => first(ids.map(id => { const r = resolve(net.S, D(net, id), n); return r.ok && n2ip(r.ip) === ip ? null : `${id} can't look up ${n}`; }));
 const ssh = (net, from, ip) => remote(net.S, D(net, from), ip2n(ip), 'ssh', null, { count: false });
@@ -134,7 +138,7 @@ export const DAY2 = [
     info: 'Security says the only change was a new ACL meant to keep developers off the management server (DC-MGMT-SRV, 10.30.200.13). From DC-DEV-01, ping 10.30.200.11 returns \'Destination host unreachable\' from 10.30.110.1.', expected: 'Developers can reach DNS, the intranet and the other DC servers again; only DC-MGMT-SRV stays blocked.',
     start: ['DC-DEV-01', 'DC-LEAF1'], users: () => [],
     fault: net => run(net, 'DC-LEAF1', ['ip access-list extended DEV-IN', 'no 10', '10 deny ip 10.30.110.0 0.0.0.255 10.30.200.0 0.0.0.255']),
-    check: net => [row('Developers reach DNS and the other servers', go(net, ['DC-DEV-01', 'DC-DEV-17'], DNS) || go(net, 'DC-DEV-01', '10.30.200.12') || go(net, 'DC-DEV-01', '10.30.200.20')), row('Developers can look up names', names(net, ['DC-DEV-01', 'DC-DEV-17'], 'intranet.corp.local', '10.30.200.12')), row('Developers are still blocked from DC-MGMT-SRV (10.30.200.13)', blocked(net, 'DC-DEV-01', MGMT) && blocked(net, 'DC-DEV-17', MGMT) ? null : 'Developers can reach the management server')],
+    check: net => [row('Developers reach DNS and the other servers', go(net, ['DC-DEV-01', 'DC-DEV-17'], DNS) || go(net, 'DC-DEV-01', '10.30.200.12') || go(net, 'DC-DEV-01', '10.30.200.20')), row('Developers\' web traffic reaches the intranet server (10.30.200.12)', webPath(net, ['DC-DEV-01', 'DC-DEV-17'], '10.30.200.12')), row('Developers can look up names', names(net, ['DC-DEV-01', 'DC-DEV-17'], 'intranet.corp.local', '10.30.200.12')), row('Developers are still blocked from DC-MGMT-SRV (10.30.200.13)', blocked(net, 'DC-DEV-01', MGMT) && blocked(net, 'DC-DEV-17', MGMT) ? null : 'Developers can reach the management server')],
     hints: ['The "unreachable" message comes from 10.30.110.1, the developers\' own gateway. What on that switch throws packets away?', 'Run "show access-lists DEV-IN" on DC-LEAF1. Security wanted to block one server. What does the deny line block?', 'A wildcard mask of 0.0.0.255 matches 256 addresses. For one address, use "host". Put the new line back at number 10, above the permit.'],
     cause: 'The access list DEV-IN on DC-LEAF1 blocks the whole server network (10.30.200.0 0.0.0.255) instead of DC-MGMT-SRV alone, so developers lose DNS and every other server.',
     isolate: [['DC-DEV-01', 'ping 10.30.200.11', '10.30.110.1 answers "Destination host unreachable".'], ['DC-DEV-01', 'ping 198.51.100.10', 'The Internet works by address.'], ['DC-LEAF1', 'show running-config interface Vlan110', 'ip access-group DEV-IN in.'], ['DC-LEAF1', 'show access-lists DEV-IN', 'Line 10 denies 10.30.200.0 0.0.0.255.']],
@@ -165,7 +169,7 @@ export const DAY2 = [
     info: 'Help desk: from BR-GUEST-01, ping 198.51.100.10 succeeds; ping www.internet.lab fails with DNS request timed out.', expected: 'Guests can browse by name (www.internet.lab).',
     start: ['BR-GUEST-01', 'BR-EDGE'], users: () => [],
     fault: net => run(net, 'BR-EDGE', ['ip access-list extended GUEST-IN', 'no 20', '20 permit tcp 10.20.70.0 0.0.0.255 host 10.30.200.11 eq domain']),
-    check: net => [row('Guests look up www.internet.lab', names(net, GUESTS, 'www.internet.lab', WEB)), row('Guests reach the Internet', go(net, GUESTS, WEB)), row('Guests are still kept out of the company network', ['10.30.200.12', DNS, '10.10.99.200'].every(ip => blocked(net, 'BR-GUEST-01', ip)) ? null : 'Guests can reach company systems. Only DNS to 10.30.200.11 is allowed')],
+    check: net => [row('Guests look up www.internet.lab', names(net, GUESTS, 'www.internet.lab', WEB)), row('Guests reach the Internet', go(net, GUESTS, WEB)), row('Guests are still kept out of the company network', ['10.30.200.12', MGMT, DNS, '10.10.99.200', '10.20.20.1'].every(ip => blocked(net, 'BR-GUEST-01', ip)) ? null : 'Guests can reach company systems. Only DNS to 10.30.200.11 is allowed')],
     hints: ['Addresses work and names don\'t. Guests use the company\'s DNS server, and an access list decides what guests may reach.', 'On BR-EDGE, run "show access-lists GUEST-IN" and find the line for DNS. Which lines count matches when a guest looks up a name?', 'A PC\'s DNS lookups use UDP. The corrected line has to come before the deny line, so give it a number between 10 and 40.'],
     cause: 'The guest access list on BR-EDGE permits DNS over TCP. A PC\'s lookups use UDP, so they fall through to the line that blocks the company network.',
     isolate: [['BR-GUEST-01', 'ping 198.51.100.10', 'It works by address.'], ['BR-GUEST-01', 'ping www.internet.lab', 'The name can\'t be looked up.'], ['BR-EDGE', 'show access-lists GUEST-IN', 'The DNS line says tcp and has no matches. The deny line counts them.']],
@@ -179,7 +183,7 @@ export const DAY2 = [
     info: 'From DC-IT-01: a 10.30.120.x address, mask 255.255.255.0, gateway 10.30.120.1 - ping 10.30.120.1 times out.', expected: 'IT PCs can reach their gateway and every other site.',
     start: ['DC-IT-01', 'DC-LEAF2'], users: () => pcs('DC-IT', 1, 17),
     fault: net => run(net, 'DC-LEAF2', ['interface Vlan120', 'ip address 10.30.120.1 255.255.255.240']),
-    check: net => { const I = D(net, 'DC-LEAF2').l3.find(x => x.name === 'Vlan120'), r = lookup(D(net, 'DC-SPINE1').rib, ip2n('10.30.120.200')); return [row('All 17 IT PCs have addresses', leases(net, pcs('DC-IT', 1, 17))), row('IT reaches its gateway (10.30.120.1)', go(net, ['DC-IT-01', 'DC-IT-17'], '10.30.120.1')), row('IT reaches the servers and HQ', go(net, ['DC-IT-01', 'DC-IT-17'], DNS) || go(net, 'DC-IT-01', '10.10.99.200')), row('The gateway uses 10.30.120.1/24, and the network is advertised that way', I?.ip === ip2n('10.30.120.1') && I.len === 24 && r?.len === 24 ? null : `Vlan120 on DC-LEAF2 is ${I?.ip ? `${n2ip(I.ip)}/${I.len}` : 'not set'}`)]; },
+    check: net => { const I = D(net, 'DC-LEAF2').l3.find(x => x.name === 'Vlan120'), r = lookup(D(net, 'DC-SPINE1').rib, ip2n('10.30.120.200')); return [row('All 17 IT PCs have addresses', leases(net, pcs('DC-IT', 1, 17)) || (D(net, 'DC-LEAF2').c.ifs.get('Vlan120')?.helpers.includes(ip2n('10.30.200.10')) ? null : 'They can\'t renew them, because Vlan120 no longer has its DHCP relay (10.30.200.10)')), row('IT reaches its gateway (10.30.120.1)', go(net, ['DC-IT-01', 'DC-IT-17'], '10.30.120.1')), row('IT reaches the servers and HQ', go(net, ['DC-IT-01', 'DC-IT-17'], DNS) || go(net, 'DC-IT-01', '10.10.99.200')), row('The gateway uses 10.30.120.1/24, and the network is advertised that way', I?.ip === ip2n('10.30.120.1') && I.len === 24 && r?.len === 24 ? null : `Vlan120 on DC-LEAF2 is ${I?.ip ? `${n2ip(I.ip)}/${I.len}` : 'not set'}`)]; },
     hints: ['The PCs have the right address, mask and gateway. So compare them with the other end: the gateway itself.', 'On DC-LEAF2, run "show ip route connected". What size is the 10.30.120.0 network there?', 'A /28 holds only .0 to .15. The PCs start at .21, so the switch doesn\'t think they are on that network.'],
     cause: 'The gateway on DC-LEAF2 (Vlan120) has the mask 255.255.255.240. That covers only .0 to .15, and the PCs start at .21. The switch treats them as being somewhere else and its replies never reach them.',
     isolate: [['DC-IT-01', 'ipconfig', 'A 10.30.120.x address with mask 255.255.255.0.'], ['DC-IT-01', 'ping 10.30.120.1', 'The gateway doesn\'t answer.'], ['DC-LEAF2', 'show ip route connected', '10.30.120.0/28 instead of /24.'], ['DC-LEAF2', 'show running-config interface Vlan120', 'ip address 10.30.120.1 255.255.255.240.']],
@@ -240,7 +244,7 @@ export const DAY2 = [
       return [row('HQ-DIST1 is the root for VLAN 30', N?.root === N ? null : `The root is ${N?.root.D.dev.name}`), row('No access switch has its own spanning tree priority', low ? `${low} still has a priority set` : null), row('The distribution switches keep their design priorities (24576 and 28672)', p('HQ-DIST1') === 24576 && p('HQ-DIST2') === 28672 ? null : 'A distribution switch has a different priority')];
     },
     hints: ['One switch in every VLAN is the spanning tree root, and traffic flows toward it. Which switch is the root for VLAN 30 now?', 'Run "show spanning-tree vlan 30" on HQ-DIST1. Read the root priority and the port that leads to the root, and follow that port.', 'The lowest priority wins. Access switches should keep the default of 32768.'],
-    cause: 'HQ-ACC3 has priority 4096 for VLAN 30. That is lower than HQ-DIST1\'s 24576, so an access switch became the root for Finance and traffic takes a detour through it.',
+    cause: 'HQ-ACC3 has priority 4096 for VLAN 30. That is lower than HQ-DIST1\'s 24576, so an access switch became the root for Finance. VLAN 30 traffic between the two distribution switches, including replies that arrive at HQ-DIST2, now crosses HQ-ACC3.',
     isolate: [['HQ-DIST1', 'show spanning-tree vlan 30', 'The root priority is 4126 (4096 + 30), through port Fa0/3, which leads to HQ-ACC3.'], ['HQ-ACC3', 'show spanning-tree vlan 30', 'This bridge is the root.'], ['HQ-ACC3', 'show running-config | include priority', 'spanning-tree vlan 30 priority 4096.']],
     fix: [['HQ-ACC3', [...CONF, 'no spanning-tree vlan 30 priority 4096', ...END]]],
     verify: 'HQ-DIST1 says "This bridge is the root" for VLAN 30, and HQ-ACC3 has Gi0/1 as its root port.',
@@ -309,7 +313,7 @@ export const DAY2 = [
     start: ['HQ-DIST2', 'HQ-CORE2'], users: () => [],
     fault: net => run(net, 'HQ-DIST2', ['router ospf 10', 'no network 10.10.255.20 0.0.0.3 area 0', 'network 10.10.255.20 0.0.0.3 area 1']),
     check: net => [row('HQ-DIST2 and HQ-CORE2 are full neighbors', full(net, 'HQ-DIST2', 'HQ-CORE2') ? null : 'There is no adjacency between them'), row('HQ-DIST2 is still a neighbor of HQ-CORE1', full(net, 'HQ-DIST2', 'HQ-CORE1') ? null : 'That adjacency is gone'), row('Both switches use area 0 only, as designed', ['HQ-DIST2', 'HQ-CORE2'].every(id => D(net, id).ospf?.ifs.every(x => x.area === 0)) ? null : 'An interface is in another area')],
-    hints: ['The message names the problem: the two ends of the link don\'t agree on something.', 'Run "show ip protocols" on HQ-DIST2 and read the area at the end of every network line.', 'The whole network is one area, area 0. Remove the wrong line before you add the right one.'],
+    hints: ['The message names the problem: the two ends of the link don\'t agree on something.', 'Run "show ip protocols" on HQ-DIST2 and read the area at the end of every network line.', 'The whole network is one area, area 0. Put 10.10.255.20 in the same area as the other lines.'],
     cause: 'HQ-DIST2 has its link to HQ-CORE2 in area 1, while HQ-CORE2 has it in area 0. Two OSPF routers must agree on the area of the link between them, so they reject each other\'s packets.',
     isolate: [['HQ-DIST2', 'show logging', '%OSPF-4-ERRRCV with "mismatch area ID" on GigabitEthernet0/2.'], ['HQ-CORE2', 'show ip ospf neighbor', '10.255.255.5 (HQ-DIST2) is missing.'], ['HQ-DIST2', 'show ip protocols', '10.10.255.20 0.0.0.3 is in area 1. Everything else is in area 0.']],
     fix: [['HQ-DIST2', [...CONF, 'router ospf 10', 'no network 10.10.255.20 0.0.0.3 area 1', 'network 10.10.255.20 0.0.0.3 area 0', ...END]]],

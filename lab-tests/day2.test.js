@@ -49,8 +49,8 @@ test('LACP passive on both ends behaves the same way', () => {
   const net = buildTsLab(); for (const d of ['HQ-DIST1', 'HQ-DIST2']) conf(net, d, 'interface range fa0/21 - 22', 'channel-group 1 mode passive');
   has(open(net, 'HQ-DIST1')('enable', 'show etherchannel summary'), /Po1\(SD\) +LACP +Fa0\/21\(I\) +Fa0\/22\(I\)/); has(open(net, 'HQ-SALES-01')('ping 10.30.200.11'), 'Reply from');
 });
-test('SSH to lines that take only Telnet is closed, not refused, from a PC and from a switch', () => {
-  const net = buildTickets(['INC-4207']); has(open(net, 'HQ-CORE1')('enable', 'ssh -l admin 10.255.255.3'), 'closed by foreign host'); has(open(net, 'HQ-NOC-PC')('ssh -l admin 10.255.255.3'), 'closed by foreign host');
+test('SSH to lines that take only Telnet is closed, not refused, for an allowed PC', () => {
+  const net = buildTickets(['INC-4207']); has(open(net, 'HQ-CORE1')('enable', 'ssh -l admin 10.255.255.3'), 'refused'); has(open(net, 'HQ-NOC-PC')('ssh -l admin 10.255.255.3'), 'closed by foreign host');
   conf(net, 'HQ-CORE2', 'no username admin', 'crypto key zeroize rsa'); hasNot(open(net, 'HQ-NOC-PC')('ssh -l admin 10.255.255.3'), 'Authorized access only');
 });
 test('traceroute shows the Internet provider\'s router, behind NAT, from every site', () => {
@@ -76,6 +76,19 @@ test('Day 2 open tickets survive saving and loading', () => {
 test('INC-4214: BR-EDGE\'s messages reach the server only after the fix', () => {
   const net = buildTickets(['INC-4214']), from = () => net.get('DC-MGMT-SRV').rt.msgs.filter(m => m.from === 'BR-EDGE').length; conf(net, 'BR-EDGE', 'interface loopback 9'); eq(from(), 0); ok(net.get('DC-MGMT-SRV').rt.msgs.length > 0, 'other devices are in the log');
   conf(net, 'BR-EDGE', 'no logging 10.30.200.31', 'logging 10.30.200.13'); conf(net, 'BR-EDGE', 'interface loopback 8'); ok(from() > 0);
+});
+test('INC-4220: typing only the right line moves the network to area 0, as IOS does', () => {
+  const net = buildTickets(['INC-4220']); conf(net, 'HQ-DIST2', 'router ospf 10', 'network 10.10.255.20 0.0.0.3 area 0'); eq(bad(net, 'INC-4220'), []);
+  eq(open(net, 'HQ-DIST2')('enable', 'show running-config').match(/network 10\.10\.255\.20 .*/g), ['network 10.10.255.20 0.0.0.3 area 0']);
+});
+test('a routing loop says "TTL expired in transit", and a missing route says "unreachable"', () => {
+  const net = buildTsLab(); has(open(net, 'HQ-SALES-01')('ping 203.0.113.10'), 'TTL expired in transit'); has(open(net, 'HQ-SALES-01')('ping 10.30.77.7'), 'Destination host unreachable');
+});
+test('a PC outside the access list is refused, whatever the lines accept', () => {
+  const net = buildTickets(['INC-4207']); has(open(net, 'HQ-SALES-01')('ssh -l admin 10.255.255.3'), 'refused');
+});
+test('a restarted router says which log server it uses, as INC-4214 describes', () => {
+  const net = buildTickets(['INC-4214']); net.setPower('BR-EDGE', false); net.settle(); net.get('BR-EDGE').rt.log = []; net.setPower('BR-EDGE', true); net.settle(); has(open(net, 'BR-EDGE')('enable', 'show logging'), 'Logging to host 10.30.200.31 port 514 started');
 });
 test('Settings fixes: the solution text and the test do the same thing', () => {
   for (const id of ['INC-4204', 'INC-4205']) { const net = buildTickets([id]); ticket(id).apply(net); eq(bad(net, id), [], id); }

@@ -58,9 +58,28 @@ await testAsync('turning on "at once" from a Day 2 ticket in Everything starts D
   await begin(); await press('pack:all'); closeAllBut(DAYS[1]); await press('tk:INC-4203'); has(text(), 'All 20 faults of Day 2 at once'); await press('queue'); eq([A().slot.day, A().loaded().length, A().slot.id], [2, 20, 'INC-4203']); eq(rows().filter(r => r.off), []);
   await press('queue'); eq([A().slot.queue, A().slot.id], [false, 'INC-4203']);
 });
-await testAsync('leaving "at once" in Day 2 does not open a Day 2 ticket that is locked one at a time', async () => {
-  await begin(); await press('pack:all'); await press('queue'); closeAllBut(DAYS[1]); A().draw(); await press('tk:INC-4204'); eq(A().slot.day, 2);
-  await press('queue'); eq([A().slot.queue, A().slot.id], [false, null]); eq(rows().filter(r => r.off).length, 20);
+await testAsync('leaving a run never loses closed tickets: Day 1 done at once keeps Day 2 open', async () => {
+  for (const leave of ['queue', 'pack:day1', 'pack:day2', 'pack:8']) for (const reload of [false, true]) {
+    await begin(); await press('pack:all'); await press('queue'); closeAllBut(DAYS[1]); await press('tk:INC-4204'); eq([A().slot.day, A().slot.id], [2, 'INC-4204']);
+    if (reload) { A().save(); A().save = () => {}; await load(); }
+    await press(leave); if (leave !== 'queue') await press('pack:all');
+    has(text(), '20 of 40 closed', leave); eq(rows().filter(r => r.off), [], leave);
+    await press('queue'); eq(rows().filter(r => r.off), [], leave + ', box changed'); eq(DAYS[1].every(id => A().slot.done[id]), true);
+  }
+});
+await testAsync('finishing the Day 1 set at once opens Day 2 in Everything', async () => {
+  await begin(); await press('pack:day1'); await press('queue'); closeAllBut(DAYS[1]); await press('pack:all'); eq([A().slot.day, A().slot.id, A().loaded().length], [2, 'INC-4201', 20]); has(text(), '20 of 40 closed');
+});
+await testAsync('19 of 20 at once, then leaving, keeps Day 2 locked', async () => {
+  await begin(); await press('pack:all'); await press('queue'); closeAllBut(DAYS[1], 'INC-4110'); await press('queue'); has(text(), '1 to go'); eq(rows().filter(r => r.off).length, 20);
+});
+await testAsync('"Start Day 2" shows only when Day 1 has just been finished', async () => {
+  await begin(); await press('pack:all'); await press('queue'); closeAllBut(DAYS[1], 'INC-4103'); await press('tk:INC-4103'); fixNow('INC-4103'); has(text(), 'Day 2 is open'); await press('next');
+  fixNow('INC-4205'); await press('tk:INC-4205'); hasNot(text(), 'Day 2 is open'); has(text(), 'Next: INC-4201'); await press('tk:INC-4103'); hasNot(text(), 'Day 2 is open');
+});
+await testAsync('the #demo link keeps saved ticket progress when the last mode was Explore', async () => {
+  await begin(); await press('pack:day1'); await press('tk:INC-4117'); fixNow('INC-4117'); A().save(); A().setMode('explore'); A().save(); A().save = () => {};
+  f.contentWindow.location.hash = '#demo'; await load(); eq(A().slot.id, 'INC-4109'); eq(A().slot.done['INC-4117'], true);
 });
 await testAsync('switching sets keeps closed tickets, keeps the open one when it is in both, and asks before losing work', async () => {
   await begin(); await press('pack:8'); await press('tk:INC-4117'); fixNow('INC-4117'); await press('pack:day1'); eq([A().slot.id, A().isClosed('INC-4117')], ['INC-4117', true]); has(text(), '1 of 20 closed');
@@ -72,7 +91,7 @@ await testAsync('a Day 2 ticket open in the Day 2 set does not slip past the loc
 });
 await testAsync('Clear progress opens everything again and locks Day 2', async () => {
   await begin(); await press('pack:all'); closeAllBut(DAYS[1]); await press('tk:INC-4201'); A().hint('INC-4201'); await press('clear', 'Clear');
-  eq([A().slot.id, A().slot.done, A().slot.hints, A().slot.pack], [null, {}, {}, 'all']); eq(rows().filter(r => r.off).length, 20); eq(K('clear'), null);
+  eq([A().slot.id, A().slot.done, A().slot.hints, A().slot.pack], [null, {}, {}, 'all']); eq(rows().filter(r => r.off).length, 20); eq(K('clear'), null); eq(f.contentDocument.activeElement.dataset.key, 'pack:all');
 });
 await testAsync('saved work from the published version opens in the Day 1 set, with its progress', async () => {
   for (const queue of [false, true]) {
@@ -82,10 +101,14 @@ await testAsync('saved work from the published version opens in the Day 1 set, w
   }
 });
 await testAsync('damaged saved sets never break the page or open the lock', async () => {
-  for (const [pack, day] of [['nope', 9], [null, 2], ['__proto__', 1], ['all', 2], ['8', 2]]) {
+  for (const [pack, day, id, done] of [['nope', 9, 'INC-4101'], [null, 2, 'INC-4101'], ['__proto__', 1, 'INC-4101'], ['all', 2, 'INC-4101'], ['all', 1, 'INC-4201'], ['8', 2, 'INC-4101'], ['all', 1, null], ['day2', 1, 'INC-4101'], ['all', 2, 'INC-4201', { 'INC-4101': true }]]) {
     await begin(); A().startTicket('INC-4101', true, true, { pack: 'all' }); A().save(); A().save = () => {};
-    const o = JSON.parse(localStorage.getItem('tslab1:tickets')); o.pack = pack; o.day = day; localStorage.setItem('tslab1:tickets', JSON.stringify(o));
-    await load(); ok(rows().length >= 8, String(pack)); ok(A().loaded().length >= 8); if (A().slot.pack === 'all') eq(rows().filter(r => r.off).length, 20);
+    const o = JSON.parse(localStorage.getItem('tslab1:tickets')); Object.assign(o, { pack, day, id, doneQ: done || {} }); localStorage.setItem('tslab1:tickets', JSON.stringify(o));
+    await load(); const n = `${pack} ${day} ${id}`; ok(rows().length >= 8, n);
+    A().doPower('HQ-ACC4', false); await wait(20); // any change runs the automatic check
+    eq(Object.keys({ ...A().slot.done, ...A().slot.doneQ }), Object.keys(done || {}), n + ' closes nothing by itself');
+    if (A().slot.pack === 'all') eq(rows().filter(r => r.off).length, 20, n);
+    A().reset(); await wait(20); $$('dialog[open] button').find(b => b.textContent === 'Reset').click(); await wait(20); has($('#toast').textContent, 'Reset', n);
   }
 });
 await testAsync('the first-visit demo opens INC-4109 and the set stays usable', async () => {
