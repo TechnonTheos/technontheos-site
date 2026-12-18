@@ -1,5 +1,5 @@
 // Cards and dialogs: device and cable cards, settings forms, Explain, Export, About, Welcome.
-import { h, fill, btn, dialog, popover, closePop, toast, confirmBox, download } from './ui.js';
+import { h, fill, btn, dialog, popover, closePop, confirmBox, download } from './ui.js';
 import { MODELS, isIos } from './models.js';
 import { ip2n, n2ip, mask2len, shortIf, netOf } from './util.js';
 import { hostAddress } from './cli.js';
@@ -157,7 +157,7 @@ export function exportDialog(app) {
 // --- about and welcome ---
 export function about(app) {
   dialog('About this lab', [
-    h('p', null, 'This is a three-site company network you can work on in the browser: 24 routers and switches, 200 wired PCs, Wi-Fi, servers and an Internet connection. Nathan Treadway designed and built the original in Cisco Packet Tracer, with a build guide and a queue of troubleshooting tickets.'),
+    h('p', null, 'This is a three-site company network you can work on in the browser: 24 routers and switches, 200 wired PCs, Wi-Fi, servers and an Internet connection. Nathan Treadway designed and built the original in Cisco Packet Tracer, with a full build guide.'),
     h('p', null, 'The company, its people, addresses and passwords are made up for the lab.'),
     h('h3', null, 'What is real and what isn\'t'),
     h('ul', null, h('li', null, 'Every answer is worked out from the network as it is now. Nothing is scripted, so you can change, unplug or break anything.'), h('li', null, 'It shows the state a network settles into. It doesn\'t show timers counting down or single packets, and the OSPF designated router is always chosen as if every router started together.'), h('li', null, 'Commands it can\'t simulate are either kept in the config with a notice or refused in plain words.'), h('li', null, 'IPv6, QoS, VPNs, time sync, logging servers and backups are not simulated.')),
@@ -173,4 +173,3 @@ export function welcome(app) {
     h('div', { class: 'picks' }, pick('Tickets', 'Eight faults to find and fix.', () => app.setMode('tickets')), pick('Explore', 'The healthy network. Pull cables and change anything.', () => app.setMode('explore')), pick('Build', 'Empty racks and a list of equipment.', () => app.setMode('build'))),
     h('p', { class: 'mut' }, 'Device login: user admin, password Cisco123. Everything stays in this browser.')], { class: 'mid', onclose: () => app.welcomed() }).close;
 }
-export { toast };

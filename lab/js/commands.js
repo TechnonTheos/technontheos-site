@@ -91,7 +91,6 @@ function openVlan(x) {
 }
 function stpPriority(x) {
   let p = x.a.n === undefined ? 32768 : +x.a.n;
-  if (x.a.primary) p = 24576;
   if (x.a.secondary) p = 28672;
   if (p % 4096) return '% Bridge Priority must be in increments of 4096.\n% Allowed values are:\n  0     4096  8192  12288 16384 20480 24576 28672\n  32768 36864 40960 45056 49152 53248 57344 61440';
   const map = new Map();
@@ -99,7 +98,15 @@ function stpPriority(x) {
     const m = /^spanning-tree vlan (\S+) priority (\d+)$/.exec(l);
     if (m) for (const v of parseVlans(m[1])) map.set(v, +m[2]);
   }
-  for (const v of parseVlans(x.a.v)) if (x.no || p === 32768) map.delete(v); else map.set(v, p);
+  for (const v of parseVlans(x.a.v)) {
+    // "root primary" takes 24576, or 4096 less than the current root when that isn't low enough.
+    if (x.a.primary && !x.no) {
+      const N = x.net?.S.d.get(x.dev.id)?.stp.get(v), cur = N ? N.root.bid[0] - N.root.v : 32768;
+      p = N && N.root === N ? Math.min(cur, 24576) : cur > 24576 ? 24576 : cur - 4096;
+      if (p < 0) return `% Failed to make the bridge root for vlan ${v}\n% It may be possible to make the bridge root by setting the priority\n% for some (or all) of these instances to zero.`;
+    }
+    if (x.no || p === 32768) map.delete(v); else map.set(v, p);
+  }
   x.c.filter('', l => !l.startsWith('spanning-tree vlan '));
   for (const pr of [...new Set(map.values())].sort((a, b) => a - b)) {
     x.c.set('', `spanning-tree vlan ${fmtVlans([...map].filter(e => e[1] === pr).map(e => e[0]))} priority ${pr}`);
@@ -116,7 +123,7 @@ function ipRoute(x) {
   if (hostBits(ip2n(x.a.net), ip2n(x.a.mask))) return '%Inconsistent address and mask';
   const base = ['ip', 'route', x.a.net, x.a.mask, x.a.if, x.a.nh].filter(Boolean).join(' ');
   if (x.no) return x.c.del('', base) ? undefined : '%No matching route to delete';
-  if (x.a.if && !x.c.sec.has('interface ' + x.a.if)) return '% Invalid interface type and number';
+  if (x.a.if && x.a.if !== 'Null0' && !x.c.sec.has('interface ' + x.a.if)) return '% Invalid interface type and number';
   x.c.del('', base);
   x.c.set('', base + (x.a.ad && x.a.ad !== '1' ? ' ' + x.a.ad : '') + (x.a.nm ? ' name ' + x.a.nm : ''));
 }
@@ -127,6 +134,13 @@ function openOspf(x) {
   if (x.caps === 'SM' && !x.c.has('', 'ip routing')) return 'IP routing not enabled';
   x.c.addSec(s);
   return enter('ospf', [s]);
+}
+function excluded(x) {
+  const l = x.w.join(' ');
+  if (!x.no) {
+    if (x.a.b && ip2n(x.a.b) < ip2n(x.a.a)) return '% Invalid address range.';
+    x.c.set('', l);
+  } else if (!x.c.filter('', y => y !== l)) return `% Range [${x.a.a || ''}, ${x.a.b || x.a.a || ''}] is not in the database.`;
 }
 function openPool(x) {
   const s = 'ip dhcp pool ' + x.a.name;
@@ -292,6 +306,13 @@ function stickyMac(x) {
   const e = needSw(x);
   if (e) return e;
   if (!x.no && !x.c.has(x.sec, 'switchport port-security mac-address sticky')) return '% Turn on sticky learning on this port first.';
+  return secureMac(x);
+}
+function secureMac(x) {
+  const e = needSw(x), l = x.w.join(' ');
+  if (e) return e;
+  const n = x.c.lines(x.sec).filter(y => /^switchport port-security mac-address (sticky )?\S+\./.test(y)).length + (x.dev?.rt.ps[ifName(x)]?.dyn.length || 0);
+  if (!x.no && !x.c.has(x.sec, l) && n >= +(x.c.get(x.sec, 'switchport port-security maximum') || 1)) return `Total secure mac-addresses on interface ${ifName(x)} has reached maximum limit.`;
   generic(x);
 }
 function portfast(x) {
@@ -405,6 +426,9 @@ function delSeq(x) {
 
 // --- OSPF and DHCP pools --------------------------------------------------------------------
 function ospfNetwork(x) {
+  // A subnet mask typed by habit is turned into a wildcard mask, as IOS does.
+  const len = mask2len(ip2n(x.a.w));
+  if (len !== null && len > 0 && len < 32) { x.a.w = n2ip(~ip2n(x.a.w) >>> 0); x.w[2] = x.a.w; }
   x.w[1] = n2ip((ip2n(x.a.n) & ~ip2n(x.a.w)) >>> 0);
   generic(x);
 }
@@ -435,13 +459,15 @@ export const COMMANDS = {
     { p: 'enable password <rest:line>', g: UNSUP, why: 'Use "enable secret" instead.' },
     { p: 'username <name:word> [privilege <lvl:0-15>] [secret [{0|5}] <pw:word>]', h: username },
     { p: 'username <name:word> password <rest:line>', g: UNSUP, why: 'Use "secret" instead of "password".' },
+    { p: 'username <name:word> [privilege <lvl:0-15>] {secret {4|8|9}|algorithm-type|view|nopassword|autocommand} [<rest:line>]', g: UNSUP, why: 'Use "secret" followed by the password.' },
+    { p: 'ip ssh {source-interface|rsa|dh|server|client|maxstartups|logging|pubkey-chain} <rest:line>', g: UNSUP },
     { p: 'service <rest:line>', g: STORED }, { p: 'clock <rest:line>', g: STORED },
     { p: 'ip domain-lookup', neg: 1 }, { p: 'ip domain lookup', neg: 1, h: x => generic({ ...x, w: ['ip', 'domain-lookup'] }) },
     { p: 'ip domain-name <d:word>', single: 1 }, { p: 'ip domain name <d:word>', single: 1, h: x => generic({ ...x, w: ['ip', 'domain-name', x.a.d || ''] }) },
     { p: 'ip name-server <a:ip>' },
     { p: 'crypto key generate rsa [general-keys] [modulus <bits:360-4096>]', h: rsaKey }, { p: 'crypto key zeroize rsa', h: rsaKey },
     { p: 'ip ssh version {1|2}', g: STORED, single: 1 }, { p: 'ip ssh {time-out|authentication-retries} <n:1-120>', g: STORED, single: 1 },
-    { p: 'banner motd <t:line>', h: banner },
+    { p: 'banner motd <t:line>', h: banner }, { p: 'banner {login|exec|incoming|config-save} <rest:line>', g: UNSUP, why: 'Use "banner motd".' },
     { p: 'ip access-list {standard|extended} <name:word>', h: openAcl }, { p: 'access-list <num:1-2699> <rest:line>', h: numberedAcl },
     { p: 'interface <name:if>', h: openIf }, { p: 'interface range <r:line>', h: openRange }, { p: 'default interface <name:if>', h: defaultIf },
     { p: 'vlan <v:vlans>', c: 'S', h: openVlan },
@@ -458,8 +484,9 @@ export const COMMANDS = {
     { p: 'ip routing', c: 'R', neg: 1 },
     { p: 'ip default-gateway <a:ip>', single: 1 },
     { p: 'ip route <net:ip> <mask:mask> {<nh:ip>|<if:if> [<nh:ip>]} [<ad:1-255>] [name <nm:word>]', c: 'RM', h: ipRoute },
+    { p: 'ip route <net:ip> <mask:mask> {<nh:ip>|<if:if> [<nh:ip>]} [<ad:1-255>] {track|tag|permanent|multicast|dhcp} [<rest:line>]', c: 'RM', g: UNSUP }, { p: 'ip route vrf <rest:line>', c: 'RM', g: UNSUP },
     { p: 'router ospf <pid:1-65535>', c: 'RM', h: openOspf },
-    { p: 'ip dhcp excluded-address <a:ip> [<b:ip>]', c: 'RM' }, { p: 'ip dhcp pool <name:word>', c: 'RM', h: openPool },
+    { p: 'ip dhcp excluded-address <a:ip> [<b:ip>]', c: 'RM', h: excluded }, { p: 'ip dhcp pool <name:word>', c: 'RM', h: openPool },
     { p: 'ip dhcp snooping', c: 'S', h: x => (x.no ? x.c.filter('', l => l !== 'ip dhcp snooping') : x.c.set('', 'ip dhcp snooping'), undefined) },
     { p: 'ip dhcp snooping vlan <v:vlans>', c: 'S', h: snoopVlans },
     { p: 'ip dhcp snooping information option', c: 'S', neg: 1 },
@@ -467,6 +494,7 @@ export const COMMANDS = {
     { p: 'ip nat inside source list <l:word> interface <if:if> overload', c: 'R', h: natList },
     { p: 'ip nat inside source static <il:ip> <ig:ip>', c: 'R' },
     { p: 'ip nat inside source static {tcp|udp} <il:ip> <lp:port> <ig:ip> <gp:port>', c: 'R' },
+    { p: 'ip nat inside source list <l:word> pool <rest:line>', c: 'R', g: UNSUP, why: 'Overload on an interface is supported.' },
     { p: 'ip nat {pool|outside|translation} <rest:line>', c: 'R', g: UNSUP, why: 'Overload on an interface and static NAT are supported.' },
     { p: 'cdp run', neg: 1 }, { p: 'lldp run', g: STORED },
     { p: 'ntp <rest:line>', g: STORED }, { p: 'logging <rest:line>', g: STORED }, { p: 'snmp-server <rest:line>', g: STORED },
@@ -474,7 +502,7 @@ export const COMMANDS = {
     { p: 'errdisable <rest:line>', c: 'S', g: STORED }, { p: 'system <rest:line>', c: 'S', g: STORED }, { p: 'version <rest:line>', g: STORED },
     { p: 'line console <a:0-0>', h: openLine }, { p: 'line vty <a:0-15> [<b:0-15>]', h: openLine },
     { p: 'router {eigrp|bgp|rip|isis} [<rest:line>]', g: UNSUP, why: 'OSPFv2 and static routes are supported.' },
-    { p: '{aaa|radius|tacacs|key|class-map|policy-map|route-map|track|archive|alias|monitor|tacacs-server|radius-server|mls|lacp|port-channel|macro|power|cluster|stack|boot|license|voice|dial-peer|telephony-service|parser|event|flow|zone|object-group|time-range|arp|udld|sdm} <rest:line>', g: UNSUP },
+    { p: '{aaa|radius|tacacs|key|class-map|policy-map|route-map|track|archive|alias|monitor|tacacs-server|radius-server|mls|lacp|port-channel|macro|power|cluster|stack|boot|license|voice|dial-peer|telephony-service|parser|event|flow|zone|object-group|time-range|arp|mac|udld|sdm} <rest:line>', g: UNSUP },
     { p: 'crypto {isakmp|ipsec|map|ikev2|pki} <rest:line>', g: UNSUP },
     { p: 'ip {prefix-list|multicast-routing|pim|sla|vrf|arp|source-route|verify|flow-export|ftp|tftp|host|local|radius|tacacs} <rest:line>', g: UNSUP },
   ],
@@ -486,7 +514,7 @@ export const COMMANDS = {
     { p: 'ip address dhcp', g: UNSUP, why: 'Give the interface a static address.' },
     { p: 'ip helper-address <a:ip>', c: 'RM' },
     { p: 'ip access-group <l:word> {in|out}', c: 'RM', h: accessGroup },
-    { p: 'ip nat {inside|outside}', c: 'R', single: 1 },
+    { p: 'ip nat {inside|outside}', c: 'R', single: 1, full: 1 },
     { p: 'ip ospf cost <n:1-65535>', c: 'RM', single: 1 }, { p: 'ip ospf priority <n:0-255>', c: 'RM', single: 1 },
     { p: 'ip ospf hello-interval <n:1-65535>', c: 'RM', single: 1 }, { p: 'ip ospf dead-interval <n:1-65535>', c: 'RM', single: 1 },
     { p: 'ip ospf network {point-to-point|broadcast}', c: 'RM', single: 1 },
@@ -496,6 +524,7 @@ export const COMMANDS = {
     { p: 'standby <g:0-4095> ip [<a:ip>]', c: 'RM', h: hsrp }, { p: 'standby <g:0-4095> priority <n:0-255>', c: 'RM', h: hsrp },
     { p: 'standby <g:0-4095> preempt', c: 'RM', h: hsrp }, { p: 'standby <g:0-4095>', c: 'RM', h: hsrp },
     { p: 'standby <g:0-4095> {track|authentication|timers|name|preempt delay|follow|mac-address} <rest:line>', c: 'RM', g: UNSUP },
+    { p: 'standby {ip|priority|preempt|track|timers|authentication|name} [<rest:line>]', c: 'RM', g: UNSUP, why: 'Give a group number, such as "standby 1 ip".' },
     { p: '{vrrp|glbp|ip pim|ip flow|ip policy|ip verify|ip rip|ip summary-address|ip igmp|service-policy|crypto|tunnel|ip inspect|ip arp|ip source|ip vrf|xconnect|bfd|priority-queue|srr-queue|macro|authentication|dot1x|mab|udld|lacp|pagp|auto|medium|media-type} [<rest:line>]', g: UNSUP },
     { p: 'bandwidth <n:1-10000000>', single: 1 },
     { p: 'switchport', c: 'M', h: switchport },
@@ -516,7 +545,7 @@ export const COMMANDS = {
     { p: 'switchport port-security violation', c: 'S', single: 1, h: x => (x.no ? sw(x) : '% Incomplete command.') },
     { p: 'switchport port-security mac-address sticky', c: 'S', h: sw },
     { p: 'switchport port-security mac-address sticky <m:mac>', c: 'S', h: stickyMac },
-    { p: 'switchport port-security mac-address <m:mac>', c: 'S', h: sw },
+    { p: 'switchport port-security mac-address <m:mac>', c: 'S', h: secureMac },
     { p: 'switchport port-security aging <rest:line>', c: 'S', g: UNSUP },
     { p: 'switchport {block|protected|host|priority|backup|private-vlan|trunk pruning} [<rest:line>]', c: 'S', g: UNSUP },
     { p: 'spanning-tree portfast', c: 'S', h: portfast },
@@ -573,11 +602,12 @@ export const COMMANDS = {
   line: [
     { p: 'access-class <l:word> {in|out}', single: 1, h: x => {
       if (x.no) { x.c.del(x.sec, 'access-class'); return; }
+      if (x.sec === 'line con 0') return '% An access class applies to the VTY lines. The console doesn\'t use one.';
       if (x.a.out) return '% This simulator supports "access-class ... in" only.';
       generic(x);
     } },
-    { p: 'login [local]', single: 1, h: x => (x.no ? x.c.set(x.sec, 'no login') : generic(x)) },
-    { p: 'transport input {ssh|telnet|all|none|ssh telnet|telnet ssh}', single: 1, h: x => generic(x.a.ssh && x.a.telnet ? { ...x, w: ['transport', 'input', 'all'] } : x) },
+    { p: 'login [local]', single: 1, h: x => (x.sec === 'line con 0' && !x.no && !x.a.local ? '% This simulator supports "login local" on the console, not a line password.' : x.no ? x.c.set(x.sec, 'no login') : generic(x)) },
+    { p: 'transport input {ssh|telnet|all|none|ssh telnet|telnet ssh}', single: 1, h: x => x.sec === 'line con 0' ? '% "transport input" applies to the VTY lines here.' : generic(x.a.ssh && x.a.telnet ? { ...x, w: ['transport', 'input', 'all'] } : x) },
     { p: 'password <rest:line>', g: UNSUP, why: 'Use "login local" with a username.' },
     { p: 'logging synchronous', g: STORED }, { p: 'exec-timeout <m:0-35791> [<s:0-2147483>]', g: STORED, single: 1 },
     { p: 'history size <n:0-256>', g: STORED, single: 1 }, { p: 'transport output <rest:line>', g: STORED, single: 1 },
@@ -603,21 +633,22 @@ export function execConfig(dev, st, text, opt = {}) {
   if (!body.trim()) { res.err = { type: 'incomplete' }; return res; }
   let mode = st.mode, m = configGrammar(mode, caps).match(body, no);
   if (mode !== 'g') {
-    // Global commands also work from a submode. The closer spelling wins, so "ip route" isn't read as "ip route-cache".
+    // Global commands also work from a submode. The closer spelling wins, even when the rest of the line is wrong,
+    // so "ip route ..." is never read as "ip route-cache ...".
     const g = configGrammar('g', caps).match(body, no), typed = body.trim().toLowerCase().split(/\s+/);
-    const close = r => { let n = 0; while (n < typed.length && r.words[n]?.toLowerCase() === typed[n]) n++; return n; };
-    if (!g.err && (m.err || close(g) > close(m))) { m = g; mode = 'g'; }
+    const close = r => { let n = 0; while (n < typed.length && r.words?.[n]?.toLowerCase() === typed[n]) n++; return n; };
+    if ((m.err && !g.err) || close(g) > close(m)) { m = g; mode = 'g'; }
   }
   if (m.err) { res.err = { type: m.err, pos: m.pos === undefined ? undefined : m.pos + off, names: m.names }; return res; }
   const word = (no ? 'no ' : '') + m.words.join(' ');
   if (m.cmd.g === UNSUP) {
-    res.unsup = `% "${word}" is a real IOS command, but this simulator doesn't support it.${m.cmd.why ? ' ' + m.cmd.why : ''} Nothing was changed.`;
+    res.unsup = `% "${text.trim()}" is a real IOS command, but this simulator doesn't support it.${m.cmd.why ? ' ' + m.cmd.why : ''} Nothing was changed.`;
     return res;
   }
   if (mode === 'g' && st.mode !== 'g') { st.mode = 'g'; st.secs = ['']; }
   let first = true;
   for (const sec of [...st.secs]) {
-    const x = { c: dev.cfg, sec, a: m.args, w: [...m.words], no, cmd: m.cmd, caps, dev: opt.offline ? null : dev, out: res.out, quiet: opt.quiet || !first };
+    const x = { c: dev.cfg, sec, a: m.args, w: [...m.words], no, cmd: m.cmd, caps, dev: opt.offline ? null : dev, net: opt.net, out: res.out, quiet: opt.quiet || !first };
     const r = (m.cmd.h || generic)(x);
     first = false;
     if (typeof r === 'string') { res.out.push(r); res.bad = true; continue; }

@@ -1,8 +1,8 @@
 // Health checks for any network, the visitor's own tests, and the TS Lab acceptance tests.
-import { ip2n, n2ip, sameNet, shortIf, fmtVlans } from './util.js';
+import { ip2n, n2ip, shortIf, fmtVlans } from './util.js';
 import { Network } from './network.js';
 import { applyLines } from './commands.js';
-import { ping, web, resolve, remote, trip } from './packet.js';
+import { ping, web, resolve, remote } from './packet.js';
 import { lookup } from './solve.js';
 import { PC_BLOCKS, IOS_DEVICES } from './tslab.js';
 
@@ -186,4 +186,3 @@ export function acceptance(net) {
     return { id, label: `${id} ${label}`, pass: !items.length, items };
   });
 }
-export { sameNet, trip };

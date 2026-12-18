@@ -1,6 +1,6 @@
 // The eight tickets. Wording, fault, isolation and fix follow the published TS-Tickets and
 // TS-20items documents. Checks look at the result, never at the commands that were typed.
-import { ip2n, n2ip, fmtVlans, shortIf } from './util.js';
+import { ip2n, fmtVlans, shortIf } from './util.js';
 import { run, reach, leaseProblem, pcList } from './checks.js';
 import { aclCheck } from './compile.js';
 import { buildTsLab } from './tslab.js';
@@ -43,10 +43,10 @@ export const TICKETS = [
     start: ['BR-SALES-01', 'HQ-EDGE'], users: () => [],
     fault: net => run(net, 'HQ-EDGE', ['ip access-list standard NAT-INSIDE', 'no permit 10.20.0.0 0.0.255.255']),
     check: net => {
-      const c = D(net, 'HQ-EDGE').c, l = c.natList[0], a = l && c.acls.get(l.acl);
-      const ok = ip => a && aclCheck(a, { src: ip2n(ip), proto: 'ip' }).permit;
+      const c = D(net, 'HQ-EDGE').c, lists = c.natList.map(l => c.acls.get(l.acl)).filter(a => a?.aces.length);
+      const ok = ip => lists.some(a => aclCheck(a, { src: ip2n(ip), proto: 'ip' }).permit);
       return [row('Branch users reach the Internet', go(net, ['BR-SALES-01', 'BR-GUEST-01', 'BR-KIOSK-01'], WEB)), row('HQ and the data center still do too', go(net, ['HQ-SALES-01', 'DC-IT-01'], WEB)),
-        row('NAT covers the company\'s address blocks and nothing else', !a ? 'HQ-EDGE has no PAT rule that uses an access list' : !['10.10.10.21', '10.20.10.21', '10.30.120.21'].every(ok) ? 'The NAT access list doesn\'t cover all three sites'
+        row('NAT covers the company\'s address blocks and nothing else', !lists.length ? 'HQ-EDGE has no PAT rule that uses an access list' : !['10.10.10.21', '10.20.10.21', '10.30.120.21'].every(ok) ? 'The NAT access list doesn\'t cover all three sites'
           : ['192.0.2.1', '172.16.0.1', '10.99.0.1'].some(ok) ? 'The NAT access list permits more than 10.10.0.0/16, 10.20.0.0/16 and 10.30.0.0/16' : null)];
     },
     hints: ['Internal apps work, so routing is fine. What happens to a packet only when it leaves for the Internet?', 'All Internet traffic is translated on HQ-EDGE. Which addresses does it agree to translate?', 'On HQ-EDGE, run "show access-lists NAT-INSIDE" and look for each site\'s address block.'],
@@ -200,4 +200,3 @@ export function checkTicket(net, id, renew = false) {
   try { rows = t.check(net); } catch { rows = [row('The devices in this ticket are all in place', 'A device or cable this ticket needs is missing')]; }
   return { pass: rows.every(r => r.pass), rows };
 }
-export const ipText = n2ip;

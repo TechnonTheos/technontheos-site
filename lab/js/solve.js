@@ -492,28 +492,30 @@ function hsrp(S) {
       groups.get(k).push(h);
     }
     for (const all of groups.values()) {
-      // Routers that can't hear each other's hellos each act alone.
+      // A router that hears nobody better is Active. An access list can make a router deaf in one direction only.
       const hears = (a, b) => permits(a.I, { src: b.I.ip, dst: ip2n(a.v === 2 ? '224.0.0.102' : '224.0.0.2'), proto: 'udp', sport: 1985, dport: 1985 });
-      const left = [...all];
-      while (left.length) {
-        const a0 = left.shift(), grp = [a0];
-        for (let i = left.length - 1; i >= 0; i--) if (hears(a0, left[i]) && hears(left[i], a0)) grp.push(...left.splice(i, 1));
-        const rank = (x, y) => y.g.prio - x.g.prio || y.I.ip - x.I.ip;
-        grp.sort(rank);
-        const was = grp.find(h => h.I.D.dev.rt.hsrp[h.I.name + ':' + h.g.g] === 'Active');
-        let act = grp.find(h => h.vip) ? grp[0] : null;
-        if (!act) { grp.forEach(h => { h.state = 'Learn'; }); continue; }
-        if (was && was !== act && !act.g.preempt) act = was;
-        if (!act.vip) act.vip = grp.find(h => h.vip).vip;
-        const sb = grp.find(h => h !== act) || null;
-        for (const h of grp) {
-          h.state = h === act ? 'Active' : h === sb ? 'Standby' : 'Listen';
-          h.active = act; h.standby = sb;
-          if (!h.vip) h.vip = act.vip;
-          if (h.vip !== act.vip) h.diff = act.vip;
+      all.sort((x, y) => y.g.prio - x.g.prio || y.I.ip - x.I.ip);
+      // Without preempt, the router that was Active keeps the role.
+      const was = all.find(h => h.I.D.dev.rt.hsrp[h.I.name + ':' + h.g.g] === 'Active');
+      if (was && was !== all[0] && !all[0].g.preempt) all.unshift(...all.splice(all.indexOf(was), 1));
+      const known = all.find(h => h.vip)?.vip;
+      if (!known) { all.forEach(h => { h.state = 'Learn'; }); continue; }
+      for (const h of all) {
+        const act = all.find(o => o !== h && o.state === 'Active' && hears(h, o));
+        if (!act) {
+          h.state = 'Active';
+          h.vip ||= known;
+          h.active = h;
+          s.vips.push({ ip: h.vip, I: h.I, h, mac: vMac(h.v, h.g.g) });
+          continue;
         }
-        s.vips.push({ ip: act.vip, I: act.I, h: act, mac: vMac(act.v, act.g.g) });
+        h.active = act;
+        h.vip ||= act.vip;
+        if (h.vip !== act.vip) h.diff = act.vip;
+        h.state = act.standby ? 'Listen' : 'Standby';
+        act.standby ||= h;
       }
+      for (const h of all) if (h.state === 'Standby') h.standby = h; else if (h.state === 'Listen') h.standby = h.active.standby;
     }
   }
 }
@@ -569,14 +571,15 @@ function withStatics(D, start) {
       let nhs = null;
       if (s.if) {
         const I = D.l3.find(x => x.name === s.if);
-        if (s.if.startsWith('Null') || (I?.up && I.ip !== null)) nhs = [{ ip: s.nh, if: I }];
+        if (s.if === 'Null0') nhs = [{ ip: null, if: { name: 'Null0', D, ip: null, null0: true } }];
+        else if (I?.up && I.ip !== null) nhs = [{ ip: s.nh, if: I }];
       } else {
         const v = lookup(rib, s.nh);
         if (v && v.len > 0 && v.proto !== 'L' && !(v.net === s.net && v.len === s.len)) nhs = v.proto === 'C' ? [{ ip: s.nh, if: v.nhs[0].if }] : v.nhs;
       }
       if (!nhs) continue;
       done.add(s);
-      add.push({ net: s.net, len: s.len, proto: 'S', ad: s.ad, metric: 0, nhs, via: s.nh, texts: [s.text] });
+      add.push({ net: s.net, len: s.len, proto: 'S', ad: s.ad, metric: 0, nhs: nhs.map(h => ({ ...h, via: s.nh })), texts: [s.text] });
     }
     if (!add.length) break;
     rib = best([...rib, ...add]);

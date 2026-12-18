@@ -133,7 +133,7 @@ export function compile(cfg, caps) {
     relayTrustAll: g.includes('ip dhcp relay information trust-all'), natList: [], natStatic: [], cdp: !g.includes('no cdp run'), lldp: g.includes('lldp run'),
     stpMode: cfg.get('', 'spanning-tree mode') || 'pvst', stpPrio: new Map(), pfDefault: g.includes('spanning-tree portfast default'),
     bgDefault: g.includes('spanning-tree portfast bpduguard default'), dnsServers: [], lookup: !g.includes('no ip domain-lookup'), domain: cfg.get('', 'ip domain-name') || '',
-    enable: cfg.get('', 'enable secret 5') || null, users: new Map(), rsa: cfg.rsa, vty: [], banner: null, warn: [],
+    enable: cfg.get('', 'enable secret 5') || null, users: new Map(), rsa: cfg.rsa, vty: [], conLogin: cfg.has('line con 0', 'login local'), banner: null, warn: [],
   };
   for (const l of g) {
     const w = l.split(' ');

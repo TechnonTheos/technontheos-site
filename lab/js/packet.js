@@ -11,8 +11,15 @@ export function owner(S, I, ip) {
   const s = I.seg && S.segs.get(I.seg);
   if (!s) return null;
   for (const x of s.ifs) if (x.ip === ip && x !== I) return x;
-  const v = s.vips.find(h => h.ip === ip);
-  return v ? v.I : null;
+  const v = s.vips.find(h => h.ip === ip && h.I !== I);
+  if (v) return v.I;
+  // A router answers for its static NAT addresses, and (proxy ARP) for networks it reaches another way.
+  for (const x of s.ifs) if (x !== I && x.D.c && x.nat === 'outside' && x.D.c.natStatic.some(t => t.ig === ip)) return x;
+  for (const x of s.ifs) if (x !== I && x.D.c?.routing && x.ip !== null) {
+    const r = lookup(x.D.rib, ip);
+    if (r && r.len > 0 && !r.nhs.some(h => h.if === x || h.if.null0)) return x;
+  }
+  return null;
 }
 export function localTo(S, D, ip) {
   if (D.l3.some(I => I.up && I.ip === ip)) return true;
@@ -57,6 +64,7 @@ export function walk(S, D, pkt, opt = {}) {
       return fail('noroute', why);
     }
     const nh = r.nhs[r.nhs.length > 1 ? hash(`${Math.min(pkt.src ?? 0, pkt.dst)}-${Math.max(pkt.src ?? 0, pkt.dst)}-${name}`) % r.nhs.length : 0], out = nh.if;
+    if (out.null0) { h.out = 'Null0'; return fail('noroute', `${name} has a route for ${n2ip(pkt.dst)} that points to Null0, so it discards the packet`); }
     if (pkt.src === null || pkt.src === undefined) pkt.src = out.ip;
     h.out = out.name;
     h.route = r;
@@ -153,10 +161,10 @@ export function trip(S, D, dst, o = {}) {
 export const ping = (S, D, dst, o = {}) => trip(S, D, dst, { ...o, proto: 'icmp' });
 
 // Hop list for traceroute: the address each router answers with, or null for no answer.
-export function trace(S, D, dst, max = 30) {
+export function trace(S, D, dst, src = null, max = 30) {
   const out = [];
   for (let t = 1; t <= max; t++) {
-    const r = ping(S, D, dst, { ttl: t, count: false });
+    const r = ping(S, D, dst, { ttl: t, src, count: false });
     if (r.ok) { out.push({ ip: r.replyFrom ?? dst, done: true }); return { hops: out, ok: true, last: r }; }
     if (r.code === 'ttl' && !r.backFail) { out.push({ ip: r.icmpFrom }); continue; }
     if (r.icmpFrom) { out.push({ ip: r.icmpFrom, bad: true }); return { hops: out, ok: false, last: r }; }

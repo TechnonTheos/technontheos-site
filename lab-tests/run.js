@@ -1,7 +1,7 @@
 // Runs every test file and writes a plain report. Open ?only=engine to run one file.
 import { results, setFile } from './t.js';
 
-const FILES = ['engine', 'cli', 'tslab', 'tickets', 'export'];
+const FILES = ['engine', 'cli', 'tslab', 'tickets', 'export', 'review'];
 const q = new URLSearchParams(location.search), only = (q.get('only') || '').split(',').filter(Boolean);
 const out = document.getElementById('out');
 for (const f of FILES) {

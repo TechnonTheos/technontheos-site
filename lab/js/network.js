@@ -6,7 +6,7 @@ import { Config } from './config.js';
 import { solve } from './solve.js';
 import { renew } from './packet.js';
 
-const MAX_LOG = 120;
+const MAX_LOG = 160;
 export const freshRt = () => ({ err: {}, ps: {}, arp: {}, log: [], lease: null, leases: {}, snoop: {}, nat: [], acl: {}, hsrp: {}, flap: {}, up: false, dhcpWhy: null, boot: Date.now() });
 
 export function defaultHost(kind) {
@@ -126,7 +126,8 @@ export class Network {
     }
     const now = brief(S);
     for (const e of ev) { const d = this.get(e.id); if (d) this.log(d, e.t); }
-    this.compare(this.prev, now, S);
+    // Saved work picks up where it left off, so nothing is logged as if it had just happened.
+    if (this.prev || !this.restored) this.compare(this.prev, now, S);
     this.prev = now;
     for (const fn of this.subs) fn(S);
     return S;
@@ -212,7 +213,7 @@ export class Network {
       devices: [...this.devices.values()].map(d => ({
         id: d.id, name: d.name, model: d.model, power: d.power, mac: d.mac, provider: d.provider, group: d.group, host: d.host,
         cfg: d.cfg?.toJSON() || null, startup: d.startup?.toJSON() || null,
-        rt: { err: d.rt.err, ps: d.rt.ps, lease: d.rt.lease, leases: d.rt.leases, snoop: d.rt.snoop, hsrp: d.rt.hsrp, up: d.rt.up, dhcpWhy: d.rt.dhcpWhy, log: d.rt.log.slice(-25) },
+        rt: { err: d.rt.err, ps: d.rt.ps, lease: d.rt.lease, leases: d.rt.leases, snoop: d.rt.snoop, hsrp: d.rt.hsrp, up: d.rt.up, dhcpWhy: d.rt.dhcpWhy, log: d.rt.log },
       })),
     };
   }
@@ -238,7 +239,7 @@ export class Network {
       if (r.lease && Number.isInteger(r.lease.ip)) dev.rt.lease = { ip: r.lease.ip, mask: r.lease.mask >>> 0, gw: r.lease.gw ?? null, dns: r.lease.dns ?? null, domain: str(r.lease.domain), server: r.lease.server >>> 0, t: +r.lease.t || 0 };
       dev.rt.up = r.up === true;
       dev.rt.dhcpWhy = Array.isArray(r.dhcpWhy) ? r.dhcpWhy.map(x => str(x, 300)) : null;
-      dev.rt.log = Array.isArray(r.log) ? r.log.slice(-25).map(x => ({ t: +x?.t || 0, text: str(x?.text, 400) })) : [];
+      dev.rt.log = Array.isArray(r.log) ? r.log.slice(-MAX_LOG).map(x => ({ t: +x?.t || 0, text: str(x?.text, 400) })) : [];
       for (const k in dev.rt.ps) { const p = obj(dev.rt.ps[k]); dev.rt.ps[k] = { dyn: Array.isArray(p.dyn) ? p.dyn.map(x => str(x, 12)) : [], viol: +p.viol || 0, last: p.last ? str(p.last, 12) : null, link: p.link ? str(p.link) : null }; }
       for (const k in dev.rt.err) dev.rt.err[k] = { cause: str(obj(dev.rt.err[k]).cause, 60), mac: dev.rt.err[k].mac ? str(dev.rt.err[k].mac, 12) : undefined };
     }

@@ -1,7 +1,7 @@
 // Command-line sessions: IosSession for routers and switches, PcSession for PCs and servers.
 // write(text, kind, data): kind is undefined for normal output, 'note' for a simulator notice,
 // 'explain' for a failed ping or traceroute that the page can explain.
-import { ip2n, n2ip, fakeSecret, macDash, shortIf } from './util.js';
+import { ip2n, n2ip, fakeSecret, macDash, parseIf } from './util.js';
 import { capsOf } from './models.js';
 import { Grammar } from './grammar.js';
 import { configGrammar, execConfig, MODE_PROMPT } from './commands.js';
@@ -14,9 +14,9 @@ const PRIV = /^show (running|startup|logging|access-lists|ip access|ip nat|port-
 const EXEC = [
   { p: 'enable', h: x => x.s.enable() }, { p: 'disable', h: x => { x.s.priv = false; } },
   { p: '{exit|logout|quit}', h: x => x.s.leave() },
-  { p: 'ping <host:word> [repeat <n:1-100>] [size <z:36-18024>] [source <src:word>]', h: x => x.s.ping(x.a) },
-  { p: 'ping <host:word> source <src:word> [repeat <n:1-100>]', h: x => x.s.ping(x.a) },
-  { p: 'ping ip <host:word>', h: x => x.s.ping(x.a) }, { p: 'traceroute <host:word>', h: x => x.s.traceroute(x.a) },
+  { p: 'ping <host:word> [repeat <n:1-10000>] [size <z:36-18024>] [source <src:word>]', h: x => x.s.ping(x.a) },
+  { p: 'ping <host:word> source <src:word> [repeat <n:1-10000>]', h: x => x.s.ping(x.a) },
+  { p: 'ping ip <host:word>', h: x => x.s.ping(x.a) }, { p: 'traceroute <host:word> [source <src:word>]', h: x => x.s.traceroute(x.a) },
   { p: 'ssh -l <user:word> <host:word>', h: x => x.s.connect(x.a.host, 'ssh', x.a.user) }, { p: 'ssh [-v {1|2}] <host:word>', h: x => x.s.connect(x.a.host, 'ssh', null) },
   { p: 'telnet <host:word>', h: x => x.s.connect(x.a.host, 'telnet', null) },
   { p: 'terminal {length|width|monitor|no monitor} [<n:0-512>]', h: () => {} },
@@ -88,6 +88,8 @@ class Base {
       const acc = X.c.users.get(u);
       if (acc && acc.secret === fakeSecret(pw)) {
         this.ask = null;
+        const again = remote(this.net.S, this.D, dst, proto, null, { count: false });
+        if (!again.ok || again.at !== this.net.S.d.get(X.dev.id)) { this.write('[Connection to the remote device was lost]', 'note'); return; }
         this.child = new IosSession(this.net, X.dev.id, this.write, { via: 'ssh', dst, priv: acc.priv >= 15, onExit: () => { this.child = null; this.write(`\n[Connection to ${n2ip(dst)} closed by foreign host]`); } });
         this.child.banner();
         return;
@@ -113,8 +115,19 @@ export class IosSession extends Base {
     this.multi = null; // a banner being typed over several lines
   }
   banner() {
-    const b = this.D.c?.banner;
-    if (b) this.write('\n' + b + '\n');
+    const c = this.D.c;
+    if (c?.banner) this.write('\n' + c.banner + '\n');
+    if (this.via === 'console' && c?.conLogin) this.consoleLogin();
+  }
+  // "login local" on the console asks for a user before anything else.
+  consoleLogin() {
+    const user = () => { this.ask = { prompt: 'Username: ', fn: u => { this.ask = { prompt: 'Password: ', hide: true, fn: pw => {
+      const acc = this.D.c.users.get(u);
+      if (acc?.secret === fakeSecret(pw)) { this.priv = acc.priv >= 15; return; }
+      this.write('% Login invalid\n');
+      user();
+    } }; } }; };
+    user();
   }
   get ownPrompt() {
     if (!this.dev) return '';
@@ -129,6 +142,7 @@ export class IosSession extends Base {
     if (this.rt === this.dev.rt) return;
     this.rt = this.dev.rt;
     Object.assign(this, { priv: false, st: null, ask: null, multi: null, child: null });
+    if (this.via === 'console' && this.dev.power && this.D.c?.conLogin) this.consoleLogin();
   }
   take(line) {
     if (!this.dev) return;
@@ -165,7 +179,10 @@ export class IosSession extends Base {
   error(text, e, offset = 0) {
     if (e.type === 'incomplete' || e.err === 'incomplete') this.write('% Incomplete command.');
     else if (e.type === 'ambiguous' || e.err === 'ambiguous') this.write(`% Ambiguous command:  "${text.trim()}"`);
-    else this.write(' '.repeat(this.prompt.length + (e.pos ?? 0) + offset) + "^\n% Invalid input detected at '^' marker.\n");
+    else {
+      this.write(' '.repeat(this.prompt.length + (e.pos ?? 0) + offset) + "^\n% Invalid input detected at '^' marker.\n");
+      if ((e.pos ?? 0) > 0) this.write('% If that is a real IOS command, this simulator doesn\'t have it. Type ? to see what it has.', 'note');
+    }
   }
 
   config(line) {
@@ -177,7 +194,7 @@ export class IosSession extends Base {
     }
     const d = /^\s*do\s+/i.exec(line);
     if (d) { this.run(line.slice(d[0].length), d[0].length); return; }
-    const r = execConfig(this.dev, this.st, line);
+    const r = execConfig(this.dev, this.st, line, { net: this.net });
     if (r.err) { this.error(line, r.err); return; }
     if (r.unsup) { this.write(r.unsup, 'note'); return; }
     if (r.banner) { this.multi = r.banner; this.write(`Enter TEXT message.  End with the character '${r.banner.delim}'.`); return; }
@@ -277,6 +294,12 @@ export class IosSession extends Base {
     this.net.touch();
   }
 
+  source(text) {
+    const name = parseIf(text), I = this.D.l3.find(i => i.ip !== null && (i.name === name || n2ip(i.ip) === text));
+    if (I) return I.ip;
+    this.write('% Invalid source. Use an interface name, such as Vlan10, or one of this device\'s addresses.');
+    return null;
+  }
   target(host) {
     const r = resolve(this.net.S, this.D, host);
     if (r.ok) return r.ip;
@@ -289,19 +312,20 @@ export class IosSession extends Base {
     if (dst === null) return;
     let src = null;
     if (a.src) {
-      const I = this.D.l3.find(i => i.name.toLowerCase() === a.src.toLowerCase() || shortIf(i.name).toLowerCase() === a.src.toLowerCase() || (i.ip !== null && n2ip(i.ip) === a.src));
-      if (!I || I.ip === null) { this.write('% Invalid source. Use an interface name, such as Vlan10, or one of this device\'s addresses.'); return; }
-      src = I.ip;
+      src = this.source(a.src);
+      if (src === null) return;
     }
     const n = +(a.n || 5), r = ping(this.net.S, this.D, dst, { src });
-    const marks = Array.from({ length: n }, (_, i) => (r.ok ? '!' : r.icmpFrom && i % 2 === 0 ? 'U' : '.')).join('');
+    const marks = Array.from({ length: n }, (_, i) => (r.ok ? '!' : r.icmpFrom && i % 2 === 0 ? 'U' : '.')).join('').replace(/.{70}(?=.)/g, '$&\n');
     this.write(`Type escape sequence to abort.\nSending ${n}, ${a.z || 100}-byte ICMP Echos to ${n2ip(dst)}, timeout is 2 seconds:${src ? `\nPacket sent with a source address of ${n2ip(src)}` : ''}\n${marks}\nSuccess rate is ${r.ok ? 100 : 0} percent (${r.ok ? n : 0}/${n})${r.ok ? ', round-trip min/avg/max = 1/2/4 ms' : ''}`);
     this.explain(r, dst);
   }
   traceroute(a) {
     const dst = this.target(a.host);
     if (dst === null) return;
-    const r = trace(this.net.S, this.D, dst);
+    const src = a.src ? this.source(a.src) : null;
+    if (a.src && src === null) return;
+    const r = trace(this.net.S, this.D, dst, src);
     this.write(`Type escape sequence to abort.\nTracing the route to ${n2ip(dst)}\n\n${r.hops.map((h, i) => ` ${String(i + 1).padStart(2)} ${h.ip === null ? ' *  *  *' : `${n2ip(h.ip)} ${h.bad ? '!H  *  !H' : '1 msec 1 msec 1 msec'}`}`).join('\n')}`);
     if (!r.ok) this.explain(r.last, dst);
   }

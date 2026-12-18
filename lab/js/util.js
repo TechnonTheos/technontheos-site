@@ -78,7 +78,7 @@ export function fmtVlans(set) {
 
 const IF_TYPES = [
   ['FastEthernet', 'Fa'], ['GigabitEthernet', 'Gi'], ['TenGigabitEthernet', 'Te'],
-  ['Loopback', 'Lo'], ['Port-channel', 'Po'], ['Vlan', 'Vl'],
+  ['Loopback', 'Lo'], ['Port-channel', 'Po'], ['Vlan', 'Vl'], ['Null', 'Nu'],
 ];
 export function ifTypeOf(word) {
   const w = word.toLowerCase();
@@ -93,7 +93,7 @@ export function parseIf(s) {
   if (!t) return null;
   const num = m[2];
   if (/^(Loopback|Port-channel|Vlan)$/.test(t) && !/^\d+$/.test(num)) return null;
-  if (num.endsWith('/')) return null;
+  if (num.endsWith('/') || (t === 'Null' && num !== '0')) return null;
   return t + num;
 }
 export function shortIf(n) {

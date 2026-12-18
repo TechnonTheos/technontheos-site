@@ -170,7 +170,7 @@ export class Config {
         const num = /^ip access-list (standard|extended) (\d+)$/.exec(s);
         if (num) out.push(...this.body(s).map(l => `access-list ${num[2]} ${l}`), '!');
         else {
-          const up = forBlank && /^interface \w+Ethernet[\d/]+$/.test(s) && !this.sec.has('interface Vlan1') && !this.has(s, 'shutdown');
+          const up = forBlank && !this.has(s, 'shutdown') && (s === 'interface Vlan1' || (/^interface \w+Ethernet[\d/]+$/.test(s) && !this.sec.has('interface Vlan1')));
           out.push(s, ...this.body(s).map(l => ' ' + l), ...(up ? [' no shutdown'] : []), '!');
         }
       }

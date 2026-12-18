@@ -8,12 +8,16 @@ import { Dock } from './dock.js';
 import { renderRacks, drawCables, siteOf, portLabel, portState } from './racks.js';
 import { renderMap } from './map.js';
 import { renderPanel, testText } from './panels.js';
+import { shareable } from './exporter.js';
 import { deviceCard, portCard, cableCard, groupCard, settings, explain, exportDialog, about, welcome } from './dialogs.js';
 
 const MODES = [['tickets', 'Tickets'], ['explore', 'Explore'], ['build', 'Build']];
 const SITES = [['hq', 'HQ'], ['br', 'Branch'], ['dc', 'Data Center'], ['wan', 'WAN']];
 const EXPLORE_TESTS = [['HQ-SALES-01', 'http://intranet.corp.local', 'web', true], ['HQ-ENG-01', 'www.internet.lab', 'ping', true], ['BR-OPS-01', 'DC-IT-01', 'ping', true], ['HOME-USER', 'http://www.corp-public.lab', 'web', true], ['BR-GUEST-01', '10.30.200.12', 'ping', false]].map(([from, to, kind, expect]) => ({ from, to, kind, expect }));
 const baseOf = net => Object.fromEntries([...net.devices.values()].filter(d => d.cfg).map(d => [d.id, d.cfg.toJSON()]));
+
+// Cables, power and host settings, to notice work that isn't in a configuration.
+const shapeOf = net => JSON.stringify([net.links.map(l => [l.a.id, l.a.port, l.b.id, l.b.port].join()).sort(), [...net.devices.values()].map(d => [d.id, d.power, d.host])]);
 
 const app = {
   article: 'https://www.linkedin.com/pulse/troubleshooting-lab-nathan-treadway-rhxcc/',
@@ -37,12 +41,13 @@ const app = {
     if (!raw) return this.fresh(mode);
     try {
       const o = JSON.parse(raw), net = Network.fromJSON(o.net);
+      net.restored = true;
       net.settle();
       const tests = Array.isArray(o.tests) ? o.tests.filter(t => t && typeof t.from === 'string' && typeof t.to === 'string' && ['ping', 'web', 'ssh'].includes(t.kind)).slice(0, 50).map(t => ({ from: t.from, to: t.to.slice(0, 100), kind: t.kind, expect: t.expect !== false })) : [];
       const s = { ...this.fresh2(mode), net, base: o.base && typeof o.base === 'object' ? o.base : {}, tests };
       if (mode === 'tickets') {
         const flags = x => Object.fromEntries(TICKETS.filter(t => x?.[t.id]).map(t => [t.id, x[t.id] === true ? true : Math.min(9, +x[t.id] || 0)]));
-        Object.assign(s, { id: ticket(o.id) ? o.id : null, queue: o.queue === true, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
+        Object.assign(s, { shape: String(o.shape || ''), fixed: o.fixed === true, id: ticket(o.id) ? o.id : null, queue: o.queue === true, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
       }
       if (mode === 'build') s.name = String(o.name || '').slice(0, 60);
       return s;
@@ -69,6 +74,7 @@ const app = {
     this.sel = null;
     this.cabling = null;
     closePop();
+    $('#toast').className = '';
     this.dock.reset();
   },
   setMode(mode) {
@@ -94,7 +100,7 @@ const app = {
     const old = this.slots.tickets || this.fresh('tickets'), net = buildTickets(queue ? TICKETS.map(t => t.id) : [id]);
     const done = { ...old.done }, hints = { ...old.hints };
     if (again && !queue) { delete done[id]; delete hints[id]; }
-    this.slots.tickets = { net, base: baseOf(net), tests: [], id, queue, done, doneQ: again || queue !== old.queue ? {} : old.doneQ, hints: queue && again ? {} : hints, solution: null, result: null };
+    this.slots.tickets = { net, base: baseOf(net), shape: shapeOf(net), fixed: false, tests: [], id, queue, done, doneQ: again || queue !== old.queue ? {} : old.doneQ, hints: queue && again ? {} : hints, solution: null, result: null };
     this.mode = 'tickets';
     if (id) this.site = ticket(id).tab;
     this.attach();
@@ -105,10 +111,12 @@ const app = {
     const S = this.slot;
     if (S.id === id) return;
     if (S.queue) { S.id = id; S.solution = null; S.result = null; this.site = ticket(id).tab; this.draw(); this.saveSoon(); return; }
-    if (S.id && !S.done[S.id] && this.changed() && !await confirmBox(`Leave ${S.id}?`, `${id} starts with a new copy of the lab. What you changed for ${S.id} is lost.`, `Open ${id}`)) return;
+    if (S.id && !S.fixed && this.changed() && !await confirmBox(`Leave ${S.id}?`, `${id} starts with a new copy of the lab. What you changed for ${S.id} is lost.`, `Open ${id}`)) return;
     this.startTicket(id, false);
   },
-  changed() { const b = JSON.stringify(baseOf(this.net)); return b !== JSON.stringify(this.slot.base); },
+  changed() { return JSON.stringify(baseOf(this.net)) !== JSON.stringify(this.slot.base) || shapeOf(this.net) !== this.slot.shape; },
+  // A ticket is closed when this copy of the lab is fixed. "Done" remembers tickets closed earlier.
+  isClosed(id) { const S = this.slot; return S.queue ? !!S.doneQ[id] : id === S.id ? !!S.fixed : false; },
   async setQueue(on) {
     const S = this.slot;
     if ((S.id || S.queue) && this.changed() && !await confirmBox(on ? 'Start the full queue?' : 'Go back to one ticket at a time?', 'This starts a new copy of the lab. Your current changes are lost.', 'Start')) { this.drawPanel(); return; }
@@ -124,9 +132,10 @@ const app = {
     if (r.pass) this.closeTicket(S.id); else toast('Not fixed yet. The list in the ticket says what is still wrong.', 'bad');
   },
   closeTicket(id) {
-    const S = this.slot, done = S.queue ? S.doneQ : S.done;
-    if (done[id]) return;
-    done[id] = true;
+    const S = this.slot;
+    if (this.isClosed(id)) return;
+    (S.queue ? S.doneQ : S.done)[id] = true;
+    if (!S.queue) S.fixed = true;
     S.result = null;
     this.drawPanel();
     document.querySelector('.win')?.scrollIntoView({ block: 'nearest' });
@@ -137,9 +146,8 @@ const app = {
   autoCheck() {
     const S = this.slot;
     if (this.mode !== 'tickets') return;
-    const done = S.queue ? S.doneQ : S.done;
-    for (const id of S.queue ? TICKETS.map(t => t.id) : [S.id]) if (id && !done[id] && checkTicket(this.net, id).pass) this.closeTicket(id);
-    if (S.result && !done[S.result.id]) S.result = { id: S.result.id, ...checkTicket(this.net, S.result.id) };
+    for (const id of S.queue ? TICKETS.map(t => t.id) : [S.id]) if (id && !this.isClosed(id) && checkTicket(this.net, id).pass) this.closeTicket(id);
+    if (S.result && !this.isClosed(S.result.id)) S.result = { id: S.result.id, ...checkTicket(this.net, S.result.id) };
   },
 
   // --- every change comes through here ---
@@ -147,8 +155,9 @@ const app = {
     const r = fn();
     this.refresh();
     return r;
-  }, 
+  },
   refresh() {
+    if (this.cabling && !this.net.get(this.cabling.id)) { this.cabling = null; this.bar(); }
     try { this.net.S; } catch (e) {
       console.error(e);
       toast('That change confused the simulator. Use Reset if the network looks wrong.', 'bad');
@@ -300,13 +309,14 @@ const app = {
     this.change(() => { for (const s of [...r.slots]) this.net.removeDevice(s.id); this.net.racks = this.net.racks.filter(x => x !== r); this.slot.tests = this.tests.filter(t => this.net.get(t.from)); });
   },
   listSetups() { try { const l = JSON.parse(store.get('setups') || '[]'); return Array.isArray(l) ? l.filter(x => x && typeof x.name === 'string' && typeof x.data === 'string') : []; } catch { return []; } },
-  pack() { return JSON.stringify({ app: 'ts-lab-setup', v: 1, name: this.slot.name, tests: this.tests, net: this.net.toJSON() }); },
+  pack(share = false) { return JSON.stringify({ app: 'ts-lab-setup', v: 1, name: this.slot.name, tests: this.tests, net: share ? shareable(this.net.toJSON()) : this.net.toJSON() }); },
   // Everything is checked before anything is replaced, so a bad file changes nothing.
   unpack(text) {
     let o;
     try { o = JSON.parse(text); } catch { throw new Error('This isn\'t a TS Lab setup file.'); }
     if (o?.app !== 'ts-lab-setup') throw new Error('This isn\'t a TS Lab setup file.');
     const net = Network.fromJSON(o.net);
+    net.restored = true;
     try { net.settle(); } catch { throw new Error('The file has settings this simulator can\'t read.'); }
     const tests = (Array.isArray(o.tests) ? o.tests : []).filter(t => net.get(t?.from) && typeof t.to === 'string' && ['ping', 'web', 'ssh'].includes(t.kind)).slice(0, 50).map(t => ({ from: t.from, to: t.to.slice(0, 100), kind: t.kind, expect: t.expect !== false }));
     this.slots.build = { net, base: {}, tests, name: String(o.name || '').slice(0, 60) };
@@ -322,7 +332,7 @@ const app = {
     const file = h('input', { type: 'file', accept: '.json,application/json', hidden: true, onchange: async () => { const f = file.files[0]; file.value = ''; if (!f) return; if (f.size > 5e6) { err.textContent = 'That file is too big to be a setup. Nothing was changed.'; return; } replace(await f.text(), f.name); } });
     draw();
     const dl = dialog('Setups', [h('form', { class: 'url', onsubmit: e => { e.preventDefault(); const n = name.value.trim(); if (!n) { err.textContent = 'Type a name first.'; return; } this.slot.name = n; const l = this.listSetups().filter(x => x.name !== n); put([...l, { name: n, data: this.pack() }]); } }, name, h('button', { class: 'btn primary' }, 'Save')), err, h('h3', null, 'Saved in this browser'), box,
-      h('h3', null, 'Files'), h('div', { class: 'acts' }, btn('Save as a file', () => download(`${(this.slot.name || 'lab-setup').replace(/[^\w-]+/g, '-')}.json`, this.pack(), 'application/json')), btn('Open a file', () => file.click()), file)], { class: 'mid' });
+      h('h3', null, 'Files'), h('div', { class: 'acts' }, btn('Save as a file', () => download(`${(this.slot.name || 'lab-setup').replace(/[^\w-]+/g, '-')}.json`, this.pack(true), 'application/json')), btn('Open a file', () => file.click()), file), h('p', { class: 'mut' }, 'A setup file leaves out the passwords you typed. Device logins in it use the lab password, Cisco123, and Wi-Fi passphrases are replaced.')], { class: 'mid' });
   },
 
   // --- tests ---
@@ -391,7 +401,8 @@ function start() {
   if ([...SITES.map(x => x[0]), 'all'].includes(ui.site)) app.site = ui.site;
   app.dock = new Dock({ get net() { return app.net; }, explain: d => app.explain(d), afterInput: () => app.afterInput() });
   app.setMode(MODES.some(m => m[0] === ui.mode) ? ui.mode : 'tickets');
-  if (location.hash === '#demo') { app.seen = true; app.demo(); } else if (!app.seen) welcome(app);
+  if (location.hash === '#demo') { history.replaceState(null, '', location.pathname); app.seen = true; app.demo(); } // once, so a refresh keeps the work
+  else if (!app.seen) welcome(app);
 }
 // Drag, or use the arrow keys, to make the console area taller.
 function sizer() {

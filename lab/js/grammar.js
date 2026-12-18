@@ -62,13 +62,13 @@ function parsePattern(src) {
 
 // --- syntax tree -> states ---
 const newState = () => ({ edges: [], eps: [], accept: null });
-function build(tree, from, to, hidden) {
+function build(tree, from, to, hidden, cmd) {
   let cur = from;
   tree.forEach((el, n) => {
     const next = n === tree.length - 1 ? to : newState();
-    if (el.kw || el.arg) cur.edges.push({ el, to: next, hidden });
+    if (el.kw || el.arg) cur.edges.push({ el, to: next, hidden, cmd });
     else {
-      for (const a of el.alt || el.opt) a.length ? build(a, cur, next, hidden) : cur.eps.push(next);
+      for (const a of el.alt || el.opt) a.length ? build(a, cur, next, hidden, cmd) : cur.eps.push(next);
       if (el.opt) cur.eps.push(next);
     }
     cur = next;
@@ -86,7 +86,9 @@ export class Grammar {
       const start = newState();
       start.cmd = c;
       // Commands this simulator refuses are recognised when typed, but "?" and Tab don't offer them.
-      build(parsePattern(c.p), start, end, c.g === 'unsup' || c.unsup !== undefined || !!c.quietHelp);
+      const tree = parsePattern(c.p), n = tree.findIndex(e => !e.kw);
+      c.lead = c.single && !c.full ? (n < 0 ? tree.length : n) : 99; // fixed words before the first value
+      build(tree, start, end, c.g === 'unsup' || c.unsup !== undefined || !!c.quietHelp, c);
       this.root.eps.push(start);
     }
   }
@@ -117,7 +119,7 @@ export class Grammar {
       let use = exact;
       if (!use.length && pre.length) {
         const names = new Set(pre.map(x => x[2]));
-        if (names.size > 1 && !par.length) return { err: 'ambiguous', at: i, pos: tk.i, names: [...names] };
+        if (names.size > 1 && !par.length) return { err: 'ambiguous', at: i, pos: tk.i, names: [...names], words: th[0].words };
         if (names.size === 1) use = pre;
       }
       if (!use.length) use = par;
@@ -125,9 +127,9 @@ export class Grammar {
         const tail = text.slice(tk.i).trimEnd();
         return { th: rest.map(([t, e]) => ({ s: e.to, words: [...t.words, tail], args: { ...t.args, [e.el.arg]: tail } })), rest: true };
       }
-      if (!use.length) return { err: 'invalid', at: i, pos: tk.i };
+      if (!use.length) return { err: 'invalid', at: i, pos: tk.i, words: th[0].words };
       th = use.map(([t, e, v]) => ({
-        s: e.to, words: [...t.words, v],
+        s: e.to, cmd: e.cmd, words: [...t.words, v],
         args: e.el.kw ? { ...t.args, [e.el.kw]: true } : { ...t.args, [e.el.arg]: v },
       }));
       // A LINE argument competing with keywords keeps its chance through "rest" at this position only.
@@ -148,7 +150,8 @@ export class Grammar {
         if (c && (!part || c.no)) part = { cmd: c, words: t.words, args: t.args };
       }
     }
-    return part || { err: 'incomplete' };
+    const short = neg && r.th.find(t => t.cmd && t.words.length >= t.cmd.lead);
+    return part || (short ? { cmd: short.cmd, words: short.words, args: short.args } : { err: 'incomplete', words: r.th[0].words });
   }
   // The command reached from here through arguments alone (no more keywords needed).
   static endByArgs(st, depth = 0) {

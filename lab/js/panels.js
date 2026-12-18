@@ -14,13 +14,13 @@ export function renderPanel(app, root) {
 function ticketPanel(app) {
   const S = app.slot, done = S.queue ? S.doneQ : S.done, n = TICKETS.filter(t => done[t.id]).length, t = S.id && ticket(S.id);
   const item = x => {
-    const on = x.id === S.id, st = done[x.id] ? ['\u2713 Closed', 'ok'] : on ? ['Open', 'now'] : S.queue ? ['Open', ''] : ['', ''];
+    const on = x.id === S.id, st = on && !app.isClosed(x.id) ? ['Open', 'now'] : done[x.id] ? ['\u2713 Closed', 'ok'] : S.queue ? ['Open', ''] : ['', ''];
     return h('button', { type: 'button', class: 'tk' + (on ? ' on' : ''), 'aria-current': on ? 'true' : null, 'data-key': 'tk:' + x.id, onclick: () => app.pickTicket(x.id) }, h('span', { class: 'pri p' + x.priority[1] }, x.priority), h('span', null, h('b', null, x.id), h('small', null, x.title)), st[0] ? h('i', { class: st[1] }, st[0]) : null);
   };
   return [
     h('div', { class: 'phead' }, h('h2', null, 'Tickets'), h('span', { class: 'count' }, `${n} of ${TICKETS.length} closed`)),
     h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: S.queue, 'data-key': 'queue', onchange: e => app.setQueue(e.target.checked) }), 'All eight faults at once, like the original lab'),
-    t ? detail(app, t, !!done[t.id]) : h('p', { class: 'mut' }, 'Choose a ticket to start.'),
+    t ? detail(app, t, app.isClosed(t.id)) : h('p', { class: 'mut' }, 'Choose a ticket to start.'),
     t ? h('h3', { class: 'sep' }, 'All tickets') : null,
     h('div', { class: 'tks' }, TICKETS.map(item)),
   ];

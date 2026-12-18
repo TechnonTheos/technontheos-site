@@ -2,6 +2,7 @@
 import { Config, diffConfig } from './config.js';
 import { applyOffline } from './commands.js';
 import { MODELS } from './models.js';
+import { fakeSecret } from './util.js';
 
 const NOTE = ['Made in the TS Lab simulator. Review it before you use it on real equipment.',
   'Models and software versions differ, so check every line. Replace anything in <ANGLE BRACKETS>.'];
@@ -11,11 +12,17 @@ export function redact(line) {
     .replace(/^(\s*no (?:enable secret|username \S+)) .*/, '$1')
     .replace(/^(\s*enable secret) .*/, '$1 <ENABLE-SECRET>')
     .replace(/^(\s*username \S+(?: privilege \d+)? secret) .*/, '$1 <USER-PASSWORD>')
-    .replace(/^(\s*(?:no )?snmp-server community) \S+/, '$1 <SNMP-COMMUNITY>')
-    .replace(/^(\s*(?:no )?snmp-server host \S+).*/, '$1 <SNMP-COMMUNITY>')
-    .replace(/^(\s*(?:no )?snmp-server user) .*/, '$1 <SNMP-USER>')
+    .replace(/^(\s*(?:no )?snmp-server) +(\S+) +(.*)$/i, (all, a, k, rest) => {
+      const w = k.toLowerCase(), is = (t, n) => w.length >= n && t.startsWith(w);
+      if (is('location', 1) || is('contact', 3) || is('enable', 2) || is('trap-source', 2) || is('ifindex', 1)) return all;
+      const mode = /\s(ro|rw)\b/i.exec(rest);
+      return is('community', 3) ? `${a} community <SNMP-COMMUNITY>${mode ? ' ' + mode[1].toUpperCase() : ''}` : `${a} ${k} <SNMP-SETTINGS>`;
+    })
     .replace(/^(\s*(?:no )?vtp password) .*/, '$1 <VTP-PASSWORD>')
-    .replace(/^(\s*(?:no )?ntp authentication-key \d+ md5) .*/, '$1 <NTP-KEY>')
+    .replace(/^(\s*(?:no )?ntp authentication-?\S* +\d+) .*/i, '$1 md5 <NTP-KEY>')
+    .replace(/^(\s*(?:no )?ntp a\S* +\d+) .*/i, '$1 md5 <NTP-KEY>')
+    .replace(/^(\s*(?:no )?ip http c\S*) .*/i, '$1 <HTTP-CLIENT-SETTINGS>')
+    .replace(/^(\s*(?:no )?ipv6 ospf (?:a|e)\S*) .*/i, '$1 <IPV6-OSPF-KEY>')
     .replace(/^(\s*banner motd) \^C([^]*)\^C$/, (_, a, t) => { const d = ['#', '~', '%', '@'].find(c => !t.includes(c)) || '#'; return `${a} ${d}${t}${d}`; });
 }
 const comment = l => l.map(t => '! ' + t);
@@ -120,4 +127,20 @@ export function zip(files, when = new Date()) {
   }
   const size = dir.reduce((s, b) => s + b.length, 0);
   return new Blob([...parts, ...dir, rec(0x06054b50, [[2, 0], [2, 0], [2, files.length], [2, files.length], [4, size], [4, at], [2, 0]])], { type: 'application/zip' });
+}
+
+// A setup file can be shared, so it carries no password that was typed here. Device logins become the
+// published lab password, and Wi-Fi passphrases become stand-ins that still match each other.
+export function shareable(netJson) {
+  const o = JSON.parse(JSON.stringify(netJson)), lab = fakeSecret('Cisco123'), wifi = new Map();
+  const line = l => (/ secret 5 /.test(l) ? l.replace(/ secret 5 \S+/, ' secret 5 ' + lab) : redact(l).replace(/^banner motd .*/, () => l));
+  for (const d of o.devices) {
+    for (const c of [d.cfg, d.startup]) if (c) c.sec = c.sec.map(([k, v]) => [k, v.map(line)]);
+    if (d.host?.psk) {
+      if (!wifi.has(d.host.psk)) wifi.set(d.host.psk, `wifi-passphrase-${wifi.size + 1}`);
+      d.host.psk = wifi.get(d.host.psk);
+    }
+    d.rt.log = [];
+  }
+  return o;
 }

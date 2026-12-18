@@ -23,7 +23,7 @@ function runIf(x) {
 // --- interfaces ---
 function ifState(x, name) {
   const f = x.c.ifs.get(name), P = x.D.ports.get(name), I = x.D.l3.find(i => i.name === name), po = x.D.pos.get(name);
-  if (f.shut) return ['administratively down', 'down'];
+  if (f.shut || (name.includes('.') && x.c.ifs.get(name.split('.')[0])?.shut)) return ['administratively down', 'down'];
   if (P) return P.up ? ['up', P.member?.flag === 's' ? 'down (suspended)' : 'up'] : ['down', P.state === 'err-disabled' ? 'down (err-disabled)' : 'down'];
   if (po) return po.up ? ['up', 'up'] : ['down', 'down'];
   if (I) return I.up ? ['up', 'up'] : name.startsWith('Vlan') ? ['up', 'down'] : ['down', 'down'];
@@ -35,7 +35,7 @@ function ipBrief(x) {
     const f = x.c.ifs.get(n), [s, p] = ifState(x, n);
     return [n, f.ip !== null ? n2ip(f.ip) : 'unassigned', 'YES', f.ip !== null ? 'manual' : 'unset', s, p.split(' ')[0]];
   });
-  return table([['Interface', 23], ['IP-Address', 16], ['OK? ', 4], ['Method ', 7], ['Status', 22], ['Protocol', 8]], rows.map(r => [r[0], r[1], r[2] + ' ', r[3] + ' ', r[4], r[5]]));
+  return table([['Interface', Math.max(23, ...rows.map(r => r[0].length + 1))], ['IP-Address', 16], ['OK? ', 4], ['Method ', 7], ['Status', 22], ['Protocol', 8]], rows.map(r => [r[0], r[1], r[2] + ' ', r[3] + ' ', r[4], r[5]]));
 }
 function description(x) {
   return table([['Interface', 31], ['Status', 15], ['Protocol ', 9], ['Description', 0]], allIfs(x).map(n => {
@@ -48,7 +48,7 @@ function status(x, only) {
   for (const n of [...physical(x), ...x.D.pos.keys()].sort(cmpIf)) {
     const f = x.c.ifs.get(n), P = x.D.ports.get(n), po = x.D.pos.get(n), L = x.D.l2.get(n);
     const st = po ? (po.up ? 'connected' : 'notconnect') : P.state === 'connected' && P.member?.flag === 's' ? 'suspended' : P.state;
-    if (only && st !== 'err-disabled') continue;
+    if ((only && st !== 'err-disabled') || (x.a.if && x.a.if !== n)) continue;
     const vlan = !f.l2 ? 'routed' : (L ? L.trunk : f.mode === 'trunk') ? 'trunk' : String(f.access);
     const up = po ? po.up : P.up, sp = po ? po.speed : P?.speed;
     rows.push([shortIf(n), clip(f.desc, 18), st, vlan, up ? 'a-full' : 'auto', up ? 'a-' + sp : 'auto', po ? '' : portSpeed(n) >= 1000 ? '10/100/1000BaseTX' : '10/100BaseTX', only ? x.dev.rt.err[n]?.cause : '']);
@@ -83,7 +83,7 @@ function ipIf(x, n) {
   return out.join('\n');
 }
 function trunks(x) {
-  const t = [...x.c.ifs.values()].filter(f => f.l2 && (x.D.l2.get(f.name)?.trunk)).sort((a, b) => cmpIf(a.name, b.name));
+  const t = [...x.c.ifs.values()].filter(f => (!x.a.if || f.name === x.a.if) && f.l2 && (x.D.l2.get(f.name)?.trunk)).sort((a, b) => cmpIf(a.name, b.name));
   if (!t.length) return '';
   const row = (f, v) => `${pad(shortIf(f.name), 12)}${v}`;
   const L = f => x.D.l2.get(f.name), all = f => (f.allowed ? fmtVlans(f.allowed) || 'none' : '1-4094');
@@ -173,7 +173,7 @@ function stpSummary(x) {
   return [`Switch is in ${x.c.stpMode} mode`, `Root bridge for: ${roots.join(', ') || 'none'}`, `Portfast Default             is ${x.c.pfDefault ? 'enabled' : 'disabled'}`, `PortFast BPDU Guard Default  is ${x.c.bgDefault ? 'enabled' : 'disabled'}`, '', `${v.length} vlans: ${b} blocking, ${f} forwarding`].join('\n');
 }
 function ethSummary(x) {
-  const pos = [...x.D.pos.values()].sort((a, b) => a.n - b.n);
+  const pos = [...x.D.pos.values()].filter(p => !x.a.n || p.n === +x.a.n).sort((a, b) => a.n - b.n);
   const out = ['Flags:  D - down        P - bundled in port-channel', '        I - stand-alone s - suspended', '        H - Hot-standby (LACP only)', '        R - Layer3      S - Layer2', '        U - in use      f - failed to allocate aggregator', '',
     `Number of channel-groups in use: ${pos.length}`, `Number of aggregators:           ${pos.length}`, '', 'Group  Port-channel  Protocol    Ports', '------+-------------+-----------+-----------------------------------------------'];
   for (const p of pos) {
@@ -219,7 +219,7 @@ function portSecAddr(x) {
 // --- routing ---
 const CODE = { C: 'C', L: 'L', S: 'S', O: 'O', 'O E2': 'O E2', 'O*E2': 'O*E2' };
 function viaText(x, r) {
-  const one = v => (r.proto === 'C' || r.proto === 'L' ? `is directly connected, ${v.if.name}` : r.proto === 'S' ? (r.via === null ? `is directly connected, ${v.if.name}` : `[${r.ad}/0] via ${n2ip(r.via ?? v.ip)}`)
+  const one = v => (r.proto === 'C' || r.proto === 'L' ? `is directly connected, ${v.if.name}` : r.proto === 'S' ? (v.via === null ? `is directly connected, ${v.if.name}` : `[${r.ad}/0] via ${n2ip(v.via)}`)
     : `[${r.ad}/${r.metric}] via ${n2ip(v.ip)}, ${since(x)}, ${v.if.name}`);
   return r.nhs.map(one).filter((t, i, a) => a.indexOf(t) === i);
 }
@@ -229,7 +229,7 @@ const CODES = `Codes: L - local, C - connected, S - static, O - OSPF, E2 - OSPF 
 function routes(x, filter) {
   if (!x.c.routing) return x.c.gw ? `Default gateway is ${n2ip(x.c.gw)}\n\nHost               Gateway           Last Use    Total Uses  Interface\nICMP redirect cache is empty` : 'Default gateway is not set\n\nICMP redirect cache is empty';
   const rib = x.D.rib.filter(r => !filter || filter(r)), d = x.D.rib.find(r => r.len === 0);
-  const out = [CODES, '', d ? `Gateway of last resort is ${d.via ? n2ip(d.via) : n2ip(d.nhs[0].ip ?? 0)} to network 0.0.0.0` : 'Gateway of last resort is not set', ''];
+  const out = [CODES, '', d ? `Gateway of last resort is ${n2ip(d.nhs[0].via ?? d.nhs[0].ip ?? 0)} to network 0.0.0.0` : 'Gateway of last resort is not set', ''];
   const major = n => { const a = n >>> 24, l = a < 128 ? 8 : a < 192 ? 16 : 24; return { net: (n & len2mask(l)) >>> 0, l }; };
   const row = (r, ind) => {
     const v = viaText(x, r), head = `${pad(codeOf(r), 6)}${ind}${n2ip(r.net)}/${r.len} `;
@@ -251,6 +251,11 @@ function oneRoute(x) {
   const how = r.proto[0] === 'O' ? `"ospf ${x.D.ospf.pid}", distance 110, metric ${r.metric}${r.proto === 'O' ? ', type intra area' : `${r.len === 0 ? ', candidate default path' : ''}, type extern 2, forward metric ${r.fwd}`}` : r.proto === 'S' ? `"static", distance ${r.ad}, metric 0` : '"connected", distance 0, metric 0 (connected, via interface)';
   const d = r.nhs.map((v, i) => (v.ip === null ? `  ${i ? ' ' : '*'} directly connected, via ${v.if.name}` : `  ${i ? ' ' : '*'} ${n2ip(v.ip)}${r.proto[0] === 'O' ? `, ${since(x)} ago` : ''}, via ${v.if.name}`) + `\n      Route metric is ${r.metric}, traffic share count is 1`);
   return `Routing entry for ${n2ip(r.net)}/${r.len}${r.len === 0 ? ', supernet' : ''}\n  Known via ${how}\n  Routing Descriptor Blocks:\n${d.join('\n')}`;
+}
+
+function routeSummary(x) {
+  const n = f => x.D.rib.filter(f).length;
+  return `IP routing table name is default (0x0)\nRoute Source    Networks\n${[['connected', r => r.proto === 'C' || r.proto === 'L'], ['static', r => r.proto === 'S'], [`ospf ${x.D.ospf?.pid || ''}`, r => r.proto[0] === 'O']].map(([k, f]) => `${pad(k, 16)}${n(f)}`).join('\n')}\nTotal           ${x.D.rib.length}`;
 }
 
 // --- OSPF ---
@@ -348,7 +353,7 @@ function natStats(x) {
   return [`Total active translations: ${x.dev.rt.nat.length + x.c.natStatic.length} (${x.c.natStatic.length} static, ${x.dev.rt.nat.length} dynamic; ${x.dev.rt.nat.length} extended)`, 'Outside interfaces:', '  ' + f('outside'), 'Inside interfaces:', '  ' + f('inside'), 'Dynamic mappings:', ...x.c.natList.map(n => `-- Inside Source\naccess-list ${n.acl} interface ${n.if} refcount ${x.dev.rt.nat.length}`)].join('\n');
 }
 function dhcpBinding(x) {
-  const rows = Object.entries(x.dev.rt.leases).sort((a, b) => a[1].ip - b[1].ip).filter(([, l]) => !x.a.ip || n2ip(l.ip) === x.a.ip);
+  const rows = Object.entries(x.dev.rt.leases).sort((a, b) => a[1].ip - b[1].ip).filter(([, l]) => !x.a.b || n2ip(l.ip) === x.a.b);
   return ['Bindings from all pools not associated with VRF:', 'IP address          Client-ID/              Lease expiration        Type', '                    Hardware address', ...rows.map(([m, l]) => `${pad(n2ip(l.ip), 20)}${pad('01' + m.slice(0, 2) + '.' + m.slice(2, 6) + '.' + m.slice(6, 10) + '.' + m.slice(10), 24)}${pad(stamp(l.t + 864e5, false), 24)}Automatic`)].join('\n');
 }
 function dhcpPool(x) {
@@ -374,7 +379,7 @@ function cdpRows(x) {
   if (!x.c.cdp) return null;
   const rows = [];
   for (const P of x.D.ports.values()) {
-    if (!P.up) continue;
+    if (!P.up || (x.a.if && x.a.if !== P.name)) continue;
     const E = x.S.d.get(P.far.id);
     if (!E.c || !E.c.cdp || x.c.ifs.get(P.name).noCdp || E.c.ifs.get(P.far.port).noCdp) continue;
     rows.push({ P, E });
@@ -400,7 +405,7 @@ function arpTable(x) {
   const own = x.D.l3.filter(I => I.up && I.ip !== null && I.kind !== 'loop').map(I => [n2ip(I.ip), '-', I.mac, I.name]);
   const t = Object.entries(x.dev.rt.arp).filter(([, v]) => x.D.l3.some(I => I.name === v.if && I.up)).map(([ip, v]) => [ip, String(Math.floor((Date.now() - v.t) / 60000)), v.mac, v.if]);
   const peers = (x.D.ospf?.ifs || []).flatMap(o => o.nbrs.map(n => [n2ip(n.X.I.ip), '0', n.X.I.mac, o.I.name]));
-  const seen = new Set(), rows = [...own, ...t, ...peers].filter(r => !seen.has(r[0]) && seen.add(r[0])).sort((a, b) => ip2n(a[0]) - ip2n(b[0]));
+  const seen = new Set(), rows = [...own, ...t, ...peers].filter(r => !seen.has(r[0]) && seen.add(r[0]) && (!x.a.a || r[0] === x.a.a)).sort((a, b) => ip2n(a[0]) - ip2n(b[0]));
   return table([['Protocol', 10], ['Address', 17], ['Age (min)', 11], ['Hardware Addr', 17], ['Type', 7], ['Interface', 0]], rows.map(r => ['Internet', r[0], lpad(r[1], 6), macDots(r[2]), 'ARPA', r[3]]));
 }
 function version(x) {
@@ -426,26 +431,27 @@ export const SHOW = [
   { p: 'show users', h: () => '    Line       User       Host(s)              Idle       Location\n*   0 con 0               idle                 00:00:00' },
   { p: 'show interfaces', h: x => allIfs(x).map(n => oneIf(x, n)).join('\n') }, { p: 'show interfaces <if:if>', h: x => oneIf(x, x.a.if) },
   { p: 'show interfaces description', h: description }, { p: 'show interfaces status', c: 'S', h: x => status(x) }, { p: 'show interfaces status err-disabled', c: 'S', h: x => status(x, true) },
-  { p: 'show interfaces trunk', c: 'S', h: trunks }, { p: 'show interfaces switchport', c: 'S', h: x => physical(x).map(p => switchportInfo(x, p)).join('\n\n') }, { p: 'show interfaces <if:if> switchport', c: 'S', h: x => switchportInfo(x, x.a.if) },
+  { p: 'show interfaces trunk', c: 'S', h: trunks }, { p: 'show interfaces <if:if> trunk', c: 'S', h: trunks }, { p: 'show interfaces <if:if> status', c: 'S', h: x => status(x) }, { p: 'show interfaces switchport', c: 'S', h: x => physical(x).map(p => switchportInfo(x, p)).join('\n\n') }, { p: 'show interfaces <if:if> switchport', c: 'S', h: x => switchportInfo(x, x.a.if) },
   { p: 'show ip interface brief', h: ipBrief }, { p: 'show ip interface', h: x => allIfs(x).map(n => ipIf(x, n)).join('\n') }, { p: 'show ip interface <if:if>', h: x => ipIf(x, x.a.if) },
   { p: 'show vlan [brief]', c: 'S', h: x => vlanBrief(x) }, { p: 'show vlan id <v:vlans>', c: 'S', h: x => vlanBrief(x, parseVlans(x.a.v)) },
   { p: 'show mac address-table [dynamic] [{vlan <v:1-4094>|interface <if:if>|address <m:mac>}]', c: 'S', h: macs },
   { p: 'show spanning-tree', c: 'S', h: stpAll }, { p: 'show spanning-tree vlan <v:vlans>', c: 'S', h: x => [...parseVlans(x.a.v)].slice(0, 50).map(v => stpVlan(x, v)).join('\n') },
   { p: 'show spanning-tree root', c: 'S', h: stpRoot }, { p: 'show spanning-tree summary', c: 'S', h: stpSummary }, { p: 'show spanning-tree blockedports', c: 'S', h: stpBlocked }, { p: 'show spanning-tree interface <if:if>', c: 'S', h: x => stpIf(x, x.a.if) },
-  { p: 'show etherchannel summary', c: 'S', h: ethSummary }, { p: 'show etherchannel [port-channel]', c: 'S', h: ethDetail },
+  { p: 'show etherchannel [<n:1-48>] summary', c: 'S', h: ethSummary }, { p: 'show etherchannel [port-channel]', c: 'S', h: ethDetail },
   { p: 'show port-security', c: 'S', h: portSec }, { p: 'show port-security interface <if:if>', c: 'S', h: portSecIf }, { p: 'show port-security address', c: 'S', h: portSecAddr },
   { p: 'show vtp status', c: 'S', h: x => `VTP Operating Mode                : ${cap(x.dev.cfg.get('', 'vtp mode') || 'server')}\nNumber of existing VLANs          : ${x.c.vlans.size + 4}\n[simulator] VLANs are never copied between switches here, whatever the VTP mode.` },
   { p: 'show power inline', c: 'M', h: poe },
   { p: 'show ip route', h: x => routes(x) }, { p: 'show ip route <ip:ip>', h: oneRoute }, { p: 'show ip route ospf', c: 'RM', h: x => routes(x, r => r.proto[0] === 'O') },
+  { p: 'show ip route summary', c: 'RM', h: routeSummary }, { p: 'show spanning-tree detail', c: 'S', quietHelp: 1, h: () => '% "show spanning-tree detail" isn\'t available here. Use "show spanning-tree vlan" with a VLAN number.' },
   { p: 'show ip route static', c: 'RM', h: x => routes(x, r => r.proto === 'S') }, { p: 'show ip route connected', c: 'RM', h: x => routes(x, r => r.proto === 'C' || r.proto === 'L') },
   { p: 'show ip protocols', c: 'RM', h: protocols }, { p: 'show ip ospf', c: 'RM', h: ospfInfo }, { p: 'show ip ospf neighbor [<if:if>]', c: 'RM', h: ospfNbr }, { p: 'show ip ospf neighbor detail', c: 'RM', h: ospfNbrDetail },
   { p: 'show ip ospf interface [<if:if>]', c: 'RM', h: ospfIf }, { p: 'show ip ospf interface brief', c: 'RM', h: ospfIfBrief }, { p: 'show ip ospf database', c: 'RM', h: ospfDb },
   { p: 'show standby [<if:if>]', c: 'RM', h: standby }, { p: 'show standby brief', c: 'RM', h: standbyBrief },
   { p: 'show access-lists [<l:word>]', h: acls }, { p: 'show ip access-lists [<l:word>]', h: acls },
   { p: 'show ip nat translations', c: 'R', h: natTable }, { p: 'show ip nat statistics', c: 'R', h: natStats },
-  { p: 'show ip dhcp binding [<ip:ip>]', c: 'RM', h: dhcpBinding }, { p: 'show ip dhcp pool [<n:word>]', c: 'RM', h: dhcpPool }, { p: 'show ip dhcp conflict', c: 'RM', h: () => 'IP address        Detection method   Detection time          VRF' },
+  { p: 'show ip dhcp binding [<b:ip>]', c: 'RM', h: dhcpBinding }, { p: 'show ip dhcp pool [<n:word>]', c: 'RM', h: dhcpPool }, { p: 'show ip dhcp conflict', c: 'RM', h: () => 'IP address        Detection method   Detection time          VRF' },
   { p: 'show ip dhcp snooping', c: 'S', h: snooping }, { p: 'show ip dhcp snooping binding', c: 'S', h: snoopBind },
-  { p: 'show {arp|ip arp}', h: arpTable }, { p: 'show cdp neighbors', h: cdp }, { p: 'show cdp neighbors detail', h: cdpDetail },
+  { p: 'show {arp|ip arp} [<a:ip>]', h: arpTable }, { p: 'show cdp neighbors [<if:if>]', h: cdp }, { p: 'show cdp neighbors [<if:if>] detail', h: cdpDetail },
   { p: 'show ip ssh', h: x => (x.c.rsa ? `SSH Enabled - version ${x.dev.cfg.get('', 'ip ssh version') || '1.99'}\nAuthentication timeout: 120 secs; Authentication retries: 3` : 'SSH Disabled - version 1.99\n%Please create RSA keys to enable SSH.') },
   { p: 'show {ntp|lldp|snmp|ipv6|inventory|flash|processes|environment|controllers|tech-support|archive|monitor|crypto|policy-map|class-map|users all|debugging|aaa|license|platform|memory|sessions|errdisable|udld|lacp|pagp|boot|file|hosts|line} [<rest:line>]', quietHelp: 1, h: x => SIMNOTE(`"show ${x.w[1]}"`)() },
 ];
