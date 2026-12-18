@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Footsteps Through Scripture</title>
-<meta name="description" content="Following Their Footsteps (Bible maps), a guide to the early church, and apologetics: study the Scriptures and the history of the faith.">
+<meta name="description" content="Following Their Footsteps (Bible maps), guides to the early church, apologetics, and the canon and manuscripts of the Bible: study the Scriptures and the history of the faith.">
 <link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="icon" href="icon-192.png">
 <meta name="theme-color" content="#2a1f15">
 <!-- The site hub (bible.technontheos.com/). Written by hand: bible-src/build.ps1 copies it to bible/index.html.
-     Three doors, each made of its own section's material: the terrain of the maps, the papyrus of the early church
-     guide, the limestone cornerstone of apologetics. To open Apologetics once it is live, turn its <a class="door stone" href="apologetics/">
+     Doors, each made of its own section's material: the terrain of the maps, the papyrus of the early church
+     guide, the limestone cornerstone of apologetics, the Qumran leather scroll of canon and manuscripts. To open Apologetics once it is live, turn its <a class="door stone" href="apologetics/">
      into <a class="door stone" href="apologetics/"> and drop the badge. -->
 <style>
 @font-face{font-family:'Merriweather';font-style:normal;font-weight:300 900;font-display:swap;src:url(patristics/fonts/merriweather-normal-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -31,8 +31,8 @@ header h1{margin:0;font-size:40px;font-weight:700;letter-spacing:.03em;line-heig
 header .tag{margin:12px auto 0;max-width:620px;color:#d9caa7;font-size:16.5px;font-weight:300}
 .rule{display:block;width:180px;height:14px;margin:22px auto 0;opacity:.85}
 
-main{max-width:1180px;margin:0 auto;padding:10px 20px 30px}
-.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+main{max-width:1440px;margin:0 auto;padding:10px 20px 30px}
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:26px}
 
 /* a door: a tall panel with a picture of its section on top and a short text below */
 .door{position:relative;display:flex;flex-direction:column;min-height:470px;border-radius:14px;overflow:hidden;text-decoration:none;
@@ -104,8 +104,43 @@ a.papyrus:hover .roller.r{transform:translateX(3px)}
 .stone p{color:#463e33}
 .stone .go{color:#7c2a16}
 .stone .badge{background:rgba(70,60,45,.16);color:#4a433a}
+/* 4. canon and manuscripts: a leather scroll from Qumran, stitched, unrolled from the left, written without vowels */
+.qumran{color:#2b1d10;background:#cdb18a radial-gradient(ellipse at 50% 35%,#dcc5a0,#c8a97e 60%,#a98657);
+  box-shadow:inset 0 0 40px rgba(90,55,22,.45),0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)}
+.qumran .art{background:radial-gradient(ellipse at 50% 30%,#5c3f27,#3a2818 75%)}
+.qumran h2{color:#2e1a0b;font-variant:small-caps;letter-spacing:.04em}
+.qumran .kicker{color:#6b2a0e}
+.qumran .sub{color:#5e4024}
+.qumran p{color:#3e2a16}
+.qumran .go{color:#6b2a0e}
 .door.soon .go{color:#6d6457}
 .door.soon .go::after{content:""}
+
+
+/* 5. the daily reading plan: a leaf of the book, vellum with a silk ribbon, today's readings written on it */
+.reading{color:#2b2118;background-color:#f4ead2;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .03' numOctaves='3' seed='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .55 0 0 0 0 .4 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E"),radial-gradient(ellipse at 60% 30%,#f8f0dc,#efe2c2 70%,#e2d0a6);
+  box-shadow:inset 26px 0 30px -22px rgba(90,60,25,.5),1px 1px 0 #e3d3ad,2px 2px 0 #cdbb92,3px 3px 0 #e6d6b0,4px 4px 0 #b9a47a,0 18px 40px rgba(0,0,0,.45)}
+.reading .art{padding:30px 56px 0 30px}
+.reading .leaf{position:relative;height:100%;border-top:0}
+.reading .lh{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 10px;border-bottom:1px solid rgba(122,36,24,.35);padding-bottom:6px}
+.reading .lh b{font:700 21px/1.2 Merriweather,Georgia,serif;color:#7a2418;font-variant:small-caps;letter-spacing:.03em}
+.reading .lh i{font:italic 300 12px Merriweather,Georgia,serif;color:#6d5636}
+.reading .lt{margin:14px 0 2px;font:600 9.5px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#8a6a3c}
+.reading .lr{margin:0;font-size:17px;line-height:1.35;color:#2b2118}
+.reading .lr span{border-bottom:1px solid rgba(122,36,24,.3)}
+.reading .txt{padding:14px 56px 24px 30px;border-top:1px dashed rgba(138,106,60,.4);margin:0 0 0 30px;padding-left:0}
+.reading h2{color:#7a2418;font-variant:small-caps;letter-spacing:.03em}
+.reading .kicker{color:#8a6a3c}
+.reading .sub{color:#6d5636}
+.reading p{color:#4a3826}
+.reading .go{color:#9b2a1c}
+
+.reading .ribbon{position:absolute;top:-4px;right:30px;width:16px;z-index:3;pointer-events:none;
+  background:linear-gradient(90deg,#5e0f0b,#a8231a 35%,#c8382a 50%,#8e1a13 70%,#5e0f0b);box-shadow:2px 3px 5px rgba(0,0,0,.3)}
+.reading .ribbon::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:inherit;clip-path:polygon(0 0,100% 0,100% 100%,50% 25%,0 100%)}
+a.reading:hover .ribbon{transform:translateY(3px)}
+.reading .ribbon{transition:transform .3s ease}
+.reading .ribbon{height:calc(100% - 40px)}
 
 /* a few roads to start on */
 .start{margin:44px auto 0;max-width:1180px;text-align:center;color:#d9caa7}
@@ -117,6 +152,12 @@ a.papyrus:hover .roller.r{transform:translateX(3px)}
 footer{max-width:1180px;margin:0 auto;padding:46px 20px 36px;text-align:center;font-size:13px;color:#a8977a}
 footer a{color:#d9caa7}
 
+/* five doors: one row when wide; between, three above and two centred below */
+@media (min-width:981px) and (max-width:1339px){
+  .doors{grid-template-columns:repeat(6,1fr)}
+  .doors>.door{grid-column:span 2}
+  .doors>.door:nth-child(4){grid-column:2/span 2}
+}
 @media (max-width:980px){
   .doors{grid-template-columns:1fr;max-width:560px;margin:0 auto}
   .door{min-height:0}
@@ -166,6 +207,49 @@ footer a{color:#d9caa7}
   </div>
 </a>
 
+<a class="door reading" href="reading/">
+  <span class="ribbon" aria-hidden="true"></span>
+  <div class="art" aria-hidden="true"><div class="leaf" data-live>
+    <div class="lh"><b data-day>Day 1</b><i data-date>1 January</i></div>
+    <p class="lt">Old Testament</p><p class="lr"><span data-ot>Genesis 1-2</span></p>
+    <p class="lt">New Testament &amp; Psalms</p><p class="lr"><span data-nt>Psalm 1; Matthew 1</span></p>
+  </div></div>
+  <div class="txt">
+    <p class="kicker">365 days</p>
+    <h2>Daily Reading</h2>
+    <p class="sub">The whole Bible in a year</p>
+    <p>An Old Testament reading and a New Testament reading each day, with the Psalms woven through. Each opens in the Legacy Standard Bible and links to its map.</p>
+    <span class="go">Open today&rsquo;s reading</span>
+  </div>
+</a>
+
+<a class="door qumran" href="canon/">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 320 230" preserveAspectRatio="xMidYMid meet">
+      <path d="M46.0 39.7 L54.4 42.5 L62.2 40.0 L70.7 38.1 L78.7 40.8 L88.5 37.6 L95.3 37.5 L105.2 41.2 L110.4 42.9 L121.2 40.9 L129.9 37.9 L135.0 40.2 L140.4 38.1 L146.8 37.2 L154.6 39.6 L164.7 40.1 L173.5 40.0 L182.5 39.7 L189.1 43.0 L200.1 42.0 L209.4 38.9 L215.7 38.7 L221.2 41.6 L228.6 42.1 L235.9 42.7 L246.0 37.0 L252.2 42.5 L260.0 42.9 L267.4 37.4 L276.2 41.7 L282.8 37.5 L289.8 42.8 L296.0 40.0 L298 70 L295 110 L299 150 L296 192 L296.0 192.0 L290.7 190.5 L281.5 190.4 L270.7 189.2 L265.1 191.5 L256.5 194.3 L245.8 190.2 L235.1 193.4 L229.0 190.5 L219.1 194.5 L213.2 190.1 L203.0 192.4 L195.1 194.8 L187.3 191.2 L178.7 190.5 L170.2 189.5 L164.8 190.8 L157.8 193.6 L151.3 190.3 L140.3 189.6 L131.5 194.1 L124.1 190.3 L113.8 190.8 L104.0 194.8 L97.4 190.3 L89.8 189.7 L81.0 189.8 L71.6 190.1 L63.9 192.4 L57.8 193.8 L52.5 189.6 L46.0 189.7 Z" fill="#c9ab80"/>
+      <path d="M46.0 39.7 L54.4 42.5 L62.2 40.0 L70.7 38.1 L78.7 40.8 L88.5 37.6 L95.3 37.5 L105.2 41.2 L110.4 42.9 L121.2 40.9 L129.9 37.9 L135.0 40.2 L140.4 38.1 L146.8 37.2 L154.6 39.6 L164.7 40.1 L173.5 40.0 L182.5 39.7 L189.1 43.0 L200.1 42.0 L209.4 38.9 L215.7 38.7 L221.2 41.6 L228.6 42.1 L235.9 42.7 L246.0 37.0 L252.2 42.5 L260.0 42.9 L267.4 37.4 L276.2 41.7 L282.8 37.5 L289.8 42.8 L296.0 40.0 L298 70 L295 110 L299 150 L296 192 L296.0 192.0 L290.7 190.5 L281.5 190.4 L270.7 189.2 L265.1 191.5 L256.5 194.3 L245.8 190.2 L235.1 193.4 L229.0 190.5 L219.1 194.5 L213.2 190.1 L203.0 192.4 L195.1 194.8 L187.3 191.2 L178.7 190.5 L170.2 189.5 L164.8 190.8 L157.8 193.6 L151.3 190.3 L140.3 189.6 L131.5 194.1 L124.1 190.3 L113.8 190.8 L104.0 194.8 L97.4 190.3 L89.8 189.7 L81.0 189.8 L71.6 190.1 L63.9 192.4 L57.8 193.8 L52.5 189.6 L46.0 189.7 Z" fill="url(#qstain)"/>
+      <defs><radialGradient id="qstain" cx="40%" cy="40%" r="70%"><stop offset="0" stop-color="#e2cba6" stop-opacity=".7"/><stop offset=".7" stop-color="#b8956a" stop-opacity=".25"/><stop offset="1" stop-color="#6e4a26" stop-opacity=".6"/></radialGradient></defs>
+      <path d="M170 44v146" stroke="#4a2c14" stroke-width="1.6" stroke-dasharray="4 5" opacity=".7"/>
+      <g stroke="#6e4a26" stroke-width=".8" opacity=".3"><path d="M184 66h100M184 88h100M184 110h100M184 132h100M184 154h100M62 66h96M62 88h96M62 110h96M62 132h96M62 154h96"/></g>
+      <g font-family="'SBL Hebrew','Ezra SIL','Times New Roman',serif" font-size="19" fill="#26170a" direction="rtl" text-anchor="start">
+        <text x="284" y="84">יבש חציר נבל</text><text x="284" y="106">ציץ ודבר</text><text x="284" y="128">אלהינו יקום</text><text x="284" y="150">לעולם</text>
+      </g>
+      <g stroke="#26170a" stroke-width="3" stroke-linecap="round" opacity=".45"><path d="M80 80h78M68 102h90M92 124h66M74 146h84M110 168h48"/></g>
+      <rect x="24" y="30" width="30" height="172" rx="13" fill="url(#qroll)"/>
+      <defs><linearGradient id="qroll"><stop offset="0" stop-color="#4a2e16"/><stop offset=".35" stop-color="#c9a77c"/><stop offset=".7" stop-color="#9c7748"/><stop offset="1" stop-color="#4a2e16"/></linearGradient></defs>
+      <ellipse cx="39" cy="31" rx="15" ry="5" fill="#5e3d1e"/><ellipse cx="39" cy="31" rx="10" ry="3.2" fill="none" stroke="#a88458" stroke-width="1.2"/><ellipse cx="39" cy="31" rx="5" ry="1.6" fill="none" stroke="#a88458" stroke-width="1"/>
+      <text x="170" y="216" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="12" fill="#e6d2ae">Isaiah 40:8 without vowels, as the scrolls were written</text>
+    </svg>
+  </div>
+  <div class="txt">
+    <p class="kicker">A study guide</p>
+    <h2>Canon &amp; Manuscripts</h2>
+    <p class="sub">How the Scriptures were received and handed down</p>
+    <p>Why these books, and how we know their words: the Hebrew and Greek canons, the Dead Sea Scrolls, the papyri and great codices, textual criticism and the English Bible.</p>
+    <span class="go">Open the guide</span>
+  </div>
+</a>
+
 <a class="door papyrus" href="patristics/">
   <span class="roller l" aria-hidden="true"></span><span class="roller r" aria-hidden="true"></span>
   <div class="art" aria-hidden="true">
@@ -207,6 +291,7 @@ footer a{color:#d9caa7}
 <nav class="start" aria-label="Popular maps">
   <h3>Or start on a road</h3>
   <ul>
+    <li><a href="reading/">Today&rsquo;s reading</a></li>
     <li><a href="steps/jesus/">Jesus</a></li>
     <li><a href="steps/patriarchs/">The Patriarchs</a></li>
     <li><a href="steps/moses/">Moses</a></li>
@@ -214,10 +299,24 @@ footer a{color:#d9caa7}
     <li><a href="steps/paul/">Paul</a></li>
     <li><a href="patristics/councils/nicaea/">The Council of Nicaea</a></li>
     <li><a href="apologetics/jesus/resurrection/">The Resurrection</a></li>
+    <li><a href="canon/ot-text/dead-sea-scrolls/">The Dead Sea Scrolls</a></li>
   </ul>
 </nav>
 </main>
 <footer>Part of <a href="https://technontheos.com/">technontheos.com</a>. The maps keep working offline once opened. Scripture links go to the Legacy Standard Bible.</footer>
 <script>if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){ navigator.serviceWorker.register('sw.js').catch(function(e){ console.warn('offline cache not available', e); }); }</script>
+<script>
+(function(){ var d=document.querySelector('.reading [data-live]'); if(!d||!window.fetch) return;
+  var st={}; try{ st=JSON.parse(localStorage.getItem('reading-plan-v1'))||{}; }catch(e){}
+  var t=new Date(), m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(st.start||''), s=m?new Date(+m[1],+m[2]-1,+m[3]):new Date(t.getFullYear(),0,1);
+  var n=Math.round((new Date(t.getFullYear(),t.getMonth(),t.getDate())-s)/864e5)+1; if(n<1||n>365) return;
+  fetch('reading/plan.json').then(function(r){return r.json();}).then(function(p){ var D=p.days[n-1]; if(!D) return;
+    d.querySelector('[data-day]').textContent='Day '+n;
+    d.querySelector('[data-ot]').textContent=D.ot.join('; ');
+    d.querySelector('[data-nt]').textContent=D.nt.join('; ');
+    var dt=d.querySelector('[data-date]'); if(dt) dt.textContent=t.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

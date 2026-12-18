@@ -1,0 +1,8126 @@
+{
+"days": [
+{
+"d": 1,
+"ot": [
+"Genesis 1-2"
+],
+"nt": [
+"Psalm 1",
+"Matthew 1"
+],
+"v": [
+56,
+31
+],
+"maps": [
+[
+"mary-joseph",
+"Mary and Joseph",
+"Matthew 1"
+]
+]
+},
+{
+"d": 2,
+"ot": [
+"Genesis 3-4"
+],
+"nt": [
+"Matthew 2"
+],
+"v": [
+50,
+23
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 2"
+],
+[
+"mary-joseph",
+"Mary and Joseph",
+"Matthew 2"
+]
+]
+},
+{
+"d": 3,
+"ot": [
+"Genesis 5-6"
+],
+"nt": [
+"Psalm 2"
+],
+"v": [
+54,
+12
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 6"
+]
+]
+},
+{
+"d": 4,
+"ot": [
+"Genesis 7-8"
+],
+"nt": [
+"Matthew 3",
+"Psalm 3"
+],
+"v": [
+46,
+25
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 3"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Matthew 3"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 7"
+]
+]
+},
+{
+"d": 5,
+"ot": [
+"Genesis 9-10"
+],
+"nt": [
+"Matthew 4",
+"Psalm 4"
+],
+"v": [
+61,
+33
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 4"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Matthew 4"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 9"
+]
+]
+},
+{
+"d": 6,
+"ot": [
+"Genesis 11-12"
+],
+"nt": [
+"Matthew 5"
+],
+"v": [
+52,
+48
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 5"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 11"
+]
+]
+},
+{
+"d": 7,
+"ot": [
+"Genesis 13-15"
+],
+"nt": [
+"Psalm 5"
+],
+"v": [
+63,
+12
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 13"
+]
+]
+},
+{
+"d": 8,
+"ot": [
+"Genesis 16-17"
+],
+"nt": [
+"Matthew 6"
+],
+"v": [
+43,
+34
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 6"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 16"
+]
+]
+},
+{
+"d": 9,
+"ot": [
+"Genesis 18-19"
+],
+"nt": [
+"Psalm 6"
+],
+"v": [
+71,
+10
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 18"
+]
+]
+},
+{
+"d": 10,
+"ot": [
+"Genesis 20-21"
+],
+"nt": [
+"Matthew 7"
+],
+"v": [
+52,
+29
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 7"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 20"
+]
+]
+},
+{
+"d": 11,
+"ot": [
+"Genesis 22-23"
+],
+"nt": [
+"Psalm 7"
+],
+"v": [
+44,
+17
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 22"
+]
+]
+},
+{
+"d": 12,
+"ot": [
+"Genesis 24"
+],
+"nt": [
+"Matthew 8"
+],
+"v": [
+67,
+34
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 8"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 24"
+]
+]
+},
+{
+"d": 13,
+"ot": [
+"Genesis 25-26"
+],
+"nt": [
+"Psalm 8"
+],
+"v": [
+69,
+9
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 25"
+]
+]
+},
+{
+"d": 14,
+"ot": [
+"Genesis 27"
+],
+"nt": [
+"Matthew 9"
+],
+"v": [
+46,
+38
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 9"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 27"
+]
+]
+},
+{
+"d": 15,
+"ot": [
+"Genesis 28-29"
+],
+"nt": [
+"Matthew 10"
+],
+"v": [
+57,
+42
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 10"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 28"
+]
+]
+},
+{
+"d": 16,
+"ot": [
+"Genesis 30"
+],
+"nt": [
+"Psalm 9"
+],
+"v": [
+43,
+20
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 30"
+]
+]
+},
+{
+"d": 17,
+"ot": [
+"Genesis 31"
+],
+"nt": [
+"Matthew 11"
+],
+"v": [
+55,
+30
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 11"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Matthew 11"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 31"
+]
+]
+},
+{
+"d": 18,
+"ot": [
+"Genesis 32-33"
+],
+"nt": [
+"Psalm 10"
+],
+"v": [
+52,
+18
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 32"
+]
+]
+},
+{
+"d": 19,
+"ot": [
+"Genesis 34-35"
+],
+"nt": [
+"Matthew 12"
+],
+"v": [
+60,
+50
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 12"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 34"
+]
+]
+},
+{
+"d": 20,
+"ot": [
+"Genesis 36"
+],
+"nt": [
+"Psalm 11-12"
+],
+"v": [
+43,
+15
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 36"
+]
+]
+},
+{
+"d": 21,
+"ot": [
+"Genesis 37-38"
+],
+"nt": [
+"Matthew 13"
+],
+"v": [
+66,
+58
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 13"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 37"
+]
+]
+},
+{
+"d": 22,
+"ot": [
+"Genesis 39-40"
+],
+"nt": [
+"Psalm 13-14"
+],
+"v": [
+46,
+13
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 39"
+]
+]
+},
+{
+"d": 23,
+"ot": [
+"Genesis 41"
+],
+"nt": [
+"Matthew 14",
+"Psalm 15"
+],
+"v": [
+57,
+41
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 14"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Matthew 14"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 41"
+],
+[
+"peter",
+"Peter",
+"Matthew 14"
+]
+]
+},
+{
+"d": 24,
+"ot": [
+"Genesis 42"
+],
+"nt": [
+"Matthew 15"
+],
+"v": [
+38,
+39
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 15"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 42"
+]
+]
+},
+{
+"d": 25,
+"ot": [
+"Genesis 43-44"
+],
+"nt": [
+"Psalm 16"
+],
+"v": [
+68,
+11
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 43"
+]
+]
+},
+{
+"d": 26,
+"ot": [
+"Genesis 45-46"
+],
+"nt": [
+"Matthew 16"
+],
+"v": [
+62,
+28
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 16"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 45"
+],
+[
+"peter",
+"Peter",
+"Matthew 16"
+]
+]
+},
+{
+"d": 27,
+"ot": [
+"Genesis 47-48"
+],
+"nt": [
+"Psalm 17"
+],
+"v": [
+53,
+15
+],
+"maps": [
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 47"
+]
+]
+},
+{
+"d": 28,
+"ot": [
+"Genesis 49-50"
+],
+"nt": [
+"Matthew 17"
+],
+"v": [
+59,
+26
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 17"
+],
+[
+"patriarchs",
+"The Patriarchs",
+"Genesis 49"
+],
+[
+"peter",
+"Peter",
+"Matthew 17"
+]
+]
+},
+{
+"d": 29,
+"ot": [
+"Exodus 1-2"
+],
+"nt": [
+"Matthew 18"
+],
+"v": [
+47,
+34
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 18"
+],
+[
+"moses",
+"Moses",
+"Exodus 1"
+]
+]
+},
+{
+"d": 30,
+"ot": [
+"Exodus 3-4"
+],
+"nt": [
+"Matthew 19"
+],
+"v": [
+53,
+30
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 19"
+],
+[
+"moses",
+"Moses",
+"Exodus 3"
+]
+]
+},
+{
+"d": 31,
+"ot": [
+"Exodus 5-6"
+],
+"nt": [
+"Psalm 18"
+],
+"v": [
+53,
+50
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Exodus 5"
+]
+]
+},
+{
+"d": 32,
+"ot": [
+"Exodus 7-8"
+],
+"nt": [
+"Matthew 20"
+],
+"v": [
+57,
+34
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 20"
+],
+[
+"moses",
+"Moses",
+"Exodus 7"
+]
+]
+},
+{
+"d": 33,
+"ot": [
+"Exodus 9-10"
+],
+"nt": [
+"Matthew 21"
+],
+"v": [
+64,
+46
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 21"
+],
+[
+"moses",
+"Moses",
+"Exodus 9"
+]
+]
+},
+{
+"d": 34,
+"ot": [
+"Exodus 11-12"
+],
+"nt": [
+"Matthew 22"
+],
+"v": [
+61,
+46
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 22"
+],
+[
+"moses",
+"Moses",
+"Exodus 11"
+]
+]
+},
+{
+"d": 35,
+"ot": [
+"Exodus 13-14"
+],
+"nt": [
+"Psalm 19"
+],
+"v": [
+53,
+14
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Exodus 13"
+]
+]
+},
+{
+"d": 36,
+"ot": [
+"Exodus 15-16"
+],
+"nt": [
+"Matthew 23"
+],
+"v": [
+63,
+38
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 23"
+],
+[
+"moses",
+"Moses",
+"Exodus 15"
+]
+]
+},
+{
+"d": 37,
+"ot": [
+"Exodus 17-19"
+],
+"nt": [
+"Psalm 20-21"
+],
+"v": [
+68,
+22
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Exodus 17"
+],
+[
+"moses",
+"Moses",
+"Exodus 17"
+]
+]
+},
+{
+"d": 38,
+"ot": [
+"Exodus 20-21"
+],
+"nt": [
+"Matthew 24"
+],
+"v": [
+62,
+51
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 24"
+],
+[
+"moses",
+"Moses",
+"Exodus 20"
+]
+]
+},
+{
+"d": 39,
+"ot": [
+"Exodus 22-23"
+],
+"nt": [
+"Matthew 25"
+],
+"v": [
+64,
+46
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 25"
+]
+]
+},
+{
+"d": 40,
+"ot": [
+"Exodus 24-25"
+],
+"nt": [
+"Psalm 22"
+],
+"v": [
+58,
+31
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Exodus 24"
+],
+[
+"moses",
+"Moses",
+"Exodus 24"
+]
+]
+},
+{
+"d": 41,
+"ot": [
+"Exodus 26-27"
+],
+"nt": [
+"Matthew 26"
+],
+"v": [
+58,
+75
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 26"
+],
+[
+"moses",
+"Moses",
+"Exodus 26"
+]
+]
+},
+{
+"d": 42,
+"ot": [
+"Exodus 28"
+],
+"nt": [
+"Psalm 23-24"
+],
+"v": [
+43,
+16
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Exodus 28"
+]
+]
+},
+{
+"d": 43,
+"ot": [
+"Exodus 29"
+],
+"nt": [
+"Matthew 27"
+],
+"v": [
+46,
+66
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 27"
+],
+[
+"moses",
+"Moses",
+"Exodus 29"
+]
+]
+},
+{
+"d": 44,
+"ot": [
+"Exodus 30-31"
+],
+"nt": [
+"Psalm 25"
+],
+"v": [
+56,
+22
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Exodus 30"
+]
+]
+},
+{
+"d": 45,
+"ot": [
+"Exodus 32-33"
+],
+"nt": [
+"Matthew 28"
+],
+"v": [
+58,
+20
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Matthew 28"
+],
+[
+"joshua",
+"Joshua",
+"Exodus 32"
+],
+[
+"moses",
+"Moses",
+"Exodus 32"
+]
+]
+},
+{
+"d": 46,
+"ot": [
+"Exodus 34-35"
+],
+"nt": [
+"Mark 1"
+],
+"v": [
+70,
+45
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 1"
+],
+[
+"john",
+"John the apostle",
+"Mark 1"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Mark 1"
+],
+[
+"moses",
+"Moses",
+"Exodus 34"
+],
+[
+"peter",
+"Peter",
+"Mark 1"
+]
+]
+},
+{
+"d": 47,
+"ot": [
+"Exodus 36"
+],
+"nt": [
+"Psalm 26"
+],
+"v": [
+38,
+12
+],
+"maps": []
+},
+{
+"d": 48,
+"ot": [
+"Exodus 37-38"
+],
+"nt": [
+"Mark 2"
+],
+"v": [
+60,
+28
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 2"
+]
+]
+},
+{
+"d": 49,
+"ot": [
+"Exodus 39"
+],
+"nt": [
+"Psalm 27"
+],
+"v": [
+43,
+14
+],
+"maps": []
+},
+{
+"d": 50,
+"ot": [
+"Exodus 40",
+"Leviticus 1"
+],
+"nt": [
+"Mark 3"
+],
+"v": [
+55,
+35
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 3"
+],
+[
+"mary-joseph",
+"Mary and Joseph",
+"Mark 3"
+],
+[
+"moses",
+"Moses",
+"Exodus 40"
+]
+]
+},
+{
+"d": 51,
+"ot": [
+"Leviticus 2-4"
+],
+"nt": [
+"Psalm 28"
+],
+"v": [
+68,
+9
+],
+"maps": []
+},
+{
+"d": 52,
+"ot": [
+"Leviticus 5-6"
+],
+"nt": [
+"Mark 4"
+],
+"v": [
+49,
+41
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 4"
+]
+]
+},
+{
+"d": 53,
+"ot": [
+"Leviticus 7-8"
+],
+"nt": [
+"Psalm 29"
+],
+"v": [
+74,
+11
+],
+"maps": []
+},
+{
+"d": 54,
+"ot": [
+"Leviticus 9-10"
+],
+"nt": [
+"Mark 5"
+],
+"v": [
+44,
+43
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 5"
+],
+[
+"john",
+"John the apostle",
+"Mark 5"
+],
+[
+"peter",
+"Peter",
+"Mark 5"
+]
+]
+},
+{
+"d": 55,
+"ot": [
+"Leviticus 11-12"
+],
+"nt": [
+"Psalm 30"
+],
+"v": [
+55,
+12
+],
+"maps": []
+},
+{
+"d": 56,
+"ot": [
+"Leviticus 13"
+],
+"nt": [
+"Mark 6"
+],
+"v": [
+59,
+56
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 6"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Mark 6"
+]
+]
+},
+{
+"d": 57,
+"ot": [
+"Leviticus 14"
+],
+"nt": [
+"Psalm 31"
+],
+"v": [
+57,
+24
+],
+"maps": []
+},
+{
+"d": 58,
+"ot": [
+"Leviticus 15-16"
+],
+"nt": [
+"Mark 7"
+],
+"v": [
+67,
+36
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 7"
+]
+]
+},
+{
+"d": 59,
+"ot": [
+"Leviticus 17-18"
+],
+"nt": [
+"Psalm 32"
+],
+"v": [
+46,
+11
+],
+"maps": []
+},
+{
+"d": 60,
+"ot": [
+"Leviticus 19-20"
+],
+"nt": [
+"Mark 8"
+],
+"v": [
+64,
+38
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 8"
+]
+]
+},
+{
+"d": 61,
+"ot": [
+"Leviticus 21-22"
+],
+"nt": [
+"Psalm 33"
+],
+"v": [
+57,
+22
+],
+"maps": []
+},
+{
+"d": 62,
+"ot": [
+"Leviticus 23-24"
+],
+"nt": [
+"Mark 9"
+],
+"v": [
+67,
+48
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 9"
+],
+[
+"john",
+"John the apostle",
+"Mark 9"
+]
+]
+},
+{
+"d": 63,
+"ot": [
+"Leviticus 25"
+],
+"nt": [
+"Mark 10"
+],
+"v": [
+55,
+52
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 10"
+],
+[
+"john",
+"John the apostle",
+"Mark 10"
+]
+]
+},
+{
+"d": 64,
+"ot": [
+"Leviticus 26"
+],
+"nt": [
+"Psalm 34"
+],
+"v": [
+46,
+22
+],
+"maps": []
+},
+{
+"d": 65,
+"ot": [
+"Leviticus 27"
+],
+"nt": [
+"Mark 11"
+],
+"v": [
+34,
+32
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 11"
+],
+[
+"peter",
+"Peter",
+"Mark 11"
+]
+]
+},
+{
+"d": 66,
+"ot": [
+"Numbers 1"
+],
+"nt": [
+"Mark 12"
+],
+"v": [
+54,
+44
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 12"
+],
+[
+"moses",
+"Moses",
+"Numbers 1"
+]
+]
+},
+{
+"d": 67,
+"ot": [
+"Numbers 2"
+],
+"nt": [
+"Psalm 35"
+],
+"v": [
+34,
+28
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 2"
+]
+]
+},
+{
+"d": 68,
+"ot": [
+"Numbers 3"
+],
+"nt": [
+"Mark 13"
+],
+"v": [
+51,
+37
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 13"
+],
+[
+"john",
+"John the apostle",
+"Mark 13"
+],
+[
+"moses",
+"Moses",
+"Numbers 3"
+],
+[
+"peter",
+"Peter",
+"Mark 13"
+]
+]
+},
+{
+"d": 69,
+"ot": [
+"Numbers 4"
+],
+"nt": [
+"Psalm 36"
+],
+"v": [
+49,
+12
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 4"
+]
+]
+},
+{
+"d": 70,
+"ot": [
+"Numbers 5-6"
+],
+"nt": [
+"Mark 14"
+],
+"v": [
+58,
+72
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 14"
+],
+[
+"john",
+"John the apostle",
+"Mark 14"
+],
+[
+"moses",
+"Moses",
+"Numbers 5"
+]
+]
+},
+{
+"d": 71,
+"ot": [
+"Numbers 7"
+],
+"nt": [
+"Mark 15"
+],
+"v": [
+89,
+46
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 15"
+],
+[
+"moses",
+"Moses",
+"Numbers 7"
+]
+]
+},
+{
+"d": 72,
+"ot": [
+"Numbers 8-9"
+],
+"nt": [
+"Psalm 37"
+],
+"v": [
+49,
+40
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 8"
+]
+]
+},
+{
+"d": 73,
+"ot": [
+"Numbers 10-11"
+],
+"nt": [
+"Mark 16"
+],
+"v": [
+71,
+20
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Mark 16"
+],
+[
+"joshua",
+"Joshua",
+"Numbers 11"
+],
+[
+"moses",
+"Moses",
+"Numbers 10"
+]
+]
+},
+{
+"d": 74,
+"ot": [
+"Numbers 12-13"
+],
+"nt": [
+"Luke 1"
+],
+"v": [
+49,
+80
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 1"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Luke 1"
+],
+[
+"joshua",
+"Joshua",
+"Numbers 13"
+],
+[
+"mary-joseph",
+"Mary and Joseph",
+"Luke 1"
+],
+[
+"moses",
+"Moses",
+"Numbers 12"
+]
+]
+},
+{
+"d": 75,
+"ot": [
+"Numbers 14"
+],
+"nt": [
+"Psalm 38"
+],
+"v": [
+45,
+22
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Numbers 14"
+],
+[
+"moses",
+"Moses",
+"Numbers 14"
+]
+]
+},
+{
+"d": 76,
+"ot": [
+"Numbers 15"
+],
+"nt": [
+"Luke 2"
+],
+"v": [
+41,
+52
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 2"
+],
+[
+"mary-joseph",
+"Mary and Joseph",
+"Luke 2"
+],
+[
+"moses",
+"Moses",
+"Numbers 15"
+]
+]
+},
+{
+"d": 77,
+"ot": [
+"Numbers 16-17"
+],
+"nt": [
+"Psalm 39"
+],
+"v": [
+63,
+13
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 16"
+]
+]
+},
+{
+"d": 78,
+"ot": [
+"Numbers 18-19"
+],
+"nt": [
+"Luke 3"
+],
+"v": [
+54,
+38
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 3"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Luke 3"
+],
+[
+"moses",
+"Moses",
+"Numbers 18"
+]
+]
+},
+{
+"d": 79,
+"ot": [
+"Numbers 20-21"
+],
+"nt": [
+"Psalm 40"
+],
+"v": [
+64,
+17
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 20"
+]
+]
+},
+{
+"d": 80,
+"ot": [
+"Numbers 22-23"
+],
+"nt": [
+"Luke 4"
+],
+"v": [
+71,
+44
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 4"
+],
+[
+"moses",
+"Moses",
+"Numbers 22"
+]
+]
+},
+{
+"d": 81,
+"ot": [
+"Numbers 24-25"
+],
+"nt": [
+"Psalm 41"
+],
+"v": [
+43,
+13
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 24"
+]
+]
+},
+{
+"d": 82,
+"ot": [
+"Numbers 26"
+],
+"nt": [
+"Luke 5"
+],
+"v": [
+65,
+39
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 5"
+],
+[
+"moses",
+"Moses",
+"Numbers 26"
+],
+[
+"peter",
+"Peter",
+"Luke 5"
+]
+]
+},
+{
+"d": 83,
+"ot": [
+"Numbers 27-28"
+],
+"nt": [
+"Psalm 42"
+],
+"v": [
+54,
+11
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Numbers 27"
+],
+[
+"moses",
+"Moses",
+"Numbers 27"
+]
+]
+},
+{
+"d": 84,
+"ot": [
+"Numbers 29-30"
+],
+"nt": [
+"Luke 6"
+],
+"v": [
+56,
+49
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 6"
+]
+]
+},
+{
+"d": 85,
+"ot": [
+"Numbers 31"
+],
+"nt": [
+"Psalm 43"
+],
+"v": [
+54,
+5
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 31"
+]
+]
+},
+{
+"d": 86,
+"ot": [
+"Numbers 32"
+],
+"nt": [
+"Luke 7"
+],
+"v": [
+42,
+50
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 7"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"Luke 7"
+],
+[
+"moses",
+"Moses",
+"Numbers 32"
+]
+]
+},
+{
+"d": 87,
+"ot": [
+"Numbers 33"
+],
+"nt": [
+"Psalm 44"
+],
+"v": [
+56,
+26
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 33"
+]
+]
+},
+{
+"d": 88,
+"ot": [
+"Numbers 34-35"
+],
+"nt": [
+"Luke 8"
+],
+"v": [
+63,
+56
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 8"
+],
+[
+"moses",
+"Moses",
+"Numbers 34"
+]
+]
+},
+{
+"d": 89,
+"ot": [
+"Numbers 36",
+"Deuteronomy 1"
+],
+"nt": [
+"Psalm 45"
+],
+"v": [
+59,
+17
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Numbers 36"
+]
+]
+},
+{
+"d": 90,
+"ot": [
+"Deuteronomy 2-3"
+],
+"nt": [
+"Luke 9"
+],
+"v": [
+66,
+62
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 9"
+],
+[
+"john",
+"John the apostle",
+"Luke 9"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 2"
+]
+]
+},
+{
+"d": 91,
+"ot": [
+"Deuteronomy 4"
+],
+"nt": [
+"Psalm 46-47"
+],
+"v": [
+49,
+20
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Deuteronomy 4"
+]
+]
+},
+{
+"d": 92,
+"ot": [
+"Deuteronomy 5-6"
+],
+"nt": [
+"Luke 10"
+],
+"v": [
+58,
+42
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 10"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 5"
+]
+]
+},
+{
+"d": 93,
+"ot": [
+"Deuteronomy 7-8"
+],
+"nt": [
+"Psalm 48"
+],
+"v": [
+46,
+14
+],
+"maps": []
+},
+{
+"d": 94,
+"ot": [
+"Deuteronomy 9-10"
+],
+"nt": [
+"Luke 11"
+],
+"v": [
+51,
+54
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 11"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 9"
+]
+]
+},
+{
+"d": 95,
+"ot": [
+"Deuteronomy 11-12"
+],
+"nt": [
+"Psalm 49"
+],
+"v": [
+64,
+20
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Deuteronomy 11"
+]
+]
+},
+{
+"d": 96,
+"ot": [
+"Deuteronomy 13-14"
+],
+"nt": [
+"Luke 12"
+],
+"v": [
+47,
+59
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 12"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 13"
+]
+]
+},
+{
+"d": 97,
+"ot": [
+"Deuteronomy 15-17"
+],
+"nt": [
+"Luke 13"
+],
+"v": [
+65,
+35
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 13"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 15"
+]
+]
+},
+{
+"d": 98,
+"ot": [
+"Deuteronomy 18-20"
+],
+"nt": [
+"Psalm 50"
+],
+"v": [
+63,
+23
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Deuteronomy 18"
+]
+]
+},
+{
+"d": 99,
+"ot": [
+"Deuteronomy 21-22"
+],
+"nt": [
+"Luke 14"
+],
+"v": [
+53,
+35
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 14"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 21"
+]
+]
+},
+{
+"d": 100,
+"ot": [
+"Deuteronomy 23-24"
+],
+"nt": [
+"Luke 15"
+],
+"v": [
+47,
+32
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 15"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 23"
+]
+]
+},
+{
+"d": 101,
+"ot": [
+"Deuteronomy 25-27"
+],
+"nt": [
+"Psalm 51"
+],
+"v": [
+64,
+19
+],
+"maps": [
+[
+"moses",
+"Moses",
+"Deuteronomy 25"
+]
+]
+},
+{
+"d": 102,
+"ot": [
+"Deuteronomy 28"
+],
+"nt": [
+"Luke 16"
+],
+"v": [
+68,
+31
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 16"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 28"
+]
+]
+},
+{
+"d": 103,
+"ot": [
+"Deuteronomy 29-31"
+],
+"nt": [
+"Psalm 52"
+],
+"v": [
+79,
+9
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Deuteronomy 31"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 29"
+]
+]
+},
+{
+"d": 104,
+"ot": [
+"Deuteronomy 32"
+],
+"nt": [
+"Luke 17"
+],
+"v": [
+52,
+36
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 17"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 32"
+]
+]
+},
+{
+"d": 105,
+"ot": [
+"Deuteronomy 33-34",
+"Joshua 1"
+],
+"nt": [
+"Psalm 53-54"
+],
+"v": [
+59,
+13
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Deuteronomy 34"
+],
+[
+"moses",
+"Moses",
+"Deuteronomy 33"
+]
+]
+},
+{
+"d": 106,
+"ot": [
+"Joshua 2-4"
+],
+"nt": [
+"Luke 18"
+],
+"v": [
+65,
+43
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 18"
+],
+[
+"joshua",
+"Joshua",
+"Joshua 2"
+]
+]
+},
+{
+"d": 107,
+"ot": [
+"Joshua 5-7"
+],
+"nt": [
+"Psalm 55"
+],
+"v": [
+68,
+23
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Joshua 5"
+]
+]
+},
+{
+"d": 108,
+"ot": [
+"Joshua 8-9"
+],
+"nt": [
+"Luke 19"
+],
+"v": [
+62,
+48
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 19"
+],
+[
+"joshua",
+"Joshua",
+"Joshua 8"
+]
+]
+},
+{
+"d": 109,
+"ot": [
+"Joshua 10"
+],
+"nt": [
+"Psalm 56"
+],
+"v": [
+43,
+13
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Joshua 10"
+]
+]
+},
+{
+"d": 110,
+"ot": [
+"Joshua 11-12"
+],
+"nt": [
+"Luke 20"
+],
+"v": [
+47,
+47
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 20"
+],
+[
+"joshua",
+"Joshua",
+"Joshua 11"
+]
+]
+},
+{
+"d": 111,
+"ot": [
+"Joshua 13-14"
+],
+"nt": [
+"Psalm 57"
+],
+"v": [
+48,
+11
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Joshua 13"
+]
+]
+},
+{
+"d": 112,
+"ot": [
+"Joshua 15"
+],
+"nt": [
+"Luke 21"
+],
+"v": [
+63,
+38
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 21"
+],
+[
+"joshua",
+"Joshua",
+"Joshua 15"
+]
+]
+},
+{
+"d": 113,
+"ot": [
+"Joshua 16-18"
+],
+"nt": [
+"Psalm 58"
+],
+"v": [
+56,
+11
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Joshua 16"
+]
+]
+},
+{
+"d": 114,
+"ot": [
+"Joshua 19"
+],
+"nt": [
+"Luke 22"
+],
+"v": [
+51,
+71
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 22"
+],
+[
+"john",
+"John the apostle",
+"Luke 22"
+],
+[
+"joshua",
+"Joshua",
+"Joshua 19"
+],
+[
+"peter",
+"Peter",
+"Luke 22"
+]
+]
+},
+{
+"d": 115,
+"ot": [
+"Joshua 20-21"
+],
+"nt": [
+"Psalm 59"
+],
+"v": [
+54,
+17
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Joshua 20"
+]
+]
+},
+{
+"d": 116,
+"ot": [
+"Joshua 22-23"
+],
+"nt": [
+"Luke 23"
+],
+"v": [
+50,
+55
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 23"
+],
+[
+"joshua",
+"Joshua",
+"Joshua 22"
+]
+]
+},
+{
+"d": 117,
+"ot": [
+"Joshua 24",
+"Judges 1"
+],
+"nt": [
+"Psalm 60-61"
+],
+"v": [
+69,
+20
+],
+"maps": [
+[
+"joshua",
+"Joshua",
+"Joshua 24"
+],
+[
+"judges",
+"The Judges",
+"Judges 1"
+]
+]
+},
+{
+"d": 118,
+"ot": [
+"Judges 2-3"
+],
+"nt": [
+"Luke 24"
+],
+"v": [
+54,
+53
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"Luke 24"
+],
+[
+"judges",
+"The Judges",
+"Judges 2"
+]
+]
+},
+{
+"d": 119,
+"ot": [
+"Judges 4-5"
+],
+"nt": [
+"Psalm 62"
+],
+"v": [
+55,
+12
+],
+"maps": [
+[
+"judges",
+"The Judges",
+"Judges 4"
+]
+]
+},
+{
+"d": 120,
+"ot": [
+"Judges 6"
+],
+"nt": [
+"John 1"
+],
+"v": [
+40,
+51
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 1"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"John 1"
+],
+[
+"judges",
+"The Judges",
+"Judges 6"
+],
+[
+"peter",
+"Peter",
+"John 1"
+]
+]
+},
+{
+"d": 121,
+"ot": [
+"Judges 7-8"
+],
+"nt": [
+"Psalm 63-64"
+],
+"v": [
+60,
+21
+],
+"maps": [
+[
+"judges",
+"The Judges",
+"Judges 7"
+]
+]
+},
+{
+"d": 122,
+"ot": [
+"Judges 9"
+],
+"nt": [
+"John 2"
+],
+"v": [
+57,
+25
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 2"
+],
+[
+"judges",
+"The Judges",
+"Judges 9"
+],
+[
+"mary-joseph",
+"Mary and Joseph",
+"John 2"
+]
+]
+},
+{
+"d": 123,
+"ot": [
+"Judges 10-11"
+],
+"nt": [
+"John 3"
+],
+"v": [
+58,
+36
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 3"
+],
+[
+"john-the-baptist",
+"John the Baptist",
+"John 3"
+],
+[
+"judges",
+"The Judges",
+"Judges 10"
+]
+]
+},
+{
+"d": 124,
+"ot": [
+"Judges 12-14"
+],
+"nt": [
+"Psalm 65"
+],
+"v": [
+60,
+13
+],
+"maps": [
+[
+"judges",
+"The Judges",
+"Judges 12"
+]
+]
+},
+{
+"d": 125,
+"ot": [
+"Judges 15-17"
+],
+"nt": [
+"John 4"
+],
+"v": [
+64,
+54
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 4"
+],
+[
+"judges",
+"The Judges",
+"Judges 15"
+]
+]
+},
+{
+"d": 126,
+"ot": [
+"Judges 18-19"
+],
+"nt": [
+"Psalm 66"
+],
+"v": [
+61,
+20
+],
+"maps": []
+},
+{
+"d": 127,
+"ot": [
+"Judges 20"
+],
+"nt": [
+"John 5"
+],
+"v": [
+48,
+46
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 5"
+]
+]
+},
+{
+"d": 128,
+"ot": [
+"Judges 21",
+"Ruth 1"
+],
+"nt": [
+"Psalm 67"
+],
+"v": [
+47,
+7
+],
+"maps": [
+[
+"judges",
+"The Judges",
+"Ruth 1"
+]
+]
+},
+{
+"d": 129,
+"ot": [
+"Ruth 2-4"
+],
+"nt": [
+"John 6"
+],
+"v": [
+63,
+71
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 6"
+],
+[
+"judges",
+"The Judges",
+"Ruth 2"
+],
+[
+"peter",
+"Peter",
+"John 6"
+]
+]
+},
+{
+"d": 130,
+"ot": [
+"1 Samuel 1-2"
+],
+"nt": [
+"Psalm 68"
+],
+"v": [
+64,
+35
+],
+"maps": [
+[
+"judges",
+"The Judges",
+"1 Samuel 1"
+]
+]
+},
+{
+"d": 131,
+"ot": [
+"1 Samuel 3-5"
+],
+"nt": [
+"John 7"
+],
+"v": [
+55,
+52
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 7"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 3"
+]
+]
+},
+{
+"d": 132,
+"ot": [
+"1 Samuel 6-8"
+],
+"nt": [
+"John 8"
+],
+"v": [
+60,
+48
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 8"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 6"
+]
+]
+},
+{
+"d": 133,
+"ot": [
+"1 Samuel 9-10"
+],
+"nt": [
+"Psalm 69"
+],
+"v": [
+54,
+36
+],
+"maps": [
+[
+"judges",
+"The Judges",
+"1 Samuel 9"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 9"
+]
+]
+},
+{
+"d": 134,
+"ot": [
+"1 Samuel 11-13"
+],
+"nt": [
+"John 9",
+"Psalm 70"
+],
+"v": [
+63,
+46
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 9"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 11"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 11"
+]
+]
+},
+{
+"d": 135,
+"ot": [
+"1 Samuel 14"
+],
+"nt": [
+"John 10"
+],
+"v": [
+52,
+42
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 10"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 14"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 14"
+]
+]
+},
+{
+"d": 136,
+"ot": [
+"1 Samuel 15-16"
+],
+"nt": [
+"Psalm 71"
+],
+"v": [
+58,
+24
+],
+"maps": [
+[
+"david",
+"David",
+"1 Samuel 16"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 15"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 15"
+]
+]
+},
+{
+"d": 137,
+"ot": [
+"1 Samuel 17"
+],
+"nt": [
+"John 11"
+],
+"v": [
+58,
+57
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 11"
+],
+[
+"david",
+"David",
+"1 Samuel 17"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 17"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 17"
+]
+]
+},
+{
+"d": 138,
+"ot": [
+"1 Samuel 18-19"
+],
+"nt": [
+"John 12"
+],
+"v": [
+54,
+50
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 12"
+],
+[
+"david",
+"David",
+"1 Samuel 18"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 18"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 18"
+]
+]
+},
+{
+"d": 139,
+"ot": [
+"1 Samuel 20-21"
+],
+"nt": [
+"Psalm 72"
+],
+"v": [
+57,
+20
+],
+"maps": [
+[
+"david",
+"David",
+"1 Samuel 20"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 20"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 20"
+]
+]
+},
+{
+"d": 140,
+"ot": [
+"1 Samuel 22-23"
+],
+"nt": [
+"John 13"
+],
+"v": [
+52,
+38
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 13"
+],
+[
+"david",
+"David",
+"1 Samuel 22"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 22"
+],
+[
+"peter",
+"Peter",
+"John 13"
+],
+[
+"prophets",
+"The Prophets",
+"1 Samuel 22"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 22"
+]
+]
+},
+{
+"d": 141,
+"ot": [
+"1 Samuel 24-25"
+],
+"nt": [
+"John 14"
+],
+"v": [
+66,
+31
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 14"
+],
+[
+"david",
+"David",
+"1 Samuel 24"
+],
+[
+"judges",
+"The Judges",
+"1 Samuel 24"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 24"
+]
+]
+},
+{
+"d": 142,
+"ot": [
+"1 Samuel 26-28"
+],
+"nt": [
+"Psalm 73"
+],
+"v": [
+62,
+28
+],
+"maps": [
+[
+"david",
+"David",
+"1 Samuel 26"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 26"
+]
+]
+},
+{
+"d": 143,
+"ot": [
+"1 Samuel 29-31"
+],
+"nt": [
+"John 15"
+],
+"v": [
+55,
+27
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 15"
+],
+[
+"david",
+"David",
+"1 Samuel 29"
+],
+[
+"saul",
+"Saul",
+"1 Samuel 29"
+]
+]
+},
+{
+"d": 144,
+"ot": [
+"2 Samuel 1-2"
+],
+"nt": [
+"John 16"
+],
+"v": [
+59,
+33
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 16"
+],
+[
+"david",
+"David",
+"2 Samuel 1"
+]
+]
+},
+{
+"d": 145,
+"ot": [
+"2 Samuel 3-5"
+],
+"nt": [
+"John 17"
+],
+"v": [
+76,
+26
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 17"
+],
+[
+"david",
+"David",
+"2 Samuel 3"
+]
+]
+},
+{
+"d": 146,
+"ot": [
+"2 Samuel 6-7"
+],
+"nt": [
+"Psalm 74"
+],
+"v": [
+52,
+23
+],
+"maps": [
+[
+"david",
+"David",
+"2 Samuel 6"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 7"
+]
+]
+},
+{
+"d": 147,
+"ot": [
+"2 Samuel 8-10"
+],
+"nt": [
+"John 18"
+],
+"v": [
+50,
+40
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 18"
+],
+[
+"david",
+"David",
+"2 Samuel 8"
+],
+[
+"peter",
+"Peter",
+"John 18"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 8"
+]
+]
+},
+{
+"d": 148,
+"ot": [
+"2 Samuel 11-12"
+],
+"nt": [
+"Psalm 75"
+],
+"v": [
+58,
+10
+],
+"maps": [
+[
+"david",
+"David",
+"2 Samuel 11"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 11"
+]
+]
+},
+{
+"d": 149,
+"ot": [
+"2 Samuel 13-14"
+],
+"nt": [
+"John 19"
+],
+"v": [
+72,
+42
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 19"
+],
+[
+"david",
+"David",
+"2 Samuel 13"
+],
+[
+"john",
+"John the apostle",
+"John 19"
+],
+[
+"mary-joseph",
+"Mary and Joseph",
+"John 19"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 13"
+]
+]
+},
+{
+"d": 150,
+"ot": [
+"2 Samuel 15-16"
+],
+"nt": [
+"Psalm 76"
+],
+"v": [
+60,
+12
+],
+"maps": [
+[
+"david",
+"David",
+"2 Samuel 15"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 15"
+]
+]
+},
+{
+"d": 151,
+"ot": [
+"2 Samuel 17-18"
+],
+"nt": [
+"John 20"
+],
+"v": [
+62,
+31
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 20"
+],
+[
+"david",
+"David",
+"2 Samuel 17"
+],
+[
+"john",
+"John the apostle",
+"John 20"
+],
+[
+"peter",
+"Peter",
+"John 20"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 17"
+]
+]
+},
+{
+"d": 152,
+"ot": [
+"2 Samuel 19"
+],
+"nt": [
+"John 21"
+],
+"v": [
+43,
+25
+],
+"maps": [
+[
+"jesus",
+"Footsteps of Jesus",
+"John 21"
+],
+[
+"david",
+"David",
+"2 Samuel 19"
+],
+[
+"john",
+"John the apostle",
+"John 21"
+],
+[
+"peter",
+"Peter",
+"John 21"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 19"
+]
+]
+},
+{
+"d": 153,
+"ot": [
+"2 Samuel 20-21"
+],
+"nt": [
+"Psalm 77"
+],
+"v": [
+48,
+20
+],
+"maps": [
+[
+"david",
+"David",
+"2 Samuel 20"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 20"
+]
+]
+},
+{
+"d": 154,
+"ot": [
+"2 Samuel 22"
+],
+"nt": [
+"Acts 1"
+],
+"v": [
+51,
+26
+],
+"maps": [
+[
+"david",
+"David",
+"2 Samuel 22"
+],
+[
+"john",
+"John the apostle",
+"Acts 1"
+],
+[
+"mary-joseph",
+"Mary and Joseph",
+"Acts 1"
+],
+[
+"peter",
+"Peter",
+"Acts 1"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 22"
+]
+]
+},
+{
+"d": 155,
+"ot": [
+"2 Samuel 23-24"
+],
+"nt": [
+"Acts 2"
+],
+"v": [
+64,
+47
+],
+"maps": [
+[
+"david",
+"David",
+"2 Samuel 23"
+],
+[
+"peter",
+"Peter",
+"Acts 2"
+],
+[
+"prophets",
+"The Prophets",
+"2 Samuel 23"
+]
+]
+},
+{
+"d": 156,
+"ot": [
+"1 Kings 1"
+],
+"nt": [
+"Acts 3"
+],
+"v": [
+53,
+26
+],
+"maps": [
+[
+"david",
+"David",
+"1 Kings 1"
+],
+[
+"john",
+"John the apostle",
+"Acts 3"
+],
+[
+"peter",
+"Peter",
+"Acts 3"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 1"
+],
+[
+"solomon",
+"Solomon",
+"1 Kings 1"
+]
+]
+},
+{
+"d": 157,
+"ot": [
+"1 Kings 2"
+],
+"nt": [
+"Acts 4"
+],
+"v": [
+46,
+37
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Acts 4"
+],
+[
+"david",
+"David",
+"1 Kings 2"
+],
+[
+"john",
+"John the apostle",
+"Acts 4"
+],
+[
+"peter",
+"Peter",
+"Acts 4"
+],
+[
+"solomon",
+"Solomon",
+"1 Kings 2"
+]
+]
+},
+{
+"d": 158,
+"ot": [
+"1 Kings 3-4"
+],
+"nt": [
+"Psalm 78"
+],
+"v": [
+62,
+72
+],
+"maps": [
+[
+"solomon",
+"Solomon",
+"1 Kings 3"
+]
+]
+},
+{
+"d": 159,
+"ot": [
+"1 Kings 5-6"
+],
+"nt": [
+"Acts 5"
+],
+"v": [
+56,
+42
+],
+"maps": [
+[
+"peter",
+"Peter",
+"Acts 5"
+],
+[
+"solomon",
+"Solomon",
+"1 Kings 5"
+]
+]
+},
+{
+"d": 160,
+"ot": [
+"1 Kings 7"
+],
+"nt": [
+"Acts 6"
+],
+"v": [
+51,
+15
+],
+"maps": [
+[
+"philip",
+"Philip the evangelist",
+"Acts 6"
+],
+[
+"solomon",
+"Solomon",
+"1 Kings 7"
+]
+]
+},
+{
+"d": 161,
+"ot": [
+"1 Kings 8"
+],
+"nt": [
+"Acts 7"
+],
+"v": [
+66,
+60
+],
+"maps": [
+[
+"paul",
+"Paul",
+"Acts 7"
+],
+[
+"solomon",
+"Solomon",
+"1 Kings 8"
+]
+]
+},
+{
+"d": 162,
+"ot": [
+"1 Kings 9-10"
+],
+"nt": [
+"Acts 8"
+],
+"v": [
+57,
+39
+],
+"maps": [
+[
+"john",
+"John the apostle",
+"Acts 8"
+],
+[
+"paul",
+"Paul",
+"Acts 8"
+],
+[
+"peter",
+"Peter",
+"Acts 8"
+],
+[
+"philip",
+"Philip the evangelist",
+"Acts 8"
+],
+[
+"solomon",
+"Solomon",
+"1 Kings 9"
+]
+]
+},
+{
+"d": 163,
+"ot": [
+"1 Kings 11"
+],
+"nt": [
+"Psalm 79"
+],
+"v": [
+43,
+13
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 11"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 11"
+],
+[
+"solomon",
+"Solomon",
+"1 Kings 11"
+]
+]
+},
+{
+"d": 164,
+"ot": [
+"1 Kings 12-13"
+],
+"nt": [
+"Acts 9"
+],
+"v": [
+67,
+43
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Acts 9"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 12"
+],
+[
+"paul",
+"Paul",
+"Acts 9"
+],
+[
+"peter",
+"Peter",
+"Acts 9"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 12"
+]
+]
+},
+{
+"d": 165,
+"ot": [
+"1 Kings 14-15"
+],
+"nt": [
+"Psalm 80"
+],
+"v": [
+65,
+19
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 14"
+],
+[
+"prophets",
+"The Prophets",
+"1 Kings 14"
+]
+]
+},
+{
+"d": 166,
+"ot": [
+"1 Kings 16-17"
+],
+"nt": [
+"Acts 10"
+],
+"v": [
+58,
+48
+],
+"maps": [
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"1 Kings 17"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 16"
+],
+[
+"peter",
+"Peter",
+"Acts 10"
+]
+]
+},
+{
+"d": 167,
+"ot": [
+"1 Kings 18-19"
+],
+"nt": [
+"Psalm 81"
+],
+"v": [
+67,
+16
+],
+"maps": [
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"1 Kings 18"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 18"
+]
+]
+},
+{
+"d": 168,
+"ot": [
+"1 Kings 20-21"
+],
+"nt": [
+"Acts 11"
+],
+"v": [
+72,
+30
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Acts 11"
+],
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"1 Kings 20"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 20"
+],
+[
+"paul",
+"Paul",
+"Acts 11"
+],
+[
+"peter",
+"Peter",
+"Acts 11"
+]
+]
+},
+{
+"d": 169,
+"ot": [
+"1 Kings 22",
+"2 Kings 1"
+],
+"nt": [
+"Psalm 82",
+"Acts 12"
+],
+"v": [
+70,
+33
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Acts 12"
+],
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"2 Kings 1"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"1 Kings 22"
+],
+[
+"peter",
+"Peter",
+"Acts 12"
+]
+]
+},
+{
+"d": 170,
+"ot": [
+"2 Kings 2-3"
+],
+"nt": [
+"Acts 13"
+],
+"v": [
+52,
+52
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Acts 13"
+],
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"2 Kings 2"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 3"
+],
+[
+"paul",
+"Paul",
+"Acts 13"
+]
+]
+},
+{
+"d": 171,
+"ot": [
+"2 Kings 4-5"
+],
+"nt": [
+"Psalm 83"
+],
+"v": [
+71,
+18
+],
+"maps": [
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"2 Kings 4"
+]
+]
+},
+{
+"d": 172,
+"ot": [
+"2 Kings 6-7"
+],
+"nt": [
+"Acts 14"
+],
+"v": [
+53,
+28
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Acts 14"
+],
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"2 Kings 6"
+],
+[
+"paul",
+"Paul",
+"Acts 14"
+]
+]
+},
+{
+"d": 173,
+"ot": [
+"2 Kings 8-9"
+],
+"nt": [
+"Psalm 84"
+],
+"v": [
+66,
+12
+],
+"maps": [
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"2 Kings 8"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 9"
+]
+]
+},
+{
+"d": 174,
+"ot": [
+"2 Kings 10-11"
+],
+"nt": [
+"Acts 15"
+],
+"v": [
+57,
+40
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Acts 15"
+],
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"2 Kings 10"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 10"
+],
+[
+"paul",
+"Paul",
+"Acts 15"
+],
+[
+"peter",
+"Peter",
+"Acts 15"
+]
+]
+},
+{
+"d": 175,
+"ot": [
+"2 Kings 12-13"
+],
+"nt": [
+"Psalm 85"
+],
+"v": [
+46,
+13
+],
+"maps": [
+[
+"elijah-elisha",
+"Elijah and Elisha",
+"2 Kings 12"
+]
+]
+},
+{
+"d": 176,
+"ot": [
+"2 Kings 14-15"
+],
+"nt": [
+"Acts 16"
+],
+"v": [
+67,
+40
+],
+"maps": [
+[
+"jonah",
+"Jonah",
+"2 Kings 14"
+],
+[
+"paul",
+"Paul",
+"Acts 16"
+]
+]
+},
+{
+"d": 177,
+"ot": [
+"2 Kings 16-17"
+],
+"nt": [
+"Psalm 86"
+],
+"v": [
+61,
+17
+],
+"maps": []
+},
+{
+"d": 178,
+"ot": [
+"2 Kings 18-19"
+],
+"nt": [
+"Acts 17"
+],
+"v": [
+74,
+34
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 18"
+],
+[
+"paul",
+"Paul",
+"Acts 17"
+]
+]
+},
+{
+"d": 179,
+"ot": [
+"2 Kings 20-21"
+],
+"nt": [
+"Psalm 87",
+"Acts 18"
+],
+"v": [
+47,
+35
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 20"
+],
+[
+"paul",
+"Paul",
+"Acts 18"
+],
+[
+"priscilla-aquila",
+"Priscilla and Aquila",
+"Acts 18"
+]
+]
+},
+{
+"d": 180,
+"ot": [
+"2 Kings 22-23"
+],
+"nt": [
+"Acts 19"
+],
+"v": [
+57,
+40
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"2 Kings 22"
+],
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Kings 22"
+],
+[
+"paul",
+"Paul",
+"Acts 19"
+]
+]
+},
+{
+"d": 181,
+"ot": [
+"2 Kings 24-25"
+],
+"nt": [
+"Psalm 88"
+],
+"v": [
+50,
+18
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"2 Kings 24"
+]
+]
+},
+{
+"d": 182,
+"ot": [
+"1 Chronicles 1"
+],
+"nt": [
+"Acts 20"
+],
+"v": [
+54,
+38
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 1"
+],
+[
+"paul",
+"Paul",
+"Acts 20"
+]
+]
+},
+{
+"d": 183,
+"ot": [
+"1 Chronicles 2-3"
+],
+"nt": [
+"Acts 21"
+],
+"v": [
+79,
+40
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 2"
+],
+[
+"paul",
+"Paul",
+"Acts 21"
+],
+[
+"philip",
+"Philip the evangelist",
+"Acts 21"
+]
+]
+},
+{
+"d": 184,
+"ot": [
+"1 Chronicles 4-5"
+],
+"nt": [
+"Acts 22"
+],
+"v": [
+69,
+30
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 4"
+],
+[
+"paul",
+"Paul",
+"Acts 22"
+]
+]
+},
+{
+"d": 185,
+"ot": [
+"1 Chronicles 6"
+],
+"nt": [
+"Psalm 89"
+],
+"v": [
+81,
+52
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 6"
+]
+]
+},
+{
+"d": 186,
+"ot": [
+"1 Chronicles 7"
+],
+"nt": [
+"Acts 23"
+],
+"v": [
+40,
+35
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 7"
+],
+[
+"paul",
+"Paul",
+"Acts 23"
+]
+]
+},
+{
+"d": 187,
+"ot": [
+"1 Chronicles 8"
+],
+"nt": [
+"Acts 24"
+],
+"v": [
+40,
+26
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 8"
+],
+[
+"paul",
+"Paul",
+"Acts 24"
+]
+]
+},
+{
+"d": 188,
+"ot": [
+"1 Chronicles 9-10"
+],
+"nt": [
+"Acts 25"
+],
+"v": [
+58,
+27
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 9"
+],
+[
+"paul",
+"Paul",
+"Acts 25"
+]
+]
+},
+{
+"d": 189,
+"ot": [
+"1 Chronicles 11"
+],
+"nt": [
+"Psalm 90"
+],
+"v": [
+47,
+17
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 11"
+]
+]
+},
+{
+"d": 190,
+"ot": [
+"1 Chronicles 12-13"
+],
+"nt": [
+"Acts 26"
+],
+"v": [
+54,
+32
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 12"
+],
+[
+"paul",
+"Paul",
+"Acts 26"
+]
+]
+},
+{
+"d": 191,
+"ot": [
+"1 Chronicles 14-15"
+],
+"nt": [
+"Acts 27"
+],
+"v": [
+46,
+44
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 14"
+],
+[
+"paul",
+"Paul",
+"Acts 27"
+]
+]
+},
+{
+"d": 192,
+"ot": [
+"1 Chronicles 16"
+],
+"nt": [
+"Psalm 91"
+],
+"v": [
+43,
+16
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 16"
+]
+]
+},
+{
+"d": 193,
+"ot": [
+"1 Chronicles 17-19"
+],
+"nt": [
+"Acts 28"
+],
+"v": [
+63,
+30
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 17"
+],
+[
+"paul",
+"Paul",
+"Acts 28"
+]
+]
+},
+{
+"d": 194,
+"ot": [
+"1 Chronicles 20-22"
+],
+"nt": [
+"Psalm 92"
+],
+"v": [
+57,
+15
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 20"
+]
+]
+},
+{
+"d": 195,
+"ot": [
+"1 Chronicles 23-24"
+],
+"nt": [
+"Romans 1"
+],
+"v": [
+63,
+32
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 23"
+]
+]
+},
+{
+"d": 196,
+"ot": [
+"1 Chronicles 25-26"
+],
+"nt": [
+"Psalm 93",
+"Romans 2"
+],
+"v": [
+63,
+34
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 25"
+]
+]
+},
+{
+"d": 197,
+"ot": [
+"1 Chronicles 27-28"
+],
+"nt": [
+"Romans 3"
+],
+"v": [
+55,
+31
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 27"
+]
+]
+},
+{
+"d": 198,
+"ot": [
+"1 Chronicles 29",
+"2 Chronicles 1-2"
+],
+"nt": [
+"Psalm 94"
+],
+"v": [
+65,
+23
+],
+"maps": [
+[
+"david",
+"David",
+"1 Chronicles 29"
+],
+[
+"solomon",
+"Solomon",
+"2 Chronicles 1"
+]
+]
+},
+{
+"d": 199,
+"ot": [
+"2 Chronicles 3-5"
+],
+"nt": [
+"Romans 4"
+],
+"v": [
+53,
+25
+],
+"maps": [
+[
+"solomon",
+"Solomon",
+"2 Chronicles 3"
+]
+]
+},
+{
+"d": 200,
+"ot": [
+"2 Chronicles 6-7"
+],
+"nt": [
+"Romans 5"
+],
+"v": [
+64,
+21
+],
+"maps": [
+[
+"solomon",
+"Solomon",
+"2 Chronicles 6"
+]
+]
+},
+{
+"d": 201,
+"ot": [
+"2 Chronicles 8-9"
+],
+"nt": [
+"Psalm 95"
+],
+"v": [
+49,
+11
+],
+"maps": [
+[
+"solomon",
+"Solomon",
+"2 Chronicles 8"
+]
+]
+},
+{
+"d": 202,
+"ot": [
+"2 Chronicles 10-12"
+],
+"nt": [
+"Romans 6"
+],
+"v": [
+58,
+23
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 11"
+],
+[
+"prophets",
+"The Prophets",
+"2 Chronicles 12"
+]
+]
+},
+{
+"d": 203,
+"ot": [
+"2 Chronicles 13-15"
+],
+"nt": [
+"Romans 7"
+],
+"v": [
+56,
+25
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 13"
+]
+]
+},
+{
+"d": 204,
+"ot": [
+"2 Chronicles 16-18"
+],
+"nt": [
+"Psalm 96"
+],
+"v": [
+67,
+13
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 16"
+]
+]
+},
+{
+"d": 205,
+"ot": [
+"2 Chronicles 19-20"
+],
+"nt": [
+"Romans 8"
+],
+"v": [
+48,
+39
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 19"
+]
+]
+},
+{
+"d": 206,
+"ot": [
+"2 Chronicles 21-23"
+],
+"nt": [
+"Psalm 97"
+],
+"v": [
+53,
+12
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 21"
+]
+]
+},
+{
+"d": 207,
+"ot": [
+"2 Chronicles 24-25"
+],
+"nt": [
+"Romans 9"
+],
+"v": [
+55,
+33
+],
+"maps": []
+},
+{
+"d": 208,
+"ot": [
+"2 Chronicles 26-28"
+],
+"nt": [
+"Psalm 98",
+"Romans 10"
+],
+"v": [
+59,
+30
+],
+"maps": []
+},
+{
+"d": 209,
+"ot": [
+"2 Chronicles 29-30"
+],
+"nt": [
+"Psalm 99"
+],
+"v": [
+63,
+9
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 29"
+]
+]
+},
+{
+"d": 210,
+"ot": [
+"2 Chronicles 31-32"
+],
+"nt": [
+"Romans 11"
+],
+"v": [
+54,
+36
+],
+"maps": [
+[
+"kings",
+"Kings of Israel and Judah",
+"2 Chronicles 32"
+]
+]
+},
+{
+"d": 211,
+"ot": [
+"2 Chronicles 33-34"
+],
+"nt": [
+"Psalm 100-101"
+],
+"v": [
+58,
+13
+],
+"maps": []
+},
+{
+"d": 212,
+"ot": [
+"2 Chronicles 35-36",
+"Ezra 1"
+],
+"nt": [
+"Romans 12"
+],
+"v": [
+61,
+21
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezra 1"
+]
+]
+},
+{
+"d": 213,
+"ot": [
+"Ezra 2"
+],
+"nt": [
+"Romans 13"
+],
+"v": [
+70,
+14
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezra 2"
+]
+]
+},
+{
+"d": 214,
+"ot": [
+"Ezra 3-5"
+],
+"nt": [
+"Romans 14"
+],
+"v": [
+54,
+23
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezra 3"
+]
+]
+},
+{
+"d": 215,
+"ot": [
+"Ezra 6-7"
+],
+"nt": [
+"Psalm 102"
+],
+"v": [
+50,
+28
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezra 6"
+]
+]
+},
+{
+"d": 216,
+"ot": [
+"Ezra 8-9"
+],
+"nt": [
+"Romans 15"
+],
+"v": [
+51,
+33
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezra 8"
+]
+]
+},
+{
+"d": 217,
+"ot": [
+"Ezra 10",
+"Nehemiah 1"
+],
+"nt": [
+"Romans 16"
+],
+"v": [
+55,
+24
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezra 10"
+],
+[
+"priscilla-aquila",
+"Priscilla and Aquila",
+"Romans 16"
+]
+]
+},
+{
+"d": 218,
+"ot": [
+"Nehemiah 2-3"
+],
+"nt": [
+"1 Corinthians 1"
+],
+"v": [
+52,
+31
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Nehemiah 2"
+]
+]
+},
+{
+"d": 219,
+"ot": [
+"Nehemiah 4-6"
+],
+"nt": [
+"Psalm 103"
+],
+"v": [
+61,
+22
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Nehemiah 4"
+]
+]
+},
+{
+"d": 220,
+"ot": [
+"Nehemiah 7"
+],
+"nt": [
+"1 Corinthians 2"
+],
+"v": [
+72,
+16
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Nehemiah 7"
+]
+]
+},
+{
+"d": 221,
+"ot": [
+"Nehemiah 8-9"
+],
+"nt": [
+"1 Corinthians 3"
+],
+"v": [
+56,
+23
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Nehemiah 8"
+],
+[
+"priscilla-aquila",
+"Priscilla and Aquila",
+"1 Corinthians 3"
+]
+]
+},
+{
+"d": 222,
+"ot": [
+"Nehemiah 10-11"
+],
+"nt": [
+"1 Corinthians 4"
+],
+"v": [
+75,
+21
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Nehemiah 10"
+]
+]
+},
+{
+"d": 223,
+"ot": [
+"Nehemiah 12"
+],
+"nt": [
+"1 Corinthians 5"
+],
+"v": [
+47,
+13
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Nehemiah 12"
+]
+]
+},
+{
+"d": 224,
+"ot": [
+"Nehemiah 13",
+"Esther 1"
+],
+"nt": [
+"1 Corinthians 6"
+],
+"v": [
+53,
+20
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Nehemiah 13"
+]
+]
+},
+{
+"d": 225,
+"ot": [
+"Esther 2-4"
+],
+"nt": [
+"Psalm 104"
+],
+"v": [
+55,
+35
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Esther 2"
+]
+]
+},
+{
+"d": 226,
+"ot": [
+"Esther 5-8"
+],
+"nt": [
+"1 Corinthians 7"
+],
+"v": [
+55,
+40
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Esther 5"
+]
+]
+},
+{
+"d": 227,
+"ot": [
+"Esther 9-10",
+"Job 1"
+],
+"nt": [
+"1 Corinthians 8"
+],
+"v": [
+57,
+13
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Esther 9"
+]
+]
+},
+{
+"d": 228,
+"ot": [
+"Job 2-4"
+],
+"nt": [
+"1 Corinthians 9"
+],
+"v": [
+60,
+27
+],
+"maps": []
+},
+{
+"d": 229,
+"ot": [
+"Job 5-6"
+],
+"nt": [
+"1 Corinthians 10"
+],
+"v": [
+57,
+33
+],
+"maps": []
+},
+{
+"d": 230,
+"ot": [
+"Job 7-8"
+],
+"nt": [
+"Psalm 105"
+],
+"v": [
+43,
+45
+],
+"maps": []
+},
+{
+"d": 231,
+"ot": [
+"Job 9-10"
+],
+"nt": [
+"1 Corinthians 11"
+],
+"v": [
+57,
+34
+],
+"maps": []
+},
+{
+"d": 232,
+"ot": [
+"Job 11-12"
+],
+"nt": [
+"1 Corinthians 12"
+],
+"v": [
+45,
+31
+],
+"maps": []
+},
+{
+"d": 233,
+"ot": [
+"Job 13-14"
+],
+"nt": [
+"1 Corinthians 13"
+],
+"v": [
+50,
+13
+],
+"maps": []
+},
+{
+"d": 234,
+"ot": [
+"Job 15-16"
+],
+"nt": [
+"1 Corinthians 14"
+],
+"v": [
+57,
+40
+],
+"maps": []
+},
+{
+"d": 235,
+"ot": [
+"Job 17-19"
+],
+"nt": [
+"1 Corinthians 15"
+],
+"v": [
+66,
+58
+],
+"maps": []
+},
+{
+"d": 236,
+"ot": [
+"Job 20-21"
+],
+"nt": [
+"Psalm 106"
+],
+"v": [
+63,
+48
+],
+"maps": []
+},
+{
+"d": 237,
+"ot": [
+"Job 22-23"
+],
+"nt": [
+"1 Corinthians 16"
+],
+"v": [
+47,
+24
+],
+"maps": [
+[
+"priscilla-aquila",
+"Priscilla and Aquila",
+"1 Corinthians 16"
+]
+]
+},
+{
+"d": 238,
+"ot": [
+"Job 24-26"
+],
+"nt": [
+"2 Corinthians 1"
+],
+"v": [
+45,
+24
+],
+"maps": []
+},
+{
+"d": 239,
+"ot": [
+"Job 27-28"
+],
+"nt": [
+"2 Corinthians 2"
+],
+"v": [
+51,
+17
+],
+"maps": [
+[
+"paul",
+"Paul",
+"2 Corinthians 2"
+]
+]
+},
+{
+"d": 240,
+"ot": [
+"Job 29-30"
+],
+"nt": [
+"2 Corinthians 3"
+],
+"v": [
+56,
+18
+],
+"maps": []
+},
+{
+"d": 241,
+"ot": [
+"Job 31-32"
+],
+"nt": [
+"2 Corinthians 4"
+],
+"v": [
+62,
+18
+],
+"maps": []
+},
+{
+"d": 242,
+"ot": [
+"Job 33-34"
+],
+"nt": [
+"2 Corinthians 5"
+],
+"v": [
+70,
+21
+],
+"maps": []
+},
+{
+"d": 243,
+"ot": [
+"Job 35-36"
+],
+"nt": [
+"2 Corinthians 6"
+],
+"v": [
+49,
+18
+],
+"maps": []
+},
+{
+"d": 244,
+"ot": [
+"Job 37-38"
+],
+"nt": [
+"Psalm 107"
+],
+"v": [
+65,
+43
+],
+"maps": []
+},
+{
+"d": 245,
+"ot": [
+"Job 39-40"
+],
+"nt": [
+"2 Corinthians 7"
+],
+"v": [
+54,
+16
+],
+"maps": []
+},
+{
+"d": 246,
+"ot": [
+"Job 41-42"
+],
+"nt": [
+"2 Corinthians 8"
+],
+"v": [
+51,
+24
+],
+"maps": []
+},
+{
+"d": 247,
+"ot": [
+"Proverbs 1-2"
+],
+"nt": [
+"2 Corinthians 9"
+],
+"v": [
+55,
+15
+],
+"maps": []
+},
+{
+"d": 248,
+"ot": [
+"Proverbs 3-4"
+],
+"nt": [
+"2 Corinthians 10"
+],
+"v": [
+62,
+18
+],
+"maps": []
+},
+{
+"d": 249,
+"ot": [
+"Proverbs 5-6"
+],
+"nt": [
+"Psalm 108"
+],
+"v": [
+58,
+13
+],
+"maps": []
+},
+{
+"d": 250,
+"ot": [
+"Proverbs 7-8"
+],
+"nt": [
+"2 Corinthians 11"
+],
+"v": [
+63,
+33
+],
+"maps": []
+},
+{
+"d": 251,
+"ot": [
+"Proverbs 9-10"
+],
+"nt": [
+"2 Corinthians 12"
+],
+"v": [
+50,
+21
+],
+"maps": []
+},
+{
+"d": 252,
+"ot": [
+"Proverbs 11-12"
+],
+"nt": [
+"2 Corinthians 13"
+],
+"v": [
+59,
+13
+],
+"maps": []
+},
+{
+"d": 253,
+"ot": [
+"Proverbs 13-14"
+],
+"nt": [
+"Galatians 1"
+],
+"v": [
+60,
+24
+],
+"maps": [
+[
+"paul",
+"Paul",
+"Galatians 1"
+]
+]
+},
+{
+"d": 254,
+"ot": [
+"Proverbs 15-16"
+],
+"nt": [
+"Psalm 109"
+],
+"v": [
+66,
+31
+],
+"maps": []
+},
+{
+"d": 255,
+"ot": [
+"Proverbs 17-18"
+],
+"nt": [
+"Galatians 2"
+],
+"v": [
+52,
+21
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Galatians 2"
+],
+[
+"john",
+"John the apostle",
+"Galatians 2"
+],
+[
+"peter",
+"Peter",
+"Galatians 2"
+]
+]
+},
+{
+"d": 256,
+"ot": [
+"Proverbs 19-20"
+],
+"nt": [
+"Galatians 3",
+"Psalm 110"
+],
+"v": [
+59,
+36
+],
+"maps": []
+},
+{
+"d": 257,
+"ot": [
+"Proverbs 21-22"
+],
+"nt": [
+"Galatians 4"
+],
+"v": [
+60,
+31
+],
+"maps": []
+},
+{
+"d": 258,
+"ot": [
+"Proverbs 23-24"
+],
+"nt": [
+"Psalm 111"
+],
+"v": [
+69,
+10
+],
+"maps": []
+},
+{
+"d": 259,
+"ot": [
+"Proverbs 25-26"
+],
+"nt": [
+"Galatians 5"
+],
+"v": [
+56,
+26
+],
+"maps": []
+},
+{
+"d": 260,
+"ot": [
+"Proverbs 27-28"
+],
+"nt": [
+"Psalm 112",
+"Galatians 6"
+],
+"v": [
+55,
+28
+],
+"maps": []
+},
+{
+"d": 261,
+"ot": [
+"Proverbs 29-30"
+],
+"nt": [
+"Ephesians 1"
+],
+"v": [
+60,
+23
+],
+"maps": []
+},
+{
+"d": 262,
+"ot": [
+"Proverbs 31",
+"Ecclesiastes 1"
+],
+"nt": [
+"Psalm 113",
+"Ephesians 2"
+],
+"v": [
+49,
+31
+],
+"maps": []
+},
+{
+"d": 263,
+"ot": [
+"Ecclesiastes 2-4"
+],
+"nt": [
+"Psalm 114",
+"Ephesians 3"
+],
+"v": [
+64,
+29
+],
+"maps": []
+},
+{
+"d": 264,
+"ot": [
+"Ecclesiastes 5-7"
+],
+"nt": [
+"Ephesians 4"
+],
+"v": [
+61,
+32
+],
+"maps": []
+},
+{
+"d": 265,
+"ot": [
+"Ecclesiastes 8-10"
+],
+"nt": [
+"Psalm 115"
+],
+"v": [
+55,
+18
+],
+"maps": []
+},
+{
+"d": 266,
+"ot": [
+"Ecclesiastes 11-12",
+"Song of Solomon 1-2"
+],
+"nt": [
+"Ephesians 5"
+],
+"v": [
+58,
+33
+],
+"maps": []
+},
+{
+"d": 267,
+"ot": [
+"Song of Solomon 3-6"
+],
+"nt": [
+"Ephesians 6"
+],
+"v": [
+56,
+24
+],
+"maps": []
+},
+{
+"d": 268,
+"ot": [
+"Song of Solomon 7-8",
+"Isaiah 1"
+],
+"nt": [
+"Psalm 116"
+],
+"v": [
+58,
+19
+],
+"maps": []
+},
+{
+"d": 269,
+"ot": [
+"Isaiah 2-3"
+],
+"nt": [
+"Philippians 1",
+"Psalm 117"
+],
+"v": [
+48,
+32
+],
+"maps": []
+},
+{
+"d": 270,
+"ot": [
+"Isaiah 4-6"
+],
+"nt": [
+"Philippians 2"
+],
+"v": [
+49,
+30
+],
+"maps": [
+[
+"paul",
+"Paul",
+"Philippians 2"
+],
+[
+"prophets",
+"The Prophets",
+"Isaiah 6"
+]
+]
+},
+{
+"d": 271,
+"ot": [
+"Isaiah 7-8"
+],
+"nt": [
+"Philippians 3"
+],
+"v": [
+47,
+21
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 7"
+]
+]
+},
+{
+"d": 272,
+"ot": [
+"Isaiah 9-10"
+],
+"nt": [
+"Psalm 118"
+],
+"v": [
+55,
+29
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 9"
+]
+]
+},
+{
+"d": 273,
+"ot": [
+"Isaiah 11-13"
+],
+"nt": [
+"Philippians 4"
+],
+"v": [
+44,
+23
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 11"
+]
+]
+},
+{
+"d": 274,
+"ot": [
+"Isaiah 14-16"
+],
+"nt": [
+"Colossians 1"
+],
+"v": [
+55,
+29
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 14"
+]
+]
+},
+{
+"d": 275,
+"ot": [
+"Isaiah 17-20"
+],
+"nt": [
+"Colossians 2"
+],
+"v": [
+52,
+23
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 17"
+]
+]
+},
+{
+"d": 276,
+"ot": [
+"Isaiah 21-23"
+],
+"nt": [
+"Colossians 3"
+],
+"v": [
+60,
+25
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 21"
+]
+]
+},
+{
+"d": 277,
+"ot": [
+"Isaiah 24-26"
+],
+"nt": [
+"Colossians 4"
+],
+"v": [
+56,
+18
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"Colossians 4"
+],
+[
+"prophets",
+"The Prophets",
+"Isaiah 24"
+]
+]
+},
+{
+"d": 278,
+"ot": [
+"Isaiah 27-29"
+],
+"nt": [
+"Psalm 119:1-48"
+],
+"v": [
+66,
+48
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 27"
+]
+]
+},
+{
+"d": 279,
+"ot": [
+"Isaiah 30-32"
+],
+"nt": [
+"1 Thessalonians 1-2"
+],
+"v": [
+62,
+30
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 30"
+]
+]
+},
+{
+"d": 280,
+"ot": [
+"Isaiah 33-35"
+],
+"nt": [
+"1 Thessalonians 3"
+],
+"v": [
+51,
+13
+],
+"maps": [
+[
+"paul",
+"Paul",
+"1 Thessalonians 3"
+],
+[
+"prophets",
+"The Prophets",
+"Isaiah 33"
+]
+]
+},
+{
+"d": 281,
+"ot": [
+"Isaiah 36-37"
+],
+"nt": [
+"1 Thessalonians 4"
+],
+"v": [
+60,
+18
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 36"
+]
+]
+},
+{
+"d": 282,
+"ot": [
+"Isaiah 38-40"
+],
+"nt": [
+"1 Thessalonians 5"
+],
+"v": [
+61,
+28
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Isaiah 38"
+]
+]
+},
+{
+"d": 283,
+"ot": [
+"Isaiah 41-42"
+],
+"nt": [
+"2 Thessalonians 1-2"
+],
+"v": [
+54,
+29
+],
+"maps": []
+},
+{
+"d": 284,
+"ot": [
+"Isaiah 43-44"
+],
+"nt": [
+"2 Thessalonians 3"
+],
+"v": [
+56,
+18
+],
+"maps": []
+},
+{
+"d": 285,
+"ot": [
+"Isaiah 45-47"
+],
+"nt": [
+"1 Timothy 1"
+],
+"v": [
+53,
+20
+],
+"maps": [
+[
+"paul",
+"Paul",
+"1 Timothy 1"
+]
+]
+},
+{
+"d": 286,
+"ot": [
+"Isaiah 48-50"
+],
+"nt": [
+"Psalm 119:49-96"
+],
+"v": [
+59,
+48
+],
+"maps": []
+},
+{
+"d": 287,
+"ot": [
+"Isaiah 51-53"
+],
+"nt": [
+"1 Timothy 2"
+],
+"v": [
+50,
+15
+],
+"maps": []
+},
+{
+"d": 288,
+"ot": [
+"Isaiah 54-57"
+],
+"nt": [
+"1 Timothy 3"
+],
+"v": [
+63,
+16
+],
+"maps": []
+},
+{
+"d": 289,
+"ot": [
+"Isaiah 58-60"
+],
+"nt": [
+"1 Timothy 4"
+],
+"v": [
+57,
+16
+],
+"maps": []
+},
+{
+"d": 290,
+"ot": [
+"Isaiah 61-64"
+],
+"nt": [
+"1 Timothy 5"
+],
+"v": [
+53,
+25
+],
+"maps": []
+},
+{
+"d": 291,
+"ot": [
+"Isaiah 65-66"
+],
+"nt": [
+"1 Timothy 6"
+],
+"v": [
+49,
+21
+],
+"maps": []
+},
+{
+"d": 292,
+"ot": [
+"Jeremiah 1-2"
+],
+"nt": [
+"2 Timothy 1"
+],
+"v": [
+56,
+18
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 1"
+],
+[
+"paul",
+"Paul",
+"2 Timothy 1"
+]
+]
+},
+{
+"d": 293,
+"ot": [
+"Jeremiah 3-4"
+],
+"nt": [
+"2 Timothy 2"
+],
+"v": [
+56,
+26
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 3"
+],
+[
+"paul",
+"Paul",
+"2 Timothy 2"
+]
+]
+},
+{
+"d": 294,
+"ot": [
+"Jeremiah 5-6"
+],
+"nt": [
+"Psalm 119:97-136"
+],
+"v": [
+61,
+40
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 5"
+]
+]
+},
+{
+"d": 295,
+"ot": [
+"Jeremiah 7-8"
+],
+"nt": [
+"2 Timothy 3"
+],
+"v": [
+56,
+17
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 7"
+],
+[
+"paul",
+"Paul",
+"2 Timothy 3"
+]
+]
+},
+{
+"d": 296,
+"ot": [
+"Jeremiah 9-10"
+],
+"nt": [
+"2 Timothy 4"
+],
+"v": [
+51,
+22
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 9"
+],
+[
+"paul",
+"Paul",
+"2 Timothy 4"
+],
+[
+"priscilla-aquila",
+"Priscilla and Aquila",
+"2 Timothy 4"
+]
+]
+},
+{
+"d": 297,
+"ot": [
+"Jeremiah 11-13"
+],
+"nt": [
+"Titus 1"
+],
+"v": [
+67,
+16
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 11"
+],
+[
+"paul",
+"Paul",
+"Titus 1"
+]
+]
+},
+{
+"d": 298,
+"ot": [
+"Jeremiah 14-16"
+],
+"nt": [
+"Titus 2"
+],
+"v": [
+64,
+15
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 14"
+]
+]
+},
+{
+"d": 299,
+"ot": [
+"Jeremiah 17-18"
+],
+"nt": [
+"Titus 3"
+],
+"v": [
+50,
+15
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 17"
+],
+[
+"paul",
+"Paul",
+"Titus 3"
+],
+[
+"priscilla-aquila",
+"Priscilla and Aquila",
+"Titus 3"
+]
+]
+},
+{
+"d": 300,
+"ot": [
+"Jeremiah 19-21"
+],
+"nt": [
+"Philemon"
+],
+"v": [
+47,
+25
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 19"
+]
+]
+},
+{
+"d": 301,
+"ot": [
+"Jeremiah 22-23"
+],
+"nt": [
+"Hebrews 1"
+],
+"v": [
+70,
+14
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 22"
+]
+]
+},
+{
+"d": 302,
+"ot": [
+"Jeremiah 24-25"
+],
+"nt": [
+"Hebrews 2"
+],
+"v": [
+48,
+18
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 24"
+]
+]
+},
+{
+"d": 303,
+"ot": [
+"Jeremiah 26-27"
+],
+"nt": [
+"Psalm 119:137-176"
+],
+"v": [
+46,
+40
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 26"
+]
+]
+},
+{
+"d": 304,
+"ot": [
+"Jeremiah 28-29"
+],
+"nt": [
+"Hebrews 3"
+],
+"v": [
+49,
+19
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 28"
+]
+]
+},
+{
+"d": 305,
+"ot": [
+"Jeremiah 30-31"
+],
+"nt": [
+"Hebrews 4-5"
+],
+"v": [
+64,
+30
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 30"
+]
+]
+},
+{
+"d": 306,
+"ot": [
+"Jeremiah 32"
+],
+"nt": [
+"Hebrews 6",
+"Psalm 120"
+],
+"v": [
+44,
+27
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 32"
+]
+]
+},
+{
+"d": 307,
+"ot": [
+"Jeremiah 33-35"
+],
+"nt": [
+"Hebrews 7"
+],
+"v": [
+67,
+28
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 33"
+]
+]
+},
+{
+"d": 308,
+"ot": [
+"Jeremiah 36-37"
+],
+"nt": [
+"Psalm 121",
+"Hebrews 8",
+"Psalm 122"
+],
+"v": [
+53,
+30
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 36"
+]
+]
+},
+{
+"d": 309,
+"ot": [
+"Jeremiah 38-40"
+],
+"nt": [
+"Hebrews 9",
+"Psalm 123"
+],
+"v": [
+62,
+32
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 38"
+]
+]
+},
+{
+"d": 310,
+"ot": [
+"Jeremiah 41-43"
+],
+"nt": [
+"Hebrews 10"
+],
+"v": [
+53,
+39
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 41"
+]
+]
+},
+{
+"d": 311,
+"ot": [
+"Jeremiah 44-46"
+],
+"nt": [
+"Psalm 124-125"
+],
+"v": [
+63,
+13
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 44"
+]
+]
+},
+{
+"d": 312,
+"ot": [
+"Jeremiah 47-48"
+],
+"nt": [
+"Hebrews 11"
+],
+"v": [
+54,
+40
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 47"
+]
+]
+},
+{
+"d": 313,
+"ot": [
+"Jeremiah 49"
+],
+"nt": [
+"Psalm 126-127"
+],
+"v": [
+39,
+11
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 49"
+]
+]
+},
+{
+"d": 314,
+"ot": [
+"Jeremiah 50"
+],
+"nt": [
+"Hebrews 12"
+],
+"v": [
+46,
+29
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 50"
+]
+]
+},
+{
+"d": 315,
+"ot": [
+"Jeremiah 51"
+],
+"nt": [
+"Psalm 128-129"
+],
+"v": [
+64,
+14
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 51"
+]
+]
+},
+{
+"d": 316,
+"ot": [
+"Jeremiah 52",
+"Lamentations 1-2"
+],
+"nt": [
+"Hebrews 13",
+"Psalm 130"
+],
+"v": [
+78,
+33
+],
+"maps": [
+[
+"jeremiah",
+"Jeremiah",
+"Jeremiah 52"
+]
+]
+},
+{
+"d": 317,
+"ot": [
+"Lamentations 3"
+],
+"nt": [
+"James 1"
+],
+"v": [
+66,
+27
+],
+"maps": []
+},
+{
+"d": 318,
+"ot": [
+"Lamentations 4-5",
+"Ezekiel 1"
+],
+"nt": [
+"Psalm 131",
+"James 2"
+],
+"v": [
+72,
+29
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 1"
+]
+]
+},
+{
+"d": 319,
+"ot": [
+"Ezekiel 2-4"
+],
+"nt": [
+"James 3"
+],
+"v": [
+54,
+18
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 2"
+]
+]
+},
+{
+"d": 320,
+"ot": [
+"Ezekiel 5-7"
+],
+"nt": [
+"Psalm 132"
+],
+"v": [
+58,
+18
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 5"
+]
+]
+},
+{
+"d": 321,
+"ot": [
+"Ezekiel 8-10"
+],
+"nt": [
+"James 4",
+"Psalm 133"
+],
+"v": [
+51,
+20
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 8"
+]
+]
+},
+{
+"d": 322,
+"ot": [
+"Ezekiel 11-12"
+],
+"nt": [
+"James 5",
+"Psalm 134"
+],
+"v": [
+53,
+23
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 11"
+]
+]
+},
+{
+"d": 323,
+"ot": [
+"Ezekiel 13-15"
+],
+"nt": [
+"1 Peter 1"
+],
+"v": [
+54,
+25
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 13"
+]
+]
+},
+{
+"d": 324,
+"ot": [
+"Ezekiel 16"
+],
+"nt": [
+"1 Peter 2"
+],
+"v": [
+63,
+25
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 16"
+]
+]
+},
+{
+"d": 325,
+"ot": [
+"Ezekiel 17-18"
+],
+"nt": [
+"Psalm 135"
+],
+"v": [
+56,
+21
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 17"
+]
+]
+},
+{
+"d": 326,
+"ot": [
+"Ezekiel 19-20"
+],
+"nt": [
+"1 Peter 3"
+],
+"v": [
+63,
+22
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 19"
+]
+]
+},
+{
+"d": 327,
+"ot": [
+"Ezekiel 21-22"
+],
+"nt": [
+"1 Peter 4"
+],
+"v": [
+63,
+19
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 21"
+]
+]
+},
+{
+"d": 328,
+"ot": [
+"Ezekiel 23"
+],
+"nt": [
+"1 Peter 5"
+],
+"v": [
+49,
+14
+],
+"maps": [
+[
+"barnabas",
+"Barnabas",
+"1 Peter 5"
+],
+[
+"exile",
+"Exile and Return",
+"Ezekiel 23"
+],
+[
+"paul",
+"Paul",
+"1 Peter 5"
+],
+[
+"peter",
+"Peter",
+"1 Peter 5"
+]
+]
+},
+{
+"d": 329,
+"ot": [
+"Ezekiel 24-26"
+],
+"nt": [
+"Psalm 136"
+],
+"v": [
+65,
+26
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 24"
+]
+]
+},
+{
+"d": 330,
+"ot": [
+"Ezekiel 27-28"
+],
+"nt": [
+"2 Peter 1"
+],
+"v": [
+62,
+21
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 27"
+]
+]
+},
+{
+"d": 331,
+"ot": [
+"Ezekiel 29-31"
+],
+"nt": [
+"2 Peter 2"
+],
+"v": [
+65,
+22
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 29"
+]
+]
+},
+{
+"d": 332,
+"ot": [
+"Ezekiel 32-33"
+],
+"nt": [
+"2 Peter 3"
+],
+"v": [
+65,
+18
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 32"
+]
+]
+},
+{
+"d": 333,
+"ot": [
+"Ezekiel 34-35"
+],
+"nt": [
+"Psalm 137",
+"1 John 1"
+],
+"v": [
+46,
+19
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 34"
+]
+]
+},
+{
+"d": 334,
+"ot": [
+"Ezekiel 36-37"
+],
+"nt": [
+"1 John 2"
+],
+"v": [
+66,
+29
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 36"
+]
+]
+},
+{
+"d": 335,
+"ot": [
+"Ezekiel 38-39"
+],
+"nt": [
+"Psalm 138",
+"1 John 3"
+],
+"v": [
+52,
+32
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 38"
+]
+]
+},
+{
+"d": 336,
+"ot": [
+"Ezekiel 40"
+],
+"nt": [
+"1 John 4"
+],
+"v": [
+49,
+21
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 40"
+]
+]
+},
+{
+"d": 337,
+"ot": [
+"Ezekiel 41-42"
+],
+"nt": [
+"Psalm 139"
+],
+"v": [
+46,
+24
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 41"
+]
+]
+},
+{
+"d": 338,
+"ot": [
+"Ezekiel 43-44"
+],
+"nt": [
+"1 John 5"
+],
+"v": [
+58,
+21
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 43"
+]
+]
+},
+{
+"d": 339,
+"ot": [
+"Ezekiel 45-46"
+],
+"nt": [
+"2 John",
+"3 John"
+],
+"v": [
+49,
+28
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 45"
+]
+]
+},
+{
+"d": 340,
+"ot": [
+"Ezekiel 47-48"
+],
+"nt": [
+"Psalm 140"
+],
+"v": [
+58,
+13
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Ezekiel 47"
+]
+]
+},
+{
+"d": 341,
+"ot": [
+"Daniel 1-2"
+],
+"nt": [
+"Jude"
+],
+"v": [
+70,
+25
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Daniel 1"
+]
+]
+},
+{
+"d": 342,
+"ot": [
+"Daniel 3-4"
+],
+"nt": [
+"Revelation 1",
+"Psalm 141"
+],
+"v": [
+67,
+30
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Daniel 3"
+],
+[
+"john",
+"John the apostle",
+"Revelation 1"
+]
+]
+},
+{
+"d": 343,
+"ot": [
+"Daniel 5-6"
+],
+"nt": [
+"Revelation 2"
+],
+"v": [
+59,
+29
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Daniel 5"
+],
+[
+"john",
+"John the apostle",
+"Revelation 2"
+]
+]
+},
+{
+"d": 344,
+"ot": [
+"Daniel 7-8"
+],
+"nt": [
+"Psalm 142",
+"Revelation 3"
+],
+"v": [
+55,
+29
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Daniel 7"
+],
+[
+"john",
+"John the apostle",
+"Revelation 3"
+]
+]
+},
+{
+"d": 345,
+"ot": [
+"Daniel 9-10"
+],
+"nt": [
+"Revelation 4",
+"Psalm 143"
+],
+"v": [
+48,
+23
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Daniel 9"
+]
+]
+},
+{
+"d": 346,
+"ot": [
+"Daniel 11-12"
+],
+"nt": [
+"Revelation 5"
+],
+"v": [
+58,
+14
+],
+"maps": [
+[
+"exile",
+"Exile and Return",
+"Daniel 11"
+]
+]
+},
+{
+"d": 347,
+"ot": [
+"Hosea 1-4"
+],
+"nt": [
+"Revelation 6"
+],
+"v": [
+58,
+17
+],
+"maps": []
+},
+{
+"d": 348,
+"ot": [
+"Hosea 5-8"
+],
+"nt": [
+"Revelation 7"
+],
+"v": [
+56,
+17
+],
+"maps": []
+},
+{
+"d": 349,
+"ot": [
+"Hosea 9-12"
+],
+"nt": [
+"Psalm 144",
+"Revelation 8"
+],
+"v": [
+58,
+28
+],
+"maps": []
+},
+{
+"d": 350,
+"ot": [
+"Hosea 13-14",
+"Joel 1"
+],
+"nt": [
+"Revelation 9"
+],
+"v": [
+45,
+21
+],
+"maps": []
+},
+{
+"d": 351,
+"ot": [
+"Joel 2-3"
+],
+"nt": [
+"Revelation 10"
+],
+"v": [
+53,
+11
+],
+"maps": []
+},
+{
+"d": 352,
+"ot": [
+"Amos 1-4"
+],
+"nt": [
+"Psalm 145"
+],
+"v": [
+59,
+21
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Amos 1"
+]
+]
+},
+{
+"d": 353,
+"ot": [
+"Amos 5-7"
+],
+"nt": [
+"Revelation 11"
+],
+"v": [
+58,
+19
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Amos 5"
+]
+]
+},
+{
+"d": 354,
+"ot": [
+"Amos 8-9",
+"Obadiah"
+],
+"nt": [
+"Revelation 12"
+],
+"v": [
+50,
+18
+],
+"maps": []
+},
+{
+"d": 355,
+"ot": [
+"Jonah 1-4",
+"Micah 1"
+],
+"nt": [
+"Revelation 13",
+"Psalm 146"
+],
+"v": [
+64,
+28
+],
+"maps": [
+[
+"jonah",
+"Jonah",
+"Jonah 1"
+],
+[
+"prophets",
+"The Prophets",
+"Micah 1"
+]
+]
+},
+{
+"d": 356,
+"ot": [
+"Micah 2-5"
+],
+"nt": [
+"Revelation 14-15"
+],
+"v": [
+53,
+28
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Micah 2"
+]
+]
+},
+{
+"d": 357,
+"ot": [
+"Micah 6-7",
+"Nahum 1"
+],
+"nt": [
+"Revelation 16"
+],
+"v": [
+51,
+21
+],
+"maps": []
+},
+{
+"d": 358,
+"ot": [
+"Nahum 2-3",
+"Habakkuk 1"
+],
+"nt": [
+"Psalm 147"
+],
+"v": [
+49,
+20
+],
+"maps": []
+},
+{
+"d": 359,
+"ot": [
+"Habakkuk 2-3",
+"Zephaniah 1"
+],
+"nt": [
+"Revelation 17"
+],
+"v": [
+57,
+18
+],
+"maps": []
+},
+{
+"d": 360,
+"ot": [
+"Zephaniah 2-3",
+"Haggai 1"
+],
+"nt": [
+"Revelation 18"
+],
+"v": [
+50,
+24
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Haggai 1"
+]
+]
+},
+{
+"d": 361,
+"ot": [
+"Haggai 2",
+"Zechariah 1-2"
+],
+"nt": [
+"Revelation 19"
+],
+"v": [
+57,
+21
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Haggai 2"
+]
+]
+},
+{
+"d": 362,
+"ot": [
+"Zechariah 3-7"
+],
+"nt": [
+"Psalm 148",
+"Revelation 20"
+],
+"v": [
+64,
+29
+],
+"maps": [
+[
+"prophets",
+"The Prophets",
+"Zechariah 3"
+]
+]
+},
+{
+"d": 363,
+"ot": [
+"Zechariah 8-10"
+],
+"nt": [
+"Revelation 21"
+],
+"v": [
+52,
+27
+],
+"maps": []
+},
+{
+"d": 364,
+"ot": [
+"Zechariah 11-14"
+],
+"nt": [
+"Psalm 149"
+],
+"v": [
+61,
+9
+],
+"maps": []
+},
+{
+"d": 365,
+"ot": [
+"Malachi 1-4"
+],
+"nt": [
+"Revelation 22",
+"Psalm 150"
+],
+"v": [
+55,
+27
+],
+"maps": []
+}
+]
+}

@@ -1,0 +1,53 @@
+{
+ "title": "Canon & Manuscripts",
+ "subtitle": "How the Scriptures Were Received and Handed Down",
+ "sections": [
+  {"id": "foundations", "name": "Foundations", "pages": [
+   {"slug": "what-is-a-canon", "name": "What Is a Canon?", "blurb": "The word kanōn, a list versus a rule, the questions of canon and text, and the main ways scholars explain how the canon came to be."},
+   {"slug": "writing", "name": "Writing in the Ancient World", "blurb": "Stone, clay, ostraca, papyrus and leather; the scroll and the codex; professional scribes and how books were copied and read."},
+   {"slug": "inspiration-and-text", "name": "Inspiration, Autographs and Copies", "blurb": "What is inspired, the autographs and their copies, providential preservation, and why textual criticism is a Christian task."}
+  ]},
+  {"id": "ot-canon", "name": "The Old Testament Canon", "pages": [
+   {"slug": "tanak", "name": "Law, Prophets and Writings", "blurb": "The shape of the Hebrew Bible: its three divisions, its 22 or 24 books, and how its order differs from the English Old Testament."},
+   {"slug": "formation", "name": "How the Old Testament Canon Formed", "blurb": "Ezra, Ben Sira's prologue, Qumran, Philo, Josephus, 4 Ezra, the rabbis, and the myth of a Council of Jamnia."},
+   {"slug": "jesus-and-the-ot", "name": "The Bible of Jesus and the Apostles", "blurb": "Luke 24:44, \"from Abel to Zechariah\", how the New Testament quotes the Old, and what it does with Enoch and other books."},
+   {"slug": "apocrypha", "name": "The Apocrypha", "blurb": "The extra books of the Greek Old Testament: Melito, Origen, Jerome, Augustine, Trent, the Reformers and the Orthodox."}
+  ]},
+  {"id": "ot-text", "name": "The Old Testament Text", "pages": [
+   {"slug": "scribes", "name": "Scribes of Israel", "blurb": "From the royal scribes and Ezra to the soferim: the Hebrew script, the earliest biblical text on silver, and the rules for copying."},
+   {"slug": "masoretes", "name": "The Masoretes", "blurb": "Vowel points, accents and the Masorah; ketiv and qere; the Ben Asher family, the Aleppo and Leningrad Codices, and the Cairo Genizah."},
+   {"slug": "dead-sea-scrolls", "name": "The Dead Sea Scrolls", "blurb": "The finds from 1947 on, the Great Isaiah Scroll, how many biblical scrolls there are, and what they show about the text."},
+   {"slug": "septuagint", "name": "The Septuagint", "blurb": "The Greek translation of the Jewish Scriptures: Aristeas, Aquila, Symmachus and Theodotion, Origen's Hexapla, and its use in the New Testament."},
+   {"slug": "versions", "name": "Samaritan Pentateuch, Targums and Versions", "blurb": "The Samaritan Pentateuch, the Aramaic Targums, the Syriac Peshitta and Jerome's Vulgate as witnesses to the Hebrew."},
+   {"slug": "ot-criticism", "name": "Old Testament Textual Criticism", "blurb": "Method, the printed editions from the Rabbinic Bible to BHS and BHQ, and test cases: 1 Samuel 13:1, Deuteronomy 32:8, Psalm 22:16, Isaiah 53:11."}
+  ]},
+  {"id": "nt-canon", "name": "The New Testament Canon", "pages": [
+   {"slug": "apostolic-writings", "name": "The Apostolic Writings", "blurb": "Paul's letters read in the churches, 2 Peter 3:16 and 1 Timothy 5:18, and the earliest use of the Gospels by Clement, Ignatius and Polycarp."},
+   {"slug": "second-century", "name": "The Second Century", "blurb": "Marcion, Justin's memoirs of the apostles, Tatian's Diatessaron, Irenaeus's fourfold Gospel and the Muratorian Fragment."},
+   {"slug": "fourth-century", "name": "Eusebius, Athanasius and the Councils", "blurb": "Eusebius's three classes of books, Athanasius's Festal Letter of 367, the African councils, Jerome and Augustine."},
+   {"slug": "criteria", "name": "Criteria and Models", "blurb": "Apostolicity, orthodoxy, antiquity and use; the community and historical models; the canon as self-authenticating."},
+   {"slug": "disputed-books", "name": "The Disputed Books", "blurb": "Hebrews, James, 2 Peter, 2 and 3 John, Jude and Revelation, and books read but not received: the Shepherd, Barnabas, 1 Clement and the Didache."},
+   {"slug": "other-gospels", "name": "Books the Church Did Not Receive", "blurb": "The Gospel of Thomas, the Gospel of Peter, Nag Hammadi and the Gospel of Judas, infancy gospels, and the Bauer thesis."},
+   {"slug": "reformation", "name": "The Canon since the Reformation", "blurb": "Luther's prefaces, Trent's decree, the Reformed and Anglican confessions, the Orthodox and Ethiopian canons."}
+  ]},
+  {"id": "nt-manuscripts", "name": "New Testament Manuscripts", "pages": [
+   {"slug": "the-evidence", "name": "The Manuscript Evidence", "blurb": "How many Greek manuscripts there are, how they are numbered (Gregory–Aland), how they are dated, and where they are kept."},
+   {"slug": "papyri", "name": "The Papyri", "blurb": "𝔓52, the Chester Beatty and Bodmer papyri, 𝔓46, 𝔓66 and 𝔓75, and the debate over how early they can be dated."},
+   {"slug": "codices", "name": "The Great Codices", "blurb": "Sinaiticus, Alexandrinus, Vaticanus, Ephraemi Rescriptus, Bezae and Washingtonianus: the parchment Bibles of the fourth and fifth centuries."},
+   {"slug": "minuscules", "name": "Minuscules, Lectionaries and the Byzantine Text", "blurb": "The shift to minuscule script, families 1 and 13, 33 and 1739, the lectionaries, and the text of the Greek church."},
+   {"slug": "versions-and-fathers", "name": "Early Versions and the Church Fathers", "blurb": "Old Latin and Vulgate, Syriac, Coptic and others, and the New Testament as quoted by the fathers."},
+   {"slug": "scribes-at-work", "name": "Scribes at Work", "blurb": "Scriptio continua, nomina sacra, correctors and marginal notes, and what the papyri show about how scribes copied."}
+  ]},
+  {"id": "criticism", "name": "Textual Criticism", "pages": [
+   {"slug": "method", "name": "Methods of New Testament Textual Criticism", "blurb": "External and internal evidence, text-types, reasoned eclecticism, thoroughgoing eclecticism, Byzantine priority and the CBGM."},
+   {"slug": "printed-text", "name": "From Erasmus to the Nestle–Aland", "blurb": "The first printed Greek New Testaments, the Textus Receptus, Westcott and Hort, and the editions in use today."},
+   {"slug": "tr-debate", "name": "The Textus Receptus Debate", "blurb": "Burgon, the Majority Text, the confessional text position and King James Onlyism, and the replies to each."},
+   {"slug": "key-variants", "name": "Key Variants", "blurb": "The longer ending of Mark, the woman caught in adultery, the Johannine Comma, and other passages that readers notice in their Bibles."},
+   {"slug": "reliability", "name": "How Reliable Is the Text?", "blurb": "How many variants there are, what kinds, and the debate between Bart Ehrman and Daniel Wallace."},
+   {"slug": "english-bible", "name": "From the Manuscripts to the English Bible", "blurb": "Wycliffe, Tyndale, the Geneva Bible and the King James, the Revised Version, and the base texts of modern translations, the LSB among them."}
+  ]},
+  {"id": "sources", "name": "Sources", "pages": [
+   {"slug": "bibliography", "name": "Bibliography", "blurb": "Every work cited in the guide, with links back to the pages that cite it."}
+  ]}
+ ]
+}

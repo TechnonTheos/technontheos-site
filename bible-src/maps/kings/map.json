@@ -1,0 +1,52 @@
+{
+  "id": "kings",
+  "title": "Kings of Israel and Judah",
+  "pageTitle": "Kings of Israel and Judah — Jeroboam to Josiah",
+  "subtitle": "Follow Jeroboam and Rehoboam, Asa, Ahab, Jehoshaphat, Jehu, Hezekiah and Josiah through the divided kingdom",
+  "shortName": "Kings",
+  "offlineFile": "Kings-of-Israel-and-Judah-Map.html",
+  "description": "Follow eight kings of the divided kingdom through 1 and 2 Kings and 2 Chronicles: Jeroboam and Rehoboam at Shechem, Bethel and Dan, Asa and Baasha at Ramah, Ahab at Samaria, Jezreel and Ramoth-gilead, Jehoshaphat at Tekoa and Ezion-geber, Jehu's ride to Jezreel, Hezekiah and Sennacherib, Josiah's reform and Megiddo, on a terrain map. Works offline.",
+  "storageKey": "kg",
+  "center": [32.0, 35.3],
+  "bounds": {"s": 29.2, "n": 33.9, "w": 33.6, "e": 36.8},
+  "home": "land",
+  "views": [
+    {"id": "land", "label": "Israel & Judah", "title": "Show both kingdoms, from Dan to Beersheba", "box": {"s": 31.1, "n": 33.35, "w": 34.4, "e": 36.2}},
+    {"id": "city", "label": "Jerusalem", "title": "Zoom to the temple, the City of David, the Gihon spring and the Kidron and Hinnom valleys", "box": {"s": 31.765, "n": 31.786, "w": 35.222, "e": 35.250}},
+    {"id": "north", "label": "Samaria & Jezreel", "title": "Zoom to Shechem, Tirzah, Samaria, Jezreel and Megiddo", "box": {"s": 32.15, "n": 32.72, "w": 34.95, "e": 35.5}},
+    {"id": "benjamin", "label": "Bethel & the border", "title": "Zoom to the border between the kingdoms: Ramah, Geba, Mizpah, Bethel and Zemaraim", "box": {"s": 31.75, "n": 32.1, "w": 35.05, "e": 35.45}},
+    {"id": "judah", "label": "Judah's forts", "title": "Zoom to Lachish, Mareshah, Tekoa, Beracah and En-gedi", "box": {"s": 31.3, "n": 31.85, "w": 34.55, "e": 35.45}},
+    {"id": "east", "label": "Gilead & Aram", "title": "Zoom to Ramoth-gilead, Aphek and Damascus", "box": {"s": 32.3, "n": 33.65, "w": 35.4, "e": 36.5}},
+    {"id": "south", "label": "Moab & Ezion-geber", "title": "Show the march round the Dead Sea to Kir-hareseth and the port of Ezion-geber", "box": {"s": 29.4, "n": 31.8, "w": 34.5, "e": 36.0}}
+  ],
+  "relief": [
+    {"box": {"s": 29.35, "n": 33.65, "w": 34.2, "e": 36.5}, "step": 0.008}
+  ],
+  "city": {"id": "jerusalem", "lat": 31.776, "lon": 35.236, "dlat": 0.015, "dlon": 0.018},
+  "books": [
+    {"abbr": "1 Kgs", "name": "1 Kings", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"abbr": "2 Kgs", "name": "2 Kings", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"},
+    {"abbr": "2 Chr", "name": "2 Chronicles", "match": "2 chronicles|2chronicles|2 chron|2chron|2 chr|2chr|2 ch|2ch"}
+  ],
+  "sources": [
+    {"id": "jeroboam", "name": "Jeroboam", "book": "1 Kings", "abbr": "1 Kgs", "chapters": [11, 14], "color": "#2e7d32", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"id": "rehoboam", "name": "Rehoboam", "book": "1 Kings", "abbr": "1 Kgs", "chapters": [12, 14], "color": "#c98a00", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"id": "asa", "name": "Asa", "book": "2 Chronicles", "abbr": "2 Chr", "chapters": [14, 16], "color": "#00838f", "match": "2 chronicles|2chronicles|2 chron|2chron|2 chr|2chr|2 ch|2ch"},
+    {"id": "ahab", "name": "Ahab", "book": "1 Kings", "abbr": "1 Kgs", "chapters": [16, 22], "color": "#c0392b", "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"},
+    {"id": "jehoshaphat", "name": "Jehoshaphat", "book": "2 Chronicles", "abbr": "2 Chr", "chapters": [17, 21], "color": "#1f5fa8", "match": "2 chronicles|2chronicles|2 chron|2chron|2 chr|2chr|2 ch|2ch"},
+    {"id": "jehu", "name": "Jehu", "book": "2 Kings", "abbr": "2 Kgs", "chapters": [9, 10], "color": "#8e44ad", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"},
+    {"id": "hezekiah", "name": "Hezekiah", "book": "2 Kings", "abbr": "2 Kgs", "chapters": [18, 20], "color": "#d35400", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"},
+    {"id": "josiah", "name": "Josiah", "book": "2 Kings", "abbr": "2 Kgs", "chapters": [22, 23], "color": "#6d4c41", "match": "2 kings|2kings|2 kgs|2kgs|2 ki|2ki|2 kg|2kg"}
+  ],
+  "defaultMode": "jeroboam",
+  "allName": "All together",
+  "sourceKind": "king",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "12:16",
+  "verseExampleAll": "2 Kgs 9:20",
+  "searchHint": "Search a place, event or verse — e.g. Shechem, Naboth, Lachish, 2 Kgs 23",
+  "lakeBoatText": "By boat",
+  "hebrewFirst": true
+}
