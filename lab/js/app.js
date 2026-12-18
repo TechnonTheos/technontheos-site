@@ -11,6 +11,7 @@ import { renderPanel, testText } from './panels.js';
 import { shareable } from './exporter.js';
 import { deviceCard, portPicker, portCard, cableCard, groupCard, settings, explain, exportDialog, about, welcome } from './dialogs.js';
 
+const SET = 20; // number of tickets in the full queue when it was saved
 const MODES = [['tickets', 'Tickets'], ['explore', 'Explore'], ['build', 'Build']];
 const SITES = [['hq', 'HQ'], ['br', 'Branch'], ['dc', 'Data Center'], ['wan', 'WAN']];
 const EXPLORE_TESTS = [['HQ-SALES-01', 'http://intranet.corp.local', 'web', true], ['HQ-ENG-01', 'www.internet.lab', 'ping', true], ['BR-OPS-01', 'DC-IT-01', 'ping', true], ['HOME-USER', 'http://www.corp-public.lab', 'web', true], ['BR-GUEST-01', '10.30.200.12', 'ping', false]].map(([from, to, kind, expect]) => ({ from, to, kind, expect }));
@@ -40,14 +41,20 @@ const app = {
     const raw = store.get(mode);
     if (!raw) return this.fresh(mode);
     try {
-      const o = JSON.parse(raw), net = Network.fromJSON(o.net);
+      const o = JSON.parse(raw);
+      if (mode === 'tickets' && o.queue === true && o.set !== SET) {
+        setTimeout(() => toast('There are new tickets, so the full queue starts again with all 20.'), 400);
+        const n = buildTickets(TICKETS.map(t => t.id));
+        return { ...this.fresh2(mode), net: n, base: baseOf(n), shape: shapeOf(n), fixed: false, tests: [], id: TICKETS[0].id, queue: true, set: SET, done: {}, doneQ: {}, hints: {} };
+      }
+      const net = Network.fromJSON(o.net);
       net.restored = true;
       net.settle();
       const tests = Array.isArray(o.tests) ? o.tests.filter(t => t && typeof t.from === 'string' && typeof t.to === 'string' && ['ping', 'web', 'ssh'].includes(t.kind)).slice(0, 50).map(t => ({ from: t.from, to: t.to.slice(0, 100), kind: t.kind, expect: t.expect !== false })) : [];
       const s = { ...this.fresh2(mode), net, base: o.base && typeof o.base === 'object' ? o.base : {}, tests, loose: Array.isArray(o.loose) ? o.loose.slice(-100) : [] };
       if (mode === 'tickets') {
         const flags = x => Object.fromEntries(TICKETS.filter(t => x?.[t.id]).map(t => [t.id, x[t.id] === true ? true : Math.min(9, +x[t.id] || 0)]));
-        Object.assign(s, { shape: String(o.shape || ''), fixed: o.fixed === true, id: ticket(o.id) ? o.id : null, queue: o.queue === true, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
+        Object.assign(s, { shape: String(o.shape || ''), fixed: o.fixed === true, id: ticket(o.id) ? o.id : null, queue: o.queue === true, set: SET, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
       }
       if (mode === 'build') s.name = String(o.name || '').slice(0, 60);
       return s;
@@ -88,7 +95,7 @@ const app = {
     this.saveSoon();
   },
   async reset() {
-    const S = this.slot, what = { tickets: S.queue ? 'All eight faults come back and every ticket opens again.' : S.id ? `${S.id} starts again from the beginning.` : 'The lab goes back to the start.', explore: 'The healthy network comes back. Everything you changed is lost.', build: 'Everything in this setup is removed. Setups you saved by name are kept.' }[this.mode];
+    const S = this.slot, what = { tickets: S.queue ? 'All 20 faults come back and every ticket opens again.' : S.id ? `${S.id} starts again from the beginning.` : 'The lab goes back to the start.', explore: 'The healthy network comes back. Everything you changed is lost.', build: 'Everything in this setup is removed. Setups you saved by name are kept.' }[this.mode];
     if (!await confirmBox('Reset?', what, 'Reset', { danger: true })) return;
     if (this.mode === 'tickets' && (S.id || S.queue)) this.startTicket(S.id, S.queue, true);
     else { const keep = this.mode === 'tickets' ? { done: S.done } : {}; this.slots[this.mode] = Object.assign(this.fresh(this.mode), keep); this.attach(); this.draw(); this.saveSoon(); }
@@ -100,7 +107,7 @@ const app = {
     const old = this.slots.tickets || this.fresh('tickets'), net = buildTickets(queue ? TICKETS.map(t => t.id) : [id]);
     const done = { ...old.done }, hints = { ...old.hints };
     if (again && !queue) { delete done[id]; delete hints[id]; }
-    this.slots.tickets = { net, base: baseOf(net), shape: shapeOf(net), fixed: false, tests: [], id, queue, done, doneQ: again || queue !== old.queue ? {} : old.doneQ, hints: queue && again ? {} : hints, solution: null, result: null };
+    this.slots.tickets = { net, base: baseOf(net), shape: shapeOf(net), fixed: false, tests: [], id, queue, set: SET, done, doneQ: again || queue !== old.queue ? {} : old.doneQ, hints: queue && again ? {} : hints, solution: null, result: null };
     this.mode = 'tickets';
     if (id) this.site = ticket(id).tab;
     this.attach();

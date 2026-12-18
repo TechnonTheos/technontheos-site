@@ -41,7 +41,7 @@ test('short commands, ambiguity and the error position', () => {
   one(d, st, 'int range fa 0/1 - 3');
   eq(st.secs.length, 3);
   has(one(d, st, 'router bgp 65000').unsup, "doesn't support");
-  eq(one(d, st, 'ntp server 10.1.1.1').stored, 'ntp server 10.1.1.1');
+  eq(one(d, st, 'snmp-server community X RO').stored, 'snmp-server community X RO');
 });
 test('a Layer 2 switch refuses routed ports and trunk encapsulation', () => {
   const net = new Network(), d = net.addDevice('2960-24TT', 'S1', { id: 'S1' }), st = { mode: 'g', secs: [''] };

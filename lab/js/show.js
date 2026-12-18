@@ -1,9 +1,10 @@
 // Every "show" command. All output is worked out from the settled network.
 // Handlers get x = {net, S, D, dev, c: compiled config, a: args, w: words} and return text.
-import { n2ip, ip2n, len2mask, shortIf, macDots, pad, lpad, clip, fmtVlans, stamp, upTime, cmpIf, parseVlans } from './util.js';
+import { n2ip, ip2n, ip6n, len2mask, shortIf, macDots, pad, lpad, clip, fmtVlans, stamp, upTime, cmpIf, parseVlans } from './util.js';
 import { MODELS, portSpeed } from './models.js';
 import { lookup, vMac, chProto, portNo } from './solve.js';
-import { macTable } from './packet.js';
+import { lookup6, net6 } from './v6.js';
+import { macTable, ntpSource, service } from './packet.js';
 
 const since = x => upTime(Date.now() - x.dev.rt.boot);
 const physical = x => MODELS[x.dev.model].ports;
@@ -109,7 +110,7 @@ function vlanBrief(x, only) {
   const list = [...x.c.vlans].sort((a, b) => a[0] - b[0]).filter(([v]) => !only || only.has(v));
   if (only && !list.length) return `VLAN id ${fmtVlans(only)} not found in current VLAN database`;
   for (const [v, name] of list) {
-    const ports = [...x.c.ifs.values()].filter(f => f.l2 && !f.ch && f.mode !== 'trunk' && !x.D.l2.get(f.name)?.trunk && f.access === v && !f.name.startsWith('Port')).map(f => shortIf(f.name)).sort((a, b) => 0);
+    const ports = [...x.c.ifs.values()].filter(f => f.l2 && !f.ch && f.mode !== 'trunk' && !x.D.l2.get(f.name)?.trunk && f.access === v).map(f => shortIf(f.name)).sort((a, b) => 0);
     ports.sort((a, b) => a.slice(0, 2).localeCompare(b.slice(0, 2)) || +a.split('/').pop() - +b.split('/').pop());
     const rows = [];
     for (let i = 0; i < ports.length; i += 4) rows.push(ports.slice(i, i + 4).join(', '));
@@ -408,12 +409,38 @@ function arpTable(x) {
   const seen = new Set(), rows = [...own, ...t, ...peers].filter(r => !seen.has(r[0]) && seen.add(r[0]) && (!x.a.a || r[0] === x.a.a)).sort((a, b) => ip2n(a[0]) - ip2n(b[0]));
   return table([['Protocol', 10], ['Address', 17], ['Age (min)', 11], ['Hardware Addr', 17], ['Type', 7], ['Interface', 0]], rows.map(r => ['Internet', r[0], lpad(r[1], 6), macDots(r[2]), 'ARPA', r[3]]));
 }
+// --- time, subinterface VLANs, IPv6 ---
+function ntpStatus(x) {
+  const a = x.c.ntp.length ? ntpSource(x.S, x.D) : null;
+  return a !== null ? `Clock is synchronized, stratum 2, reference is ${n2ip(a)}` : `Clock is unsynchronized, stratum 16, no reference clock${x.c.ntp.length ? '' : '\n[simulator] No NTP server is set on this device.'}`;
+}
+function ntpAssoc(x) {
+  const src = ntpSource(x.S, x.D);
+  return ['  address         ref clock       st   when   poll reach', ...x.c.ntp.map(a => `${a === src ? '*' : ' '}~${pad(n2ip(a), 15)} ${pad(a === src ? '127.127.1.1' : '.INIT.', 15)} ${lpad(a === src ? 1 : 16, 2)}   ${a === src ? '  12     64   377' : '   -     64     0'}`), ' * sys.peer, # selected, + candidate, - outlyer, x falseticker, ~ configured'].join('\n');
+}
+function subVlans(x) {
+  const l = [...x.c.ifs.values()].filter(f => f.tag).sort((a, b) => a.tag - b.tag);
+  return l.map(f => `Virtual LAN ID:  ${f.tag} (IEEE 802.1Q Encapsulation)${f.native ? '\n\n  This is configured as native Vlan for the following interface(s) :\n' + f.name.split('.')[0] : ''}\n\n   vLAN Trunk Interface:   ${f.name}\n\n   Protocols Configured:   Address:\n           IP              ${f.ip !== null ? n2ip(f.ip) : 'unassigned'}`).join('\n\n');
+}
+const v6Ifs = x => x.D.l3.filter(I => I.ll !== null && (!x.a.if || I.name === x.a.if));
+function v6If(x) {
+  if (x.a.if && !x.c.ifs.has(x.a.if)) return '% Invalid interface type and number';
+  return v6Ifs(x).map(I => { const [s, p] = ifState(x, I.name); return [`${I.name} is ${s}, line protocol is ${p}`, `  IPv6 is enabled, link-local address is ${n2ip(I.ll)}`, I.v6.length ? '  Global unicast address(es):' : '  No global unicast address is configured', ...I.v6.map(a => `    ${n2ip(a.ip)}, subnet is ${n2ip(net6(a.ip, a.len))}/${a.len}`),
+    ...(x.c.v6routing && I.v6.some(a => a.len === 64) && !I.name.startsWith('Loop') ? ['  ND router advertisements are sent every 200 seconds', '  Hosts use stateless autoconfig for addresses.'] : [])].join('\n'); }).join('\n');
+}
+const v6Brief = x => allIfs(x).map(n => { const I = x.D.l3.find(i => i.name === n), [s, p] = ifState(x, n); return `${pad(n, 23)}[${s}/${p.split(' ')[0]}]\n${I?.ll ? [I.ll, ...I.v6.map(a => a.ip)].map(a => '    ' + n2ip(a)).join('\n') : '    unassigned'}`; }).join('\n');
+function v6Routes(x) {
+  const one = x.a.a ? lookup6(x.D.rib6, ip6n(x.a.a)) : null, rib = x.a.a ? (one ? [one] : []) : x.D.rib6;
+  if (x.a.a && !one) return '% Route not found';
+  return [`IPv6 Routing Table - default - ${x.D.rib6.length} entries`, 'Codes: C - Connected, L - Local, S - Static', ...[...rib].sort((a, b) => (a.net < b.net ? -1 : a.net > b.net ? 1 : a.len - b.len)).map(r => `${pad(r.proto, 4)}${n2ip(r.net)}/${r.len} [${r.ad}/0]\n${r.nhs.map(h => (r.proto === 'S' ? (h.via ? `     via ${n2ip(h.via)}` : `     via ${h.if.name}, directly connected`) : `     via ${h.if.name}, ${r.proto === 'L' ? 'receive' : 'directly connected'}`)).join('\n')}`)].join('\n');
+}
+const v6Nbrs = x => table([['IPv6 Address', 42], ['Age', 4], ['Link-layer Addr', 16], ['State', 6], ['Interface', 0]], Object.entries(x.dev.rt.nd).map(([a, v]) => [a, '0', macDots(v.mac), 'REACH', shortIf(v.if)]));
 function version(x) {
   const m = MODELS[x.dev.model], n = t => m.ports.filter(p => p.startsWith(t)).length;
   return `TS Lab simulator, IOS-style command line. This is not Cisco software.\nModel simulated: ${m.label}\n\n${x.dev.name} uptime is ${since(x)}\nSystem returned to ROM by power-on\n\n${n('Fast') ? `${n('Fast')} FastEthernet interfaces\n` : ''}${n('Gig') ? `${n('Gig')} Gigabit Ethernet interfaces\n` : ''}Base ethernet MAC Address       : ${macDots(x.dev.mac)}\nConfiguration register is 0x2102`;
 }
 export function logLine(l) { return `*${stamp(l.t)}: ${l.text}`; }
-const logging = x => `Syslog logging: enabled\n    Console logging: level debugging\n    Buffer logging:  level debugging, ${x.dev.rt.log.length} messages logged\n\nLog Buffer (4096 bytes):\n\n${x.dev.rt.log.map(logLine).join('\n')}`;
+const logging = x => `Syslog logging: enabled\n    Console logging: level debugging\n    Buffer logging:  level debugging, ${x.dev.rt.log.length} messages logged\n${x.c.syslog.map(a => `    Trap logging: level informational\n        Logging to ${n2ip(a)} (udp port 514)${service(x.S, x.D, a, 'syslog').ok ? '' : ', the server is not answering'}\n`).join('')}\nLog Buffer (4096 bytes):\n\n${x.dev.rt.log.map(logLine).join('\n')}`;
 function poe(x) {
   const m = MODELS[x.dev.model].poe;
   if (!m) return '% This model has no Power over Ethernet ports.';
@@ -426,7 +453,9 @@ const SIMNOTE = what => () => `% ${what} isn't simulated here, so there is nothi
 export const SHOW = [
   { p: 'show running-config', h: x => running(x) }, { p: 'show running-config interface <if:if>', h: runIf },
   { p: 'show startup-config', h: x => (x.dev.startup ? `Using ${x.dev.startup.render().length} bytes\n!\n${x.dev.startup.render()}\n!\nend` : 'startup-config is not present') },
-  { p: 'show version', h: version }, { p: 'show logging', h: logging }, { p: 'show clock', h: () => `*${stamp(Date.now())}` },
+  { p: 'show version', h: version }, { p: 'show logging', h: logging }, { p: 'show clock', h: x => `${x.c.ntp.length && ntpSource(x.S, x.D) !== null ? '' : '*'}${stamp(Date.now())}` },
+  { p: 'show ntp status', h: ntpStatus }, { p: 'show ntp associations', h: ntpAssoc }, { p: 'show vlans', c: 'R', h: subVlans },
+  { p: 'show ipv6 interface [<if:if>]', c: 'RM', h: v6If }, { p: 'show ipv6 interface brief', c: 'RM', h: v6Brief }, { p: 'show ipv6 route [<a:ip6>]', c: 'RM', h: v6Routes }, { p: 'show ipv6 neighbors', c: 'RM', h: v6Nbrs },
   { p: 'show privilege', h: x => `Current privilege level is ${x.priv}` }, { p: 'show history', h: x => x.history.join('\n') },
   { p: 'show users', h: () => '    Line       User       Host(s)              Idle       Location\n*   0 con 0               idle                 00:00:00' },
   { p: 'show interfaces', h: x => allIfs(x).map(n => oneIf(x, n)).join('\n') }, { p: 'show interfaces <if:if>', h: x => oneIf(x, x.a.if) },

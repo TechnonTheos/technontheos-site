@@ -1,22 +1,17 @@
-// The eight tickets. Wording, fault, isolation and fix follow the published TS-Tickets and
-// TS-20items documents. Checks look at the result, never at the commands that were typed.
+// The 20 Day 1 tickets: the first eight are here, the other 12 in tickets-more.js. Wording, fault,
+// isolation and fix follow the published TS-Tickets and TS-20items documents. Checks look at the
+// result, never at the commands that were typed.
 import { ip2n, fmtVlans, shortIf } from './util.js';
-import { run, reach, leaseProblem, pcList } from './checks.js';
+import { run, leaseProblem } from './checks.js';
 import { aclCheck } from './compile.js';
 import { buildTsLab } from './tslab.js';
+import { D, FA, GI, DNS, WEB, pcs, row, first, go, leases, portOf } from './ticket-tools.js';
+import { MORE } from './tickets-more.js';
 
-const D = (net, id) => net.S.d.get(id);
-const FA = n => 'FastEthernet0/' + n, GI = n => 'GigabitEthernet0/' + n;
-const DNS = '10.30.200.11', WEB = '198.51.100.10';
-const pcs = (prefix, a, b) => pcList().filter(p => p.id.startsWith(prefix + '-') && +p.id.slice(-2) >= a && +p.id.slice(-2) <= b);
-const row = (label, why) => ({ label, pass: !why, why: why || '' });
-const first = l => l.find(Boolean) || null;
-const go = (net, ids, ip, what) => first([].concat(ids).map(id => { const r = reach(net, id, ip); return r.ok ? null : `${id} can't reach ${what || ip}`; }));
-const leases = (net, l) => { const bad = l.map(p => leaseProblem(net, p)).filter(Boolean); return bad.length ? `${bad[0]}${bad.length > 1 ? `, and ${bad.length - 1} more like it` : ''}` : null; };
 const hsrpOf = (net, id, v) => D(net, id).hsrp.find(h => h.I.name === 'Vlan' + v);
 const HQ_VLANS = '10,20,30,40,50,99,150,1000';
 
-export const TICKETS = [
+const FIRST = [
   {
     id: 'INC-4101', priority: 'P3', scope: 'Single user', opened: '09/24/2026 07:42', category: 'Wired connectivity', site: 'Data Center campus, IT area', tab: 'dc',
     title: 'My PC says the network cable is unplugged', reporter: 'Priya Natarajan (IT Analyst)', affected: 'DC-IT-09',
@@ -25,7 +20,7 @@ export const TICKETS = [
     start: ['DC-IT-09', 'DC-LEAF2'], users: () => pcs('DC-IT', 9, 9),
     fault: net => run(net, 'DC-LEAF2', [`interface ${FA(9)}`, 'shutdown']),
     check: net => {
-      const p = pcs('DC-IT', 9, 9)[0], P = [...D(net, p.id).ports.values()][0], far = P.far && D(net, P.far.id), f = far?.c?.ifs.get(P.far.port);
+      const p = pcs('DC-IT', 9, 9)[0], { f } = portOf(net, p.id);
       return [row('DC-IT-09 has an address in the IT range', leaseProblem(net, p)), row('It reaches DC-DNS (10.30.200.11)', go(net, p.id, DNS)),
         row('Its switch port is an access port in VLAN 120', f?.mode === 'access' && f.access === 120 ? null : 'The port it uses isn\'t an access port in VLAN 120')];
     },
@@ -45,7 +40,7 @@ export const TICKETS = [
     check: net => {
       const c = D(net, 'HQ-EDGE').c, lists = c.natList.map(l => c.acls.get(l.acl)).filter(a => a?.aces.length);
       const ok = ip => lists.some(a => aclCheck(a, { src: ip2n(ip), proto: 'ip' }).permit);
-      return [row('Branch users reach the Internet', go(net, ['BR-SALES-01', 'BR-GUEST-01', 'BR-KIOSK-01'], WEB)), row('HQ and the data center still do too', go(net, ['HQ-SALES-01', 'DC-IT-01'], WEB)),
+      return [row('Branch users reach the Internet', go(net, ['BR-SALES-01', 'BR-SALES-27', 'BR-GUEST-01'], WEB)), row('HQ and the data center still do too', go(net, ['HQ-SALES-01', 'DC-IT-01'], WEB)),
         row('NAT covers the company\'s address blocks and nothing else', !lists.length ? 'HQ-EDGE has no PAT rule that uses an access list' : !['10.10.10.21', '10.20.10.21', '10.30.120.21'].every(ok) ? 'The NAT access list doesn\'t cover all three sites'
           : ['192.0.2.1', '172.16.0.1', '10.99.0.1'].some(ok) ? 'The NAT access list permits more than 10.10.0.0/16, 10.20.0.0/16 and 10.30.0.0/16' : null)];
     },
@@ -88,7 +83,7 @@ export const TICKETS = [
       net.touch();
     },
     check: net => {
-      const p = pcs('HQ-SALES', 7, 7)[0], P = [...D(net, p.id).ports.values()][0], X = P.far && D(net, P.far.id), f = X?.c?.ifs.get(P.far.port);
+      const p = pcs('HQ-SALES', 7, 7)[0], { P, X, f } = portOf(net, p.id);
       return [row('HQ-SALES-07 has an address in the Sales range', leaseProblem(net, p)), row('It reaches DC-DNS (10.30.200.11)', go(net, p.id, DNS)),
         row('Port security is still on: 2 devices at most, learned addresses kept, shut down on violation', !f?.ps.on ? 'Port security is off on the port it uses' : f.ps.max !== 2 ? `The port allows ${f.ps.max} device${f.ps.max === 1 ? '' : 's'}. The design standard is 2` : !f.ps.sticky ? 'Sticky learning is off' : f.ps.viol !== 'shutdown' ? `The violation action is ${f.ps.viol}, not shutdown` : null),
         row('The port is secure and up', X && P.up ? null : 'The port isn\'t up')];
@@ -127,7 +122,7 @@ export const TICKETS = [
     fault: net => run(net, 'HQ-ACC4', [`interface range ${GI(1)} - 2`, 'switchport trunk allowed vlan remove 40']),
     check: net => {
       const bad = [1, 2].map(n => { const f = D(net, 'HQ-ACC4').c.ifs.get(GI(n)), v = f.allowed ? fmtVlans(f.allowed) : 'all'; return f.mode !== 'trunk' ? `${shortIf(GI(n))} isn't a trunk` : v !== HQ_VLANS ? `${shortIf(GI(n))} allows ${v}. The design standard is ${HQ_VLANS}` : null; });
-      return [row('All 11 HR users on the 2nd floor have HR addresses', leases(net, pcs('HQ-HR', 12, 22))), row('HR reaches DC-DNS (10.30.200.11)', go(net, ['HQ-HR-12', 'HQ-HR-22'], DNS)), row('Finance on the same switch still works', go(net, 'HQ-FIN-13', DNS)), row('Both uplinks allow the standard VLAN list', first(bad))];
+      return [row('All 11 HR users on the 2nd floor have HR addresses', leases(net, pcs('HQ-HR', 12, 22))), row('HR reaches DC-DNS (10.30.200.11)', go(net, ['HQ-HR-12', 'HQ-HR-22'], DNS)), row('HQ-NOC-PC on the same switch still works', go(net, 'HQ-NOC-PC', DNS)), row('Both uplinks allow the standard VLAN list', first(bad))];
     },
     hints: ['HR on the first floor works, so the HR network itself is fine. What do the second-floor users have in common?', 'All of them are on HQ-ACC4. Their ports are in VLAN 40 ("show vlan brief"). Can VLAN 40 leave the switch?', 'Run "show interfaces trunk" on HQ-ACC4 and read the list of allowed VLANs. When you add one, use the word "add", or you will replace the whole list.'],
     cause: 'Both uplinks on HQ-ACC4 leave VLAN 40 (HR) out of their allowed list, so HR traffic never leaves the switch and DHCP requests go nowhere.',
@@ -174,6 +169,7 @@ export const TICKETS = [
     caveat: 'What the two ports do while the channel is down can vary by platform. On some Catalyst software they keep forwarding as separate links. This lab follows the published ticket, where traffic takes the long way.',
   },
 ];
+export const TICKETS = [...FIRST, ...MORE].sort((a, b) => (a.id < b.id ? -1 : 1));
 export const ticket = id => TICKETS.find(t => t.id === id);
 
 // The lab with these faults in it, as if it had started that way.
@@ -182,6 +178,8 @@ export function buildTickets(ids) {
   for (const id of ids) ticket(id).fault(net);
   for (const d of net.devices.values()) {
     if (d.host?.dhcp) { d.rt.lease = null; d.rt.up = false; }
+    d.rt.leases = {}; // everyone asks again, so the server's list matches who really got an address
+    d.rt.msgs = [];
     if (d.cfg) { d.rt.snoop = {}; d.rt.log = []; }
   }
   net.touch();
@@ -193,7 +191,7 @@ export function buildTickets(ids) {
 export function checkTicket(net, id, renew = false) {
   const t = ticket(id);
   if (renew) {
-    const ids = t.users().map(p => p.id).filter(i => leaseProblem(net, pcList().find(p => p.id === i)));
+    const ids = t.users().filter(p => leaseProblem(net, p)).map(p => p.id);
     if (ids.length) net.renewAll(ids);
   }
   let rows;

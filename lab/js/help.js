@@ -78,6 +78,12 @@ inside|Inside interface or address
 interface|An interface
 interfaces|Interface status and settings
 ip|IP settings or information
+ipv6|IPv6 settings or information
+ntp|Network time
+unicast-routing|Route IPv6 and advertise prefixes
+link-local|Set the link-local address
+eui-64|Make the interface ID from the MAC address
+server|Server address
 key|Key operations
 line|Configure a console or VTY line
 log|Accepted; matches are counted, not logged

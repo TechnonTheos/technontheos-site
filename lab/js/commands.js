@@ -2,11 +2,12 @@
 //   simulated (default)  changes how the network behaves
 //   STORED               kept in the running config, has no effect here, and the console says so
 //   UNSUP                a real IOS command this simulator refuses, in plain words
-import { ip2n, n2ip, mask2len, len2mask, netOf, parseVlans, fmtVlans, parseIfRange, isPhys, subOf,
+import { ip2n, n2ip, ip6n, n6ip, mask2len, len2mask, netOf, parseVlans, fmtVlans, parseIfRange, isPhys, subOf,
   fakeSecret, shortIf } from './util.js';
 import { capsOf, portSpeed } from './models.js';
 import { Grammar } from './grammar.js';
 import { L2_LINE, L3_LINE } from './config.js';
+import { net6, isLL } from './v6.js';
 
 const STORED = 'stored', UNSUP = 'unsup';
 
@@ -235,6 +236,35 @@ function setAddress(x) {
     return '% Configuring IP routing on a LAN subinterface is only allowed if that\nsubinterface is already configured as part of an IEEE 802.1Q VLAN.';
   }
   generic(x);
+}
+function v6Address(x) {
+  const n = ifName(x), p = x.a.p || x.a.a;
+  if (x.no) { x.c.del(x.sec, ['ipv6', 'address', p].filter(Boolean).join(' ')); return; }
+  if (!p) return '% Incomplete command.';
+  if (x.c.isL2(n)) return '% IPv6 addresses may not be configured on L2 links.';
+  const [a, len] = p.split('/'), ip = ip6n(a);
+  if (x.a['link-local']) {
+    if (!isLL(ip)) return `%${n}: Error: ${p} is an invalid link-local address`;
+    x.c.filter(x.sec, l => !/^ipv6 address .* link-local$/.test(l));
+    x.c.set(x.sec, `ipv6 address ${p} link-local`);
+    return;
+  }
+  if (isLL(ip) || ip === 0n || ip >> 120n === 0xffn) return `%${n}: Error: ${p} is an invalid address`;
+  if (subOf(n) && !x.c.get(x.sec, 'encapsulation')) return '% Give the subinterface a VLAN tag first, with "encapsulation dot1Q".';
+  for (const o of x.c.secs('interface ')) if (o !== x.sec) for (const l of x.c.lines(o)) {
+    const m = /^ipv6 address (\S+)\/(\d+)/.exec(l), s = m && Math.min(+m[2], +len);
+    if (m && net6(ip6n(m[1]), s) === net6(ip, s)) return `%${n}: Error: ${n6ip(net6(ip, +len))}/${len} is overlapping with ${n6ip(net6(ip6n(m[1]), +m[2]))}/${m[2]} on ${o.slice(10)}`;
+  }
+  x.c.filter(x.sec, l => !(l === `ipv6 address ${p}` || l.startsWith(`ipv6 address ${p} `)));
+  x.c.set(x.sec, `ipv6 address ${p}${x.a['eui-64'] ? ' eui-64' : ''}`);
+}
+function v6Route(x) {
+  const [a, len] = x.a.p.split('/'), base = ['ipv6', 'route', `${n6ip(net6(ip6n(a), +len))}/${len}`, x.a.if, x.a.nh].filter(Boolean).join(' ');
+  if (x.no) return x.c.del('', base) ? undefined : '%No matching route to delete';
+  if (x.a.if && !x.c.sec.has('interface ' + x.a.if)) return '% Invalid interface type and number';
+  if (!x.a.if && isLL(ip6n(x.a.nh))) return '% Interface has to be specified for a link-local nexthop';
+  x.c.del('', base);
+  x.c.set('', base + (x.a.ad && x.a.ad !== '1' ? ' ' + x.a.ad : ''));
 }
 function accessGroup(x) {
   if (x.no) { x.c.filter(x.sec, l => !(l.startsWith('ip access-group ') && (!x.a.l || l.startsWith(x.w.join(' '))))); return; }
@@ -497,8 +527,11 @@ export const COMMANDS = {
     { p: 'ip nat inside source list <l:word> pool <rest:line>', c: 'R', g: UNSUP, why: 'Overload on an interface is supported.' },
     { p: 'ip nat {pool|outside|translation} <rest:line>', c: 'R', g: UNSUP, why: 'Overload on an interface and static NAT are supported.' },
     { p: 'cdp run', neg: 1 }, { p: 'lldp run', g: STORED },
-    { p: 'ntp <rest:line>', g: STORED }, { p: 'logging <rest:line>', g: STORED }, { p: 'snmp-server <rest:line>', g: STORED },
-    { p: 'ipv6 <rest:line>', g: STORED }, { p: 'ip http <rest:line>', g: STORED }, { p: 'ip cef', g: STORED }, { p: 'ip classless', g: STORED },
+    { p: 'ntp server <a:ip>' }, { p: 'ntp <rest:line>', g: STORED }, { p: 'logging <a:ip>' }, { p: 'logging host <a:ip>' }, { p: 'logging <rest:line>', g: STORED }, { p: 'snmp-server <rest:line>', g: STORED },
+    { p: 'ipv6 unicast-routing', c: 'RM' }, { p: 'ipv6 route <p:ip6p> {<nh:ip6>|<if:if> [<nh:ip6>]} [<ad:1-254>]', c: 'RM', h: v6Route },
+    { p: 'ipv6 {router|access-list|dhcp|nat|prefix-list|inspect|ospf|eigrp|local|multicast-routing|general-prefix} [<rest:line>]', c: 'RM', g: UNSUP, why: 'IPv6 addresses, autoconfiguration and static routes are supported.' },
+    { p: 'ipv6 {cef|hop-limit|icmp|host|source-route|nd} [<rest:line>]', c: 'RM', g: STORED }, { p: 'ipv6 <rest:line>', c: 'A', g: UNSUP, why: 'IPv6 runs on the routers and multilayer switches here.' },
+    { p: 'ip http <rest:line>', g: STORED }, { p: 'ip cef', g: STORED }, { p: 'ip classless', g: STORED },
     { p: 'errdisable <rest:line>', c: 'S', g: STORED }, { p: 'system <rest:line>', c: 'S', g: STORED }, { p: 'version <rest:line>', g: STORED },
     { p: 'line console <a:0-0>', h: openLine }, { p: 'line vty <a:0-15> [<b:0-15>]', h: openLine },
     { p: 'router {eigrp|bgp|rip|isis} [<rest:line>]', g: UNSUP, why: 'OSPFv2 and static routes are supported.' },
@@ -563,7 +596,9 @@ export const COMMANDS = {
     { p: 'power inline {auto|never}', c: 'M', single: 1, h: x => (x.a.auto ? asDefault(x) : generic(x)) },
     { p: 'power inline {static|consumption|police|port} [<rest:line>]', c: 'M', g: UNSUP },
     { p: 'cdp enable', neg: 1 }, { p: 'lldp {transmit|receive}', g: STORED },
-    { p: 'ipv6 {address|enable|nd|ospf|mtu|traffic-filter|dhcp|redirects|unreachables} [<rest:line>]', g: STORED },
+    { p: 'ipv6 address <p:ip6p> [{eui-64|anycast}]', c: 'RM', h: v6Address }, { p: 'ipv6 address <a:ip6> link-local', c: 'RM', h: v6Address }, { p: 'ipv6 address', c: 'RM', h: v6Address }, { p: 'ipv6 enable', c: 'RM' },
+    { p: 'ipv6 address {autoconfig|dhcp}', c: 'RM', g: UNSUP, why: 'Give the interface an address, or "eui-64" with a prefix.' },
+    { p: 'ipv6 {nd|mtu|redirects|unreachables} [<rest:line>]', c: 'RM', g: STORED }, { p: 'ipv6 {ospf|traffic-filter|dhcp|eigrp|rip|nat|inspect|verify|pim|mld} [<rest:line>]', c: 'RM', g: UNSUP }, { p: 'ipv6 <rest:line>', c: 'A', g: UNSUP, why: 'IPv6 runs on the routers and multilayer switches here.' },
     { p: '{mtu|ip mtu|delay|keepalive|load-interval|carrier-delay|negotiation|mdix|mls|storm-control|logging event|snmp trap|ip proxy-arp|ip redirects|ip unreachables|ip route-cache} [<rest:line>]', g: STORED },
   ],
   vlan: [

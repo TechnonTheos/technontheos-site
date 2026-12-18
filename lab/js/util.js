@@ -11,7 +11,24 @@ export function ip2n(s) {
   }
   return n;
 }
-export const n2ip = n => [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.');
+// Text of an address. IPv6 addresses are BigInt, so one function prints both.
+export const n2ip = n => (typeof n === 'bigint' ? n6ip(n) : [n >>> 24, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join('.'));
+export function ip6n(s) {
+  const half = String(s).split('::');
+  if (half.length > 2 || !String(s).includes(':')) return null;
+  const g = half.map(h => (h === '' ? [] : h.split(':')));
+  if (g.flat().some(x => !/^[0-9a-f]{1,4}$/i.test(x))) return null;
+  const n = g[0].length + (g[1]?.length || 0);
+  if (half.length === 1 ? n !== 8 : n > 7) return null;
+  const all = half.length === 1 ? g[0] : [...g[0], ...Array(8 - n).fill('0'), ...g[1]];
+  return all.reduce((v, x) => (v << 16n) | BigInt('0x' + x), 0n);
+}
+export function n6ip(v) {
+  const g = Array.from({ length: 8 }, (_, i) => ((v >> BigInt(112 - 16 * i)) & 0xffffn).toString(16).toUpperCase());
+  let at = -1, best = 1;
+  for (let i = 0; i < 8; i++) { let j = i; while (g[j] === '0') j++; if (j - i > best) { best = j - i; at = i; } }
+  return at < 0 ? g.join(':') : `${g.slice(0, at).join(':')}::${g.slice(at + best).join(':')}`;
+}
 export const len2mask = l => (l === 0 ? 0 : (0xffffffff << (32 - l)) >>> 0);
 export function mask2len(n) {
   let l = 0;

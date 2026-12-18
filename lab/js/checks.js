@@ -1,8 +1,8 @@
 // Health checks for any network, the visitor's own tests, and the TS Lab acceptance tests.
-import { ip2n, n2ip, shortIf, fmtVlans } from './util.js';
+import { ip2n, ip6n, n2ip, sameNet, shortIf, fmtVlans } from './util.js';
 import { Network } from './network.js';
 import { applyLines } from './commands.js';
-import { ping, web, resolve, remote } from './packet.js';
+import { ping, web, resolve, remote, service, ntpSource } from './packet.js';
 import { lookup } from './solve.js';
 import { PC_BLOCKS, IOS_DEVICES } from './tslab.js';
 
@@ -69,6 +69,13 @@ export function health(net) {
   }
   add('OSPF neighbors that share a link are up', [...os]);
 
+  const sn = [];
+  for (const s of S.segs.values()) {
+    const l = s.ifs.filter(I => I.D.c && I.kind === 'phys' && I.ip !== null);
+    if (l.length === 2 && s.ifs.length === 2 && !(sameNet(l[0].ip, l[1].ip, l[0].mask) && sameNet(l[0].ip, l[1].ip, l[1].mask))) sn.push(`${l.map(I => `${nm(I.D, I.name)} (${n2ip(I.ip)}/${I.len})`).join(' and ')} aren't in the same subnet`);
+  }
+  add('Both ends of every routed cable are in one subnet', sn);
+
   const hs = [];
   for (const X of list) for (const h of X.hsrp) if (h.diff) hs.push(`${X.dev.name} ${h.I.name} uses ${n2ip(h.vip)}, but the active router uses ${n2ip(h.diff)}`);
   add('HSRP partners agree on the gateway address', hs);
@@ -116,6 +123,7 @@ export function leaseProblem(net, p) {
   return null;
 }
 const NBRS = { 'HQ-EDGE': 3, 'HQ-CORE1': 4, 'HQ-CORE2': 3, 'HQ-DIST1': 2, 'HQ-DIST2': 2, 'BR-EDGE': 3, 'BR-CORE': 3, 'BR-DIST1': 1, 'BR-DIST2': 1, 'DC-EDGE': 4, 'DC-SPINE1': 4, 'DC-SPINE2': 4, 'DC-LEAF1': 2, 'DC-LEAF2': 2, 'DC-LEAF3': 3, 'DC-LEAF4': 3 };
+const MGMT_SRV = '10.30.200.13', MANAGED = IOS_DEVICES.filter(n => n !== 'BR-GUEST-SW'); // BR-GUEST-SW has no address by design
 const ROOTS = { 'HQ-DIST1': [10, 30, 50, 99, 150], 'HQ-DIST2': [20, 40], 'BR-DIST1': [10, 99], 'BR-DIST2': [20] };
 
 const AT = {
@@ -135,10 +143,11 @@ const AT = {
     if (reach(net, g, '10.30.200.12').code !== 'acl') out.push('The guest isn\'t blocked from 10.30.200.12');
     return out;
   },
+  'AT-10|Guest IPv6': net => { const r = reach(net, 'BR-GUEST-01', ip6n('2001:DB8:CAFE:100::10')); return r.ok ? [] : [r.reason]; },
   'AT-11|Developer policy': net => [...(reach(net, 'DC-DEV-01', '10.30.200.11').ok ? [] : ['DC-DEV-01 can\'t reach 10.30.200.11']), ...(reach(net, 'DC-DEV-01', '10.30.200.13').code === 'acl' ? [] : ['DC-DEV-01 isn\'t blocked from 10.30.200.13'])],
   'AT-12|Management access by SSH': net => {
     const out = [];
-    for (const id of IOS_DEVICES.filter(n => n !== 'BR-GUEST-SW')) {
+    for (const id of MANAGED) {
       const r = mgmtIp(net, id) && remote(net.S, D(net, 'HQ-NOC-PC'), mgmtIp(net, id), 'ssh', null, q);
       if (!r || !r.ok || r.at.dev.id !== id) out.push(`HQ-NOC-PC can't open SSH to ${id}${r ? `: ${r.reason}` : ''}`);
       if (mgmtIp(net, id) && remote(net.S, D(net, 'HQ-SALES-01'), mgmtIp(net, id), 'ssh', null, q).ok) out.push(`${id} accepts SSH from a user PC`);
@@ -173,6 +182,8 @@ const AT = {
     return r?.proto === 'O*E2' && net.get('BR-EDGE').cfg.has('', 'ip route 0.0.0.0 0.0.0.0 10.255.0.1 250') ? [] : ['BR-EDGE doesn\'t use the OSPF default route with a floating static behind it'];
   },
   'AT-19|Equal-cost paths in the data center': net => { const r = lookup(D(net, 'DC-LEAF1').rib, ip2n('10.10.10.0')); return r?.nhs.length === 2 && r.len === 24 ? [] : [`DC-LEAF1 has ${r?.nhs.length || 0} next hops to 10.10.10.0`]; },
+  'AT-20|Time and logging': net => MANAGED.flatMap(id => [ntpSource(net.S, D(net, id)) === null ? `${id} isn't synchronized` : null, service(net.S, D(net, id), ip2n(MGMT_SRV), 'syslog').ok ? null : `${id} can't send syslog messages`]).filter(Boolean),
+  'AT-21|Backups by TFTP from every managed device (23)': net => MANAGED.filter(id => !service(net.S, D(net, id), ip2n(MGMT_SRV), 'tftp').ok).map(id => `${id} can't reach the TFTP server`),
   'AT-22|Port security on user ports': net => pcList().filter(p => p.sw.startsWith('HQ')).filter(p => { const f = D(net, p.sw).c.ifs.get(p.port); return !f.ps.on || !D(net, p.sw).ports.get(p.port).up || net.get(p.sw).rt.ps[p.port]?.viol; }).map(p => `${p.sw} ${shortIf(p.port)} isn't Secure-up`),
   'AT-23|DHCP snooping bindings': net => ['BR-ACC1', 'BR-ACC2', 'BR-ACC3'].map(s => [s, Object.keys(net.get(s).rt.snoop).length]).filter(([, n]) => n !== 18).map(([s, n]) => `${s} has ${n} bindings, not 18`),
 };

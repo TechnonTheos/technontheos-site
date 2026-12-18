@@ -7,7 +7,7 @@ import { Grammar } from './grammar.js';
 import { configGrammar, execConfig, MODE_PROMPT } from './commands.js';
 import { SHOW } from './show.js';
 import { HELP } from './help.js';
-import { ping, trace, resolve, remote, dnsQuery, web } from './packet.js';
+import { ping, trace, resolve, remote, dnsQuery, web, service } from './packet.js';
 
 const PRIV = /^show (running|startup|logging|access-lists|ip access|ip nat|port-security)/;
 
@@ -16,14 +16,15 @@ const EXEC = [
   { p: '{exit|logout|quit}', h: x => x.s.leave() },
   { p: 'ping <host:word> [repeat <n:1-10000>] [size <z:36-18024>] [source <src:word>]', h: x => x.s.ping(x.a) },
   { p: 'ping <host:word> source <src:word> [repeat <n:1-10000>]', h: x => x.s.ping(x.a) },
-  { p: 'ping ip <host:word>', h: x => x.s.ping(x.a) }, { p: 'traceroute <host:word> [source <src:word>]', h: x => x.s.traceroute(x.a) },
+  { p: 'ping {ip|ipv6} <host:word>', h: x => x.s.ping(x.a) }, { p: 'traceroute {ip|ipv6} <host:word>', h: x => x.s.traceroute(x.a) }, { p: 'traceroute <host:word> [source <src:word>]', h: x => x.s.traceroute(x.a) },
   { p: 'ssh -l <user:word> <host:word>', h: x => x.s.connect(x.a.host, 'ssh', x.a.user) }, { p: 'ssh [-v {1|2}] <host:word>', h: x => x.s.connect(x.a.host, 'ssh', null) },
   { p: 'telnet <host:word>', h: x => x.s.connect(x.a.host, 'telnet', null) },
   { p: 'terminal {length|width|monitor|no monitor} [<n:0-512>]', h: () => {} },
   { p: 'configure terminal', priv: 1, h: x => x.s.configure() },
   { p: 'copy running-config startup-config', priv: 1, h: x => x.s.save('Destination filename [startup-config]? ') },
   { p: 'copy startup-config running-config', priv: 1, unsup: 'Use "reload" to go back to the saved configuration.' },
-  { p: 'copy running-config {tftp:|tftp|flash:|ftp:} [<rest:line>]', priv: 1, unsup: 'File transfers aren\'t simulated. Use the Export button to take a configuration with you.' },
+  { p: 'copy {running-config|startup-config} {tftp:|tftp}', priv: 1, h: x => x.s.tftp() }, { p: 'copy {running-config|startup-config} <url:word>', priv: 1, h: x => x.s.tftpUrl(x.a.url) },
+  { p: 'copy {tftp:|tftp|flash:|ftp:|scp:|http:} [<rest:line>]', priv: 1, unsup: 'Backups to a TFTP server work, but restoring from one doesn\'t.' },
   { p: 'write [memory]', priv: 1, h: x => x.s.save('') }, { p: 'write terminal', priv: 1, h: x => x.s.run('show running-config') },
   { p: 'write erase', priv: 1, h: x => x.s.erase() }, { p: 'erase startup-config', priv: 1, h: x => x.s.erase() },
   { p: 'reload', priv: 1, h: x => x.s.reload() },
@@ -294,9 +295,10 @@ export class IosSession extends Base {
     this.net.touch();
   }
 
-  source(text) {
-    const name = parseIf(text), I = this.D.l3.find(i => i.ip !== null && (i.name === name || n2ip(i.ip) === text));
-    if (I) return I.ip;
+  source(text, dst) {
+    const name = parseIf(text), of = i => (typeof dst === 'bigint' ? i.v6.map(a => a.ip) : i.ip === null ? [] : [i.ip]);
+    const hit = this.D.l3.flatMap(i => of(i).map(ip => [i, ip])).find(([i, ip]) => i.name === name || n2ip(ip) === text.toUpperCase());
+    if (hit) return hit[1];
     this.write('% Invalid source. Use an interface name, such as Vlan10, or one of this device\'s addresses.');
     return null;
   }
@@ -312,7 +314,7 @@ export class IosSession extends Base {
     if (dst === null) return;
     let src = null;
     if (a.src) {
-      src = this.source(a.src);
+      src = this.source(a.src, dst);
       if (src === null) return;
     }
     const n = +(a.n || 5), r = ping(this.net.S, this.D, dst, { src });
@@ -323,11 +325,32 @@ export class IosSession extends Base {
   traceroute(a) {
     const dst = this.target(a.host);
     if (dst === null) return;
-    const src = a.src ? this.source(a.src) : null;
+    const src = a.src ? this.source(a.src, dst) : null;
     if (a.src && src === null) return;
     const r = trace(this.net.S, this.D, dst, src);
     this.write(`Type escape sequence to abort.\nTracing the route to ${n2ip(dst)}\n\n${r.hops.map((h, i) => ` ${String(i + 1).padStart(2)} ${h.ip === null ? ' *  *  *' : `${n2ip(h.ip)} ${h.bad ? '!H  *  !H' : '1 msec 1 msec 1 msec'}`}`).join('\n')}`);
     if (!r.ok) this.explain(r.last, dst);
+  }
+  // copy running-config tftp: asks for the server and the file name.
+  tftp() {
+    const name = `${this.dev.name}-confg`;
+    this.ask = { prompt: 'Address or name of remote host []? ', fn: host => {
+      if (!host.trim()) { this.write('%Error: no address was given'); return; }
+      const ip = this.target(host.trim());
+      if (ip === null) return;
+      this.ask = { prompt: `Destination filename [${name}]? `, fn: f => this.sendFile(ip, f.trim() || name) };
+    } };
+  }
+  tftpUrl(url) {
+    const m = /^tftp:\/\/([^/]+)\/?(.*)$/i.exec(url), ip = m && this.target(m[1]);
+    if (!m) this.write('% Use "copy running-config startup-config" or "copy running-config tftp:".'); else if (ip !== null) this.sendFile(ip, m[2] || `${this.dev.name}-confg`);
+  }
+  sendFile(ip, file) {
+    const r = service(this.net.S, this.D, ip, 'tftp'), size = this.dev.cfg.render().length;
+    if (!r.ok) { this.write(`.....\n%Error opening tftp://${n2ip(ip)}/${file} (Timed out)`); this.explain(r, ip); return; }
+    const rt = r.at.dev.rt;
+    rt.files = [...rt.files.filter(f => f.name !== file), { name: file.slice(0, 80), from: this.dev.name, size, t: Date.now() }].slice(-100);
+    this.write(`!!\n[OK - ${size} bytes]\n\n${size} bytes copied in 0.1 secs`);
   }
   connect(host, proto, user) {
     const dst = this.target(host);
@@ -442,7 +465,9 @@ export class PcSession extends Base {
     const out = ['', I.name === 'Wireless0' ? 'Wireless LAN adapter Wi-Fi:' : 'Ethernet adapter Ethernet0:', ''];
     if (a.state === 'down') { this.write([...out, row('Media State', 'Media disconnected')].join('\n')); return; }
     if (o === '/all') out.push(row('Physical Address', macDash(I.mac)), row('DHCP Enabled', h.dhcp ? 'Yes' : 'No'));
-    out.push(row('Connection-specific DNS Suffix', l?.domain && h.dhcp ? l.domain : ''), row(a.state === 'apipa' ? 'Autoconfiguration IPv4 Address' : 'IPv4 Address', a.ip || '0.0.0.0'), row('Subnet Mask', a.mask || '0.0.0.0'), row('Default Gateway', a.gw || ''));
+    for (const a6 of I.v6) out.push(row('IPv6 Address', n2ip(a6.ip)));
+    if (I.ll) out.push(row('Link-local IPv6 Address', n2ip(I.ll)));
+    out.push(row('Connection-specific DNS Suffix', l?.domain && h.dhcp ? l.domain : ''), row(a.state === 'apipa' ? 'Autoconfiguration IPv4 Address' : 'IPv4 Address', a.ip || '0.0.0.0'), row('Subnet Mask', a.mask || '0.0.0.0'), row('Default Gateway', [I.gw6 ? n2ip(I.gw6) : '', a.gw].filter(Boolean).join('\n' + ' '.repeat(37))));
     if (o === '/all') { if (h.dhcp && l) out.push(row('DHCP Server', n2ip(l.server))); out.push(row('DNS Servers', a.dns || '')); }
     this.write(out.join('\n'));
   }
@@ -463,9 +488,10 @@ export class PcSession extends Base {
     if (dst === null) return;
     const ip = n2ip(dst), r = ping(this.net.S, this.D, dst);
     let line = 'Request timed out.';
-    if (r.ok) line = `Reply from ${n2ip(r.replyFrom ?? dst)}: bytes=32 time=1ms TTL=${r.ttl ?? 128}`;
+    const six = typeof dst === 'bigint', I = this.D.l3[0];
+    if (r.ok) line = `Reply from ${n2ip(r.replyFrom ?? dst)}: ${six ? 'time=1ms' : `bytes=32 time=1ms TTL=${r.ttl ?? 128}`}`;
     else if (r.icmpFrom) line = `Reply from ${n2ip(r.icmpFrom)}: Destination host unreachable.`;
-    else if (!this.D.l3[0].up || this.D.l3[0].ip === null) line = 'PING: transmit failed. General failure.';
+    else if (!I.up || (six ? r.at === this.D && r.code === 'noroute' : I.ip === null)) line = 'PING: transmit failed. General failure.';
     this.write(`\nPinging ${ip} with 32 bytes of data:\n\n${Array(n).fill(line).join('\n')}\n\nPing statistics for ${ip}:\n    Packets: Sent = ${n}, Received = ${r.ok ? n : 0}, Lost = ${r.ok ? 0 : n} (${r.ok ? 0 : 100}% loss)`);
     this.explain(r, dst);
   }

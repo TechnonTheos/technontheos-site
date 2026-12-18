@@ -4,19 +4,20 @@ import { makeMac, n2ip, shortIf, macDots } from './util.js';
 import { MODELS, isIos, isHost } from './models.js';
 import { Config } from './config.js';
 import { solve } from './solve.js';
-import { renew } from './packet.js';
+import { renew, service } from './packet.js';
 
 const MAX_LOG = 160;
-export const freshRt = () => ({ err: {}, ps: {}, arp: {}, log: [], lease: null, leases: {}, snoop: {}, nat: [], acl: {}, hsrp: {}, flap: {}, up: false, dhcpWhy: null, boot: Date.now() });
+export const freshRt = () => ({ err: {}, ps: {}, arp: {}, log: [], lease: null, leases: {}, snoop: {}, nat: [], acl: {}, hsrp: {}, flap: {}, nd: {}, files: [], msgs: [], up: false, dhcpWhy: null, boot: Date.now() });
 
+const V6 = { v6: 'auto', ip6: '', gw6: '' }; // v6: auto, static or off
 export function defaultHost(kind) {
-  if (kind === 'pc') return { dhcp: true, ip: '', mask: '', gw: '', dns: '' };
-  if (kind === 'laptop') return { dhcp: true, ip: '', mask: '', gw: '', dns: '', ssid: '', psk: '' };
+  if (kind === 'pc') return { dhcp: true, ip: '', mask: '', gw: '', dns: '', ...V6 };
+  if (kind === 'laptop') return { dhcp: true, ip: '', mask: '', gw: '', dns: '', ssid: '', psk: '', ...V6 };
   if (kind === 'ap') return { dhcp: true, adapter: false };
   if (kind === 'wlc') return { dhcp: false, ip: '', mask: '', gw: '', ssid: '', psk: '', lag: false };
   if (kind === 'server') {
-    return { dhcp: false, ip: '', mask: '', gw: '', dns: '',
-      services: { dhcp: { on: false, pools: [] }, dns: { on: false, records: [] }, http: { on: false, title: '', text: '' } } };
+    return { dhcp: false, ip: '', mask: '', gw: '', dns: '', ...V6,
+      services: { tftp: { on: false }, ntp: { on: false }, syslog: { on: false }, dhcp: { on: false, pools: [] }, dns: { on: false, records: [] }, http: { on: false, title: '', text: '' } } };
   }
   return null;
 }
@@ -31,6 +32,7 @@ export class Network {
     this._S = null;
     this.prev = null;
     this.subs = new Set();
+    this.out = new Map(); // log lines waiting to go to a syslog server
   }
 
   // --- building ---
@@ -90,7 +92,7 @@ export class Network {
     if (!d || d.power === on) return;
     d.power = on;
     if (on && d.cfg) this.boot(d);
-    if (!on) { const { leases } = d.rt; d.rt = freshRt(); d.rt.leases = leases; }
+    if (!on) { const { leases, files, msgs } = d.rt; d.rt = Object.assign(freshRt(), { leases, files, msgs }); }
     this.touch();
   }
   boot(d) {
@@ -106,7 +108,7 @@ export class Network {
 
   // --- settling ---
   touch() { this.dirty = true; }
-  get S() { if (this.dirty) this.settle(); return this._S; }
+  get S() { if (this.dirty) this.settle(); else if (this.out.size) this.sendLogs(); return this._S; }
   on(fn) { this.subs.add(fn); return () => this.subs.delete(fn); }
   settle() {
     let S;
@@ -129,6 +131,7 @@ export class Network {
     // Saved work picks up where it left off, so nothing is logged as if it had just happened.
     if (this.prev || !this.restored) this.compare(this.prev, now, S);
     this.prev = now;
+    this.sendLogs();
     for (const fn of this.subs) fn(S);
     return S;
   }
@@ -176,6 +179,20 @@ export class Network {
     d.rt.log.push({ t: Date.now(), text });
     if (d.rt.log.length > MAX_LOG) d.rt.log.splice(0, d.rt.log.length - MAX_LOG);
     if (this.onLog) this.onLog(d, text);
+    if (d.cfg) this.out.set(d.id, [...(this.out.get(d.id) || []), text].slice(-20));
+  }
+  // Messages reach a syslog server only if the device can reach it once the network has settled.
+  sendLogs() {
+    const S = this._S, all = [...this.out];
+    this.out.clear();
+    for (const [id, list] of all) {
+      const D = S.d.get(id);
+      if (!D?.on || !D.c) continue;
+      for (const a of D.c.syslog) {
+        const r = service(S, D, a, 'syslog');
+        if (r.ok) { const m = r.at.dev.rt.msgs; m.push(...list.map(text => ({ t: Date.now(), from: D.dev.name, text }))); if (m.length > 200) m.splice(0, m.length - 200); }
+      }
+    }
   }
   compare(a, b, S) {
     for (const [id, n] of b) {
@@ -213,7 +230,7 @@ export class Network {
       devices: [...this.devices.values()].map(d => ({
         id: d.id, name: d.name, model: d.model, power: d.power, mac: d.mac, provider: d.provider, group: d.group, host: d.host,
         cfg: d.cfg?.toJSON() || null, startup: d.startup?.toJSON() || null,
-        rt: { err: d.rt.err, ps: d.rt.ps, lease: d.rt.lease, leases: d.rt.leases, snoop: d.rt.snoop, hsrp: d.rt.hsrp, up: d.rt.up, dhcpWhy: d.rt.dhcpWhy, log: d.rt.log },
+        rt: { err: d.rt.err, ps: d.rt.ps, lease: d.rt.lease, leases: d.rt.leases, snoop: d.rt.snoop, hsrp: d.rt.hsrp, up: d.rt.up, dhcpWhy: d.rt.dhcpWhy, log: d.rt.log, files: d.rt.files, msgs: d.rt.msgs },
       })),
     };
   }
@@ -240,6 +257,8 @@ export class Network {
       dev.rt.up = r.up === true;
       dev.rt.dhcpWhy = Array.isArray(r.dhcpWhy) ? r.dhcpWhy.map(x => str(x, 300)) : null;
       dev.rt.log = Array.isArray(r.log) ? r.log.slice(-MAX_LOG).map(x => ({ t: +x?.t || 0, text: str(x?.text, 400) })) : [];
+      dev.rt.files = (Array.isArray(r.files) ? r.files : []).slice(0, 100).map(f => ({ name: str(f?.name, 80), from: str(f?.from, 64), size: +f?.size || 0, t: +f?.t || 0 }));
+      dev.rt.msgs = (Array.isArray(r.msgs) ? r.msgs : []).slice(-200).map(m => ({ t: +m?.t || 0, from: str(m?.from, 64), text: str(m?.text, 400) }));
       for (const k in dev.rt.ps) { const p = obj(dev.rt.ps[k]); dev.rt.ps[k] = { dyn: Array.isArray(p.dyn) ? p.dyn.map(x => str(x, 12)) : [], viol: +p.viol || 0, last: p.last ? str(p.last, 12) : null, link: p.link ? str(p.link) : null }; }
       for (const k in dev.rt.err) dev.rt.err[k] = { cause: str(obj(dev.rt.err[k]).cause, 60), mac: dev.rt.err[k].mac ? str(dev.rt.err[k].mac, 12) : undefined };
     }
@@ -261,9 +280,11 @@ function cleanHost(kind, h, str) {
     if (k === 'services') continue;
     if (typeof out[k] === 'boolean') out[k] = h[k] === true; else out[k] = str(h[k], 64);
   }
+  if ('v6' in out && !['auto', 'static', 'off'].includes(out.v6)) out.v6 = 'auto';
   if (kind === 'server') {
     const s = h.services || {}, list = (x, f) => (Array.isArray(x) ? x.slice(0, 100).map(f) : []);
     out.services = {
+      tftp: { on: s.tftp?.on === true }, ntp: { on: s.ntp?.on === true }, syslog: { on: s.syslog?.on === true },
       dhcp: { on: s.dhcp?.on === true, pools: list(s.dhcp?.pools, p => ({ name: str(p?.name, 40), net: str(p?.net, 15), mask: str(p?.mask, 15), gw: str(p?.gw, 15), dns: str(p?.dns, 15), domain: str(p?.domain, 60), start: str(p?.start, 15), max: Math.min(1000, +p?.max || 200) })) },
       dns: { on: s.dns?.on === true, records: list(s.dns?.records, r => ({ name: str(r?.name, 100), ip: str(r?.ip, 15) })) },
       http: { on: s.http?.on === true, title: str(s.http?.title, 120), text: str(s.http?.text, 300) },

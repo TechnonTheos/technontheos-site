@@ -1,8 +1,9 @@
 // Packets over the settled network: routing, access lists, NAT, ARP, DHCP, DNS, web and SSH.
-import { ip2n, n2ip, sameNet, netOf, hash, shortIf } from './util.js';
+import { ip2n, ip6n, n2ip, sameNet, netOf, hash, shortIf } from './util.js';
 import { isSwitch } from './models.js';
 import { aclCheck } from './compile.js';
 import { lookup, nodeKey } from './solve.js';
+import { trip6 } from './v6.js';
 
 let nextPort = 1025;
 
@@ -131,6 +132,7 @@ function errorReaches(S, r, src, to) {
 
 // There and back. pkt fields: proto, dport, icmp. Returns a plain result for the CLI and Explain.
 export function trip(S, D, dst, o = {}) {
+  if (typeof dst === 'bigint') return trip6(S, D, dst, o);
   const proto = o.proto || 'icmp', sport = o.sport || nextPort++ % 60000 + 1024;
   const base = { src: o.src ?? null, dst, proto, sport, ttl: o.ttl, icmp: proto === 'icmp' ? 'echo' : undefined };
   base.dport = proto === 'icmp' ? sport : o.dport;
@@ -187,7 +189,7 @@ export function dnsQuery(S, D, name, server) {
   return { ok: true, ip: ip2n(rec.ip), trip: r, server: X.dev.name };
 }
 export function resolve(S, D, text) {
-  const n = ip2n(text);
+  const n = ip2n(text) ?? ip6n(text);
   if (n !== null) return { ok: true, ip: n };
   const servers = D.c ? (D.c.lookup ? D.c.dnsServers : []) : [D.l3[0]?.dns].filter(Boolean);
   if (!servers.length) return { ok: false, reason: D.c ? 'No name server is set' : `${D.dev.name} has no DNS server` };
@@ -196,7 +198,7 @@ export function resolve(S, D, text) {
   return last;
 }
 export function web(S, D, url) {
-  const host = url.trim().replace(/^https?:\/\//i, '').replace(/[/:].*$/, '');
+  const bare = url.trim().replace(/^https?:\/\//i, ''), v6 = /^\[([^\]]+)\]/.exec(bare), host = v6 ? v6[1] : bare.replace(/[/:].*$/, '');
   if (!host) return { ok: false, reason: 'Type an address or a name.' };
   if (/^https:/i.test(url.trim())) return { ok: false, reason: 'This simulator serves web pages over http:// only.' };
   const a = resolve(S, D, host);
@@ -210,6 +212,13 @@ export function web(S, D, url) {
   return { ok: true, ip: a.ip, title: h.title, text: h.text, server: r.at.dev.name, trip: r };
 }
 
+// Management services on a server: NTP (123), syslog (514) and TFTP (69).
+const UDP = { ntp: 123, syslog: 514, tftp: 69 };
+export function service(S, D, dst, what) {
+  return trip(S, D, dst, { proto: 'udp', dport: UDP[what], count: false, accept: X => (X.kind === 'server' && X.dev.host.services[what]?.on ? null : { code: 'noservice', reason: `${X.dev.name} isn't running ${what === 'syslog' ? 'a syslog server' : what.toUpperCase()}` }) });
+}
+export const ntpSource = (S, D) => D.c.ntp.find(a => service(S, D, a, 'ntp').ok) ?? null;
+
 // SSH or Telnet to a network device. The caller still has to log in.
 export function remote(S, D, dst, proto = 'ssh', src = null, o = {}) {
   return trip(S, D, dst, { ...o, proto: 'tcp', dport: proto === 'ssh' ? 22 : 23, src, accept: (X, f) => {
@@ -219,7 +228,7 @@ export function remote(S, D, dst, proto = 'ssh', src = null, o = {}) {
     if (proto === 'ssh' && !X.c.rsa) return no(`${X.dev.name} has no RSA key, so SSH is off`);
     const v = X.c.vty[0];
     if (!v || !v[proto]) return no(`The VTY lines on ${X.dev.name} don't allow ${proto.toUpperCase()}`);
-    if (v.acl) {
+    if (v.acl && typeof dst !== 'bigint') { // an IPv4 access class doesn't filter IPv6
       const a = X.c.acls.get(v.acl), r = aclCheck(a, f.pkt);
       if (r.ace && o.count !== false) count(X, v.acl, r.ace.seq);
       if (!r.permit) return no(`${X.dev.name} refuses ${n2ip(f.pkt.src)}: VTY access list ${v.acl} permits other addresses only`);

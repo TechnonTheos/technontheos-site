@@ -42,9 +42,9 @@ test('errors look like IOS: caret, incomplete, ambiguous', () => {
 test('stored-only and unsupported commands always say so', () => {
   const t = priv(term(buildTsLab(), 'HQ-EDGE'));
   t.type('conf t');
-  has(t.type('ntp server 10.1.1.1'), 'no effect'); has(t.type('router bgp 1'), "doesn't support"); has(t.type('interface gi0/0/1', 'ip ospf authentication'), "doesn't support");
-  has(t.type('end', 'debug ip ospf'), "doesn't support"); has(t.type('show ntp status'), "isn't simulated");
-  has(t.type('copy running-config tftp:'), 'Export');
+  has(t.type('snmp-server community X RO'), 'no effect'); has(t.type('router bgp 1'), "doesn't support"); has(t.type('interface gi0/0/1', 'ip ospf authentication'), "doesn't support");
+  has(t.type('end', 'debug ip ospf'), "doesn't support"); has(t.type('show snmp'), "isn't simulated");
+  has(t.type('copy tftp: running-config'), "doesn't support");
 });
 test('help and Tab', () => {
   const t = priv(term(buildTsLab(), 'HQ-DIST1')), { s } = t;
@@ -63,7 +63,7 @@ test('pipes', () => {
   has(t.type('show run | include ['), ''); // an odd pattern must not crash
 });
 test('every show command runs on every device that has it', () => {
-  const net = buildTsLab(), arg = { if: null, ip: '10.10.10.0', vlans: '10', word: 'MGMT-ONLY', line: 'x', mac: '0001.4263.9a7c' };
+  const net = buildTsLab(), arg = { if: null, ip: '10.10.10.0', vlans: '10', word: 'MGMT-ONLY', line: 'x', mac: '0001.4263.9a7c', ip6: '2001:DB8::1' };
   const expand = p => { // one plain example of each pattern
     let s = p; for (let i = 0; i < 6; i++) s = s.replace(/\{([^{}|[\]]*)\|[^{}]*\}/g, '$1'); return s;
   };

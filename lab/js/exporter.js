@@ -95,7 +95,7 @@ const playbook = (title, dir) => `# ${NOTE.join('\n# ')}
 `;
 function readme(changed, checks, when) {
   const out = ['TS LAB EXPORT', when.toISOString().slice(0, 16).replace('T', ' ') + ' UTC', '', ...NOTE, 'This simulator is not Cisco software and is not affiliated with Cisco.', '',
-    'full/      the whole configuration of each device', 'changes/   only what changed since this mode started', 'rollback/  the commands that undo those changes', 'cabling.csv  every cable', 'ansible/   inventory and playbooks for the change files', '',
+    'full/      the whole configuration of each device', 'changes/   only what changed since this mode started', 'rollback/  the commands that undo those changes', 'cabling.csv  every cable', 'Settings of PCs, servers and wireless controllers are not included.', 'ansible/   inventory and playbooks for the change files', '',
     changed.length ? `Devices with changes: ${changed.join(', ')}` : 'No configuration has changed since this mode started.'];
   for (const c of checks || []) {
     out.push('', c.title);

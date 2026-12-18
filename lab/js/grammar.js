@@ -1,6 +1,6 @@
 // Command matcher. Patterns such as "ip address <ip:ip> <mask:mask> [secondary]" become a small
 // state machine, so abbreviations, ambiguity, "?", Tab and the error caret all come from one place.
-import { ip2n, n2ip, mask2len, parseVlans, fmtVlans, parseIf, parseMac, macDots, ifTypeOf } from './util.js';
+import { ip2n, n2ip, ip6n, n6ip, mask2len, parseVlans, fmtVlans, parseIf, parseMac, macDots, ifTypeOf } from './util.js';
 
 const PORT_NAMES = { bootps: 67, bootpc: 68, domain: 53, www: 80, ftp: 21, 'ftp-data': 20, telnet: 23,
   smtp: 25, tftp: 69, snmp: 161, ntp: 123, syslog: 514, pop3: 110 };
@@ -26,6 +26,8 @@ const TYPES = {
     const hit = PROTOS.filter(p => p.startsWith(t.toLowerCase()));
     return hit.includes(t.toLowerCase()) ? t.toLowerCase() : hit.length === 1 ? hit[0] : null;
   } },
+  ip6: { show: 'X:X:X:X::X', test: t => { const n = ip6n(t); return n === null ? null : n6ip(n); } },
+  ip6p: { show: 'X:X:X:X::X/<0-128>', test: t => { const m = /^(.+)\/(\d{1,3})$/.exec(t), n = m && ip6n(m[1]); return n === null || +m[2] > 128 ? null : `${n6ip(n)}/${+m[2]}`; } },
   plen: { show: '/nn', test: t => (/^\/\d{1,2}$/.test(t) && +t.slice(1) <= 32 ? t : null) },
 };
 function typeOf(t) {

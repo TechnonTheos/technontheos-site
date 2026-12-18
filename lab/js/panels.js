@@ -19,7 +19,7 @@ function ticketPanel(app) {
   };
   return [
     h('div', { class: 'phead' }, h('h2', null, 'Tickets'), h('span', { class: 'count' }, `${n} of ${TICKETS.length} closed`)),
-    h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: S.queue, 'data-key': 'queue', onchange: e => app.setQueue(e.target.checked) }), 'All eight faults at once, like the original lab'),
+    h('label', { class: 'chk' }, h('input', { type: 'checkbox', checked: S.queue, 'data-key': 'queue', onchange: e => app.setQueue(e.target.checked) }), 'All 20 faults at once, like the original lab'),
     t ? detail(app, t, app.isClosed(t.id)) : h('p', { class: 'mut' }, 'Choose a ticket to start.'),
     t ? h('h3', { class: 'sep' }, 'All tickets') : null,
     h('div', { class: 'tks' }, TICKETS.map(item)),
@@ -40,11 +40,11 @@ function detail(app, t, closed) {
 }
 function next(app, t) {
   const S = app.slot, done = S.queue ? S.doneQ : S.done, n = TICKETS.find(x => x !== t && !done[x.id]);
-  return n ? btn(`Next: ${n.id}`, () => app.pickTicket(n.id), { class: 'mini' }) : h('p', null, 'That was the last one. All eight tickets are closed.');
+  return n ? btn(`Next: ${n.id}`, () => app.pickTicket(n.id), { class: 'mini' }) : h('p', null, 'That was the last one. All 20 tickets are closed.');
 }
 function solution(app, t) {
   return h('div', { class: 'sol' }, h('h4', null, 'What is broken'), h('p', null, t.cause), t.caveat ? h('p', { class: 'mut' }, t.caveat) : null, h('h4', null, 'How to find it'),
-    h('ul', null, t.isolate.map(([d, c, s]) => h('li', null, h('b', null, d + ': '), h('code', null, c), h('br'), s))), h('h4', null, 'How to fix it'), t.fix.map(([d, l]) => [h('p', { class: 'lab' }, d), h('pre', null, l.join('\n'))]), h('h4', null, 'How to check'), h('p', null, t.verify));
+    h('ul', null, t.isolate.map(([d, c, s]) => h('li', null, h('b', null, d + ': '), h('code', null, c), h('br'), s))), h('h4', null, 'How to fix it'), t.fix.map(([d, l, how]) => [h('p', { class: 'lab' }, d), how === 'settings' ? h('ol', null, l.map(x => h('li', null, x))) : h('pre', null, l.join('\n'))]), h('h4', null, 'How to check'), h('p', null, t.verify));
 }
 
 // --- explore ---

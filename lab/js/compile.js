@@ -1,5 +1,5 @@
 // Turns a device's configuration lines into typed settings for the solver.
-import { ip2n, parseVlans, mask2len, parseMac } from './util.js';
+import { ip2n, ip6n, parseVlans, mask2len, parseMac } from './util.js';
 import { portNum } from './grammar.js';
 
 // --- access lists ---
@@ -60,7 +60,7 @@ function compileIf(name, lines, c) {
     relayTrust: false, ospf: {}, hsrpV: 1, hsrp: new Map(), bw: null, speed: null, tag: null, native: false, noCdp: false, poe: true,
     mode: 'dynamic auto', access: 1, nativeVlan: 1, allowed: null, noneg: false, encap: null, voice: null,
     ps: { on: false, max: 1, viol: 'shutdown', sticky: false, stickyMacs: [], macs: [] },
-    portfast: false, bpduguard: null, cost: null, pprio: 128, ch: null, trust: false,
+    v6: [], v6on: false, portfast: false, bpduguard: null, cost: null, pprio: 128, ch: null, trust: false,
   };
   const grp = g => { if (!f.hsrp.has(+g)) f.hsrp.set(+g, { g: +g, vip: null, prio: 100, preempt: false, on: false }); return f.hsrp.get(+g); };
   for (const l of lines) {
@@ -86,6 +86,10 @@ function compileIf(name, lines, c) {
           else if (w[2] === 'network') f.ospf.net = w[3] === 'broadcast' ? 'broadcast' : 'p2p';
           else f.ospf[{ cost: 'cost', priority: 'prio', 'hello-interval': 'hello', 'dead-interval': 'dead' }[w[2]]] = +w[3];
         }
+        break;
+      case 'ipv6':
+        if (l === 'ipv6 enable') f.v6on = true;
+        else if (w[1] === 'address') { const [a, n] = w[2].split('/'); f.v6.push({ ip: ip6n(a), len: n === undefined ? 64 : +n, ll: w[3] === 'link-local', eui: w[3] === 'eui-64' }); }
         break;
       case 'standby': {
         if (w[1] === 'version') { f.hsrpV = +w[2]; break; }
@@ -133,7 +137,7 @@ export function compile(cfg, caps) {
     relayTrustAll: g.includes('ip dhcp relay information trust-all'), natList: [], natStatic: [], cdp: !g.includes('no cdp run'), lldp: g.includes('lldp run'),
     stpMode: cfg.get('', 'spanning-tree mode') || 'pvst', stpPrio: new Map(), pfDefault: g.includes('spanning-tree portfast default'),
     bgDefault: g.includes('spanning-tree portfast bpduguard default'), dnsServers: [], lookup: !g.includes('no ip domain-lookup'), domain: cfg.get('', 'ip domain-name') || '',
-    enable: cfg.get('', 'enable secret 5') || null, users: new Map(), rsa: cfg.rsa, vty: [], conLogin: cfg.has('line con 0', 'login local'), banner: null, warn: [],
+    enable: cfg.get('', 'enable secret 5') || null, users: new Map(), v6routing: g.includes('ipv6 unicast-routing'), statics6: [], ntp: [], syslog: [], rsa: cfg.rsa, vty: [], conLogin: cfg.has('line con 0', 'login local'), banner: null, warn: [],
   };
   for (const l of g) {
     const w = l.split(' ');
@@ -144,6 +148,15 @@ export function compile(cfg, caps) {
     else if (l.startsWith('ip dhcp snooping vlan ')) c.snoopVlans = parseVlans(w[4]) || new Set();
     else if (l.startsWith('spanning-tree vlan ')) for (const v of parseVlans(w[2])) c.stpPrio.set(v, +w[4]);
     else if (l.startsWith('banner motd ')) c.banner = l.slice(12).replace(/^\^C|\^C$/g, '');
+    else if (l.startsWith('ipv6 route ')) {
+      const [n, len] = w[2].split('/'), r = { net: ip6n(n), len: +len, nh: null, if: null, ad: 1 };
+      let i = 3;
+      if (ip6n(w[i]) === null) r.if = w[i++];
+      if (w[i] && ip6n(w[i]) !== null) r.nh = ip6n(w[i++]);
+      if (w[i]) r.ad = +w[i];
+      c.statics6.push(r);
+    } else if (l.startsWith('ntp server ')) c.ntp.push(ip2n(w[2]));
+    else if (/^logging (host )?\d+\.\d+\.\d+\.\d+$/.test(l)) c.syslog.push(ip2n(w.at(-1)));
     else if (l.startsWith('ip route ')) {
       const r = { net: ip2n(w[2]), mask: ip2n(w[3]), len: mask2len(ip2n(w[3])), nh: null, if: null, ad: 1, text: l };
       let i = 4;

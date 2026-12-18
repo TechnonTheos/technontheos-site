@@ -38,14 +38,14 @@ description EtherChannel (mode on) to HQ-WLC LAG` };
 const DNS = '10.30.200.11', M24 = '255.255.255.0';
 const pool = v => ({ name: `DC-VLAN${v}`, net: `10.30.${v}.0`, mask: M24, gw: `10.30.${v}.1`, dns: DNS, domain: '', start: `10.30.${v}.21`, max: 200 });
 const rec = (name, ip) => ({ name, ip });
-const svc = o => ({ dhcp: { on: false, pools: [] }, dns: { on: false, records: [] }, http: { on: false, title: '', text: '' }, ...o });
+const svc = o => ({ tftp: { on: false }, ntp: { on: false }, syslog: { on: false }, dhcp: { on: false, pools: [] }, dns: { on: false, records: [] }, http: { on: false, title: '', text: '' }, ...o });
 const SERVERS = [
   ['DC-DHCP', 1, '10.30.200.10', svc({ dhcp: { on: true, pools: [pool(110), pool(120), pool(130)] } })],
   ['DC-DNS', 2, '10.30.200.11', svc({ dns: { on: true, records: [
     rec('intranet.corp.local', '10.30.200.12'), rec('ftp.corp.local', '10.30.200.12'), rec('ntp.corp.local', '10.30.200.13'), rec('syslog.corp.local', '10.30.200.13'), rec('tftp.corp.local', '10.30.200.13'),
     rec('dns.corp.local', '10.30.200.11'), rec('dhcp.corp.local', '10.30.200.10'), rec('hq-wlc.corp.local', '10.10.50.5'), rec('www.corp-public.lab', '203.0.113.9'), rec('www.internet.lab', '198.51.100.10')] } })],
   ['DC-WEB', 3, '10.30.200.12', svc({ http: { on: true, title: 'CORP INTRANET', text: 'Served by DC-WEB (10.30.200.12)' } })],
-  ['DC-MGMT-SRV', 4, '10.30.200.13', svc({})],
+  ['DC-MGMT-SRV', 4, '10.30.200.13', svc({ ntp: { on: true }, syslog: { on: true }, tftp: { on: true } })],
   ['DC-PUBWEB', 5, '10.30.200.20', svc({ http: { on: true, title: 'CORP PUBLIC WEBSITE', text: 'www.corp-public.lab served by DC-PUBWEB' } })],
 ];
 
@@ -54,12 +54,16 @@ const ISP = `hostname ISP-RTR
 interface GigabitEthernet0/0/0
 description Customer link (HQ-EDGE)
 ip address 203.0.113.1 255.255.255.252
+ipv6 address 2001:DB8:CAFE:1::1/64
 no shutdown
 interface GigabitEthernet0/0/1
 description Internet LAN
 ip address 198.51.100.1 255.255.255.0
+ipv6 address 2001:DB8:CAFE:100::1/64
 no shutdown
-ip route 203.0.113.8 255.255.255.248 203.0.113.2`;
+ip route 203.0.113.8 255.255.255.248 203.0.113.2
+ipv6 unicast-routing
+ipv6 route 2001:DB8:20::/48 2001:DB8:CAFE:1::2`;
 
 const RACKS = [
   ['hq', 'HQ', 24, ['HQ-EDGE', null, 'HQ-CORE1', 'HQ-CORE2', null, 'HQ-DIST1', 'HQ-DIST2', null, 'HQ-WLC', null, 'HQ-ACC1', 'HQ-ACC2', 'HQ-ACC3', 'HQ-ACC4']],
@@ -105,11 +109,11 @@ function assemble() {
   host('PC', 'HQ-NOC-PC', 'HQ-ACC4', FA + 23, { host: { dhcp: false, ip: '10.10.99.200', mask: M24, gw: '10.10.99.1', dns: DNS }, group: 'HQ-ACC4|NOC' });
   for (let i = 1; i <= 4; i++) net.addDevice('Laptop', `HQ-WIFI-0${i}`, { id: `HQ-WIFI-0${i}`, group: 'HQ|Wi-Fi', host: { ssid: 'HQ-CORP', psk: 'CorpWiFi2026' } });
   for (const [n, p, ip, services] of SERVERS) host('Server', n, 'DC-LEAF4', FA + p, { host: { ip, mask: M24, gw: '10.30.200.1', dns: DNS, services } });
-  host('Server', 'INET-WEB', 'INET-SW', FA + 1, { provider: true, host: { ip: '198.51.100.10', mask: M24, gw: '198.51.100.1', dns: '198.51.100.10', services: svc({
+  host('Server', 'INET-WEB', 'INET-SW', FA + 1, { provider: true, host: { ip: '198.51.100.10', mask: M24, gw: '198.51.100.1', dns: '198.51.100.10', v6: 'static', ip6: '2001:DB8:CAFE:100::10/64', gw6: '2001:DB8:CAFE:100::1', services: svc({
     dns: { on: true, records: [rec('www.internet.lab', '198.51.100.10'), rec('www.corp-public.lab', '203.0.113.9')] }, http: { on: true, title: 'www.internet.lab', text: 'A public website on the Internet' } }) } });
   host('PC', 'HOME-USER', 'INET-SW', FA + 2, { provider: true, group: 'WAN|Home user', host: { dhcp: false, ip: '198.51.100.50', mask: M24, gw: '198.51.100.1', dns: '198.51.100.10' } });
   net.racks = RACKS.map(([id, name, u, list]) => ({ id, name, u, slots: list.map((d, i) => ({ id: d, u: i + 1 })).filter(s => s.id) }));
   net.settle();
-  for (const d of net.devices.values()) if (d.cfg) { net.save(d); d.rt.log = []; }
+  for (const d of net.devices.values()) if (d.cfg) { net.save(d); d.rt.log = []; } else d.rt.msgs = [];
   return net;
 }

@@ -4,6 +4,7 @@
 import { netOf, sameNet, len2mask, ip2n, n2ip, shortIf, macDots, cmpIf } from './util.js';
 import { MODELS, isSwitch, isIos, portSpeed, capsOf } from './models.js';
 import { compile, aclCheck } from './compile.js';
+import { solve6 } from './v6.js';
 
 export const nodeKey = (id, v) => id + '#' + v;
 const key = (id, port) => id + '|' + port;
@@ -32,6 +33,7 @@ export function solve(net) {
   interfaces(net, S);
   hsrp(S);
   routing(S);
+  solve6(S);
   return S;
 }
 
