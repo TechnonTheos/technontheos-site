@@ -8,7 +8,7 @@ Read: 23213 Hebrew verses (OSHB) and 7927 Greek verses (SBLGNT), every verse of 
 | [The Patriarchs](patriarchs/Coverage-Report.md) | Noah, Abraham, Isaac, Jacob, Joseph | 880 | 334 (new: 0) |
 | [Moses](moses/Coverage-Report.md) | Moses | 782 | 238 (new: 0) |
 | [Joshua](joshua/Coverage-Report.md) | Joshua, Caleb | 226 | 38 (new: 0) |
-| [The Judges](judges/Coverage-Report.md) | Deborah, Barak, Gideon, Ruth, Samson, Samuel | 236 | 22 (new: 0) |
+| [The Judges](judges/Coverage-Report.md) | Othniel, Ehud, Shamgar, Deborah, Barak, Gideon, Abimelech, Tola, Jair, Jephthah, Ibzan, Elon, Abdon, Ruth, Samson, Eli, Samuel | 387 | 62 (new: 0) |
 | [Saul](saul/Coverage-Report.md) | Saul, Jonathan | 404 | 112 (new: 0) |
 | [David](david/Coverage-Report.md) | David | 964 | 379 (new: 0) |
 | [Solomon](solomon/Coverage-Report.md) | Solomon | 273 | 63 (new: 0) |
