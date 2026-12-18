@@ -23,6 +23,7 @@ export function owner(S, I, ip) {
   return null;
 }
 export function localTo(S, D, ip) {
+  if (ip >>> 24 === 127) return true;
   if (D.l3.some(I => I.up && I.ip === ip)) return true;
   return D.hsrp.some(h => h.state === 'Active' && h.vip === ip);
 }
@@ -133,6 +134,7 @@ function errorReaches(S, r, src, to) {
 // There and back. pkt fields: proto, dport, icmp. Returns a plain result for the CLI and Explain.
 export function trip(S, D, dst, o = {}) {
   if (typeof dst === 'bigint') return trip6(S, D, dst, o);
+  if (typeof dst !== 'number') throw new Error('trip() needs a parsed address'); // a missing address must never look like a success
   const proto = o.proto || 'icmp', sport = o.sport || nextPort++ % 60000 + 1024;
   const base = { src: o.src ?? null, dst, proto, sport, ttl: o.ttl, icmp: proto === 'icmp' ? 'echo' : undefined };
   base.dport = proto === 'icmp' ? sport : o.dport;

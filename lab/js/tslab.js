@@ -78,6 +78,15 @@ export function buildTsLab() {
   return Network.fromJSON(JSON.parse(base));
 }
 export const buildErrors = [];
+// Work saved before IPv6 and the management services existed keeps its changes and gains what was missing.
+export function upgradeLab(net) {
+  const now = buildTsLab();
+  for (const id of ['ISP-RTR', 'INET-SW', 'WAN-METRO-SW']) { const d = net.get(id); if (d?.cfg) { d.cfg = now.get(id).cfg; d.startup = d.cfg.clone(); } }
+  const srv = net.get('DC-MGMT-SRV')?.host, web = net.get('INET-WEB')?.host;
+  if (srv) for (const k of ['ntp', 'syslog', 'tftp']) srv.services[k] = { on: true };
+  if (web) { const { v6, ip6, gw6 } = now.get('INET-WEB').host; Object.assign(web, { v6, ip6, gw6 }); }
+  net.touch();
+}
 
 function assemble() {
   const net = new Network();

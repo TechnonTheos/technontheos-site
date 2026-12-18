@@ -2,7 +2,7 @@
 import { h, $, fill, btn, toast, dialog, confirmBox, closePop, store, download } from './ui.js';
 import { MODELS } from './models.js';
 import { Network } from './network.js';
-import { buildTsLab } from './tslab.js';
+import { buildTsLab, upgradeLab } from './tslab.js';
 import { TICKETS, ticket, buildTickets, checkTicket } from './tickets.js';
 import { Dock } from './dock.js';
 import { renderRacks, drawCables, siteOf, portLabel, portState } from './racks.js';
@@ -32,7 +32,7 @@ const app = {
 
   // --- modes and saving ---
   fresh(mode) {
-    if (mode === 'explore') { const net = buildTsLab(); return { net, base: baseOf(net), tests: EXPLORE_TESTS.map(t => ({ ...t })) }; }
+    if (mode === 'explore') { const net = buildTsLab(); return { net, set: SET, base: baseOf(net), tests: EXPLORE_TESTS.map(t => ({ ...t })) }; }
     if (mode === 'build') { const net = new Network(); net.racks = [{ id: 'r1', name: 'Rack 1', u: 12, slots: [] }]; return { net, base: {}, tests: [], name: '' }; }
     const net = buildTsLab();
     return { net, base: baseOf(net), tests: [], id: null, queue: false, done: {}, doneQ: {}, hints: {}, solution: null, result: null };
@@ -42,18 +42,19 @@ const app = {
     if (!raw) return this.fresh(mode);
     try {
       const o = JSON.parse(raw);
+      const flags = x => Object.fromEntries(TICKETS.filter(t => x?.[t.id]).map(t => [t.id, x[t.id] === true ? true : Math.min(9, +x[t.id] || 0)]));
       if (mode === 'tickets' && o.queue === true && o.set !== SET) {
-        setTimeout(() => toast('There are new tickets, so the full queue starts again with all 20.'), 400);
+        setTimeout(() => toast('There are new tickets, so the full queue starts again with all 20. Tickets you closed one at a time still count.'), 400);
         const n = buildTickets(TICKETS.map(t => t.id));
-        return { ...this.fresh2(mode), net: n, base: baseOf(n), shape: shapeOf(n), fixed: false, tests: [], id: TICKETS[0].id, queue: true, set: SET, done: {}, doneQ: {}, hints: {} };
+        return { ...this.fresh2(mode), net: n, base: baseOf(n), shape: shapeOf(n), fixed: false, tests: [], id: TICKETS[0].id, queue: true, set: SET, done: flags(o.done), doneQ: {}, hints: flags(o.hints) };
       }
       const net = Network.fromJSON(o.net);
+      if (mode !== 'build' && o.set !== SET) upgradeLab(net);
       net.restored = true;
       net.settle();
       const tests = Array.isArray(o.tests) ? o.tests.filter(t => t && typeof t.from === 'string' && typeof t.to === 'string' && ['ping', 'web', 'ssh'].includes(t.kind)).slice(0, 50).map(t => ({ from: t.from, to: t.to.slice(0, 100), kind: t.kind, expect: t.expect !== false })) : [];
-      const s = { ...this.fresh2(mode), net, base: o.base && typeof o.base === 'object' ? o.base : {}, tests, loose: Array.isArray(o.loose) ? o.loose.slice(-100) : [] };
+      const s = { ...this.fresh2(mode), net, set: SET, base: o.base && typeof o.base === 'object' ? o.base : {}, tests, loose: Array.isArray(o.loose) ? o.loose.slice(-100) : [] };
       if (mode === 'tickets') {
-        const flags = x => Object.fromEntries(TICKETS.filter(t => x?.[t.id]).map(t => [t.id, x[t.id] === true ? true : Math.min(9, +x[t.id] || 0)]));
         Object.assign(s, { shape: String(o.shape || ''), fixed: o.fixed === true, id: ticket(o.id) ? o.id : null, queue: o.queue === true, set: SET, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
       }
       if (mode === 'build') s.name = String(o.name || '').slice(0, 60);
@@ -147,7 +148,7 @@ const app = {
     this.drawPanel();
     document.querySelector('.win')?.scrollIntoView({ block: 'nearest' });
     this.saveSoon();
-    toast(`\u2713 ${id} is fixed and closed.`, 'good');
+    toast(`\u2713 ${id} is fixed and closed.`, 'good', true);
   },
   // Tickets close by themselves once everything in the check passes.
   autoCheck() {

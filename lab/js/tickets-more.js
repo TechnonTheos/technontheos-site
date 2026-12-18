@@ -1,6 +1,6 @@
 // The other 12 Day 1 tickets. Same sources and rules as tickets.js.
 // A fix marked 'settings' is made in a server's Settings window; apply(net) does the same for the tests.
-import { ip2n, ip6n, n2ip, shortIf } from './util.js';
+import { ip2n, ip6n, n2ip, fmtVlans, shortIf } from './util.js';
 import { run, reach, leaseProblem } from './checks.js';
 import { remote, resolve, service, web, ntpSource } from './packet.js';
 import { aclCheck } from './compile.js';
@@ -97,7 +97,7 @@ export const MORE = [
     fault: net => run(net, 'HQ-EDGE', ['no ip nat inside source static 10.30.200.20 203.0.113.9', 'ip nat inside source static 10.30.200.21 203.0.113.9']),
     check: net => {
       const r = web(net.S, D(net, 'HOME-USER'), 'http://www.corp-public.lab'), st = D(net, 'HQ-EDGE').c.natStatic.filter(t => t.ig === ip2n('203.0.113.9'));
-      return [row('HOME-USER opens www.corp-public.lab', r.title === 'CORP PUBLIC WEBSITE' ? null : r.reason), row('203.0.113.9 is translated to DC-PUBWEB (10.30.200.20)', st.length && st.every(t => t.il === ip2n('10.30.200.20')) ? null : 'The static NAT entry for 203.0.113.9 points to a different address'),
+      return [row('HOME-USER opens www.corp-public.lab', r.title === 'CORP PUBLIC WEBSITE' ? null : r.reason), row('203.0.113.9 is translated to DC-PUBWEB (10.30.200.20)', !st.length || st.some(t => t.il !== ip2n('10.30.200.20')) ? 'The static NAT entry for 203.0.113.9 doesn\'t point to 10.30.200.20' : st.some(t => t.proto) ? 'Only some ports are translated. The design standard is a full one-to-one entry' : null),
         row('DC-PUBWEB still has its own address', net.get('DC-PUBWEB').host.ip === '10.30.200.20' ? null : 'DC-PUBWEB should keep 10.30.200.20')];
     },
     hints: ['The name resolves to 203.0.113.9, which is right. That address belongs to the company. Who answers for it?', 'HQ-EDGE translates 203.0.113.9 to a server inside. Run "show ip nat translations" and read the inside local address.', 'Compare it with the real address of DC-PUBWEB: run "ipconfig" on the server.'],
@@ -115,9 +115,9 @@ export const MORE = [
     fault: net => run(net, 'HQ-ACC1', [`interface ${GI('2')}`, 'spanning-tree bpduguard enable']),
     check: net => {
       const X = D(net, 'HQ-ACC1'), down = [1, 2].find(n => !X.ports.get(GI(String(n))).up || !X.l2.get(GI(String(n)))?.trunk), off = pcs('HQ-SALES', 1, 12).concat(pcs('HQ-ENG', 1, 11)).find(p => !X.c.ifs.get(p.port).bpduguard);
-      const far = D(net, 'HQ-DIST2').ports.get(FA(1));
+      const far = D(net, 'HQ-DIST2').ports.get(FA(1)), odd = [1, 2].find(n => { const f = X.c.ifs.get(GI(String(n))); return f.nativeVlan !== 1000 || !f.allowed || fmtVlans(f.allowed) !== '10,20,30,40,50,99,150,1000'; });
       return [row('Both uplinks on HQ-ACC1 are up and trunking', down ? `${shortIf(GI(String(down)))} isn't trunking` : null), row('HQ-DIST2 Fa0/1 is connected to HQ-ACC1', far.up && far.far.id === 'HQ-ACC1' ? null : 'The link is still down'),
-        row('User ports on HQ-ACC1 still have BPDU Guard', off ? `${shortIf(off.port)} has no BPDU Guard` : null)];
+        row('Both uplinks carry the standard VLANs', odd ? `${shortIf(GI(String(odd)))} doesn't have the standard allowed list and native VLAN` : null), row('User ports on HQ-ACC1 still have BPDU Guard', off ? `${shortIf(off.port)} has no BPDU Guard` : null)];
     },
     hints: ['The cable is good and HQ-DIST2 sees no link. So look at the other end of that cable.', 'On HQ-ACC1, run "show interfaces status". One uplink isn\'t just down. Read its exact status, then "show logging" for the reason.', 'BPDU Guard shuts a port that hears another switch. That is right on a user port and wrong on an uplink. After you remove it, the port has to be shut and reopened.'],
     cause: 'BPDU Guard was turned on for HQ-ACC1 Gi0/2, the uplink to HQ-DIST2. The first spanning tree message from HQ-DIST2 made the switch err-disable the port.',
@@ -173,7 +173,8 @@ export const MORE = [
     fault: net => ['HQ-DIST1', 'HQ-DIST2'].forEach(id => run(net, id, ['interface Vlan30', 'no ip helper-address', 'ip helper-address 10.255.255.100'])),
     check: net => {
       const no = ['HQ-DIST1', 'HQ-DIST2'].find(id => !D(net, id).c.ifs.get('Vlan30')?.helpers.includes(ip2n('10.255.255.1')));
-      return [row('All 23 Finance PCs have addresses', leases(net, pcs('HQ-FIN', 1, 23))), row('Finance reaches DC-DNS (10.30.200.11)', go(net, ['HQ-FIN-01', 'HQ-FIN-23'], DNS)), row('Both distribution switches relay Finance to HQ-EDGE (10.255.255.1)', no ? `${no} Vlan30 doesn't relay to 10.255.255.1` : null)];
+      const extra = ['HQ-DIST1', 'HQ-DIST2'].find(id => D(net, id).c.ifs.get('Vlan30')?.helpers.some(h => h !== ip2n('10.255.255.1')));
+      return [row('All 23 Finance PCs have addresses', leases(net, pcs('HQ-FIN', 1, 23))), row('Finance reaches DC-DNS (10.30.200.11)', go(net, ['HQ-FIN-01', 'HQ-FIN-23'], DNS)), row('Both distribution switches relay Finance to HQ-EDGE (10.255.255.1)', no ? `${no} Vlan30 doesn't relay to 10.255.255.1` : null), row('No relay points to an address that doesn\'t exist', extra ? `${extra} Vlan30 still has another helper address` : null)];
     },
     hints: ['Only Finance is affected, on two switches at once. So look at what those switches share for VLAN 30.', 'HQ PCs get addresses from HQ-EDGE, and the distribution switches relay the requests. Run "show ip interface Vlan30" on HQ-DIST1.', 'Compare the helper address with Vlan10 or Vlan40. Both distribution switches need the fix.'],
     cause: 'HQ-DIST1 and HQ-DIST2 relay Finance\'s DHCP requests to 10.255.255.100, which doesn\'t exist. The DHCP server is HQ-EDGE, 10.255.255.1, which every other HQ VLAN uses.',
@@ -207,9 +208,9 @@ export const MORE = [
     fault: net => run(net, 'BR-CORE', ['ip access-list standard NOC-ACCESS', 'permit 10.10.90.0 0.0.0.255', 'deny any', 'line vty 0 15', 'access-class NOC-ACCESS in']),
     check: net => {
       const X = D(net, 'BR-CORE'), ssh = id => remote(net.S, D(net, id), ip2n('10.255.255.12'), 'ssh', null, { count: false });
-      const ok = (v, ip) => aclCheck(X.c.acls.get(v.acl), { src: ip2n(ip), proto: 'ip' }).permit, vty = X.c.vty.find(v => !v.acl || !ok(v, '10.10.99.200') || ['10.10.10.21', '10.10.90.5', '10.20.10.21', '192.0.2.1'].some(ip => ok(v, ip)));
+      const ok = (v, ip) => aclCheck(X.c.acls.get(v.acl), { src: ip2n(ip), proto: 'ip' }).permit, vty = X.c.vty.find(v => !v.acl || v.telnet || !['10.10.99.1', '10.10.99.200', '10.10.99.254'].every(ip => ok(v, ip)) || ['10.10.10.21', '10.10.90.5', '10.20.10.21', '192.0.2.1'].some(ip => ok(v, ip)));
       const r = ssh('HQ-NOC-PC');
-      return [row('SSH from HQ-NOC-PC to BR-CORE is accepted', r.ok ? null : r.reason), row('SSH from a user PC is still refused', ssh('HQ-SALES-01').ok ? 'HQ-SALES-01 can open SSH to BR-CORE' : null), row('All VTY lines accept the management network (10.10.99.0/24) and nothing else', vty ? 'The access list on some VTY lines doesn\'t match the design standard' : null)];
+      return [row('SSH from HQ-NOC-PC to BR-CORE is accepted', r.ok ? null : r.reason), row('SSH from a user PC is still refused', ssh('HQ-SALES-01').ok ? 'HQ-SALES-01 can open SSH to BR-CORE' : null), row('All VTY lines accept SSH from the management network (10.10.99.0/24) and nothing else', vty ? (vty.telnet ? 'Some VTY lines also accept Telnet' : 'The access list on some VTY lines doesn\'t match the design standard') : null)];
     },
     hints: ['Ping works, so routing is fine. "Refused" means BR-CORE got the request and said no.', 'You can\'t use SSH, so open the console of BR-CORE. Which access list protects its VTY lines? Try "show running-config | section line vty".', 'Run "show access-lists" and compare that list with the address of HQ-NOC-PC, 10.10.99.200. There is another list on this switch that fits.'],
     cause: 'The VTY lines on BR-CORE use the access list NOC-ACCESS, which permits 10.10.90.0/24. The management network is 10.10.99.0/24. The right list, MGMT-ONLY, is there but isn\'t applied.',

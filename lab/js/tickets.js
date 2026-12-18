@@ -179,12 +179,11 @@ export function buildTickets(ids) {
   for (const d of net.devices.values()) {
     if (d.host?.dhcp) { d.rt.lease = null; d.rt.up = false; }
     d.rt.leases = {}; // everyone asks again, so the server's list matches who really got an address
-    d.rt.msgs = [];
     if (d.cfg) { d.rt.snoop = {}; d.rt.log = []; }
   }
   net.touch();
   net.settle();
-  for (const d of net.devices.values()) if (d.cfg) net.save(d);
+  for (const d of net.devices.values()) { d.rt.msgs = []; if (d.cfg) net.save(d); } // the log server starts empty
   return net;
 }
 // renew: first let affected PCs without an address try again, so a good fix isn't marked wrong for that.

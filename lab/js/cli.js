@@ -5,6 +5,7 @@ import { ip2n, n2ip, fakeSecret, macDash, parseIf } from './util.js';
 import { capsOf } from './models.js';
 import { Grammar } from './grammar.js';
 import { configGrammar, execConfig, MODE_PROMPT } from './commands.js';
+import { isLL } from './v6.js';
 import { SHOW } from './show.js';
 import { HELP } from './help.js';
 import { ping, trace, resolve, remote, dnsQuery, web, service } from './packet.js';
@@ -16,7 +17,7 @@ const EXEC = [
   { p: '{exit|logout|quit}', h: x => x.s.leave() },
   { p: 'ping <host:word> [repeat <n:1-10000>] [size <z:36-18024>] [source <src:word>]', h: x => x.s.ping(x.a) },
   { p: 'ping <host:word> source <src:word> [repeat <n:1-10000>]', h: x => x.s.ping(x.a) },
-  { p: 'ping {ip|ipv6} <host:word>', h: x => x.s.ping(x.a) }, { p: 'traceroute {ip|ipv6} <host:word>', h: x => x.s.traceroute(x.a) }, { p: 'traceroute <host:word> [source <src:word>]', h: x => x.s.traceroute(x.a) },
+  { p: 'ping {ip|ipv6} <host:word> [repeat <n:1-10000>] [size <z:36-18024>] [source <src:word>]', h: x => x.s.ping(x.a) }, { p: 'ping {ip|ipv6} <host:word> source <src:word> [repeat <n:1-10000>]', h: x => x.s.ping(x.a) }, { p: 'traceroute {ip|ipv6} <host:word> [source <src:word>]', h: x => x.s.traceroute(x.a) }, { p: 'traceroute <host:word> [source <src:word>]', h: x => x.s.traceroute(x.a) },
   { p: 'ssh -l <user:word> <host:word>', h: x => x.s.connect(x.a.host, 'ssh', x.a.user) }, { p: 'ssh [-v {1|2}] <host:word>', h: x => x.s.connect(x.a.host, 'ssh', null) },
   { p: 'telnet <host:word>', h: x => x.s.connect(x.a.host, 'telnet', null) },
   { p: 'terminal {length|width|monitor|no monitor} [<n:0-512>]', h: () => {} },
@@ -24,6 +25,7 @@ const EXEC = [
   { p: 'copy running-config startup-config', priv: 1, h: x => x.s.save('Destination filename [startup-config]? ') },
   { p: 'copy startup-config running-config', priv: 1, unsup: 'Use "reload" to go back to the saved configuration.' },
   { p: 'copy {running-config|startup-config} {tftp:|tftp}', priv: 1, h: x => x.s.tftp() }, { p: 'copy {running-config|startup-config} <url:word>', priv: 1, h: x => x.s.tftpUrl(x.a.url) },
+  { p: 'copy <url:word> {running-config|startup-config}', priv: 1, unsup: 'Backups to a TFTP server work, but restoring from one doesn\'t.' },
   { p: 'copy {tftp:|tftp|flash:|ftp:|scp:|http:} [<rest:line>]', priv: 1, unsup: 'Backups to a TFTP server work, but restoring from one doesn\'t.' },
   { p: 'write [memory]', priv: 1, h: x => x.s.save('') }, { p: 'write terminal', priv: 1, h: x => x.s.run('show running-config') },
   { p: 'write erase', priv: 1, h: x => x.s.erase() }, { p: 'erase startup-config', priv: 1, h: x => x.s.erase() },
@@ -31,6 +33,7 @@ const EXEC = [
   { p: 'clear ip dhcp binding <w:word>', c: 'RM', priv: 1, h: x => { for (const [m, l] of Object.entries(x.s.dev.rt.leases)) if (x.a.w === '*' || n2ip(l.ip) === x.a.w) delete x.s.dev.rt.leases[m]; } },
   { p: 'clear ip dhcp snooping binding', c: 'S', priv: 1, h: x => { x.s.dev.rt.snoop = {}; } },
   { p: 'clear ip nat translation <w:word>', c: 'R', priv: 1, h: x => { x.s.dev.rt.nat = []; } },
+  { p: 'clear ipv6 neighbors', c: 'RM', priv: 1, h: x => { x.s.dev.rt.nd = {}; } },
   { p: 'clear {arp-cache|arp}', priv: 1, h: x => { x.s.dev.rt.arp = {}; } }, { p: 'clear mac address-table [dynamic]', c: 'S', priv: 1, h: () => {} },
   { p: 'clear {access-list counters|ip access-list counters} [<w:word>]', priv: 1, h: x => { x.s.dev.rt.acl = {}; } }, { p: 'clear counters [<if:if>]', priv: 1, h: () => {} },
   { p: 'clear logging', priv: 1, h: x => { x.s.dev.rt.log = []; } }, { p: 'clear ip ospf process', c: 'RM', priv: 1, h: () => {} },
@@ -309,15 +312,23 @@ export class IosSession extends Base {
     if (r.reason) this.write(`% ${r.reason}.`, 'note');
     return null;
   }
-  ping(a) {
+  ping(a, via = null) {
     const dst = this.target(a.host);
     if (dst === null) return;
+    // A link-local address exists on every cable, so the router asks which interface to use.
+    if (typeof dst === 'bigint' && isLL(dst) && !via) {
+      this.ask = { prompt: 'Output Interface: ', fn: t => {
+        const I = this.D.l3.find(i => i.name === parseIf(t.trim()) && i.ll);
+        if (I) this.ping(a, I); else this.write('% Invalid interface. Use the name of an interface with IPv6, such as GigabitEthernet0/0/1.');
+      } };
+      return;
+    }
     let src = null;
     if (a.src) {
       src = this.source(a.src, dst);
       if (src === null) return;
     }
-    const n = +(a.n || 5), r = ping(this.net.S, this.D, dst, { src });
+    const n = +(a.n || 5), r = ping(this.net.S, this.D, dst, { src, via });
     const marks = Array.from({ length: n }, (_, i) => (r.ok ? '!' : r.icmpFrom && i % 2 === 0 ? 'U' : '.')).join('').replace(/.{70}(?=.)/g, '$&\n');
     this.write(`Type escape sequence to abort.\nSending ${n}, ${a.z || 100}-byte ICMP Echos to ${n2ip(dst)}, timeout is 2 seconds:${src ? `\nPacket sent with a source address of ${n2ip(src)}` : ''}\n${marks}\nSuccess rate is ${r.ok ? 100 : 0} percent (${r.ok ? n : 0}/${n})${r.ok ? ', round-trip min/avg/max = 1/2/4 ms' : ''}`);
     this.explain(r, dst);
@@ -327,6 +338,7 @@ export class IosSession extends Base {
     if (dst === null) return;
     const src = a.src ? this.source(a.src, dst) : null;
     if (a.src && src === null) return;
+    if (typeof dst === 'bigint' && isLL(dst)) { this.write('% A link-local address is always one hop away. Use ping, which asks for the interface.'); return; }
     const r = trace(this.net.S, this.D, dst, src);
     this.write(`Type escape sequence to abort.\nTracing the route to ${n2ip(dst)}\n\n${r.hops.map((h, i) => ` ${String(i + 1).padStart(2)} ${h.ip === null ? ' *  *  *' : `${n2ip(h.ip)} ${h.bad ? '!H  *  !H' : '1 msec 1 msec 1 msec'}`}`).join('\n')}`);
     if (!r.ok) this.explain(r.last, dst);
@@ -482,7 +494,7 @@ export class PcSession extends Base {
     let n = 4;
     const i = w.indexOf('-n');
     if (i >= 0) { n = Math.min(20, Math.max(1, +w[i + 1] || 4)); w.splice(i, 2); }
-    w = w.filter(x => x !== '-t');
+    w = w.filter(x => !['-t', '-4', '-6'].includes(x));
     if (!w[0]) { this.write('Type an address or a name after ping.'); return; }
     const dst = this.lookup(w[0]);
     if (dst === null) return;
@@ -496,7 +508,7 @@ export class PcSession extends Base {
     this.explain(r, dst);
   }
   tracert(w) {
-    const t = w.filter(x => x !== '-d')[0];
+    const t = w.filter(x => !['-d', '-4', '-6'].includes(x))[0];
     if (!t) { this.write('Type an address or a name after tracert.'); return; }
     const dst = this.lookup(t);
     if (dst === null) return;
@@ -514,7 +526,10 @@ export class PcSession extends Base {
   }
   curl(w) {
     const r = web(this.net.S, this.D, w[0] || '');
-    this.write(r.ok ? `<h1>${r.title}</h1>\n<p>${r.text}</p>` : r.reason);
+    const host = (w[0] || '').replace(/^https?:\/\//i, '').replace(/\/.*$/, '');
+    // Only what a real PC could know. The reason is behind "Explain why".
+    this.write(r.ok ? `<h1>${r.title}</h1>\n<p>${r.text}</p>` : r.stage === 'dns' ? `curl: (6) Could not resolve host: ${host}` : r.stage !== 'tcp' ? r.reason
+      : r.trip.code === 'refused' ? `curl: (7) Failed to connect to ${host} port 80: Connection refused` : `curl: (28) Failed to connect to ${host} port 80: Timed out`);
     if (!r.ok && r.trip) this.explain(r.trip, r.ip ?? null);
   }
   ssh(w) {

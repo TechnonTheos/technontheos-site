@@ -9,7 +9,8 @@ import { PC_BLOCKS, IOS_DEVICES } from './tslab.js';
 const D = (net, id) => net.S.d.get(id);
 const q = { count: false };
 export const addrOf = (net, id) => D(net, id)?.l3[0]?.ip ?? null;
-export const reach = (net, from, ip) => ping(net.S, D(net, from), typeof ip === 'number' ? ip : ip2n(ip), q);
+// ip: text such as '10.1.1.1', or a parsed IPv4 or IPv6 address.
+export const reach = (net, from, ip) => ping(net.S, D(net, from), typeof ip === 'string' ? ip2n(ip) ?? ip6n(ip) : ip, q);
 
 // --- any network. Each row: {label, pass, items: [what is wrong]} ---
 export function health(net) {

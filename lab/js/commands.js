@@ -154,6 +154,28 @@ function natList(x) {
   x.c.filter('', l => !l.startsWith(`ip nat inside source list ${x.a.l} `));
   if (!x.no) x.c.set('', x.w.join(' '));
 }
+// One public address can be given to one inside host only.
+function natStatic(x) {
+  const l = x.w.join(' '), port = !!x.a.lp;
+  if (x.no) return x.c.filter('', y => y !== l) ? undefined : '%Translation not found';
+  for (const y of x.c.lines('')) {
+    const m = /^ip nat inside source static (?:(tcp|udp) )?(\S+)(?: (\S+))? (\S+)(?: (\S+))?$/.exec(y);
+    if (!m || y === l) continue;
+    const ig = m[4], clash = ig === x.a.ig && (!port || !m[1] || (m[1] === x.w[5] && m[5] === x.a.gp));
+    if (clash || (!port && !m[1] && m[2] === x.a.il)) return `% similar static entry (${m[2]} -> ${ig}) already exists`;
+  }
+  x.c.set('', l);
+}
+function ntpServer(x) {
+  x.c.filter('', l => !(l === `ntp server ${x.a.a}` || l.startsWith(`ntp server ${x.a.a} `)));
+  if (!x.no) x.c.set('', x.w.join(' ')); else if (!x.a.a) x.c.filter('', l => !l.startsWith('ntp server '));
+}
+// "logging X" and "logging host X" are the same setting.
+function logHost(x) {
+  if (!x.a.a) return '% Incomplete command.';
+  x.c.filter('', l => l !== `logging ${x.a.a}` && l !== `logging host ${x.a.a}`);
+  if (!x.no) x.c.set('', `logging ${x.a.a}`);
+}
 function openLine(x) {
   if (x.w[1] === 'console') return enter('line', ['line con 0']);
   const a = +x.a.a, b = +(x.a.b ?? a), hit = [];
@@ -261,7 +283,7 @@ function v6Address(x) {
 function v6Route(x) {
   const [a, len] = x.a.p.split('/'), base = ['ipv6', 'route', `${n6ip(net6(ip6n(a), +len))}/${len}`, x.a.if, x.a.nh].filter(Boolean).join(' ');
   if (x.no) return x.c.del('', base) ? undefined : '%No matching route to delete';
-  if (x.a.if && !x.c.sec.has('interface ' + x.a.if)) return '% Invalid interface type and number';
+  if (x.a.if && x.a.if !== 'Null0' && !x.c.sec.has('interface ' + x.a.if)) return '% Invalid interface type and number';
   if (!x.a.if && isLL(ip6n(x.a.nh))) return '% Interface has to be specified for a link-local nexthop';
   x.c.del('', base);
   x.c.set('', base + (x.a.ad && x.a.ad !== '1' ? ' ' + x.a.ad : ''));
@@ -412,6 +434,7 @@ function openAcl(x) {
   return enter(type === 'standard' ? 'acls' : 'acle', [s]);
 }
 function numberedAcl(x) {
+  if (!x.a.num) return '% Incomplete command.';
   const n = +x.a.num, ext = (n >= 100 && n <= 199) || (n >= 2000 && n <= 2699);
   if (!ext && n > 99 && n < 1300) return '% Invalid access list number.';
   const s = `ip access-list ${ext ? 'extended' : 'standard'} ${n}`;
@@ -481,11 +504,12 @@ const SRC = '{any|host <sh:ip>|<sa:ip> <sw:wild>}', DST = '{any|host <dh:ip>|<da
 const PORTS = n => `[{eq <${n}p:port>|gt <${n}p:port>|lt <${n}p:port>|neq <${n}p:port>|range <${n}p:port> <${n}q:port>}]`;
 
 // p pattern; g group; c capabilities (R router, S switch, M multilayer, A Layer 2 only); h handler
-// neg: on by default, so "no ..." is what gets stored; single: "no" ignores the old value
+// neg: on by default, so "no ..." is what gets stored; single: "no" ignores the old value;
+// bare: "no" works without the value
 export const COMMANDS = {
   g: [
     { p: 'hostname <name:word>', h: hostname, single: 1 },
-    { p: 'enable secret [5] <pw:word>', h: enableSecret },
+    { p: 'enable secret [5] <pw:word>', h: enableSecret, bare: 1 },
     { p: 'enable password <rest:line>', g: UNSUP, why: 'Use "enable secret" instead.' },
     { p: 'username <name:word> [privilege <lvl:0-15>] [secret [{0|5}] <pw:word>]', h: username },
     { p: 'username <name:word> password <rest:line>', g: UNSUP, why: 'Use "secret" instead of "password".' },
@@ -497,14 +521,14 @@ export const COMMANDS = {
     { p: 'ip name-server <a:ip>' },
     { p: 'crypto key generate rsa [general-keys] [modulus <bits:360-4096>]', h: rsaKey }, { p: 'crypto key zeroize rsa', h: rsaKey },
     { p: 'ip ssh version {1|2}', g: STORED, single: 1 }, { p: 'ip ssh {time-out|authentication-retries} <n:1-120>', g: STORED, single: 1 },
-    { p: 'banner motd <t:line>', h: banner }, { p: 'banner {login|exec|incoming|config-save} <rest:line>', g: UNSUP, why: 'Use "banner motd".' },
-    { p: 'ip access-list {standard|extended} <name:word>', h: openAcl }, { p: 'access-list <num:1-2699> <rest:line>', h: numberedAcl },
+    { p: 'banner motd <t:line>', h: banner, bare: 1 }, { p: 'banner {login|exec|incoming|config-save} <rest:line>', g: UNSUP, why: 'Use "banner motd".' },
+    { p: 'ip access-list {standard|extended} <name:word>', h: openAcl }, { p: 'access-list <num:1-2699> <rest:line>', h: numberedAcl, bare: 1 },
     { p: 'interface <name:if>', h: openIf }, { p: 'interface range <r:line>', h: openRange }, { p: 'default interface <name:if>', h: defaultIf },
     { p: 'vlan <v:vlans>', c: 'S', h: openVlan },
     { p: 'vtp mode {transparent|server|client|off}', c: 'S', g: STORED, single: 1 }, { p: 'vtp {domain|password|version} <w:word>', c: 'S', g: STORED },
     { p: 'spanning-tree mode {rapid-pvst|pvst}', c: 'S', single: 1, h: x => (x.no ? x.c.set('', 'spanning-tree mode pvst') : generic(x)) },
     { p: 'spanning-tree mode mst', c: 'S', g: UNSUP, why: 'Rapid PVST+ and PVST+ are supported.' },
-    { p: 'spanning-tree vlan <v:vlans> priority <n:0-61440>', c: 'S', h: stpPriority },
+    { p: 'spanning-tree vlan <v:vlans> priority <n:0-61440>', c: 'S', h: stpPriority, bare: 1 },
     { p: 'spanning-tree vlan <v:vlans> root {primary|secondary}', c: 'S', h: stpPriority },
     { p: 'spanning-tree vlan <v:vlans>', c: 'S', g: UNSUP, why: 'Spanning tree stays on for every VLAN here.' },
     { p: 'spanning-tree portfast [edge] default', c: 'S', h: x => generic({ ...x, w: ['spanning-tree', 'portfast', 'default'] }) },
@@ -518,16 +542,18 @@ export const COMMANDS = {
     { p: 'router ospf <pid:1-65535>', c: 'RM', h: openOspf },
     { p: 'ip dhcp excluded-address <a:ip> [<b:ip>]', c: 'RM', h: excluded }, { p: 'ip dhcp pool <name:word>', c: 'RM', h: openPool },
     { p: 'ip dhcp snooping', c: 'S', h: x => (x.no ? x.c.filter('', l => l !== 'ip dhcp snooping') : x.c.set('', 'ip dhcp snooping'), undefined) },
-    { p: 'ip dhcp snooping vlan <v:vlans>', c: 'S', h: snoopVlans },
+    { p: 'ip dhcp snooping vlan <v:vlans>', c: 'S', h: snoopVlans, bare: 1 },
     { p: 'ip dhcp snooping information option', c: 'S', neg: 1 },
     { p: 'ip dhcp relay information trust-all', c: 'RM' },
     { p: 'ip nat inside source list <l:word> interface <if:if> overload', c: 'R', h: natList },
-    { p: 'ip nat inside source static <il:ip> <ig:ip>', c: 'R' },
-    { p: 'ip nat inside source static {tcp|udp} <il:ip> <lp:port> <ig:ip> <gp:port>', c: 'R' },
+    { p: 'ip nat inside source static <il:ip> <ig:ip>', c: 'R', h: natStatic },
+    { p: 'ip nat inside source static {tcp|udp} <il:ip> <lp:port> <ig:ip> <gp:port>', c: 'R', h: natStatic },
     { p: 'ip nat inside source list <l:word> pool <rest:line>', c: 'R', g: UNSUP, why: 'Overload on an interface is supported.' },
     { p: 'ip nat {pool|outside|translation} <rest:line>', c: 'R', g: UNSUP, why: 'Overload on an interface and static NAT are supported.' },
     { p: 'cdp run', neg: 1 }, { p: 'lldp run', g: STORED },
-    { p: 'ntp server <a:ip>' }, { p: 'ntp <rest:line>', g: STORED }, { p: 'logging <a:ip>' }, { p: 'logging host <a:ip>' }, { p: 'logging <rest:line>', g: STORED }, { p: 'snmp-server <rest:line>', g: STORED },
+    { p: 'ntp server <a:ip> [prefer]', h: ntpServer, bare: 1 }, { p: 'ntp', h: x => (x.no ? void x.c.filter('', l => !l.startsWith('ntp ')) : '% Incomplete command.') },
+    { p: 'ntp server <a:ip> {version|key|source|burst|iburst|minpoll|maxpoll} [<rest:line>]', g: UNSUP, why: 'Use "ntp server" with the address.' }, { p: 'ntp server <n:word> [<rest:line>]', g: UNSUP, why: 'Use the server\'s address, not its name.' }, { p: 'ntp <rest:line>', g: STORED },
+    { p: 'logging <a:ip>', h: logHost }, { p: 'logging host <a:ip>', h: logHost }, { p: 'logging', h: () => '% Incomplete command.' }, { p: 'logging host <a:ip> {transport|vrf|discriminator|session-id|sequence-num-session} [<rest:line>]', g: UNSUP, why: 'Messages always go to UDP port 514 here.' }, { p: 'logging <rest:line>', g: STORED }, { p: 'snmp-server <rest:line>', g: STORED },
     { p: 'ipv6 unicast-routing', c: 'RM' }, { p: 'ipv6 route <p:ip6p> {<nh:ip6>|<if:if> [<nh:ip6>]} [<ad:1-254>]', c: 'RM', h: v6Route },
     { p: 'ipv6 {router|access-list|dhcp|nat|prefix-list|inspect|ospf|eigrp|local|multicast-routing|general-prefix} [<rest:line>]', c: 'RM', g: UNSUP, why: 'IPv6 addresses, autoconfiguration and static routes are supported.' },
     { p: 'ipv6 {cef|hop-limit|icmp|host|source-route|nd} [<rest:line>]', c: 'RM', g: STORED }, { p: 'ipv6 <rest:line>', c: 'A', g: UNSUP, why: 'IPv6 runs on the routers and multilayer switches here.' },
@@ -542,11 +568,11 @@ export const COMMANDS = {
   if: [
     { p: 'description <t:line>', single: 1 },
     { p: 'shutdown', h: shutdown },
-    { p: 'ip address <ip:ip> <mask:mask>', h: setAddress },
+    { p: 'ip address <ip:ip> <mask:mask>', h: setAddress, bare: 1 },
     { p: 'ip address <ip:ip> <mask:mask> secondary', g: UNSUP, why: 'Each interface has one address here.' },
     { p: 'ip address dhcp', g: UNSUP, why: 'Give the interface a static address.' },
     { p: 'ip helper-address <a:ip>', c: 'RM' },
-    { p: 'ip access-group <l:word> {in|out}', c: 'RM', h: accessGroup },
+    { p: 'ip access-group <l:word> {in|out}', c: 'RM', h: accessGroup, bare: 1 }, { p: 'ip access-group', c: 'RM', h: x => (x.no ? accessGroup(x) : '% Incomplete command.') },
     { p: 'ip nat {inside|outside}', c: 'R', single: 1, full: 1 },
     { p: 'ip ospf cost <n:1-65535>', c: 'RM', single: 1 }, { p: 'ip ospf priority <n:0-255>', c: 'RM', single: 1 },
     { p: 'ip ospf hello-interval <n:1-65535>', c: 'RM', single: 1 }, { p: 'ip ospf dead-interval <n:1-65535>', c: 'RM', single: 1 },
@@ -675,6 +701,8 @@ export function execConfig(dev, st, text, opt = {}) {
     if ((m.err && !g.err) || close(g) > close(m)) { m = g; mode = 'g'; }
   }
   if (m.err) { res.err = { type: m.err, pos: m.pos === undefined ? undefined : m.pos + off, names: m.names }; return res; }
+  // "no" with its value left off. Only commands that can do without it accept that.
+  if (m.short && m.cmd.h && !m.cmd.single && !m.cmd.bare && m.cmd.g !== UNSUP) { res.err = { type: 'incomplete' }; return res; }
   const word = (no ? 'no ' : '') + m.words.join(' ');
   if (m.cmd.g === UNSUP) {
     res.unsup = `% "${text.trim()}" is a real IOS command, but this simulator doesn't support it.${m.cmd.why ? ' ' + m.cmd.why : ''} Nothing was changed.`;

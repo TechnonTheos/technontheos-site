@@ -54,7 +54,8 @@ function statics(D) {
     const add = [];
     for (const s of todo) {
       let nhs = null;
-      if (s.if) { const I = D.l3.find(x => x.name === s.if); if (I?.up && I.ll) nhs = [{ ip: s.nh, if: I, via: s.nh }]; } else {
+      if (s.if === 'Null0') nhs = [{ ip: null, if: { name: 'Null0', null0: true }, via: null }];
+      else if (s.if) { const I = D.l3.find(x => x.name === s.if); if (I?.up && I.ll) nhs = [{ ip: s.nh, if: I, via: s.nh }]; } else {
         const v = lookup6(D.rib6, s.nh);
         if (v && v.len > 0 && v.proto !== 'L' && !(v.net === s.net && v.len === s.len)) nhs = v.nhs.map(h => ({ ip: v.proto === 'C' ? s.nh : h.ip, if: h.if, via: s.nh }));
       }
@@ -71,13 +72,14 @@ function statics(D) {
   }
 }
 export const lookup6 = (rib, ip) => rib.find(r => r.len === 0 || top(ip, r.len) === top(r.net, r.len)) || null;
-const local = (D, ip) => D.l3.some(I => I.up && (I.ll === ip || I.v6.some(a => a.ip === ip)));
+const local = (D, ip) => ip === 1n || D.l3.some(I => I.up && (I.ll === ip || I.v6.some(a => a.ip === ip)));
 export function owner6(S, I, ip) {
   return (I.seg && S.segs.get(I.seg)?.ifs.find(x => x !== I && x.up && (x.ll === ip || x.v6?.some(a => a.ip === ip)))) || null;
 }
 const srcOf = (I, dst) => (isLL(dst) ? I.ll : I.v6[0]?.ip ?? I.ll);
 
-function walk6(S, D, pkt) {
+// via: the interface to use for a link-local destination, when the sender is a router.
+function walk6(S, D, pkt, via = null) {
   const hops = [];
   let cur = D, inI = null;
   pkt = { ...pkt, ttl: pkt.ttl ?? 64 };
@@ -92,8 +94,9 @@ function walk6(S, D, pkt) {
     if (inI && --pkt.ttl <= 0) return fail('ttl', `The packet ran out of hops at ${name}`);
     let nh, out;
     if (isLL(pkt.dst)) {
-      if (cur.c) return fail('noroute', `${name} needs to know which interface to use for a link-local address. That isn't supported here`);
-      out = cur.l3[0];
+      out = cur === D && via ? via : cur.c ? null : cur.l3[0];
+      if (!out && inI) return fail('noroute', `${name} never forwards a link-local address to another network`);
+      if (!out) return fail('noroute', `${name} needs to know which interface to use for a link-local address`);
       nh = { ip: null, if: out };
       if (!out?.up) return fail('noroute', `${name} has no working connection`);
     } else {
@@ -106,6 +109,7 @@ function walk6(S, D, pkt) {
       nh = r.nhs[r.nhs.length > 1 ? hash(`${pkt.dst}-${name}`) % r.nhs.length : 0];
       out = nh.if;
       h.route = r;
+      if (out.null0) { h.out = 'Null0'; return fail('noroute', `${name} has a route for ${n6ip(pkt.dst)} that points to Null0, so it discards the packet`); }
     }
     if (pkt.src === null || pkt.src === undefined) pkt.src = srcOf(out, pkt.dst);
     h.out = out.name;
@@ -121,18 +125,18 @@ function walk6(S, D, pkt) {
 
 // There and back, in the same shape packet.js returns for IPv4.
 export function trip6(S, D, dst, o = {}) {
-  const f = walk6(S, D, { src: o.src ?? null, dst, ttl: o.ttl });
+  const f = walk6(S, D, { src: o.src ?? null, dst, ttl: o.ttl }, o.via);
   const out = { ok: false, fwd: f.hops, back: [], reason: f.reason || '', stage: 'out', code: f.code, icmpFrom: null, at: f.at, last: f };
   if (!f.ok) {
     if (['noroute', 'ttl'].includes(f.code) && f.at !== D && f.from !== null && f.pkt.src !== null) {
-      const b = walk6(S, f.at, { src: f.from, dst: f.pkt.src });
+      const b = walk6(S, f.at, { src: f.from, dst: f.pkt.src }, f.I);
       if (b.ok && b.at === D) out.icmpFrom = f.from;
     }
     return out;
   }
   if (o.accept) { const why = o.accept(f.at, f); if (why) return { ...out, reason: why.reason, code: why.code, stage: 'service' }; }
   if (f.at === D) return { ...out, ok: true, replyFrom: dst, ttl: 128 };
-  const b = walk6(S, f.at, { src: dst, dst: f.pkt.src });
+  const b = walk6(S, f.at, { src: dst, dst: f.pkt.src }, f.I); // a link-local reply leaves the way the request came in
   out.back = b.hops;
   out.stage = 'back';
   if (!b.ok) return { ...out, code: b.code, backFail: true, reason: `The request arrived at ${f.at.dev.name}, but the reply was lost. ${b.reason}` };

@@ -108,5 +108,16 @@ await testAsync('controller settings turn LAG off and on, and its card shows the
   lag();
   click(key('dev:HQ-WLC')); has($('.pop').textContent, 'On, 2 of 4 ports up');
 });
+await testAsync('a ticket fixed in Settings says it is closed, not just saved', async () => {
+  $('dialog[open] .x')?.click(); A().startTicket('INC-4107', false, true); await wait(2000);
+  const d = A().net.get('DC-DNS').host, o = JSON.parse(JSON.stringify(d)); o.services.dns.records.find(r => r.name === 'intranet.corp.local').ip = '10.30.200.12';
+  A().setHost('DC-DNS', o); eq(A().isClosed('INC-4107'), true); has($('#toast').textContent, 'INC-4107 is fixed and closed');
+});
+await testAsync('a full queue saved by the first version restarts, and earlier closed tickets still count', async () => {
+  A().startTicket('INC-4103', true, true); A().save(); A().save = () => {};
+  const o = JSON.parse(localStorage.getItem('tslab1:tickets')); delete o.set; o.done = { 'INC-4101': true, 'INC-4109': true }; o.hints = { 'INC-4101': 2 }; localStorage.setItem('tslab1:tickets', JSON.stringify(o));
+  await load(); await wait(600);
+  eq([A().slot.queue, A().slot.done, A().slot.hints], [true, { 'INC-4101': true, 'INC-4109': true }, { 'INC-4101': 2 }]); has($('#toast').textContent, 'all 20');
+});
 f.remove();
 localStorage.clear();

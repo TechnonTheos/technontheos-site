@@ -140,7 +140,7 @@ export function shareable(netJson) {
       if (!wifi.has(d.host.psk)) wifi.set(d.host.psk, `wifi-passphrase-${wifi.size + 1}`);
       d.host.psk = wifi.get(d.host.psk);
     }
-    d.rt.log = [];
+    Object.assign(d.rt, { log: [], msgs: [], files: [] }); // no activity history either
   }
   return o;
 }

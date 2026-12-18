@@ -48,8 +48,11 @@ export function confirmBox(title, text, yes, o = {}) {
     dialog(title, h('p', null, text), { class: 'small', onclose: () => done(r), foot: close => [btn(o.no || 'Cancel', close), btn(yes, () => { r = true; close(); }, { class: o.danger ? 'danger' : 'primary' })] });
   });
 }
-let toastT;
-export function toast(text, kind = '') {
+let toastT, held = 0;
+// hold: keep this message for a moment, so a routine one such as "Saved." can't replace it.
+export function toast(text, kind = '', hold = false) {
+  if (!hold && Date.now() < held) return;
+  held = hold ? Date.now() + 600 : 0;
   const el = $('#toast');
   el.textContent = text;
   el.className = 'show ' + kind;
@@ -67,7 +70,8 @@ export function popover(anchor, title, kids) {
   document.body.append(pop);
   const b = pop.getBoundingClientRect(), W = innerWidth, H = innerHeight;
   pop.style.left = Math.max(8, Math.min(r.left, W - b.width - 8)) + 'px';
-  pop.style.top = (r.bottom + b.height + 10 < H ? r.bottom + 6 : Math.max(8, r.top - b.height - 6)) + 'px';
+  const y = r.bottom + b.height + 10 < H ? r.bottom + 6 : r.top - b.height - 6;
+  pop.style.top = Math.max(8, Math.min(y, H - b.height - 8)) + 'px';
   (pop.querySelector('button.btn') || pop).focus({ preventScroll: true });
   return pop;
 }

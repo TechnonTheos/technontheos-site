@@ -63,7 +63,7 @@ test('pipes', () => {
   has(t.type('show run | include ['), ''); // an odd pattern must not crash
 });
 test('every show command runs on every device that has it', () => {
-  const net = buildTsLab(), arg = { if: null, ip: '10.10.10.0', vlans: '10', word: 'MGMT-ONLY', line: 'x', mac: '0001.4263.9a7c', ip6: '2001:DB8::1' };
+  const net = buildTsLab(), arg = { if: null, ip: '10.10.10.0', vlans: '10', word: 'MGMT-ONLY', line: 'x', mac: '0001.4263.9a7c', ip6: '2001:DB8::1', ip6p: '::/0' };
   const expand = p => { // one plain example of each pattern
     let s = p; for (let i = 0; i < 6; i++) s = s.replace(/\{([^{}|[\]]*)\|[^{}]*\}/g, '$1'); return s;
   };

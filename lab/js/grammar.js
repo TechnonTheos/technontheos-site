@@ -149,11 +149,11 @@ export class Grammar {
       if (st.accept) return { cmd: st.accept, words: t.words, args: t.args };
       if (neg) {
         const c = Grammar.endByArgs(st);
-        if (c && (!part || c.no)) part = { cmd: c, words: t.words, args: t.args };
+        if (c && !part) part = { cmd: c, words: t.words, args: t.args, short: true };
       }
     }
     const short = neg && r.th.find(t => t.cmd && t.words.length >= t.cmd.lead);
-    return part || (short ? { cmd: short.cmd, words: short.words, args: short.args } : { err: 'incomplete', words: r.th[0].words });
+    return part || (short ? { cmd: short.cmd, words: short.words, args: short.args, short: true } : { err: 'incomplete', words: r.th[0].words });
   }
   // The command reached from here through arguments alone (no more keywords needed).
   static endByArgs(st, depth = 0) {

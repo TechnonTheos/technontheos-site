@@ -430,9 +430,11 @@ function v6If(x) {
 }
 const v6Brief = x => allIfs(x).map(n => { const I = x.D.l3.find(i => i.name === n), [s, p] = ifState(x, n); return `${pad(n, 23)}[${s}/${p.split(' ')[0]}]\n${I?.ll ? [I.ll, ...I.v6.map(a => a.ip)].map(a => '    ' + n2ip(a)).join('\n') : '    unassigned'}`; }).join('\n');
 function v6Routes(x) {
-  const one = x.a.a ? lookup6(x.D.rib6, ip6n(x.a.a)) : null, rib = x.a.a ? (one ? [one] : []) : x.D.rib6;
-  if (x.a.a && !one) return '% Route not found';
-  return [`IPv6 Routing Table - default - ${x.D.rib6.length} entries`, 'Codes: C - Connected, L - Local, S - Static', ...[...rib].sort((a, b) => (a.net < b.net ? -1 : a.net > b.net ? 1 : a.len - b.len)).map(r => `${pad(r.proto, 4)}${n2ip(r.net)}/${r.len} [${r.ad}/0]\n${r.nhs.map(h => (r.proto === 'S' ? (h.via ? `     via ${n2ip(h.via)}` : `     via ${h.if.name}, directly connected`) : `     via ${h.if.name}, ${r.proto === 'L' ? 'receive' : 'directly connected'}`)).join('\n')}`)].join('\n');
+  const all = x.D.rib6, kind = x.a.static ? r => r.proto === 'S' : x.a.connected ? r => r.proto === 'C' : null;
+  const one = x.a.a ? lookup6(all, ip6n(x.a.a)) : x.a.q ? all.find(r => `${n2ip(r.net)}/${r.len}` === x.a.q) : null, asked = x.a.a || x.a.q, rib = asked ? (one ? [one] : []) : kind ? all.filter(kind) : all;
+  if (asked && !one) return '% Route not found';
+  const multi = !asked && !kind && all.length ? ['L   FF00::/8 [0/0]\n     via Null0, receive'] : [];
+  return [`IPv6 Routing Table - default - ${all.length + (all.length ? 1 : 0)} entries`, 'Codes: C - Connected, L - Local, S - Static', ...[...rib].sort((a, b) => (a.net < b.net ? -1 : a.net > b.net ? 1 : a.len - b.len)).map(r => `${pad(r.proto, 4)}${n2ip(r.net)}/${r.len} [${r.ad}/0]\n${r.nhs.map(h => (r.proto === 'S' ? (h.via ? `     via ${n2ip(h.via)}` : `     via ${h.if.name}, directly connected`) : `     via ${h.if.name}, ${r.proto === 'L' ? 'receive' : 'directly connected'}`)).join('\n')}`), ...multi].join('\n');
 }
 const v6Nbrs = x => table([['IPv6 Address', 42], ['Age', 4], ['Link-layer Addr', 16], ['State', 6], ['Interface', 0]], Object.entries(x.dev.rt.nd).map(([a, v]) => [a, '0', macDots(v.mac), 'REACH', shortIf(v.if)]));
 function version(x) {
@@ -455,7 +457,7 @@ export const SHOW = [
   { p: 'show startup-config', h: x => (x.dev.startup ? `Using ${x.dev.startup.render().length} bytes\n!\n${x.dev.startup.render()}\n!\nend` : 'startup-config is not present') },
   { p: 'show version', h: version }, { p: 'show logging', h: logging }, { p: 'show clock', h: x => `${x.c.ntp.length && ntpSource(x.S, x.D) !== null ? '' : '*'}${stamp(Date.now())}` },
   { p: 'show ntp status', h: ntpStatus }, { p: 'show ntp associations', h: ntpAssoc }, { p: 'show vlans', c: 'R', h: subVlans },
-  { p: 'show ipv6 interface [<if:if>]', c: 'RM', h: v6If }, { p: 'show ipv6 interface brief', c: 'RM', h: v6Brief }, { p: 'show ipv6 route [<a:ip6>]', c: 'RM', h: v6Routes }, { p: 'show ipv6 neighbors', c: 'RM', h: v6Nbrs },
+  { p: 'show ipv6 interface [<if:if>]', c: 'RM', h: v6If }, { p: 'show ipv6 interface brief', c: 'RM', h: v6Brief }, { p: 'show ipv6 route [<a:ip6>]', c: 'RM', h: v6Routes }, { p: 'show ipv6 route <q:ip6p>', c: 'RM', h: v6Routes }, { p: 'show ipv6 route {static|connected}', c: 'RM', h: v6Routes }, { p: 'show ipv6 neighbors', c: 'RM', h: v6Nbrs },
   { p: 'show privilege', h: x => `Current privilege level is ${x.priv}` }, { p: 'show history', h: x => x.history.join('\n') },
   { p: 'show users', h: () => '    Line       User       Host(s)              Idle       Location\n*   0 con 0               idle                 00:00:00' },
   { p: 'show interfaces', h: x => allIfs(x).map(n => oneIf(x, n)).join('\n') }, { p: 'show interfaces <if:if>', h: x => oneIf(x, x.a.if) },
