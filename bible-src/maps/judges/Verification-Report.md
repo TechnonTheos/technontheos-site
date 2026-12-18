@@ -7,6 +7,16 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 | Route | Passage | Event | Place | Original-language check |
 |---|---|---|---|---|
+| othniel | Judges 1:11-13 | debir | debir | OK — place named (H1688) (3 verses) |
+| othniel | Judges 1:14-15 | springs | debir | OK — place named in context, Judges 1:11 (H1688) (2 verses) |
+| othniel | Judges 3:7-11 | cushan | aramnaharaim | OK — place named (H763) (5 verses) |
+| ehud | Judges 3:12-14 | palms | jericho | OK — place named (H8558) (3 verses) |
+| ehud | Judges 3:15-18 | tribute | jericho | OK — place named in context, Judges 3:13 (H8558) (4 verses) |
+| ehud | Judges 3:19 | idols | idols | OK — place named (H6456) (1 verses) |
+| ehud | Judges 3:20-25 | eglon | jericho | OK — place named in context, Judges 3:13 (H8558) (6 verses) |
+| ehud | Judges 3:26 | seirah | seirah | OK — place named (H8167) (1 verses) |
+| ehud | Judges 3:27 | ehudtrumpet | ephraimhills | OK — place named (H669) (1 verses) |
+| ehud | Judges 3:28-30 | ehudfords | moabfords | OK — place named (H3383) (3 verses) |
 | deborah | Judges 4:1-5 | palm | deborahpalm | OK — place named (H7414) (5 verses) |
 | deborah | Judges 4:6-10 | kedesh | kedesh | OK — place named (H6943) (5 verses) |
 | deborah | Judges 4:11-14 | tabor | tabor | OK — place named (H8396) (4 verses) |
@@ -25,7 +35,33 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 | gideon | Judges 8:10-12 | karkor | jogbehah | OK — place named (H3011) (3 verses) |
 | gideon | Judges 8:13-21 | punish | succoth | OK — place named (H5523) (9 verses) |
 | gideon | Judges 8:22-28 | ephod | ophrah | OK — place named (H6084) (7 verses) |
-| gideon | Judges 8:29-32 | gideondies | ophrah | OK — place named (H6084) (4 verses) |
+| gideon | Judges 8:29-35 | gideondies | ophrah | OK — place named (H6084) (7 verses) |
+| abimelech | Judges 9:1-4 | abmshechem | shechem | OK — place named (H7927) (4 verses) |
+| abimelech | Judges 9:5 | abmophrah | ophrah | OK — place named (H6084) (1 verses) |
+| abimelech | Judges 9:6 | abmking | shechem | OK — place named (H7927) (1 verses) |
+| abimelech | Judges 9:7-21 | jotham | gerizim | OK — place named (H1630) (15 verses) |
+| abimelech | Judges 9:22-29 | gaal | shechem | OK — place named (H7927) (8 verses) |
+| abimelech | Judges 9:30-41 | arumah | arumah | OK — place named (H725) (12 verses) |
+| abimelech | Judges 9:42-45 | shechemfalls | shechem | OK — place named in context, Judges 9:41 (H7927) (4 verses) |
+| abimelech | Judges 9:46-49 | tower | shechem | OK — place named (H7927) (4 verses) |
+| abimelech | Judges 9:50-57 | thebez | thebez | OK — place named (H8405) (8 verses) |
+| jephthah | Judges 10:6-18 | mizpahcamp | mizpahgilead | OK — place named (H4709) (13 verses) |
+| jephthah | Judges 11:1-3 | tob | tob | OK — place named (H2897) (3 verses) |
+| jephthah | Judges 11:4-10 | elders | tob | OK — place named (H2897) (7 verses) |
+| jephthah | Judges 11:11 | covenant | mizpahgilead | OK — place named (H4709) (1 verses) |
+| jephthah | Judges 11:12-28 | messages | mizpahgilead | OK — place named in context, Judges 11:11 (H4709) (17 verses) |
+| jephthah | Judges 11:29-31 | vow | mizpahgilead | OK — place named (H4708) (3 verses) |
+| jephthah | Judges 11:32-33 | victory | abelkeramim | OK — place named (H64) (2 verses) |
+| jephthah | Judges 11:34-40 | daughter | mizpahgilead | OK — place named (H4709) (7 verses) |
+| jephthah | Judges 12:1-6 | shibboleth | jordanford | OK — place named (H3383) (6 verses) |
+| jephthah | Judges 12:7 | jephthahdies | gilead | OK — place named (H1568) (1 verses) |
+| minor | Judges 3:31 | shamgar | philistia | OK — place named (H6430) (1 verses) |
+| minor | Judges 10:1-2 | tola | shamir | OK — place named (H8069) (2 verses) |
+| minor | Judges 10:3-4 | jair | havvothjair | OK — place named (H2334) (2 verses) |
+| minor | Judges 10:5 | jairburied | kamon | OK — place named (H7056) (1 verses) |
+| minor | Judges 12:8-10 | ibzan | bethlehem | OK — place named (H1035) (3 verses) |
+| minor | Judges 12:11-12 | elon | aijalonz | OK — place named (H357) (2 verses) |
+| minor | Judges 12:13-15 | abdon | pirathon | OK — place named (H6552) (3 verses) |
 | ruth | Ruth 1:1-2 | leave | bethlehem | OK — place named (H1035) (2 verses) |
 | ruth | Ruth 1:3-18 | moab | moab | OK — place named (H4124) (16 verses) |
 | ruth | Ruth 1:19-22 | arrive | bethlehem | OK — place named (H1035) (4 verses) |
@@ -69,6 +105,13 @@ English verse numbers are used on the map; where Hebrew numbering differs it is 
 
 | Reference | Event | Check |
 |---|---|---|
+| Joshua 15:15-19 | debir | OK — Hebrew H6274 |
+| Judges 5:6 | shamgar | OK — Hebrew H8044 |
+| 2 Samuel 11:21 | thebez | OK — Hebrew H40 |
+| 1 Samuel 12:11 | victory | OK — Hebrew H3316 |
+| Hebrews 11:32-34 | victory | OK — Greek ιεφθαε |
+| 1 Samuel 14:3 | arkcaptured | OK — Hebrew H7887 |
+| 1 Kings 2:27 | arkcaptured | OK — Hebrew H7887 |
 | Psalm 83:9-10 | battle | OK — Hebrew H7028 (Hebrew 83:10) |
 | Hebrews 11:32-34 | battle | OK — Greek βαρακ |
 | Isaiah 9:4 | trumpets | OK — Hebrew H4080 (Hebrew 9:3) |

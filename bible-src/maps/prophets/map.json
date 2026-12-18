@@ -1,0 +1,228 @@
+{
+  "id": "prophets",
+  "title": "The Prophets",
+  "pageTitle": "The Prophets — Gad and Nathan to Haggai and Zechariah",
+  "subtitle": "Follow Gad and Nathan, Ahijah and the man of God, Amos, Isaiah, Micah, Haggai and Zechariah",
+  "shortName": "Prophets",
+  "offlineFile": "The-Prophets-Map.html",
+  "description": "Follow the prophets who spoke to kings: Gad and Nathan with David, Ahijah at Shiloh and the man of God at Bethel, Amos of Tekoa, Isaiah at the upper pool and the temple, Micah of Moresheth, and Haggai and Zechariah at the rebuilding of the temple, on a terrain map. Works offline.",
+  "storageKey": "pr",
+  "center": [
+    31.85,
+    35.1
+  ],
+  "bounds": {
+    "s": 30.9,
+    "n": 32.9,
+    "w": 34.2,
+    "e": 35.9
+  },
+  "home": "land",
+  "views": [
+    {
+      "id": "land",
+      "label": "Judah & Israel",
+      "title": "Show the land from Beersheba to Samaria",
+      "box": {
+        "s": 31.2,
+        "n": 32.4,
+        "w": 34.55,
+        "e": 35.6
+      }
+    },
+    {
+      "id": "city",
+      "label": "Jerusalem",
+      "title": "Zoom to the temple, the Gihon spring and the conduit of the upper pool",
+      "box": {
+        "s": 31.765,
+        "n": 31.786,
+        "w": 35.222,
+        "e": 35.25
+      }
+    },
+    {
+      "id": "north",
+      "label": "Bethel & Shiloh",
+      "title": "Zoom to Bethel, the road where the lion met the man of God, Shiloh and Samaria",
+      "box": {
+        "s": 31.85,
+        "n": 32.32,
+        "w": 35.05,
+        "e": 35.4
+      }
+    },
+    {
+      "id": "shephelah",
+      "label": "Micah's Shephelah",
+      "title": "Zoom to Moresheth-gath, Lachish, Mareshah, Gath, Adullam and Ashdod",
+      "box": {
+        "s": 31.5,
+        "n": 31.8,
+        "w": 34.6,
+        "e": 35.05
+      }
+    },
+    {
+      "id": "south",
+      "label": "Tekoa & Bethlehem",
+      "title": "Zoom to Bethlehem Ephrathah and Amos's Tekoa",
+      "box": {
+        "s": 31.58,
+        "n": 31.8,
+        "w": 35.1,
+        "e": 35.32
+      }
+    }
+  ],
+  "relief": [
+    {
+      "box": {
+        "s": 31.0,
+        "n": 32.7,
+        "w": 34.3,
+        "e": 35.8
+      },
+      "step": 0.006
+    }
+  ],
+  "city": {
+    "id": "jerusalem",
+    "lat": 31.776,
+    "lon": 35.236,
+    "dlat": 0.015,
+    "dlon": 0.018
+  },
+  "books": [
+    {
+      "abbr": "1 Sam",
+      "name": "1 Samuel",
+      "match": "1 samuel|1samuel|1 sam|1sam|1 sa|1sa|1 sm|1sm"
+    },
+    {
+      "abbr": "2 Sam",
+      "name": "2 Samuel",
+      "match": "2 samuel|2samuel|2 sam|2sam|2 sa|2sa|2 sm|2sm"
+    },
+    {
+      "abbr": "1 Kgs",
+      "name": "1 Kings",
+      "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"
+    },
+    {
+      "abbr": "2 Chr",
+      "name": "2 Chronicles",
+      "match": "2 chronicles|2chronicles|2 chron|2chron|2 chr|2chr|2 ch|2ch"
+    },
+    {
+      "abbr": "Isa",
+      "name": "Isaiah",
+      "match": "isaiah|isa|is"
+    },
+    {
+      "abbr": "Amos",
+      "name": "Amos",
+      "match": "amos|am"
+    },
+    {
+      "abbr": "Mic",
+      "name": "Micah",
+      "match": "micah|mic|mi"
+    },
+    {
+      "abbr": "Hag",
+      "name": "Haggai",
+      "match": "haggai|hag|hg"
+    },
+    {
+      "abbr": "Zech",
+      "name": "Zechariah",
+      "match": "zechariah|zech|zec|zc"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nathangad",
+      "name": "Gad & Nathan",
+      "book": "2 Samuel",
+      "abbr": "2 Sam",
+      "chapters": [
+        7,
+        24
+      ],
+      "color": "#2e7d32",
+      "match": "2 samuel|2samuel|2 sam|2sam|2 sa|2sa|2 sm|2sm"
+    },
+    {
+      "id": "ahijah",
+      "name": "Ahijah & the man of God",
+      "book": "1 Kings",
+      "abbr": "1 Kgs",
+      "chapters": [
+        11,
+        14
+      ],
+      "color": "#c98a00",
+      "match": "1 kings|1kings|1 kgs|1kgs|1 ki|1ki|1 kg|1kg"
+    },
+    {
+      "id": "amos",
+      "name": "Amos",
+      "book": "Amos",
+      "abbr": "Amos",
+      "chapters": [
+        1,
+        7
+      ],
+      "color": "#00838f",
+      "match": "amos|am"
+    },
+    {
+      "id": "isaiah",
+      "name": "Isaiah",
+      "book": "Isaiah",
+      "abbr": "Isa",
+      "chapters": [
+        6,
+        39
+      ],
+      "color": "#c0392b",
+      "match": "isaiah|isa|is"
+    },
+    {
+      "id": "micah",
+      "name": "Micah",
+      "book": "Micah",
+      "abbr": "Mic",
+      "chapters": [
+        1,
+        5
+      ],
+      "color": "#1f5fa8",
+      "match": "micah|mic|mi"
+    },
+    {
+      "id": "haggai",
+      "name": "Haggai & Zechariah",
+      "book": "Zechariah",
+      "abbr": "Zech",
+      "chapters": [
+        1,
+        7
+      ],
+      "color": "#6d4c41",
+      "match": "zechariah|zech|zec|zc"
+    }
+  ],
+  "defaultMode": "isaiah",
+  "allName": "All together",
+  "sourceKind": "prophet",
+  "otherName": "Other references",
+  "otherLegend": "Other (rest of the Bible)",
+  "otherColor": "#7b3fa0",
+  "verseExample": "7:3",
+  "verseExampleAll": "Isa 6:1",
+  "searchHint": "Search a place, event or verse — e.g. Tekoa, upper pool, Bethlehem, Amos 7",
+  "lakeBoatText": "By boat",
+  "hebrewFirst": true
+}
