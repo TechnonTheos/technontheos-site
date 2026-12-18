@@ -25,17 +25,27 @@ export function deviceCard(app, id, anchor) {
   }
   if (d.provider) rows.push(['Owner', 'Managed by the provider. Its settings can\'t be changed, but you can pull its cables.']);
   const term = !d.provider || d.kind === 'pc', shell = d.kind === 'pc' || d.kind === 'laptop' || d.kind === 'server';
+  const ports = m.ports.some(p => !net.linkAt(id, p)), at = anchor.getBoundingClientRect();
   app.select(id);
   popover(anchor, d.name, [facts(rows), actions(
     (isIos(d.kind) || shell) && term ? btn(shell ? 'Command prompt' : 'Open console', go(() => app.openConsole(id)), { class: 'primary' }) : null,
     shell && d.host.dhcp && term ? btn('Renew address', go(() => app.renew([id]))) : null,
     shell && term ? btn('Open web page', go(() => webDialog(app, id))) : null,
     d.host && !d.provider ? btn('Settings', go(() => settings(app, id))) : null,
+    ports ? btn('Connect a cable', go(() => portPicker(app, id, at))) : null,
     btn(d.power ? 'Power off' : 'Power on', go(() => app.power(id, !d.power))),
     build ? btn('Rename', go(() => rename(app, id))) : null,
     build ? btn('Delete', go(() => app.remove(id)), { class: 'danger' }) : null)]);
 }
 
+// Choose a port by name. Works from the map, where ports aren't drawn.
+export function portPicker(app, id, anchor) {
+  const d = app.net.get(id), free = MODELS[d.model].ports.filter(p => !app.net.linkAt(id, p) && !(app.cabling?.id === id && app.cabling.port === p));
+  if (!free.length) { popover(anchor, d.name, h('p', null, 'It has no free port. Unplug a cable first.')); return; }
+  const sel = h('select', { 'aria-label': `Port on ${d.name}` }, free.map(p => h('option', { value: p }, `${portLabel(p)}${/^shut/.test(portState(app, id, p).cls) ? ' (shut down)' : ''}`)));
+  const on = !!app.cabling;
+  popover(anchor, on ? `Connect to ${d.name}` : `Cable from ${d.name}`, [h('label', null, 'Port', sel), actions(btn(on ? 'Connect here' : 'Start the cable', () => { closePop(); if (on) app.portClick(id, sel.value); else app.startCable(id, sel.value); }, { class: 'primary' }))]);
+}
 export function portCard(app, id, port, anchor) {
   const d = app.net.get(id), st = portState(app, id, port), far = app.S.cable.get(id + '|' + port), D = app.S.d.get(id), P = D.ports.get(port), f = D.c?.ifs.get(port);
   const go = fn => () => { closePop(); fn(); };

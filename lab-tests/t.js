@@ -21,3 +21,8 @@ export function has(text, re, msg) {
 export function hasNot(text, re, msg) {
   if (find(text, re)) throw new Error(`${msg ? msg + ': ' : ''}${re} should not be in:\n${String(text).slice(0, 1500)}`);
 }
+export async function testAsync(name, fn) {
+  let r;
+  try { r = { note: await fn() }; } catch (e) { r = { e }; }
+  test(name, () => { if (r.e) throw r.e; return r.note; });
+}

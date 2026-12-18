@@ -1,0 +1,86 @@
+// Clicks the real page, inside a frame. A click lands on whatever is on top at that point, as for a person.
+import { testAsync, ok, eq, has } from './t.js';
+
+const f = document.createElement('iframe');
+f.style.cssText = 'width:1280px;height:720px;border:0;position:fixed;left:0;top:0';
+const wait = ms => new Promise(r => { setTimeout(r, ms); });
+const load = async () => {
+  await new Promise(r => { f.onload = r; if (f.isConnected) f.contentWindow.location.reload(); else { f.src = '../lab/index.html'; document.body.append(f); } });
+  for (let i = 0; i < 100 && !f.contentDocument.querySelector('.unit, .node'); i++) await wait(50);
+};
+localStorage.clear();
+await load();
+const doc = () => f.contentDocument, A = () => f.contentWindow.tslab, $ = q => doc().querySelector(q);
+const key = k => `[data-key="${k}"]`;
+function click(q) {
+  const el = typeof q === 'string' ? $(q) : q;
+  if (!el) throw new Error('not on the page: ' + q);
+  el.scrollIntoView({ block: 'center' });
+  const r = el.getBoundingClientRect(), x = r.x + r.width / 2, y = r.y + r.height / 2, hit = doc().elementFromPoint(x, y);
+  if (hit !== el && !el.contains(hit)) throw new Error(`${q} is covered by ${hit?.closest('g')?.getAttribute('class') || hit?.className || hit}`);
+  hit.dispatchEvent(new (f.contentWindow.PointerEvent)('pointerdown', { bubbles: true, clientX: x, clientY: y }));
+  hit.dispatchEvent(new (f.contentWindow.MouseEvent)('click', { bubbles: true, clientX: x, clientY: y }));
+}
+const button = t => [...doc().querySelectorAll('.pop button, #loosebar button, dialog[open] button')].find(b => b.textContent === t);
+const start = (view, site) => { $('dialog[open] .x')?.click(); A().setMode('explore'); A().view = view; A().site = site; A().draw(); };
+
+for (const site of ['hq', 'br', 'dc', 'wan']) await testAsync(`racks, ${site}: every port can be clicked, and no cable covers one`, async () => {
+  start('racks', site);
+  await wait(100);
+  const bad = [];
+  for (const p of doc().querySelectorAll('.port')) {
+    p.scrollIntoView({ block: 'center' });
+    const r = p.getBoundingClientRect(), hit = doc().elementFromPoint(r.x + r.width / 2, r.y + r.height / 2);
+    if (hit !== p) bad.push(p.dataset.key);
+  }
+  eq(bad, []);
+});
+await testAsync('racks: unplug every cable from its port, then plug it back by clicking both ports', async () => {
+  let n = 0;
+  for (const site of ['hq', 'br', 'dc', 'wan']) {
+    start('racks', site);
+    for (const l of [...A().net.links]) {
+      const a = `${l.a.id}|${l.a.port}`, b = `${l.b.id}|${l.b.port}`;
+      if (!$('.rack ' + key(a)) || !$('.rack ' + key(b))) continue;
+      const total = A().net.links.length;
+      click(key(a)); button('Unplug cable').click();
+      eq(A().net.links.length, total - 1, a);
+      click(key(b)); ok(A().cabling, 'a cable starts at ' + b); click(key(a));
+      eq(A().net.links.length, total, `${a} to ${b}`); n++;
+    }
+  }
+  ok(n >= 40, n + ' cables'); eq($('#loosebar').hidden, true);
+  return `${n} cables`;
+});
+await testAsync('the "Plug it back in" strip stays until it is used, in both views and after a refresh', async () => {
+  for (const view of ['racks', 'map']) {
+    start(view, 'hq');
+    const l = A().net.linkAt('HQ-CORE1', 'FastEthernet0/1');
+    if (view === 'map') { $(key('cable:' + l.id)).dispatchEvent(new (f.contentWindow.MouseEvent)('click', { bubbles: true, clientX: 600, clientY: 300 })); button('Unplug cable').click(); } else A().unplug(l.id);
+    await wait(8000);
+    has($('#loosebar').textContent, /HQ-CORE1 Fa0\/1 to HQ-DIST1 Gi0\/1|HQ-DIST1 Gi0\/1 to HQ-CORE1 Fa0\/1/);
+    A().save(); await load();
+    click(button('Plug it back in'));
+    eq([!!A().net.linkAt('HQ-CORE1', 'FastEthernet0/1'), $('#loosebar').hidden], [true, true], view);
+    eq(A().net.S.d.get('HQ-CORE1').ospf.ifs.flatMap(x => x.nbrs).filter(x => x.state === 'FULL').length, 4);
+  }
+});
+await testAsync('map: connect two devices by choosing their ports', async () => {
+  start('map', 'hq');
+  A().unplug(A().net.linkAt('HQ-CORE1', 'FastEthernet0/2').id);
+  click(key('node:HQ-CORE1')); button('Connect a cable').click();
+  $('.pop select').value = 'FastEthernet0/2'; button('Start the cable').click();
+  click(key('node:HQ-DIST2')); has($('.pop').textContent, 'Connect to HQ-DIST2');
+  $('.pop select').value = 'GigabitEthernet0/1'; button('Connect here').click();
+  const l = A().net.linkAt('HQ-DIST2', 'GigabitEthernet0/1'); eq([l.a.id, l.b.id].sort(), ['HQ-CORE1', 'HQ-DIST2']);
+  has($('#toast').textContent, 'The link is up');
+});
+await testAsync('several unplugged cables go back together', async () => {
+  start('racks', 'dc');
+  const total = A().net.links.length;
+  for (const p of [1, 2, 3, 4]) A().unplug(A().net.linkAt('DC-SPINE1', 'FastEthernet0/' + p).id);
+  has($('#loosebar').textContent, '4 cables unplugged'); click(button('Plug all back in'));
+  eq([A().net.links.length, $('#loosebar').hidden], [total, true]);
+});
+f.remove();
+localStorage.clear();

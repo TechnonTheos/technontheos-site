@@ -9,7 +9,7 @@ import { renderRacks, drawCables, siteOf, portLabel, portState } from './racks.j
 import { renderMap } from './map.js';
 import { renderPanel, testText } from './panels.js';
 import { shareable } from './exporter.js';
-import { deviceCard, portCard, cableCard, groupCard, settings, explain, exportDialog, about, welcome } from './dialogs.js';
+import { deviceCard, portPicker, portCard, cableCard, groupCard, settings, explain, exportDialog, about, welcome } from './dialogs.js';
 
 const MODES = [['tickets', 'Tickets'], ['explore', 'Explore'], ['build', 'Build']];
 const SITES = [['hq', 'HQ'], ['br', 'Branch'], ['dc', 'Data Center'], ['wan', 'WAN']];
@@ -44,7 +44,7 @@ const app = {
       net.restored = true;
       net.settle();
       const tests = Array.isArray(o.tests) ? o.tests.filter(t => t && typeof t.from === 'string' && typeof t.to === 'string' && ['ping', 'web', 'ssh'].includes(t.kind)).slice(0, 50).map(t => ({ from: t.from, to: t.to.slice(0, 100), kind: t.kind, expect: t.expect !== false })) : [];
-      const s = { ...this.fresh2(mode), net, base: o.base && typeof o.base === 'object' ? o.base : {}, tests };
+      const s = { ...this.fresh2(mode), net, base: o.base && typeof o.base === 'object' ? o.base : {}, tests, loose: Array.isArray(o.loose) ? o.loose.slice(-100) : [] };
       if (mode === 'tickets') {
         const flags = x => Object.fromEntries(TICKETS.filter(t => x?.[t.id]).map(t => [t.id, x[t.id] === true ? true : Math.min(9, +x[t.id] || 0)]));
         Object.assign(s, { shape: String(o.shape || ''), fixed: o.fixed === true, id: ticket(o.id) ? o.id : null, queue: o.queue === true, done: flags(o.done), doneQ: flags(o.doneQ), hints: flags(o.hints) });
@@ -165,6 +165,7 @@ const app = {
     }
     this.autoCheck();
     this.dock.check();
+    this.drawLoose();
     this.drawView();
     this.drawPanel();
     this.saveSoon();
@@ -201,7 +202,7 @@ const app = {
     if (innerWidth <= 820) $('#dock').scrollIntoView({ block: 'end' });
   },
   openFrom(id) { this.show(id); this.openConsole(id); },
-  deviceCard(id, el) { if (this.cabling) toast('Choose a port, or press Escape to stop.'); else deviceCard(this, id, el); },
+  deviceCard(id, el) { if (this.cabling) portPicker(this, id, el); else deviceCard(this, id, el); },
   groupCard(n, el) { groupCard(this, n, el); },
   cableCard(l, e) { if (!this.cabling) cableCard(this, l, e); },
   portClick(id, port, el) {
@@ -230,10 +231,27 @@ const app = {
     if (!l) return;
     const at = [l.a, l.b].map(x => `${this.net.get(x.id).name} ${portLabel(x.port)}`);
     this.change(() => this.net.disconnect(id));
-    toast(`Unplugged ${at.join(' from ')}.`, '', l);
-    this.undo(`Unplugged ${at.join(' from ')}.`, () => { this.net.connect(l.a.id, l.a.port, l.b.id, l.b.port); this.refresh(); });
+    this.slot.loose = [...this.loose(), { a: { ...l.a }, b: { ...l.b } }].slice(-100);
+    this.drawLoose();
+    toast(`Unplugged ${at.join(' from ')}.`);
   },
-  undo(text, fn) { const el = $('#toast'); el.append(' ', btn('Plug it back in', () => { el.className = ''; fn(); }, { class: 'mini' })); },
+  // Cables that were unplugged and could go back exactly where they were.
+  loose() {
+    const free = x => this.net.get(x?.id) && MODELS[this.net.get(x.id).model].ports.includes(x.port) && !this.net.linkAt(x.id, x.port);
+    return (this.slot.loose || []).filter(l => free(l?.a) && free(l?.b));
+  },
+  replug(list) {
+    for (const l of list) this.net.connect(l.a.id, l.a.port, l.b.id, l.b.port);
+    this.refresh();
+    const bad = list.flatMap(l => [l.a, l.b]).map(x => portState(this, x.id, x.port)).find(x => x.cls === 'down' || x.cls === 'err' || x.cls.startsWith('shut'));
+    toast(bad ? `Plugged back in, but a link isn't up: ${bad.text.replace(/^down\. /, '')}.` : list.length > 1 ? `${list.length} cables are plugged back in.` : 'The cable is plugged back in.', bad ? 'bad' : 'good');
+  },
+  drawLoose() {
+    const l = this.slot.loose = this.loose(), el = $('#loosebar'), n = x => `${this.net.get(x.id).name} ${portLabel(x.port)}`;
+    el.hidden = !l.length;
+    fill(el, h('b', null, l.length === 1 ? 'Unplugged:' : `${l.length} cables unplugged:`), l.slice(-3).reverse().map(c => h('span', null, `${n(c.a)} to ${n(c.b)}`, btn('Plug it back in', () => this.replug([c]), { class: 'mini', 'data-key': `replug:${c.a.id}|${c.a.port}` }))),
+      l.length > 1 ? btn('Plug all back in', () => this.replug(l), { class: 'mini', 'data-key': 'replug:all' }) : null);
+  },
   ideaCable(id, port) { const l = this.net.linkAt(id, port); this.show(id); if (l) this.unplug(l.id); else toast('That cable is already unplugged.'); },
   power(id, on) {
     const d = this.net.get(id);
@@ -365,6 +383,7 @@ const app = {
       $('#sites').hidden = build;
       if (!build) seg($('#sites'), this.view === 'map' ? [['all', 'Everything'], ...SITES] : SITES, this.site, x => { this.site = x; this.draw(); this.saveSoon(); }, 'site');
     });
+    this.drawLoose();
     this.drawView();
     this.drawPanel();
     this.bar();
