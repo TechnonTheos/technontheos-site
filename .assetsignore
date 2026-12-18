@@ -3,3 +3,5 @@ bible-src
 .git
 .wrangler
 wrangler.jsonc
+# simulator tests (the lab itself is in lab/)
+lab-tests
