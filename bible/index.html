@@ -107,6 +107,17 @@ a.papyrus:hover .roller.r{transform:translateX(3px)}
 .door.soon .go{color:#6d6457}
 .door.soon .go::after{content:""}
 
+/* 4. the daily reading plan: a leather-bound codex, open, with a silk ribbon */
+.codex{color:#f3e8cf;background:#5a2e1a radial-gradient(ellipse at 30% 20%,#7a4128,#5a2e1a 55%,#3d1d10);
+  box-shadow:inset 0 0 0 7px #5a2e1a,inset 0 0 0 8px rgba(214,170,90,.55),0 2px 0 rgba(0,0,0,.35),0 18px 40px rgba(0,0,0,.45)}
+.codex .art svg{inset:18px 18px 0;width:calc(100% - 36px);height:calc(100% - 18px)}
+.codex .txt{padding:18px 28px 26px}
+.codex .kicker{color:#e0b870}
+.codex h2{color:#f6ead0}
+.codex .sub{color:#d9c19a}
+.codex p{color:#ead9bb}
+.codex .go{color:#f0c77a}
+
 /* a few roads to start on */
 .start{margin:44px auto 0;max-width:1180px;text-align:center;color:#d9caa7}
 .start h3{margin:0 0 14px;font:600 12px system-ui,sans-serif;text-transform:uppercase;letter-spacing:.14em;color:#b8a47e}
@@ -202,11 +213,40 @@ footer a{color:#d9caa7}
   </div>
 </a>
 
+
+<a class="door codex" href="reading/">
+  <div class="art" aria-hidden="true">
+    <svg viewBox="0 0 360 212" preserveAspectRatio="xMidYMid meet">
+      <path d="M22 48Q100 30 178 52V196Q100 176 22 192Z" fill="#c9b48a"/>
+      <path d="M338 48Q260 30 182 52V196Q260 176 338 192Z" fill="#c9b48a"/>
+      <path d="M28 42Q102 24 178 46V190Q102 170 28 186Z" fill="#f4ead2"/>
+      <path d="M332 42Q258 24 182 46V190Q258 170 332 186Z" fill="#f4ead2"/>
+      <path d="M150 46Q166 48 178 46V190Q166 190 150 186Z" fill="#8a6a3c" opacity=".18"/>
+      <path d="M210 46Q194 48 182 46V190Q194 190 210 186Z" fill="#8a6a3c" opacity=".18"/>
+      <g fill="#7a2418" font-family="'Times New Roman',Georgia,serif" font-variant="small-caps">
+        <text x="52" y="72" font-size="17" font-weight="700">Day 1</text><text x="208" y="72" font-size="17" font-weight="700">Day 2</text>
+      </g>
+      <g stroke="#8a7350" stroke-width="3" stroke-linecap="round" opacity=".55">
+        <path d="M52 92h90M52 106h72M52 128h96M52 142h60"/><path d="M208 92h92M208 106h68M208 128h88M208 142h76"/>
+      </g>
+      <path d="M262 30h14v176l-7-8-7 8Z" fill="#a8231a"/><path d="M262 30h4v176l-4 0Z" fill="#6e120c" opacity=".5"/>
+    </svg>
+  </div>
+  <div class="txt">
+    <p class="kicker">365 days</p>
+    <h2>Daily Reading</h2>
+    <p class="sub">The whole Bible in a year</p>
+    <p>An Old Testament reading and a New Testament reading each day, with the Psalms woven through. Each reading opens in the Legacy Standard Bible, and each day links to its map. Tick off the days as you go.</p>
+    <span class="go">Open today&rsquo;s reading</span>
+  </div>
+</a>
+
 </div>
 
 <nav class="start" aria-label="Popular maps">
   <h3>Or start on a road</h3>
   <ul>
+    <li><a href="reading/">Today&rsquo;s reading</a></li>
     <li><a href="steps/jesus/">Jesus</a></li>
     <li><a href="steps/patriarchs/">The Patriarchs</a></li>
     <li><a href="steps/moses/">Moses</a></li>
