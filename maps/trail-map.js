@@ -2,7 +2,11 @@
    and a web of red trails that branch, cross and run off every edge.
    There is no X and no end point on purpose: every trail leads somewhere else.
    Options on the script tag: data-seed (a number, changes the map) and
-   data-variant="stars" (adds star charts for the Sci-Fi page). */
+   data-variant="stars" (adds star charts for the Sci-Fi page).
+   data-base="file.jpg" shows a ready-made picture of the still part. Its noise
+   filters are too slow to repaint while a phone scrolls. If you change the seed
+   or the still drawing, make the picture again: load the page without data-base,
+   hide everything but svg.trailmap:not(.trails), and capture it at 1600 x 1000. */
 (function () {
   var NS = 'http://www.w3.org/2000/svg';
   var me = document.currentScript;
@@ -227,5 +231,17 @@
   });
 
   var vig = document.createElement('div'); vig.className = 'trailmap-vig'; vig.setAttribute('aria-hidden', 'true');
-  document.body.prepend(vig); document.body.prepend(top); document.body.prepend(base);
+  document.body.prepend(vig); document.body.prepend(top);
+  var picture = me && me.dataset.base;
+  if (picture) {
+    var img = new Image();
+    img.className = 'trailmap'; img.alt = ''; img.setAttribute('aria-hidden', 'true');
+    img.onerror = function () { img.replaceWith(base); };
+    img.src = picture;
+    document.body.prepend(img);
+  } else document.body.prepend(base);
+
+  // the mask is only needed while the trails draw in; it is costly to keep while scrolling
+  function settle() { routes.removeAttribute('mask'); mask.remove(); }
+  if (top.getAnimations) Promise.all(top.getAnimations({ subtree: true }).map(function (a) { return a.finished; })).then(settle, function () {});
 })();
