@@ -2452,6 +2452,8 @@ Object.assign(view, fitView(HOME,30));
 rebuild(false);
 if(state.follow) followView(true);
 markCurrentInList(true);
+// a link such as /steps/judges/#go=Judges+6 (from the reading plan) opens the map at that passage
+{ const g=/^#go=(.+)$/.exec(location.hash); if(g){ history.replaceState(null,'',location.pathname+location.search); gotoVerse(decodeURIComponent(g[1].replace(/\+/g,' '))); } }
 // the app started: remove the "loading / open in Chrome" notice and show any errors caught before now
 const bm=document.getElementById('bootmsg'); if(bm) bm.remove();
 (window.__errs||[]).forEach(m=>window.__showErr(m));
